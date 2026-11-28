@@ -24,3 +24,5 @@ in English, including future READMEs, plans, reports, and experiment notes.
 - Continue with bipartite matching unless the user broadens scope.
 
 Current primary track: general Lean theorem proofs, not only graph-instance programs. Read docs/PROOF_TASKS.md and docs/PROOF_SETUP_VERIFICATION.md. Generated Lean must go through scripts/proof_check.py; never accept compiler exit status alone. Keep fixed declarations, Basic-only imports, full-term parsing, independent kernel replay, and axiom auditing. References are development artifacts and must not appear in candidate prompts. The general Kőnig theorem remains pending until an actual full proof passes.
+
+Structured human-plan route: read docs/STRUCTURED_PROOF_PLANS.md. Keep the data-only typed rule language, exact conclusion checks, deterministic per-rule export, and unchanged final Lean audit. Human-authored plan controls are not model-discovery results. Automatic plan search and model-assisted plan generation remain future work.

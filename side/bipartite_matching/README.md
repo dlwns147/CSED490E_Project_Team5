@@ -32,8 +32,9 @@ for the research sequence and comparisons.
 Read [SIDE_WORKFLOW_ROADMAP.md](docs/SIDE_WORKFLOW_ROADMAP.md) for the comparison
 with the original geometry engine and the next implementation milestone:
 structured finite-set proof plans, bounded search, and deterministic Lean export.
-These domain-specific components are planned; the current Python scripts provide
-generation, checking, repair, and experiment infrastructure.
+The first structured plan checker and deterministic exporter are implemented;
+see [STRUCTURED_PROOF_PLANS.md](docs/STRUCTURED_PROOF_PLANS.md) for the human-authored
+weak-duality controls, commands, and results. Automatic search remains planned.
 
 Start the first theorem with [the weak-duality walkthrough](docs/WEAK_DUALITY_WALKTHROUGH.md).
 The [first two local-model attempts](docs/WEAK_DUALITY_EXPERIMENT_V1.md) are recorded
@@ -155,6 +156,22 @@ For one manually controlled repair call, `scripts/proof_model.py` also accepts
 `--feedback-file`; the bounded controller is preferred for repeatable trajectories.
 Alternating-path proof search remains a planned extension.
 
+## 6. Validate a structured proof plan
+
+The first structured route uses a supplied symbolic derivation instead of a
+model-generated Lean body. Its left-first and right-first human plans passed the
+same exact-statement kernel audit.
+
+```bash
+python scripts/plan_check.py proofs/plans/weak_duality.json
+python scripts/lean_export.py --plan proofs/plans/weak_duality.json --run-id my-wd-plan-01 --check
+```
+
+Python derives every intermediate conclusion from allowed rules. The exporter
+renders individual steps using generic finite-set lemmas. Model-assisted plan
+generation and automatic rule search remain future work. These human controls
+measure infrastructure correctness, not model proof discovery.
+
 ## Reproduce the environment on a fresh checkout
 
 Use WSL Ubuntu x86_64:
@@ -197,6 +214,10 @@ does not expose an independently authenticated digest. See
 | `scripts/proof_model.py` | Generate a proof and record model cost |
 | `scripts/proof_check.py` | Isolate, compile, audit, and record a proof attempt |
 | `scripts/proof_repair.py` | Up to three feedback repairs with lineage and cumulative costs |
+| `scripts/proof_plan.py`, `scripts/plan_check.py` | Typed symbolic plans and rule-premise validation |
+| `scripts/lean_export.py` | Deterministic rule-by-rule Lean export and optional existing kernel gate |
+| `proofs/plans/` | Human-authored left-first and right-first weak-duality controls |
+| `docs/STRUCTURED_PROOF_PLANS.md` | Plan language, walkthrough, reproduction, and observed results |
 | `tests/test_proof*.py` | Generation and proof-audit regression controls |
 | `docs/PROOF_TASKS.md` | Mathematical walkthrough and routes toward Kőnig |
 | `docs/EXPERIMENT_PLAN.md` | Research design and milestones |

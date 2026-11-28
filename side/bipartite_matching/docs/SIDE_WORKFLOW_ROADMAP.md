@@ -1,28 +1,29 @@
 # Adapting the Side Proof Workflow to Matching
 
-Status: development roadmap, 2026-11-29. The components marked **planned** below
-do not exist yet. This document changes the next development priority; it does
-not report a new model trial or a completed symbolic proof engine.
+Status: updated 2026-11-29. The first typed plan/check/export route is implemented
+and verified with human-authored controls. Automatic search and model-assisted
+plan generation remain planned. See [STRUCTURED_PROOF_PLANS.md](STRUCTURED_PROOF_PLANS.md)
+for implementation details and observed results.
 
 ## Why there are already Python files
 
-The lab contains 11 Python scripts and five Python test modules. Python currently
-manages installation, data, model calls, Lean checking, bounded repair, isolation,
-and accounting. Lean expresses the general mathematical statements and checks
-proofs.
+The lab now contains 14 Python scripts and seven Python test modules. Python
+manages installation, data, model calls, checking, repair, accounting, and the
+new symbolic plan validation and export. Lean expresses the general statements
+and provides the final proof check.
 
-The substantive gap is domain-specific proof search. The current model writes a
-complete Lean proof body. We have not yet implemented the matching counterpart of
-the geometry engine's rule search, certificate representation, and deterministic
-Lean export.
+The remaining substantive gap is automatic domain-specific proof search. The
+model experiments so far generated complete Lean bodies. A bounded symbolic
+plan representation, rule checker, and deterministic exporter now support
+human-authored weak-duality derivations.
 
 | Original side component | Role | Current matching counterpart |
 | --- | --- | --- |
 | `geo_translate.py` | Propose formalizations and auxiliary objects | Human-reviewed statements in `proofs/tasks.json`; automated translation is not currently needed |
 | `geo_decl.py` | Declare objects and constraints; construct numerical figures | `Basic.lean` defines matching objects; graph data supports examples, not general proofs |
-| `geo_closure.py` | Search domain rules and auxiliary constructions; record derivations | **Planned:** structured finite-set proof plans and bounded rule search |
-| `geo_check.py` | Independently replay exact certificate steps, subject to stated limitations | **Planned:** plan validation; the existing Lean audit remains the final correctness gate |
-| `geo_lean.py` | Deterministically export certificates using proved rules | **Planned:** deterministic matching-plan-to-Lean export |
+| `geo_closure.py` | Search domain rules and auxiliary constructions; record derivations | Typed finite-set plans implemented; bounded automatic search planned |
+| `geo_check.py` | Independently replay exact certificate steps, subject to stated limitations | Plan validation implemented; existing Lean audit remains the final correctness gate |
+| `geo_lean.py` | Deterministically export certificates using proved rules | Rule-by-rule deterministic Lean export implemented for the initial fragment |
 | Model runs and failure analysis | Measure methods, inspect failures, improve search | `proof_model.py`, `proof_check.py`, `proof_repair.py`, reports and regression controls |
 
 Numerical figures in the geometry workflow guide search; they are not universal
@@ -45,8 +46,8 @@ and seed, not a general model ranking. It motivates separating mathematical
 choices from Lean syntax in the next implementation.
 
 The existing pipeline and failed runs remain useful comparison baselines. The
-next priority is a small structured-proof implementation, rather than additional
-unchanged retries.
+next priority is bounded automatic or model-assisted plan search. The first
+structured plan/check/export implementation is complete.
 
 ## First milestone: a symbolic weak-duality plan
 
@@ -70,28 +71,31 @@ The model can eventually propose predicates, projections, intermediate
 obligations, and rule applications. It must not be able to introduce an
 unproved injectivity claim, strengthen the hypotheses, or change the target.
 
-Proposed files are design names, **not implemented commands**:
+Implemented components and the remaining search extension:
 
-| Planned component | Responsibility |
+| Component | Responsibility and status |
 | --- | --- |
 | `scripts/proof_plan.py` | Typed expressions, hypotheses, rule applications, and a derivation DAG |
 | `scripts/plan_check.py` | Validate types, rule contracts, premise references, side conditions, acyclicity, and the requested conclusion |
 | `scripts/lean_export.py` | Render supported, checked plans as deterministic Lean proof bodies |
-| `scripts/matching_search.py` | Later, bounded enumeration or model-guided selection of partitions, maps, and proof steps |
+| `scripts/matching_search.py` (**planned; absent**) | Later, bounded enumeration or model-guided selection of partitions, maps, and proof steps |
 
 Start with the smallest useful rule fragment: filter membership, subset
 composition, disjunction elimination, injectivity restriction, image inclusion,
 finite-set cardinality, and addition of bounds. Unsupported steps must fail
 explicitly. A schema-valid plan is not automatically a mathematical proof.
 
-The first exporter should use the existing Basic-only environment and generic
-finite-set facts. It must feed the unchanged exact theorem into
+The exporter uses the existing Basic-only environment and generic finite-set
+facts. With verification enabled, it feeds the unchanged exact theorem into
 `scripts/proof_check.py`, including independent kernel replay and axiom audit.
 If additional proved rule modules become necessary, introduce a separately
 versioned assistance condition and update the audit policy explicitly; never
 silently relax the current baseline.
 
 ## Development gates
+
+Gates 1-3 below are complete for the initial rule fragment and human controls.
+Gates 4-6 remain future work.
 
 1. **Document the rule fragment and proof obligations.** Review the symbolic
    representation against the existing mathematical definitions.
@@ -148,7 +152,7 @@ Concrete matching/cover certificates establish claims about particular graphs.
 They are useful in the separate programming track and for debugging conjectures.
 They do not prove weak duality or Kőnig for every finite graph.
 
-The proposed plan is instead a symbolic derivation under arbitrary variables.
+The implemented plan is instead a symbolic derivation under arbitrary variables.
 Python validation provides early diagnostics; Lean establishes the resulting
 formal theorem. Human review still checks that the fixed formal statement
 faithfully expresses the intended mathematics.

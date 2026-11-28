@@ -17,9 +17,9 @@ useful for intuition and counterexample discovery, but they are a separate track
 | Natural-language statement and formal DSL | English statement plus fixed Lean declaration | Nine initial tasks |
 | Geometric objects and construction constraints | Distinct left/right endpoints, finite edge sets, matchings, covers | Defined in Basic |
 | Numerical figure construction | Small graph illustrations and witness construction | Existing graph tools; not a universal proof |
-| Symbolic proof search and auxiliary points | Structured rule search over partitions, maps, paths, matchings and covers | Not implemented; current model generates complete Lean bodies |
-| Exact certificate checking | Structured-plan validation plus final Lean kernel verification | Final Lean audit implemented; domain-plan checker pending |
-| Lean rule library and deterministic export | Generic finite-set facts, reusable domain rules, plan-to-Lean export | Generic library and eight reference proofs available; exporter pending; references excluded from candidates |
+| Symbolic proof search and auxiliary points | Structured rule search over partitions, maps, paths, matchings and covers | Typed human plans implemented; automatic rule search pending |
+| Exact certificate checking | Structured-plan validation plus final Lean kernel verification | Typed rule/premise checker and final Lean audit implemented |
+| Lean rule library and deterministic export | Generic finite-set facts, reusable domain rules, plan-to-Lean export | Generic finite-set rule exporter implemented; eight reference proofs excluded from candidate runtime |
 | Failure analysis | Parsing, elaboration, assumptions, target mismatch, resource failures | Recorded by the checker |
 | Guided improvement and certified fallback | Bounded compiler feedback, lemma-assisted search, alternative proof routes | Three-repair controller and first experiment implemented; richer assistance/search pending |
 | Correctness/cost comparison | Verified task success and all-attempt tokens/time | Logging implemented; initial weak-duality baseline/hint comparisons recorded |
@@ -31,14 +31,16 @@ structures, paths, subsets, and witnesses.
 ## Next development priority
 
 The direct-Lean, partition-hint, and three-repair weak-duality conditions are
-completed development baselines, with no accepted model proof. Next, build one
-small structured-proof route following [SIDE_WORKFLOW_ROADMAP.md](SIDE_WORKFLOW_ROADMAP.md):
-symbolic finite-set plans, rule/premise validation, deterministic Lean export,
-and then bounded or model-assisted search. Start with a human-authored control
-and negative controls before further model comparisons. Do not count a supplied
-whole-proof template as model discovery. Preserve the current fixed declaration
-and Basic-only acceptance policy; any expanded rule-library assistance requires
-a separately versioned condition.
+completed development baselines, with no accepted model proof. The first
+structured route is now implemented: typed symbolic plans, rule/premise checking,
+and deterministic Lean export. Human-authored left-first and right-first plans
+passed the unchanged Basic-only audit; missing-premise and corrupted-output
+controls were rejected. See [STRUCTURED_PROOF_PLANS.md](STRUCTURED_PROOF_PLANS.md).
+
+Next, add bounded or model-assisted plan search under a separately specified
+assistance condition. Human-provided proof plans validate infrastructure; they
+are not model discovery. Preserve the fixed declaration and acceptance policy.
+Any expanded rule library requires a separately versioned condition.
 
 ## Current task policy
 

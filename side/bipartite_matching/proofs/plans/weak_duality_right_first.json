@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "task": "weak_duality",
+  "nodes": [
+    {
+      "id": "right_part",
+      "rule": "filter",
+      "source": "M",
+      "side": "right",
+      "target": "CR",
+      "positive": true
+    },
+    {
+      "id": "left_part",
+      "rule": "filter",
+      "source": "M",
+      "side": "right",
+      "target": "CR",
+      "positive": false
+    },
+    {
+      "id": "matching_edges",
+      "rule": "matching_subset",
+      "matching": "hM"
+    },
+    {
+      "id": "right_injective",
+      "rule": "matching_injective",
+      "matching": "hM",
+      "side": "right"
+    },
+    {
+      "id": "left_injective",
+      "rule": "matching_injective",
+      "matching": "hM",
+      "side": "left"
+    },
+    {
+      "id": "right_subset",
+      "rule": "filter_subset",
+      "set": "right_part"
+    },
+    {
+      "id": "left_subset",
+      "rule": "filter_subset",
+      "set": "left_part"
+    },
+    {
+      "id": "left_edges",
+      "rule": "subset_trans",
+      "first": "left_subset",
+      "second": "matching_edges"
+    },
+    {
+      "id": "right_restricted",
+      "rule": "restrict_injective",
+      "injective": "right_injective",
+      "subset": "right_subset"
+    },
+    {
+      "id": "left_restricted",
+      "rule": "restrict_injective",
+      "injective": "left_injective",
+      "subset": "left_subset"
+    },
+    {
+      "id": "right_image",
+      "rule": "filter_image",
+      "set": "right_part"
+    },
+    {
+      "id": "left_image",
+      "rule": "cover_image",
+      "set": "left_part",
+      "cover": "hC",
+      "subset": "left_edges"
+    },
+    {
+      "id": "right_bound",
+      "rule": "card_bound",
+      "injective": "right_restricted",
+      "image_subset": "right_image"
+    },
+    {
+      "id": "left_bound",
+      "rule": "card_bound",
+      "injective": "left_restricted",
+      "image_subset": "left_image"
+    },
+    {
+      "id": "partition",
+      "rule": "partition_card",
+      "positive": "right_part",
+      "negative": "left_part"
+    },
+    {
+      "id": "sum_bound",
+      "rule": "add_bounds",
+      "left": "right_bound",
+      "right": "left_bound"
+    },
+    {
+      "id": "conclusion",
+      "rule": "rewrite_card",
+      "equality": "partition",
+      "bound": "sum_bound"
+    },
+    {
+      "id": "restore_cover_order",
+      "rule": "commute_bound",
+      "bound": "conclusion"
+    }
+  ],
+  "result": "restore_cover_order"
+}

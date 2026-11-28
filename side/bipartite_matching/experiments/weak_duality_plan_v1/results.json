@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "date_asia_seoul": "2026-11-29",
+  "condition": "human_authored_plan_infrastructure_control",
+  "model_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "fast_python_tests": {
+    "count": 44,
+    "passed": 44
+  },
+  "integration_test": {
+    "test_cases": 1,
+    "control_expectations": 4,
+    "passed": true,
+    "wall_seconds": 9.538
+  },
+  "controls": {
+    "left": {
+      "status": "ACCEPTED",
+      "nodes": 17,
+      "wall_seconds": 3.9283209099994565,
+      "plan_sha256": "bf0b6a272fae16bb79a5b11cac28f9c31905565f60e8ba786b99eab7e63bc78c",
+      "candidate_sha256": "6df5e60fd165442fdfb92bad0b5df02cb79a3191f2c8704f2813c541756f91c6",
+      "source_commit": "28f9b23779e86bf274c0ead2a69a5e8b87555bc8",
+      "source_git_status": [
+        "?? side/bipartite_matching/scripts/lean_export.py",
+        "?? side/bipartite_matching/scripts/plan_check.py",
+        "?? side/bipartite_matching/scripts/proof_plan.py"
+      ],
+      "source_sha256": {
+        "scripts/proof_plan.py": "f0c7d4bb7ad976e3517e33ef20c8df46f1c3978762a31f4e2b993be9826662fd",
+        "scripts/plan_check.py": "7fb08e1aeb398fbc3f973a83ceec4e464d49a6e8cd35e68bb44ca6e7d62b981d",
+        "scripts/lean_export.py": "e8027000f27af7c416ad108c21f74e3b89be4c083c52726763489624979a635d",
+        "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+        "proofs/tasks.json": "251e5e975d4e9fa3389b58bf672c79dc15fd878227fd563d079ad077d76e901f",
+        "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+        "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+        "lean/lake-manifest.json": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d"
+      },
+      "plan_validation_seconds": 0.00048565600081929006,
+      "export_seconds": 0.00030925900136935525,
+      "verification_run_id": "wd-plan-v1-left-check",
+      "verification_wall_seconds": 3.917956637000316,
+      "verification_steps": {
+        "parse": {
+          "returncode": 0,
+          "wall_seconds": 1.8319654660008382,
+          "timed_out": false
+        },
+        "compile": {
+          "returncode": 0,
+          "wall_seconds": 0.565536030997464,
+          "timed_out": false
+        },
+        "audit": {
+          "returncode": 0,
+          "wall_seconds": 1.5170677130008698,
+          "timed_out": false
+        }
+      },
+      "audit_result": {
+        "type_matches": true,
+        "status": "accepted",
+        "kernel_replayed": true,
+        "declarations_replayed": 1,
+        "candidate": "candidate",
+        "axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "verifier_hashes": {
+        "proof_sha256": "6df5e60fd165442fdfb92bad0b5df02cb79a3191f2c8704f2813c541756f91c6",
+        "manifest_sha256": "251e5e975d4e9fa3389b58bf672c79dc15fd878227fd563d079ad077d76e901f",
+        "basic_source_sha256": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+        "basic_olean_sha256": "fb7c73038be6002a34be647efe4824656d1f81711c1b91fd6c084a6b72b6af88",
+        "audit_source_sha256": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+        "lake_manifest_sha256": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+        "lean_binary_sha256": "eacf754d25ae86ea076882a34b9444f2485659d9df4266b821443b28ca95a215",
+        "bubblewrap_sha256": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+        "checker_source_sha256": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+        "candidate_olean_sha256": "9fe34d8d93c73e9dfc1ce1dedaeb3028dd79b88282eea14501c993708d5884cf"
+      }
+    },
+    "right": {
+      "status": "ACCEPTED",
+      "nodes": 18,
+      "wall_seconds": 3.6120955610022065,
+      "plan_sha256": "4028fa43e16f7c0e9878cdbf884b22a18ed59b536a418cc3fe605a2159c96514",
+      "candidate_sha256": "4f71a0252cea60edc20a7450156f2dbc488658e0ebddf139ebe0f1d2ff76656f",
+      "source_commit": "28f9b23779e86bf274c0ead2a69a5e8b87555bc8",
+      "source_git_status": [
+        "?? side/bipartite_matching/scripts/lean_export.py",
+        "?? side/bipartite_matching/scripts/plan_check.py",
+        "?? side/bipartite_matching/scripts/proof_plan.py"
+      ],
+      "source_sha256": {
+        "scripts/proof_plan.py": "f0c7d4bb7ad976e3517e33ef20c8df46f1c3978762a31f4e2b993be9826662fd",
+        "scripts/plan_check.py": "7fb08e1aeb398fbc3f973a83ceec4e464d49a6e8cd35e68bb44ca6e7d62b981d",
+        "scripts/lean_export.py": "e8027000f27af7c416ad108c21f74e3b89be4c083c52726763489624979a635d",
+        "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+        "proofs/tasks.json": "251e5e975d4e9fa3389b58bf672c79dc15fd878227fd563d079ad077d76e901f",
+        "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+        "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+        "lean/lake-manifest.json": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d"
+      },
+      "plan_validation_seconds": 0.00030202400012058206,
+      "export_seconds": 0.0002850780001608655,
+      "verification_run_id": "wd-plan-v1-right-check",
+      "verification_wall_seconds": 3.6054352240025764,
+      "verification_steps": {
+        "parse": {
+          "returncode": 0,
+          "wall_seconds": 1.4675243999990926,
+          "timed_out": false
+        },
+        "compile": {
+          "returncode": 0,
+          "wall_seconds": 0.6157729570004449,
+          "timed_out": false
+        },
+        "audit": {
+          "returncode": 0,
+          "wall_seconds": 1.5183194079982059,
+          "timed_out": false
+        }
+      },
+      "audit_result": {
+        "type_matches": true,
+        "status": "accepted",
+        "kernel_replayed": true,
+        "declarations_replayed": 1,
+        "candidate": "candidate",
+        "axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ]
+      },
+      "verifier_hashes": {
+        "proof_sha256": "4f71a0252cea60edc20a7450156f2dbc488658e0ebddf139ebe0f1d2ff76656f",
+        "manifest_sha256": "251e5e975d4e9fa3389b58bf672c79dc15fd878227fd563d079ad077d76e901f",
+        "basic_source_sha256": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+        "basic_olean_sha256": "fb7c73038be6002a34be647efe4824656d1f81711c1b91fd6c084a6b72b6af88",
+        "audit_source_sha256": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+        "lake_manifest_sha256": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+        "lean_binary_sha256": "eacf754d25ae86ea076882a34b9444f2485659d9df4266b821443b28ca95a215",
+        "bubblewrap_sha256": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+        "checker_source_sha256": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+        "candidate_olean_sha256": "afcd44c1874eea51f429f0661ab17cac94466111afc500828d643682e46afa24"
+      }
+    },
+    "missing_cover": {
+      "status": "PLAN_REJECTED",
+      "wall_seconds": 0.007163369002228137,
+      "plan_sha256": "80ac1f4d8457569853730a6c88acb33ab79132953bd4da7b8c7f16a6022d7097",
+      "source_commit": "28f9b23779e86bf274c0ead2a69a5e8b87555bc8",
+      "source_git_status": [
+        "?? side/bipartite_matching/scripts/lean_export.py",
+        "?? side/bipartite_matching/scripts/plan_check.py",
+        "?? side/bipartite_matching/scripts/proof_plan.py"
+      ],
+      "source_sha256": {
+        "scripts/proof_plan.py": "f0c7d4bb7ad976e3517e33ef20c8df46f1c3978762a31f4e2b993be9826662fd",
+        "scripts/plan_check.py": "7fb08e1aeb398fbc3f973a83ceec4e464d49a6e8cd35e68bb44ca6e7d62b981d",
+        "scripts/lean_export.py": "e8027000f27af7c416ad108c21f74e3b89be4c083c52726763489624979a635d",
+        "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+        "proofs/tasks.json": "251e5e975d4e9fa3389b58bf672c79dc15fd878227fd563d079ad077d76e901f",
+        "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+        "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+        "lean/lake-manifest.json": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d"
+      },
+      "error": "right_image: missing or unexpected rule parameters."
+    },
+    "bad_export": {
+      "status": "ELABORATION_FAILED",
+      "wall_seconds": 1.9860594029996719,
+      "proof_sha256": "5c85cceef34068f2478682b5286d6609b3c1c6a3340e6eb3731136f81fe4077c",
+      "verification_steps": {
+        "parse": {
+          "returncode": 0,
+          "wall_seconds": 1.4183159789972706,
+          "timed_out": false
+        },
+        "compile": {
+          "returncode": 1,
+          "wall_seconds": 0.56575249999878,
+          "timed_out": false
+        }
+      },
+      "mutation": "Replace the final exact term with hM, which has the wrong type."
+    }
+  },
+  "limitations": [
+    "No automatic search or model-generated plan was evaluated.",
+    "Human/assistant implementation effort is not included in zero model token counts.",
+    "Both plans prove the same development theorem."
+  ],
+  "test_source_sha256": {
+    "tests/test_proof_plan.py": "978c72d3b854b59f1e7f387fe809f9d4d9dda14e277cfa3a761303b276b120de",
+    "tests/test_plan_integration.py": "fd7631e663ab79009ff291086a6225bb36b9e59d8c7e8fce29965dc3f9630bc7"
+  },
+  "earlier_development_check": {
+    "run_id": "wd-plan-v1-dev-left-check",
+    "status": "ACCEPTED",
+    "wall_seconds": 5.053499327997997,
+    "not_an_independent_theorem": true
+  }
+}
