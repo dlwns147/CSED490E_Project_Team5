@@ -16,6 +16,7 @@ from proof_plan import MAX_PLAN_BYTES
 
 RULES_FILE = Path("prompts/proof_plan_rules_v1.txt")
 HINT_FILE = Path("prompts/weak_duality_partition_hint.txt")
+RULES_FILES = {"v1": RULES_FILE, "v2": Path("prompts/proof_plan_rules_v2.txt")}
 SOURCE_FILES = (
     "scripts/plan_model.py", "scripts/proof_model.py", "scripts/local_model.py",
     "scripts/proof_plan.py", "scripts/plan_check.py", "scripts/lean_export.py",
@@ -61,14 +62,16 @@ def build_prompt(task, basic, rules, hint):
     )
 
 
-def prepare(mode, seed):
+def prepare(mode, seed, rules_version="v1"):
     if mode not in ("cheap", "think") or type(seed) is not int:
         raise ValueError("Expected cheap/think mode and an integer seed.")
     task = task_by_id("weak_duality")
     if task["declaration"] != lean_export.DECLARATION:
         raise ValueError("Frozen task changed; review the structured-plan adapter.")
     hint = read_hint(ROOT / HINT_FILE)
-    rules = read_hint(ROOT / RULES_FILE)
+    if rules_version not in RULES_FILES:
+        raise ValueError("Unknown rule-language version.")
+    rules = read_hint(ROOT / RULES_FILES[rules_version])
     basic = (ROOT / "lean/MatchingProofs/Basic.lean").read_text(encoding="utf-8")
     prompt = build_prompt(task, basic, rules["text"], hint["text"])
     if re.search(r"<\|[^>]*\|>", prompt + SYSTEM):
@@ -90,7 +93,7 @@ def prepare(mode, seed):
     return task, hint, rules, config, prompt, rendered, options, allowance
 
 
-def generate(mode, seed, run_id, timeout=1800):
+def generate(mode, seed, run_id, timeout=1800, rules_version="v1"):
     started = time.monotonic()
     safe_run_id(run_id)
     safe_run_id(run_id + "-check")
@@ -98,7 +101,7 @@ def generate(mode, seed, run_id, timeout=1800):
                  ROOT / "runs/proofs" / (run_id + "-check")):
         if path.exists():
             raise FileExistsError("Run artifact already exists: " + str(path))
-    task, hint, rules, config, prompt, rendered, options, allowance = prepare(mode, seed)
+    task, hint, rules, config, prompt, rendered, options, allowance = prepare(mode, seed, rules_version)
     name = model.model_name(config)
     lock = json.loads((ROOT / "configs/model-lock.json").read_text())
     engine = model.server_start()
@@ -110,11 +113,12 @@ def generate(mode, seed, run_id, timeout=1800):
     if engine.get("version") != lock["engine_version"]:
         raise ValueError("Engine version differs from model-lock.json.")
     # Fail before generation if provenance inputs cannot be read.
-    hashes = {f: sha256(ROOT / f) for f in SOURCE_FILES}
+    files = list(dict.fromkeys((*SOURCE_FILES, str(RULES_FILES[rules_version]))))
+    hashes = {f: sha256(ROOT / f) for f in files}
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                             text=True, check=True).stdout.strip()
     state = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all",
-                            "--", *SOURCE_FILES], cwd=ROOT, capture_output=True,
+                            "--", *files], cwd=ROOT, capture_output=True,
                            text=True, check=True).stdout.splitlines()
     out = ROOT / "runs/plan_model" / run_id
     out.mkdir(parents=True, exist_ok=False)
@@ -129,6 +133,7 @@ def generate(mode, seed, run_id, timeout=1800):
         "raw_prompt_sha256": hashlib.sha256(rendered.encode()).hexdigest(),
         "reference_proof_supplied": False, "human_solution_plan_supplied": False,
         "assistance": {"condition": "partition_hint_and_rule_language",
+                       "rules_version": rules_version,
                        "hint_sha256": hint["sha256"], "hint_bytes": len(hint["bytes"]),
                        "rules_sha256": rules["sha256"], "rules_bytes": len(rules["bytes"]),
                        "feedback_supplied": False},
@@ -202,8 +207,9 @@ def main():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--run-id", required=True)
     p.add_argument("--timeout", type=float, default=1800)
+    p.add_argument("--rules-version", choices=tuple(RULES_FILES), default="v1")
     a = p.parse_args()
-    result = generate(a.mode, a.seed, a.run_id, a.timeout)
+    result = generate(a.mode, a.seed, a.run_id, a.timeout, a.rules_version)
     return 0 if result["status"] == "ACCEPTED" else 1
 
 

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "guide_version": "v2",
+  "date_asia_seoul": "2026-11-29",
+  "adaptive_after": "weak_duality_plan_model_v1",
+  "max_model_calls": 2,
+  "repairs": 0,
+  "trials": [
+    {
+      "run_id": "wd-plan-model-v2-cheap-s0",
+      "mode": "cheap",
+      "seed": 0,
+      "options": {
+        "num_ctx": 16384,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "seed": 0,
+        "num_predict": 2048
+      },
+      "rendered_prompt_sha256": "5a3670d4fae274c2ae18ccb648ed2d3b0f411d5e0c821a75ab7684e8f96214c1",
+      "rendered_prompt_bytes": 6968,
+      "hint_sha256": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+      "rules_sha256": "4385d5f364cc02c97e7abf765a403ca326718874d8eb9731d3c67d999a8ded53"
+    },
+    {
+      "run_id": "wd-plan-model-v2-think-s0",
+      "mode": "think",
+      "seed": 0,
+      "options": {
+        "num_ctx": 16384,
+        "temperature": 0.6,
+        "top_p": 0.95,
+        "top_k": 20,
+        "seed": 0,
+        "num_predict": 8192
+      },
+      "rendered_prompt_sha256": "77040b483c7457189ecacea5166467ab1d18ad1976729be4e163c64f77f90c9b",
+      "rendered_prompt_bytes": 6949,
+      "hint_sha256": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+      "rules_sha256": "4385d5f364cc02c97e7abf765a403ca326718874d8eb9731d3c67d999a8ded53"
+    }
+  ],
+  "source_sha256": {
+    "scripts/plan_model.py": "05ca1bcc3a7aa0520f6f67af079aaa8265673de5a65792460868ff23d2714496",
+    "scripts/proof_model.py": "76ef397563c2e764c9c773887f14d7a40d4926288f9d93501780281653865cee",
+    "scripts/local_model.py": "1d13504ebbdf32bd2763e1b22d2173bfe14b7bd98b2426e457cc549c94f22a93",
+    "scripts/proof_plan.py": "f0c7d4bb7ad976e3517e33ef20c8df46f1c3978762a31f4e2b993be9826662fd",
+    "scripts/plan_check.py": "7fb08e1aeb398fbc3f973a83ceec4e464d49a6e8cd35e68bb44ca6e7d62b981d",
+    "scripts/lean_export.py": "e8027000f27af7c416ad108c21f74e3b89be4c083c52726763489624979a635d",
+    "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+    "scripts/lean_env.py": "8166c9de709e4b9b241b6f208e9b4d00f3f3390ef355e235e10dc3a53c5e7492",
+    "proofs/tasks.json": "251e5e975d4e9fa3389b58bf672c79dc15fd878227fd563d079ad077d76e901f",
+    "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+    "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+    "lean/lake-manifest.json": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+    "configs/model.json": "8fa6415544412fac19d29bda7ad1251ddf65f8db52998076cb37ae20542fb022",
+    "configs/model-lock.json": "84f678d16c3d0555f92cb14e7a007c6edf39a2a3a099a85dbeda26514f0665e6",
+    "configs/qwen3-official-chat-template.txt": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "prompts/proof_plan_rules_v1.txt": "571d8799ca0a01b1b48781dbb6bf2ec370cb6a8c3b64bc42fed6c637d9cdc093",
+    "prompts/weak_duality_partition_hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+    "prompts/proof_plan_rules_v2.txt": "4385d5f364cc02c97e7abf765a403ca326718874d8eb9731d3c67d999a8ded53"
+  }
+}

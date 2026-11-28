@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "condition": "partition_hint_and_rule_language_v1",
+  "trials": [
+    {
+      "run_id": "wd-plan-model-v1-cheap-s0",
+      "mode": "cheap",
+      "status": "PLAN_REJECTED",
+      "input_tokens": 1593,
+      "output_tokens": 767,
+      "generation_wall_seconds": 11.65634018000128,
+      "validation_export_verification_seconds": 0.008089268998446641,
+      "total_wall_seconds": 11.682422641999437,
+      "source_commit": "4728d38b9ec65c0c9ba8127288edcef42ccd0a2c",
+      "raw_prompt_sha256": "483c6ae55a13c51d6ab3706964e2c6f730ba94e00afc928a4bb6af6b65d6a0e1",
+      "candidate_plan_sha256": "b90e311c911e4f566623043e5b3bbf8c5a745de2f65f455b02fd86a75c1af629",
+      "response_sha256": "f17429b83c3b2fb115d83013231cbe2e39bffe32ae922c4956e8302966d1b566",
+      "error": "Invalid UTF-8 JSON plan: Expecting value: line 90 column 14 (char 1690)",
+      "lean_invoked": false
+    },
+    {
+      "run_id": "wd-plan-model-v1-think-s0",
+      "mode": "think",
+      "status": "PLAN_REJECTED",
+      "input_tokens": 1589,
+      "output_tokens": 2757,
+      "generation_wall_seconds": 27.355343567996897,
+      "validation_export_verification_seconds": 0.007209429000795353,
+      "total_wall_seconds": 27.37233956899945,
+      "source_commit": "4728d38b9ec65c0c9ba8127288edcef42ccd0a2c",
+      "raw_prompt_sha256": "073dab0eae20ce2acf956f560a9ec1d9f0f4ed8eadc76a5cc3c425f1b920cdb0",
+      "candidate_plan_sha256": "744c740141724f08b32f8e5d9b627a259350cae0db1192c3b64a010ceb755d6a",
+      "response_sha256": "42f394996d4e8a57aa8c8abd7e8d1175b6198b9b96f38b2d8701a724319ef398",
+      "error": "Invalid UTF-8 JSON plan: Expecting value: line 54 column 12 (char 1090)",
+      "lean_invoked": false
+    }
+  ],
+  "model_calls": 2,
+  "accepted": 0,
+  "input_tokens": 3182,
+  "output_tokens": 3524
+}

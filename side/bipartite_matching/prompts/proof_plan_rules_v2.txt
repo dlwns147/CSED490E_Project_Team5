@@ -1,0 +1,27 @@
+Proof-plan language v1: prompt guide v2 (explicit field types and flat JSON syntax).
+Output one JSON object with exactly schema_version:1, task:"weak_duality", nodes:[...], result:"final_node_id".
+Each node has exactly id, rule, and the named parameters below. ids are unique ASCII identifiers, 1-48 characters; E,M,CL,CR,hM,hC are reserved roots. Every reference is a JSON string naming a root or earlier node. Nodes must be in dependency order. side is the literal "left" or "right". Only filter.positive is a JSON boolean. partition_card.positive and partition_card.negative are STRING references to earlier filter nodes, never booleans. Do not add conclusions, assumptions, types, Lean code, or extra fields.
+Roots: E,M are finite sets of edges (L x R); CL is a finite set of L; CR of R. hM is Matching(E,M); hC is Cover(E,CL,CR).
+Projection left=fst, right=snd. Image(side,S) maps edges to the chosen endpoint. Filter(S,side,T,true) selects membership in T; false selects nonmembership. "subset" facts are different from set objects. A fact reference must name a fixed fact root or an earlier node that proves that fact.
+Rules (listed alphabetically, not in proof order):
+add_bounds(left,right): from inequalities a<=b and c<=d, infer a+c<=b+d.
+card_bound(injective,image_subset): from Injective(side,S) and Subset(Image(side,S),T), infer |S|<=|T|. The side and domain must match exactly.
+commute_bound(bound): from a<=b+c, infer a<=c+b.
+cover_image(set,cover,subset): set must be Filter(S,side,T,false), cover must prove Cover(E,CL,CR), T must be that side's cover. subset must prove this exact FILTERED set is inside E, not merely inside M. Infer Subset(Image(opposite_side,set),opposite_cover).
+filter(source,side,target,positive): create the filtered edge set. source is an edge-set reference; target must have the chosen endpoint type.
+filter_image(set): for a positive filter, infer Subset(Image(its_side,set),its_target).
+filter_subset(set): for a filter, infer Subset(set,its_source).
+matching_injective(matching,side): from Matching(E,M), infer Injective(side,M).
+matching_subset(matching): from Matching(E,M), infer Subset(M,E).
+partition_card(positive,negative): for complementary filters on exactly the same source/predicate, infer |source|=|positive|+|negative|.
+restrict_injective(injective,subset): from Injective(side,S) and Subset(T,S), infer Injective(side,T).
+rewrite_card(equality,bound): from a=b and b<=c, infer a<=c.
+subset_trans(first,second): from Subset(A,B) and Subset(B,C), infer Subset(A,C).
+The result reference must prove exactly |M| <= |CL| + |CR|, with that summand order.
+Limits: 128 nodes, 64 KiB JSON, expanded expressions <=2048 nodes and depth <=32.
+Emit compact JSON to stay inside the output budget. No complete solution plan is supplied.
+
+JSON syntax examples (isolated rule uses, not a complete solution):
+{"id":"edge_inclusion","rule":"matching_subset","matching":"hM"}
+{"id":"chain","rule":"subset_trans","first":"earlier_subset_a","second":"earlier_subset_b"}
+Put parameters directly beside id and rule, never inside a parameters object. Each key has exactly one colon. Use only the fields listed for that rule; do not add side/target to filter_image or cover_image. A subset premise is the ID of a proved Subset fact, not an edge-set ID.
