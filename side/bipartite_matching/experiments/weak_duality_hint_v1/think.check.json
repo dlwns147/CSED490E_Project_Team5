@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-28T16:52:47.125084+00:00",
+  "task": {
+    "id": "weak_duality",
+    "title": "Matching-cover weak duality",
+    "statement_en": "Every matching has cardinality at most the total cardinality of every vertex cover.",
+    "imports": [
+      "MatchingProofs.Basic"
+    ],
+    "declaration": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E M : Finset (L \u00d7 R)} {CL : Finset L} {CR : Finset R} (hM : MatchingProofs.IsMatching E M) (hC : MatchingProofs.IsCover E CL CR) : M.card \u2264 CL.card + CR.card",
+    "status": "reference_checked",
+    "reference_file": "proofs/references/weak_duality.leanproof",
+    "split": "development",
+    "allowed_local_lemmas": []
+  },
+  "run_id": "wd-hint-v1-think-s0-check",
+  "status": "PARSE_REJECTED",
+  "limits_per_stage": {
+    "cpu_seconds": 30,
+    "wall_seconds": 45,
+    "memory_mib": 3072,
+    "file_mib": 64
+  },
+  "reference_module_available": false,
+  "steps": {
+    "parse": {
+      "returncode": 1,
+      "wall_seconds": 1.779510410000512,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "PROOF_AUDIT_REJECTED /input/body.leanproof:2:25: expected '\u21a6', '=>'\n"
+    }
+  },
+  "proof_sha256": "eeb3b1fe93be34473941b11e656815031384fb3ecaeddde74e36d58a4d7cdac4",
+  "manifest_sha256": "251e5e975d4e9fa3389b58bf672c79dc15fd878227fd563d079ad077d76e901f",
+  "basic_source_sha256": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+  "basic_olean_sha256": "fb7c73038be6002a34be647efe4824656d1f81711c1b91fd6c084a6b72b6af88",
+  "audit_source_sha256": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+  "lake_manifest_sha256": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+  "lean_binary_sha256": "eacf754d25ae86ea076882a34b9444f2485659d9df4266b821443b28ca95a215",
+  "bubblewrap_sha256": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+  "checker_source_sha256": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+  "wall_seconds": 1.7818852939999488
+}

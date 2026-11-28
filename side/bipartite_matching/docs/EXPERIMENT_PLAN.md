@@ -22,7 +22,7 @@ useful for intuition and counterexample discovery, but they are a separate track
 | Lean rule library | Generic finite-set library plus separately checked domain lemmas | Eight reference proofs |
 | Failure analysis | Parsing, elaboration, assumptions, target mismatch, resource failures | Recorded by the checker |
 | Guided improvement and certified fallback | Bounded compiler feedback, lemma-assisted search, alternative proof routes | Planned next experiments |
-| Correctness/cost comparison | Verified task success and all-attempt tokens/time | Logging implemented; comparison not yet run |
+| Correctness/cost comparison | Verified task success and all-attempt tokens/time | Logging implemented; initial weak-duality baseline/hint comparisons recorded |
 
 There is no need to create Euclidean coordinates or geometric diagrams for a
 combinatorial theorem. The corresponding constructive objects are finite graph
@@ -75,6 +75,9 @@ not that result. Standard foundational axioms are explicitly reported.
 Initial setup completed steps 1 and 2. The first weak-duality development run
 then froze its protocol and tried one cheap and one think generation at seed 0;
 neither produced a verified model proof. See WEAK_DUALITY_EXPERIMENT_V1.md.
+A subsequent partition-hint condition kept the per-mode settings fixed and
+produced two candidates, both rejected by the Lean parser. See
+WEAK_DUALITY_HINT_EXPERIMENT_V1.md for the paired token and verification comparison.
 The repair controller, broader repeated-trial comparison, and general-theorem
 proof remain future work.
 

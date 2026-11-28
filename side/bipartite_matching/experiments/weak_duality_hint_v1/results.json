@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "experiment_id": "weak-duality-hint-v1",
+  "recorded_utc": "2026-11-28T16:53:42.052222+00:00",
+  "protocol_sha256": "9fb32aee4131613344268fe5c0734035a5c4c6d12b1b441e73937fa1264acfdf",
+  "frozen_inputs_unchanged": true,
+  "paired_request_comparison_passed": true,
+  "trials": [
+    {
+      "mode": "cheap",
+      "seed": 0,
+      "generation_run_id": "wd-hint-v1-cheap-s0",
+      "generation_status": "generated",
+      "done_reason": "stop",
+      "generation_error": null,
+      "usage": {
+        "total_duration": 6795415650,
+        "load_duration": 3800335680,
+        "prompt_eval_count": 954,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 323431000,
+        "eval_count": 329,
+        "eval_duration": 2667899000
+      },
+      "setup_wall_seconds": 0.015569875999062788,
+      "generation_request_wall_seconds": 6.797931604000041,
+      "generation_pipeline_wall_seconds": 6.813515183999698,
+      "response_characters": 826,
+      "thinking_characters": 0,
+      "candidate_sha256": "7d5bbc4cfc060575817190979734ab1c3beaddf29789b53e473cacb86f50a940",
+      "raw_prompt_sha256": "c63665706aa2e6b0ebaf0800e1cdb238daf8e22565939b25c78746b332530e76",
+      "raw_artifact_sha256": {
+        "request.json": "bf50fe88f0d96bc48f3e4d36584b9e2ab6575b1cbda5aaa4e88cf47024d1c5b8",
+        "response.json": "33f9fde6bb5984da40366136b0ce1444e46f8a856640adc10265145fe4f010fc",
+        "metadata.json": "837ec1844fe7cff78726ba6d3a69f52ed84146bfda14c7be7d6bfde4877e02a3",
+        "prompt.txt": "797b4d387fc669881e4bab941983892aaba99daf5259bc914fbd0defa9c10650",
+        "hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956"
+      },
+      "assistance": {
+        "condition": "proof_outline_hint",
+        "hint_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/prompts/weak_duality_partition_hint.txt",
+        "hint_sha256": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+        "hint_bytes": 885,
+        "hint_snapshot": "hint.txt"
+      },
+      "reference_proof_supplied": false,
+      "proof_outline_supplied": true,
+      "checker_run_id": "wd-hint-v1-cheap-s0-check",
+      "checker_status": "PARSE_REJECTED",
+      "checker_wall_seconds": 3.73445397499745,
+      "same_request_except_hint": true,
+      "comparison_to_baseline": {
+        "generation_run_id": "wd-v1-cheap-s0",
+        "input_token_delta": 221,
+        "output_token_delta": 4,
+        "generation_request_wall_seconds_delta": -0.24745807200088166,
+        "previous_checker_status": "PARSE_REJECTED"
+      }
+    },
+    {
+      "mode": "think",
+      "seed": 0,
+      "generation_run_id": "wd-hint-v1-think-s0",
+      "generation_status": "generated",
+      "done_reason": "stop",
+      "generation_error": null,
+      "usage": {
+        "total_duration": 71140338264,
+        "load_duration": 3395558949,
+        "prompt_eval_count": 950,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 305379000,
+        "eval_count": 7358,
+        "eval_duration": 67435479000
+      },
+      "setup_wall_seconds": 0.007918510000308743,
+      "generation_request_wall_seconds": 71.14298539400261,
+      "generation_pipeline_wall_seconds": 71.15090485900146,
+      "response_characters": 886,
+      "thinking_characters": 22683,
+      "candidate_sha256": "eeb3b1fe93be34473941b11e656815031384fb3ecaeddde74e36d58a4d7cdac4",
+      "raw_prompt_sha256": "5db22d1ea5f3e40d6861746ddd7ebd919076d9756276bc44f1cb31513d57bc27",
+      "raw_artifact_sha256": {
+        "request.json": "deb3502aafb808f1d15a70f7664226392ee36a0b96cfdfdcaf609b28deed2bae",
+        "response.json": "23cd3041672c9d280bf9fa9d41c736732c81186e37a7f47f4e9caae16e75d2c2",
+        "metadata.json": "df103116e66663393a8d887e19bfa76b371e57a9a40f758038dd030672bf66d1",
+        "prompt.txt": "797b4d387fc669881e4bab941983892aaba99daf5259bc914fbd0defa9c10650",
+        "hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956"
+      },
+      "assistance": {
+        "condition": "proof_outline_hint",
+        "hint_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/prompts/weak_duality_partition_hint.txt",
+        "hint_sha256": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+        "hint_bytes": 885,
+        "hint_snapshot": "hint.txt"
+      },
+      "reference_proof_supplied": false,
+      "proof_outline_supplied": true,
+      "checker_run_id": "wd-hint-v1-think-s0-check",
+      "checker_status": "PARSE_REJECTED",
+      "checker_wall_seconds": 1.7818852939999488,
+      "same_request_except_hint": true,
+      "comparison_to_baseline": {
+        "generation_run_id": "wd-v1-think-s0",
+        "input_token_delta": 221,
+        "output_token_delta": -834,
+        "generation_request_wall_seconds_delta": -8.227626811996743,
+        "previous_checker_status": "NOT_RUN_NO_CANDIDATE"
+      }
+    }
+  ],
+  "summary": {
+    "distinct_theorem_tasks": 1,
+    "model_generations": 2,
+    "accepted_model_proofs": 0,
+    "total_input_tokens_reported": 1904,
+    "total_output_tokens_reported": 7687,
+    "sum_generation_request_wall_seconds": 77.94091699800265,
+    "sum_generation_pipeline_wall_seconds": 77.96442004300116,
+    "sum_model_checker_wall_seconds": 5.516339268997399,
+    "sum_model_pipeline_and_checker_seconds": 83.48075931199855,
+    "timing_scope": "Sum of measured stages, not experiment elapsed time; cheap checking overlapped think generation. Includes loading in request time; excludes hint authoring and development."
+  },
+  "comparison_to_baseline": {
+    "accepted_model_proofs": {
+      "baseline": 0,
+      "hint": 0,
+      "delta": 0,
+      "percent_change": null
+    },
+    "total_input_tokens_reported": {
+      "baseline": 1462,
+      "hint": 1904,
+      "delta": 442,
+      "percent_change": 30.232558139534884
+    },
+    "total_output_tokens_reported": {
+      "baseline": 8517,
+      "hint": 7687,
+      "delta": -830,
+      "percent_change": -9.745215451450042
+    },
+    "sum_generation_request_wall_seconds": {
+      "baseline": 86.41600188200027,
+      "hint": 77.94091699800265,
+      "delta": -8.475084883997624,
+      "percent_change": -9.807309641066503
+    },
+    "sum_model_checker_wall_seconds": {
+      "baseline": 3.54923562499971,
+      "hint": 5.516339268997399,
+      "delta": 1.9671036439976888,
+      "percent_change": 55.42330382750651
+    },
+    "sum_model_pipeline_and_checker_seconds": {
+      "baseline": 89.98894841900255,
+      "hint": 83.48075931199855,
+      "delta": -6.508189107004,
+      "percent_change": -7.232209311637757
+    }
+  },
+  "reference_control": "Prior wd-v1-reference-control was accepted. Target/checker/trusted sources unchanged; it was not rerun and is never counted as a model success.",
+  "interpretation": "Both hinted candidates contain the partition structure. Think now produces a final candidate below its cap; both candidates fail Lean parsing. No verified model proof was obtained.",
+  "artifacts_note": "Exact failed candidate bodies and checker reports are committed; complete requests, responses/thinking and metadata are retained under ignored runs/proofs."
+}

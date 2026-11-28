@@ -32,6 +32,9 @@ for the research sequence and comparisons.
 Start the first theorem with [the weak-duality walkthrough](docs/WEAK_DUALITY_WALKTHROUGH.md).
 The [first two local-model attempts](docs/WEAK_DUALITY_EXPERIMENT_V1.md) are recorded
 with their actual failures, costs, and a successful reference control.
+The [partition-hint comparison](docs/WEAK_DUALITY_HINT_EXPERIMENT_V1.md) records
+the next two attempts: both produced candidates, both failed Lean parsing, and
+input/output token changes are reported separately.
 
 ## 1. Formalize the mathematics
 

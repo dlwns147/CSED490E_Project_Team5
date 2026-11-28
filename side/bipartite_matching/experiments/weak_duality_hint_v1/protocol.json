@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "experiment_id": "weak-duality-hint-v1",
+  "created_utc": "2026-11-28T16:50:40.352910+00:00",
+  "purpose": "Paired development comparison with the prior two unassisted attempts; add only a mathematical partition outline.",
+  "git_commit": "a5c8d6fcba8ef30c2f7141b49d6bca486ab0e204",
+  "baseline_protocol_sha256": "3e9703ec96f7f88e2536a25262dcf2978d4b170d8260519e59e2b92f04b497cc",
+  "baseline_results_sha256": "cc05ad3c075fac8cd2755a0509c5ac2ef85ccb3b70cb4722d51f4c856d3bcbab",
+  "task": {
+    "id": "weak_duality",
+    "title": "Matching-cover weak duality",
+    "statement_en": "Every matching has cardinality at most the total cardinality of every vertex cover.",
+    "imports": [
+      "MatchingProofs.Basic"
+    ],
+    "declaration": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E M : Finset (L × R)} {CL : Finset L} {CR : Finset R} (hM : MatchingProofs.IsMatching E M) (hC : MatchingProofs.IsCover E CL CR) : M.card ≤ CL.card + CR.card",
+    "status": "reference_checked",
+    "reference_file": "proofs/references/weak_duality.leanproof",
+    "split": "development",
+    "allowed_local_lemmas": []
+  },
+  "config": {
+    "model": "qwen3:4b-q4_K_M",
+    "host": "127.0.0.1:11435",
+    "options": {
+      "num_ctx": 16384,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20
+    },
+    "budgets": {
+      "cheap": 2048,
+      "think": 8192
+    },
+    "prompt_format": "qwen3-official-raw-v1"
+  },
+  "model_lock": {
+    "model": {
+      "name": "qwen3:4b-q4_K_M",
+      "model": "qwen3:4b-q4_K_M",
+      "modified_at": "2026-11-29T00:04:23.814376795+09:00",
+      "size": 2620788260,
+      "digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 40960,
+        "embedding_length": 2560,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ]
+    },
+    "thinking": {
+      "values": [
+        false,
+        true
+      ],
+      "default": true
+    },
+    "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+    "engine_version": "0.40.19"
+  },
+  "source_sha256": {
+    "proofs/tasks.json": "251e5e975d4e9fa3389b58bf672c79dc15fd878227fd563d079ad077d76e901f",
+    "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+    "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+    "lean/lake-manifest.json": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+    "scripts/proof_model.py": "244a7c906816c45b47cadab307735362eafafd9adad140cbb39060ebb10f0d95",
+    "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+    "configs/model.json": "8fa6415544412fac19d29bda7ad1251ddf65f8db52998076cb37ae20542fb022",
+    "configs/model-lock.json": "84f678d16c3d0555f92cb14e7a007c6edf39a2a3a099a85dbeda26514f0665e6",
+    "configs/qwen3-official-chat-template.txt": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "prompts/weak_duality_partition_hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+    "tests/test_proof_model.py": "d919a48f9f35df4838a41f3b909612b9b2e6a7f5d0a03daa1b7a14333bb04864"
+  },
+  "hint": {
+    "path": "prompts/weak_duality_partition_hint.txt",
+    "sha256": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+    "text": "Partition the matching according to whether its left endpoint belongs to CL.\n\nLet ML contain the edges of M whose left endpoint is in CL.\nLet MR contain the edges of M whose left endpoint is not in CL.\nThese two groups are disjoint and together contain every edge of M, so\n|M| = |ML| + |MR|.\n\nFor ML, map each edge to its left endpoint. The image is contained in CL.\nThis map is injective because distinct matching edges cannot share a left\nendpoint. Therefore |ML| <= |CL|.\n\nFor MR, each edge belongs to E because M is a subset of E. The cover property\nand the absence of its left endpoint from CL force its right endpoint to be\nin CR. Map each such edge to its right endpoint. This map is injective because\nM is a matching, and its image is contained in CR. Therefore |MR| <= |CR|.\n\nAdd the two inequalities and use the partition cardinality equality to conclude\n|M| <= |CL| + |CR|.\n",
+    "condition": "proof_outline_hint",
+    "contains_lean_proof": false,
+    "contains_library_lemma_names": false
+  },
+  "trials": [
+    {
+      "mode": "cheap",
+      "seed": 0,
+      "run_id": "wd-hint-v1-cheap-s0",
+      "check_run_id": "wd-hint-v1-cheap-s0-check",
+      "output_token_cap": 2048,
+      "baseline_generation_run_id": "wd-v1-cheap-s0",
+      "expected_raw_prompt_sha256": "c63665706aa2e6b0ebaf0800e1cdb238daf8e22565939b25c78746b332530e76"
+    },
+    {
+      "mode": "think",
+      "seed": 0,
+      "run_id": "wd-hint-v1-think-s0",
+      "check_run_id": "wd-hint-v1-think-s0-check",
+      "output_token_cap": 8192,
+      "baseline_generation_run_id": "wd-v1-think-s0",
+      "expected_raw_prompt_sha256": "5db22d1ea5f3e40d6861746ddd7ebd919076d9756276bc44f1cb31513d57bc27"
+    }
+  ],
+  "unchanged": "Fixed theorem, Basic definitions/imports, system message, Qwen template, model digest, seed, sampling, context, per-mode output cap, checker/audit and acceptance rule.",
+  "changed": "Insert the exact labelled partition/injectivity/cardinality outline before the existing final proof-body instruction.",
+  "stopping_rule": "Exactly one independent generation per mode. Check each extracted candidate unchanged. No retries, compiler feedback, hand repairs, reference substitution, or post-result prompt changes.",
+  "cost_policy": "Include every generated output token and actual input-token increase. Report model request and pipeline times and checker times separately. Retain truncated attempts. These totals exclude assistant/human hint-authoring and setup/development work.",
+  "comparison_limit": "One familiar theorem and one seed per mode; a development observation, not a general success-rate claim. Compare hint vs no hint within each mode, whose caps are unchanged. GPU outputs may not be bitwise reproducible.",
+  "acceptance": "Fixed type, Basic-only imports, full term parsing, Lean elaboration, independent kernel replay, foundational axiom allowlist.",
+  "artifacts": "All raw requests, responses, thinking, candidates, and diagnostics remain in runs/proofs. Commit a compact English record and exact extracted candidates."
+}
