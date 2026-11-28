@@ -1,5 +1,12 @@
 # Bipartite Matching Experiments
 
+The intended scope is the complete proof-oriented workflow used by the parent side
+project: formalization, construction/search, proof certificates, independent
+checking, Lean verification, failure analysis, and cost-aware method improvement.
+The current code-generation and grading tools are only the initial infrastructure.
+Lean and the matching-certificate checker have not yet been implemented.
+See [the experiment plan](docs/EXPERIMENT_PLAN.md) for the stage-by-stage mapping.
+
 Goal: obtain correct maximum bipartite matching programs from an LLM at low
 generation and reasoning cost. This experiment belongs to the existing Team 5
 project and is developed on the parent repository's `codex/side-work` branch.

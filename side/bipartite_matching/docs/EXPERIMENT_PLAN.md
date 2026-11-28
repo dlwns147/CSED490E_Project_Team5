@@ -1,138 +1,172 @@
-# Initial Bipartite Matching Experiment Plan
+# End-to-End Bipartite Matching Proof Experiment
 
-## Goal and current stage
+## Intended scope
 
-The goal is to obtain correct maximum bipartite matching programs from an LLM at
-low generation and reasoning cost, following the parent project's overall goal.
-This experiment is maintained in `side/bipartite_matching` on the parent
-repository's `codex/side-work` branch. It is not a separate repository.
+Rebuild the complete experiment and verification workflow used in the existing
+side project on a new domain problem, beginning with maximum bipartite matching.
+This includes implemented stages and the intended progression from failure
+analysis to better search and certified fallbacks. The objective remains exactly
+right LLM-assisted solutions and proofs at low total cost.
 
-The current stage prepares data, grading, and local inference for an end-to-end
-experiment cycle: define the task, validate graph instances and reference
-answers, generate programs, apply checks, grade results, analyze errors and
-costs, and choose the next method to test. Runs named `setup-*` are environment
-checks and must be kept separate from preregistered performance comparisons.
-See `SETUP_VERIFICATION.md` for setup observations.
+The scope is not limited to competitive-programming code generation and tests.
+Formalization, construction/search, certificates, independent checking, Lean
+verification, error analysis, and method improvement are all part of the plan.
+Domain-specific mechanisms must be adapted to graphs rather than copied literally
+from geometry.
 
-## Fixed problem
+Work stays under side/bipartite_matching in the parent repository. Preserve existing
+side files. Documentation is English; explain progress to the user in Korean.
 
-Use Library Checker's [Matching on Bipartite Graph](https://judge.yosupo.jp/problem/bipartitematching).
-Given `L` left vertices, `R` right vertices, and `M` distinct edges, output
-a maximum-cardinality matching and its actual edges.
+## Relationship to the existing side workflow
 
-The official bounds are `1 <= L,R <= 100000` and `1 <= M <= 200000`.
-All maximum matchings are accepted. Empty-edge graphs or duplicate edges, if
-introduced later, must be identified as extensions outside the official input
-specification.
+| Existing geometry/proof workflow | Bipartite matching counterpart | Current state |
+|---|---|---|
+| Problem statement and formal DSL | Precise finite bipartite graph and maximum-matching specification | Public task selected; formal definitions pending |
+| Faithfulness of the formalized statement | Check that parsing and encoding preserve the original graph and objective | Input validation exists; formal correspondence pending |
+| Figure construction | Construct/parse graph instances and validate their constraints | Implemented for the current dataset |
+| Symbolic search and auxiliary constructions | Construct a matching, search for augmenting paths, and construct an optimality witness | Reference solver exists; certificate-producing experiment pending |
+| Proof certificate | Matching M plus vertex cover C with equal cardinality | Not implemented |
+| Independent exact checker | Check matching validity, cover validity, and equal cardinality without reading gold answers | Not implemented |
+| Lean rule library and theorem export | Prove certificate-checker soundness and bind each checked instance to the actual graph | Not implemented |
+| Tampered-proof controls | Reject corrupted graph bindings, matchings, covers, sizes, and proof objects | Certificate controls pending; basic grader controls exist |
+| Failure analysis and search improvement | Separate specification, construction, certificate, checking, and resource failures; improve the responsible stage | Initial compile failure recorded |
+| Certified fallback and cost comparison | Compare alternative certified constructions/search policies and count only verified outcomes | Not implemented |
 
-## Data roles
+The existing Lean files, such as GeoBase.lean and GeoRules.lean, formalize geometric
+objects and rules. The workflow and trust discipline are reusable; graph definitions
+and matching theorems need their own formalization.
 
-| Split | Count | Permitted use |
-|---|---:|---|
-| `public` | 1 | Official example; may be included in the model prompt |
-| `dev` | 40 | Prompt/checker development and permitted repair feedback |
-| `evaluation` | 43 | Final candidate grading after settings are frozen |
+## What is already available
 
-The development split contains eight hand-designed cases and 32 small random
-graphs with fixed seeds. Their optimum sizes were cross-checked using the
-official Dinic-based reference solver and an independent exhaustive oracle.
+- Library Checker Matching on Bipartite Graph, pinned at
+  5994acc0f088a2fe84e8cc854a671053a9bfbaf6.
+- One public example, 40 development graphs, and 43 evaluation graphs.
+- Development optimal sizes cross-checked by the reference solver and an
+  independent exhaustive oracle.
+- Isolated C++17 compilation/execution and the official gold-aware grader.
+- Local Qwen3 inference, token/timing records, and exact model/runtime pins.
+- English documentation, bootstrap commands, and infrastructure regression tests.
 
-Reference answers reside at `data/<split>/*.out`, but are not mounted into the
-candidate execution sandbox. Paths, provenance, seeds, and SHA-256 hashes are
-frozen in `data/manifest.json`.
+These are supporting components. The proof-producing workflow is not complete.
+The official grader uses a known optimal size and cannot substitute for the planned
+independent certificate checker or Lean verification.
 
-Evaluation inputs are generated from publicly available official sources.
-"Held out" means reserved from development in this workflow; it does not imply
-that the model could not have seen them during pretraining.
+All 84 graphs are instances of one programming task. They are not 84 independent
+natural-language problem statements. The original constraints require at least
+one edge and forbid duplicate edges. Extensions must be labeled separately.
 
-All 84 graphs are input instances for one programming problem. They are not
-84 independent natural-language tasks.
+## First complete example
 
-## Reproducible local model configuration
+Use the small development graph with edges (0,0), (0,1), (1,0), with two vertices
+on each side. A matching M={(0,1),(1,0)} has size two. The cover consisting of both
+left vertices also has size two.
 
-The initial configuration selects the original hybrid Qwen3 4B explicitly as
-`qwen3:4b-q4_K_M` with `Q4_K_M` quantization. Use this exact variant tag
-and freeze its actual digest; a convenience alias can refer to a different
-checkpoint.
-Freeze the model digest, engine version, prompt files and hashes, output language,
-sampling parameters, execution limits, dataset manifest, and generation seeds
-before a decisive comparison.
+The complete walkthrough should:
+1. State the original graph and optimization objective.
+2. Encode them as precise finite objects without adding the conclusion as an assumption.
+3. Construct a candidate matching and cover.
+4. Serialize a certificate bound to the original input.
+5. Accept it with an independent checker that does not read a reference answer.
+6. Verify the relevant definitions, checker-soundness theorem, and concrete
+   instance in Lean.
+7. Reject deliberately corrupted versions and record the time and assumptions.
 
-The active format, `qwen3-official-raw-v1`, bypasses the Ollama server template.
-It renders exactly one system message and one user message according to the
-official Qwen3 one-turn form:
+The target is this entire chain on one understandable example before a large run.
 
-- `cheap`: append the official closed-empty-`<think>` prefix; output cap 2,048.
-- `think`: leave the assistant generation prefix open; output cap 8,192.
+## Certificate and mathematical guarantee
 
-The active configuration uses no soft `/no_think` or `/think` suffix.
-Both modes use context size 16,384, temperature 0.6, `top_p=0.95`, and
-`top_k=20`. Save the complete raw request and response, official-template and
-rendered-prompt hashes, and actual token counts. Server-template capability
-metadata remains provenance, not the active prompt renderer.
+A certificate contains a candidate matching M and a vertex cover C for the same
+graph G. Check that:
+- Every matching edge belongs to G.
+- No two matching edges share an endpoint.
+- Every graph edge has at least one endpoint in C.
+- The matching and cover cardinalities are equal.
 
-These are initial experimental settings, not an established optimal policy.
-A missing API thinking field does not establish absence of reasoning.
-A response truncated at its token cap remains a failed attempt with incurred
-cost. Do not rescue or silently replace failed generations.
+Every matching N has size at most the size of any vertex cover C. Consequently,
+a valid certificate establishes |N| <= |C| = |M| for every matching N, so M is maximum.
+This implication does not need a gold optimum value.
 
-For a fresh environment, use `python3 scripts/bootstrap.py`; add
-`--with-model` to install the local model runtime and download the configured
-model. Bootstrap does not itself constitute a performance experiment.
+For bipartite graphs, Konig's theorem guarantees that a maximum matching has a cover
+of equal size. Proving the certificate's sufficient condition does not require first
+formalizing the entire existence theorem.
 
-## Experimental sequence
+Represent left and right vertex types distinctly. Reject out-of-range identifiers,
+duplicate certificate entries, nonexistent edges, and malformed data. Bind the
+certificate to the actual graph: a hash records identity but does not by itself prove
+that a parser or formalization preserved its meaning.
 
-1. Read the fixed problem specification and examine the small greedy-trap input.
-   Establish the distinction between valid output and maximum-cardinality output.
-2. Confirm that input validation, reference answers, alternative optimum outputs,
-   and the isolated grading harness work. Keep these setup checks separate from
-   model results.
-3. Finalize the prompt and mode settings using development data. Inspect raw
-   generations and categorize specification, algorithmic, boundary-case, output,
-   and performance failures.
-4. With the same model, quantization, and language, generate programs using at
-   least seeds 0, 1, and 2. Compare A: one `cheap` generation with B: one
-   `think` generation.
-5. Implement C: repair after public-example failure, and D: repair after a
-   domain-based check fails. Reuse the same initial cheap candidates for C and D
-   and match their allowed repair budgets. These methods are planned, not
-   currently implemented.
-6. Before a decisive run, freeze the comparison methods, allowed feedback, repair
-   count, metrics, stopping/decision rules, and hypotheses in the experiment
-   record. Changes after observing outcomes require a new clearly identified run.
-7. Grade on `evaluation` only after settings are frozen. If its results guide
-   a method change, obtain a fresh final set and reclassify the consumed inputs.
-8. Analyze both successes and failures, including when a check misses an error
-   and when additional reasoning fails to repair it. Use that evidence to select
-   the next matching experiment.
+## Lean work and trust boundary
 
-## Measurements
+Introduce finite graph, matching, cover, and optimality definitions. Implement a
+computable certificate predicate/checker and prove a theorem of the form:
 
-- Report whether each generated program passes the entire selected evaluation
-  suite, separately from its fraction of individual graph inputs passed.
-- Record input/output token counts, additional calls, model inference time, and
-  program/checker execution time. Include all reasoning output and failed calls.
-- Record compilation failures, time limits, runtime errors, malformed output,
-  and generation-token-limit failures explicitly.
-- For an online check, report the fraction of accepted candidates that fail final
-  grading and the fraction of correct candidates it rejects. Define the
-  denominators and correctness criterion in the run record.
-- Do not treat seeds or graph inputs from one task as independent programming
-  problems. Broader claims require additional independent task specifications or
-  a clearly limited claim about this one task.
-- A finite passing suite is evidence on those cases, not a proof for all inputs.
+    check(G, M, C) = true -> M is a maximum matching of G
 
-The target comparison is higher correctness at comparable cost, or comparable
-correctness at lower cost. Report the measured accuracy-cost tradeoff rather than
-presuming that selective repair will improve it.
+Then connect the parsed instance and certificate to those exact definitions.
+An abstract mathematical lemma alone does not verify an arbitrary Python/C++
+implementation. A proof about an incorrectly encoded graph is still a proof about
+the wrong input. Record the input binding, assumptions, Lean/Mathlib versions, and
+the actual successful checks. Do not use sorry or silently assume the target claim.
 
-## Implemented and planned components
+This is an instance-level guarantee for an accepted result. It does not automatically
+prove that an LLM-generated C++ program terminates and solves every possible input.
+Universal solver correctness is a separate potential extension.
 
-Implemented: pinned source acquisition, reproducible graph preparation,
-reference-answer checks, local code generation, isolated compilation/execution,
-gold-aware grading, and run artifact recording.
+## Experimental progression
 
-Planned: a domain-based online checker, automatic repair, and the C/D comparison.
-The current `judge.py` uses gold answers and must not be presented as a gold-free
-online optimality check. The initial small model provides a starting point for
-the experimental procedure; setup alone supports no comparative model claim.
+1. Formalize the problem and certificate contract; explain each object and guarantee.
+2. Implement the first small complete certificate example and independent checker.
+3. Add Lean definitions, the soundness proof, and the concrete-instance connection.
+4. Add mutation controls and checks of parser/graph binding before relying on acceptance.
+5. Define the LLM's role explicitly for each arm: producing a solver, a construction,
+   a certificate, a formalization, or a proof. Keep the interfaces and information
+   available to each method comparable.
+6. Freeze the protocol and compare cheap generation, more reasoning, and
+   certificate-guided repair/search. Reuse initial candidates where comparisons
+   require it. Keep setup observations separate.
+7. Analyze failures by stage rather than reporting only one score.
+8. Investigate graph-specific improvements: augmenting-path search, alternating
+   reachability for cover construction, and alternative certified constructions.
+   Compare against a trusted classical solver and state where the LLM contributes.
+9. Expand to larger/reserved instances and eventually other domain problems only
+   after the small full pipeline is working.
+
+The old geometry plan's auxiliary-point filtering and algebraic fallback motivate
+the search-improvement and certified-fallback stages. A matching experiment needs
+graph-appropriate mechanisms; it does not literally need geometric auxiliary points.
+
+## Evaluation and cost
+
+Distinguish:
+- Programs passing the finite judge suite.
+- Graph instances with an accepted optimality certificate.
+- Graph instances connected to a successful Lean-checked claim.
+
+Never collapse these into one unqualified correctness number. Report compiler errors,
+invalid outputs, failed certificates, rejected formal proofs, and timeouts separately.
+Count all generation/reasoning tokens, including failed attempts and repairs, and
+measure construction/search/checker/Lean CPU and wall time.
+
+Code-generation cost belongs to a generation/repair episode; per-instance verification
+cost is separate. Many graphs for one generated program do not create independent
+LLM tasks. Quantify variation over repeated generations without overstating
+generalization from one problem.
+
+Before decisive comparisons, record the hypotheses, conditions, budgets, evaluation
+rules, and decision criteria. Freeze development/evaluation boundaries. Evaluation
+data used to change a method must become development data. Public upstream inputs
+are not guaranteed absent from pretraining.
+
+## Current local inference configuration
+
+Use the explicit original hybrid tag qwen3:4b-q4_K_M, with digest and runtime pins
+in configs. The moving qwen3:4b alias used during setup selected a thinking-only
+checkpoint and is not the active model.
+
+The qwen3-official-raw-v1 renderer uses the official one-system/one-user format.
+Cheap has an empty closed thinking prefix and a 2,048 output-token cap. Think has
+the assistant prefix and an 8,192 cap. Context is 16,384, temperature 0.6,
+top_p 0.95, and top_k 20. These are initial settings, not an established optimal policy.
+
+See README.md for operational commands and SETUP_VERIFICATION.md for observed
+setup results. Lean and certificate implementation are the next substantive stages.

@@ -6,7 +6,7 @@ using a computational-geometry/combinatorial-optimization problem, starting with
 maximum bipartite matching. Preserve existing sibling files in side.
 Use the parent repository and its current codex/side-work branch; do not create a nested repository.
 
-Goal: correct LLM-generated solutions at low generation/reasoning cost.
+Goal: reproduce the full side proof workflow on new domain problems at low total cost, including formalization, construction/search, certificates, independent checking, Lean, failure analysis, and method improvement. Code generation plus tests is supporting infrastructure, not the entire scope.
 Explain meaningful steps to the user in Korean. Write ALL persisted documentation
 in English, including future READMEs, plans, reports, and experiment notes.
 
