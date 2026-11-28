@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "condition": "deterministic_bounded_forward_search",
+  "date_asia_seoul": "2026-11-29",
+  "model_calls": 0,
+  "budgets": {
+    "max_attempts": 5000,
+    "max_facts": 128,
+    "max_rounds": 20,
+    "timeout": 10
+  },
+  "controls": [
+    {
+      "run_id": "wd-search-v1",
+      "expected": "ACCEPTED",
+      "check": true
+    },
+    {
+      "run_id": "wd-search-v1-no-cover",
+      "disabled_rules": [
+        "cover_image"
+      ],
+      "expected": "SATURATED",
+      "check": true
+    },
+    {
+      "run_id": "wd-search-v1-budget",
+      "max_attempts": 1,
+      "expected": "BUDGET_EXHAUSTED",
+      "check": true
+    }
+  ],
+  "source_sha256": {
+    "scripts/matching_search.py": "2cd96e87a6df7012820ceef9f96910b8fd087ecb036be321cb6ef22001102ab4",
+    "scripts/proof_plan.py": "f0c7d4bb7ad976e3517e33ef20c8df46f1c3978762a31f4e2b993be9826662fd",
+    "scripts/plan_check.py": "7fb08e1aeb398fbc3f973a83ceec4e464d49a6e8cd35e68bb44ca6e7d62b981d",
+    "scripts/lean_export.py": "e8027000f27af7c416ad108c21f74e3b89be4c083c52726763489624979a635d",
+    "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+    "scripts/lean_env.py": "8166c9de709e4b9b241b6f208e9b4d00f3f3390ef355e235e10dc3a53c5e7492",
+    "proofs/tasks.json": "251e5e975d4e9fa3389b58bf672c79dc15fd878227fd563d079ad077d76e901f",
+    "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+    "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+    "lean/lake-manifest.json": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+    "tests/test_matching_search.py": "52db173a0b5628010fa2abcbfc7724652a8d1e72794a9a506cf191735c42eed2"
+  }
+}
