@@ -35,6 +35,9 @@ with their actual failures, costs, and a successful reference control.
 The [partition-hint comparison](docs/WEAK_DUALITY_HINT_EXPERIMENT_V1.md) records
 the next two attempts: both produced candidates, both failed Lean parsing, and
 input/output token changes are reported separately.
+The [three-repair continuation](docs/WEAK_DUALITY_REPAIR_EXPERIMENT_V1.md) records
+six additional model calls, all rejected at parsing, with initial and repair
+costs counted separately.
 
 ## 1. Formalize the mathematics
 

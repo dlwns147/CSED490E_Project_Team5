@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "experiment_id": "weak-duality-repair-v1",
+  "recorded_utc": "2026-11-28T17:11:28.019175+00:00",
+  "protocol_sha256": "64907ab6179c4574d27d14864b2ef8135588764b887b1377503236dae1f46f98",
+  "source_pins_unchanged": true,
+  "feedback_lineage_and_request_checks_passed": true,
+  "trajectories": [
+    {
+      "mode": "cheap",
+      "status": "REPAIR_BUDGET_EXHAUSTED",
+      "initial_generation_run_id": "wd-hint-v1-cheap-s0",
+      "initial_check_run_id": "wd-hint-v1-cheap-s0-check",
+      "trajectory_run_id": "wd-repair-v1-cheap",
+      "trajectory_report_sha256": "9dabfbfbaa8b23e16aa9176f297c3c92d73705312b238de56551b530fbc10f0e",
+      "repairs_attempted": 3,
+      "accepted_generation_run_id": null,
+      "initial_cost": {
+        "generation_attempts": 1,
+        "known_input_tokens": 954,
+        "known_output_tokens": 329,
+        "generations_with_unavailable_usage": 0,
+        "token_totals_complete": true,
+        "generation_request_wall_seconds": 6.797931604000041,
+        "generation_pipeline_wall_seconds": 6.813515183999698,
+        "checker_wall_seconds": 3.73445397499745
+      },
+      "incremental_cost": {
+        "generation_attempts": 3,
+        "known_input_tokens": 4040,
+        "known_output_tokens": 962,
+        "generations_with_unavailable_usage": 0,
+        "token_totals_complete": true,
+        "generation_request_wall_seconds": 18.67026798599545,
+        "generation_pipeline_wall_seconds": 18.693400235999434,
+        "checker_wall_seconds": 7.658900567003002
+      },
+      "cumulative_cost": {
+        "generation_attempts": 4,
+        "known_input_tokens": 4994,
+        "known_output_tokens": 1291,
+        "generations_with_unavailable_usage": 0,
+        "token_totals_complete": true,
+        "generation_request_wall_seconds": 25.468199589995493,
+        "generation_pipeline_wall_seconds": 25.50691541999913,
+        "checker_wall_seconds": 11.393354542000452
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "generation_run_id": "wd-repair-v1-cheap-r1",
+          "feedback_source_generation_run_id": "wd-hint-v1-cheap-s0",
+          "feedback_source_check_run_id": "wd-hint-v1-cheap-s0-check",
+          "diagnostic_stage": "parse",
+          "body_truncated": false,
+          "diagnostic_limit_bytes": 900,
+          "diagnostic_truncated": false,
+          "full_body_sha256": "7d5bbc4cfc060575817190979734ab1c3beaddf29789b53e473cacb86f50a940",
+          "full_diagnostic_sha256": "05d0ca452507b662935f5dbf026c935277c42f7e6bccd3501709f96a26ac30d1",
+          "feedback_sha256": "c3e14400840ef02700f85e993f8f4a436540fbb9abc6b4f5d6ff217b977f6e91",
+          "previous_generation_failed": false,
+          "generation_status": "generated",
+          "usage": {
+            "total_duration": 6723924023,
+            "load_duration": 3769816866,
+            "prompt_eval_count": 1355,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 429144000,
+            "eval_count": 304,
+            "eval_duration": 2520760000
+          },
+          "generation_request_wall_seconds": 6.7269065369982854,
+          "generation_pipeline_wall_seconds": 6.7385065679991385,
+          "check_run_id": "wd-repair-v1-cheap-r1-check",
+          "checker_status": "PARSE_REJECTED",
+          "checker_wall_seconds": 3.9580918360006763,
+          "done_reason": "stop",
+          "generation_error": null,
+          "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+          "assistance": {
+            "condition": "proof_outline_and_compiler_feedback",
+            "hint_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/prompts/weak_duality_partition_hint.txt",
+            "hint_sha256": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+            "hint_bytes": 885,
+            "hint_snapshot": "hint.txt",
+            "feedback_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/runs/proofs/wd-repair-v1-cheap/feedback-r1.txt",
+            "feedback_sha256": "c3e14400840ef02700f85e993f8f4a436540fbb9abc6b4f5d6ff217b977f6e91",
+            "feedback_bytes": 1112,
+            "feedback_snapshot": "feedback.txt"
+          },
+          "raw_prompt_sha256": "85dc95980f19567f13dd7574248da282b10deca07edd12503fee7adb95f0668a",
+          "response_characters": 772,
+          "thinking_characters": 0,
+          "raw_artifact_sha256": {
+            "request.json": "56682299646e3e6fce748b7f0f9eb607555ae0ed70a8ddffa0d500f4866d2001",
+            "response.json": "90d865fd7d241b5ee253ca8a9f0630b635565c4062998d572a7946b020448887",
+            "metadata.json": "cd186315b9ea74604b536c2433ad869c6b244b69c9f3f00ff80a563f1dbc53ab",
+            "prompt.txt": "3e087115c9f58108169acb93636f553759a10adf91435f40563d2747047c0845",
+            "hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+            "feedback.txt": "c3e14400840ef02700f85e993f8f4a436540fbb9abc6b4f5d6ff217b977f6e91"
+          },
+          "paired_request_only_feedback_changed": true,
+          "candidate_sha256": "b1cd9d265d252e2ce427413f6fdc22f76834f34debe553468814724685cc6290",
+          "identical_to_initial_candidate": false,
+          "identical_to_feedback_candidate": false,
+          "checker_diagnostics": {
+            "parse": {
+              "stdout": "",
+              "stderr": "PROOF_AUDIT_REJECTED /input/body.leanproof:5:21: expected '|'\n"
+            }
+          }
+        },
+        {
+          "round": 2,
+          "generation_run_id": "wd-repair-v1-cheap-r2",
+          "feedback_source_generation_run_id": "wd-repair-v1-cheap-r1",
+          "feedback_source_check_run_id": "wd-repair-v1-cheap-r1-check",
+          "diagnostic_stage": "parse",
+          "body_truncated": false,
+          "diagnostic_limit_bytes": 900,
+          "diagnostic_truncated": false,
+          "full_body_sha256": "b1cd9d265d252e2ce427413f6fdc22f76834f34debe553468814724685cc6290",
+          "full_diagnostic_sha256": "05d0ca452507b662935f5dbf026c935277c42f7e6bccd3501709f96a26ac30d1",
+          "feedback_sha256": "b5473cb54537be64ede2d99b2cad7a1f9e8b2088f7133cc91c3224f74596863a",
+          "previous_generation_failed": false,
+          "generation_status": "generated",
+          "usage": {
+            "total_duration": 6630390635,
+            "load_duration": 3603250732,
+            "prompt_eval_count": 1330,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 342618000,
+            "eval_count": 329,
+            "eval_duration": 2681254000
+          },
+          "generation_request_wall_seconds": 6.631582199999684,
+          "generation_pipeline_wall_seconds": 6.637893077000626,
+          "check_run_id": "wd-repair-v1-cheap-r2-check",
+          "checker_status": "PARSE_REJECTED",
+          "checker_wall_seconds": 1.6798773690024973,
+          "done_reason": "stop",
+          "generation_error": null,
+          "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+          "assistance": {
+            "condition": "proof_outline_and_compiler_feedback",
+            "hint_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/prompts/weak_duality_partition_hint.txt",
+            "hint_sha256": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+            "hint_bytes": 885,
+            "hint_snapshot": "hint.txt",
+            "feedback_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/runs/proofs/wd-repair-v1-cheap/feedback-r2.txt",
+            "feedback_sha256": "b5473cb54537be64ede2d99b2cad7a1f9e8b2088f7133cc91c3224f74596863a",
+            "feedback_bytes": 1053,
+            "feedback_snapshot": "feedback.txt"
+          },
+          "raw_prompt_sha256": "d9c06382d572deb5874e5f0d607a8870d89e5bf9e51f5608f9756d714e8ee563",
+          "response_characters": 826,
+          "thinking_characters": 0,
+          "raw_artifact_sha256": {
+            "request.json": "8abe6ab11481bd5906270f90f052601d62bc017450ef5e2751093e50f123e30b",
+            "response.json": "93fb071134f840afff40675c91feaa7bd3168f278d7015a1afa942241d754b5b",
+            "metadata.json": "7254923cd2fed200740f56a5616410bd2bbdcd7388bf12cc5dd02ed5d63bc69a",
+            "prompt.txt": "7d5ba91b225e02c38f85ff8a4394a6e978bbd7cd748e57a26866c9974f0c093a",
+            "hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+            "feedback.txt": "b5473cb54537be64ede2d99b2cad7a1f9e8b2088f7133cc91c3224f74596863a"
+          },
+          "paired_request_only_feedback_changed": true,
+          "candidate_sha256": "7d5bbc4cfc060575817190979734ab1c3beaddf29789b53e473cacb86f50a940",
+          "identical_to_initial_candidate": true,
+          "identical_to_feedback_candidate": false,
+          "checker_diagnostics": {
+            "parse": {
+              "stdout": "",
+              "stderr": "PROOF_AUDIT_REJECTED /input/body.leanproof:5:21: expected '|'\n"
+            }
+          }
+        },
+        {
+          "round": 3,
+          "generation_run_id": "wd-repair-v1-cheap-r3",
+          "feedback_source_generation_run_id": "wd-repair-v1-cheap-r2",
+          "feedback_source_check_run_id": "wd-repair-v1-cheap-r2-check",
+          "diagnostic_stage": "parse",
+          "body_truncated": false,
+          "diagnostic_limit_bytes": 900,
+          "diagnostic_truncated": false,
+          "full_body_sha256": "7d5bbc4cfc060575817190979734ab1c3beaddf29789b53e473cacb86f50a940",
+          "full_diagnostic_sha256": "05d0ca452507b662935f5dbf026c935277c42f7e6bccd3501709f96a26ac30d1",
+          "feedback_sha256": "4e5f03c299080619473ab15d78b791ff03e5fa8163a36f1ffd51ab2627079d46",
+          "previous_generation_failed": false,
+          "generation_status": "generated",
+          "usage": {
+            "total_duration": 5309789295,
+            "load_duration": 2349700495,
+            "prompt_eval_count": 1355,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 349548000,
+            "eval_count": 329,
+            "eval_duration": 2607009000
+          },
+          "generation_request_wall_seconds": 5.311779248997482,
+          "generation_pipeline_wall_seconds": 5.317000590999669,
+          "check_run_id": "wd-repair-v1-cheap-r3-check",
+          "checker_status": "PARSE_REJECTED",
+          "checker_wall_seconds": 2.0209313619998284,
+          "done_reason": "stop",
+          "generation_error": null,
+          "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+          "assistance": {
+            "condition": "proof_outline_and_compiler_feedback",
+            "hint_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/prompts/weak_duality_partition_hint.txt",
+            "hint_sha256": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+            "hint_bytes": 885,
+            "hint_snapshot": "hint.txt",
+            "feedback_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/runs/proofs/wd-repair-v1-cheap/feedback-r3.txt",
+            "feedback_sha256": "4e5f03c299080619473ab15d78b791ff03e5fa8163a36f1ffd51ab2627079d46",
+            "feedback_bytes": 1112,
+            "feedback_snapshot": "feedback.txt"
+          },
+          "raw_prompt_sha256": "833497fbcd2bed95ee54c586f0e0f49cb69979369f69fd50ff4ba63f2b00b13e",
+          "response_characters": 826,
+          "thinking_characters": 0,
+          "raw_artifact_sha256": {
+            "request.json": "6b43f3b1f54cb7c1ce2570a579ac0604c492ef0e464bb350e5e0d003c5ef3cda",
+            "response.json": "b55c12824ba0af0fe473fd39bfda156217b1a800a7b6fe54fcc7bb0fc5d7d73e",
+            "metadata.json": "0ce3fe9bd96889fea2e1bdd8e7dc882650d1e678f71ff3efa384931fb55154ff",
+            "prompt.txt": "d924d56d118615430302a75cdab9e42ced79c427cccbeee7fe7475a68cf936e5",
+            "hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+            "feedback.txt": "4e5f03c299080619473ab15d78b791ff03e5fa8163a36f1ffd51ab2627079d46"
+          },
+          "paired_request_only_feedback_changed": true,
+          "candidate_sha256": "7d5bbc4cfc060575817190979734ab1c3beaddf29789b53e473cacb86f50a940",
+          "identical_to_initial_candidate": true,
+          "identical_to_feedback_candidate": true,
+          "checker_diagnostics": {
+            "parse": {
+              "stdout": "",
+              "stderr": "PROOF_AUDIT_REJECTED /input/body.leanproof:5:21: expected '|'\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "mode": "think",
+      "status": "REPAIR_BUDGET_EXHAUSTED",
+      "initial_generation_run_id": "wd-hint-v1-think-s0",
+      "initial_check_run_id": "wd-hint-v1-think-s0-check",
+      "trajectory_run_id": "wd-repair-v1-think",
+      "trajectory_report_sha256": "54013528420c9bec4e7fe972c961fc4dfc97d78b0984e02ebcd7b1d3a4f22f9b",
+      "repairs_attempted": 3,
+      "accepted_generation_run_id": null,
+      "initial_cost": {
+        "generation_attempts": 1,
+        "known_input_tokens": 950,
+        "known_output_tokens": 7358,
+        "generations_with_unavailable_usage": 0,
+        "token_totals_complete": true,
+        "generation_request_wall_seconds": 71.14298539400261,
+        "generation_pipeline_wall_seconds": 71.15090485900146,
+        "checker_wall_seconds": 1.7818852939999488
+      },
+      "incremental_cost": {
+        "generation_attempts": 3,
+        "known_input_tokens": 3858,
+        "known_output_tokens": 16774,
+        "generations_with_unavailable_usage": 0,
+        "token_totals_complete": true,
+        "generation_request_wall_seconds": 158.55624460700346,
+        "generation_pipeline_wall_seconds": 158.57208161499875,
+        "checker_wall_seconds": 5.594099835001543
+      },
+      "cumulative_cost": {
+        "generation_attempts": 4,
+        "known_input_tokens": 4808,
+        "known_output_tokens": 24132,
+        "generations_with_unavailable_usage": 0,
+        "token_totals_complete": true,
+        "generation_request_wall_seconds": 229.69923000100607,
+        "generation_pipeline_wall_seconds": 229.7229864740002,
+        "checker_wall_seconds": 7.375985129001492
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "generation_run_id": "wd-repair-v1-think-r1",
+          "feedback_source_generation_run_id": "wd-hint-v1-think-s0",
+          "feedback_source_check_run_id": "wd-hint-v1-think-s0-check",
+          "diagnostic_stage": "parse",
+          "body_truncated": false,
+          "diagnostic_limit_bytes": 900,
+          "diagnostic_truncated": false,
+          "full_body_sha256": "eeb3b1fe93be34473941b11e656815031384fb3ecaeddde74e36d58a4d7cdac4",
+          "full_diagnostic_sha256": "1d8900076b419f5640eda7d9948fb7ba570333c1c50910724ffd8ecffd31b100",
+          "feedback_sha256": "867a5a52b3c99a8c85899a40898217c3cd1a38402f8ebb1a673071674fefaaa5",
+          "previous_generation_failed": false,
+          "generation_status": "generated",
+          "usage": {
+            "total_duration": 24374414099,
+            "load_duration": 3108345654,
+            "prompt_eval_count": 1372,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 343770000,
+            "eval_count": 2499,
+            "eval_duration": 20918680000
+          },
+          "generation_request_wall_seconds": 24.376117515999795,
+          "generation_pipeline_wall_seconds": 24.382341324999288,
+          "check_run_id": "wd-repair-v1-think-r1-check",
+          "checker_status": "PARSE_REJECTED",
+          "checker_wall_seconds": 2.334879407000699,
+          "done_reason": "stop",
+          "generation_error": null,
+          "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+          "assistance": {
+            "condition": "proof_outline_and_compiler_feedback",
+            "hint_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/prompts/weak_duality_partition_hint.txt",
+            "hint_sha256": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+            "hint_bytes": 885,
+            "hint_snapshot": "hint.txt",
+            "feedback_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/runs/proofs/wd-repair-v1-think/feedback-r1.txt",
+            "feedback_sha256": "867a5a52b3c99a8c85899a40898217c3cd1a38402f8ebb1a673071674fefaaa5",
+            "feedback_bytes": 1151,
+            "feedback_snapshot": "feedback.txt"
+          },
+          "raw_prompt_sha256": "86d19a6aff43adb5df2f407cc7a4b67dd8d01d20515a75788e90455e921f36eb",
+          "response_characters": 544,
+          "thinking_characters": 7889,
+          "raw_artifact_sha256": {
+            "request.json": "e813047666f5e89946e9d16d3ec39db483677b0a1fb83efee62fb9d9e06817b6",
+            "response.json": "5964916d144ca1182f7c0d37290fe4f94f0959fcc00e5d283e0997ba645cbed5",
+            "metadata.json": "022bf13f9a211b6a035584f54de06e3aaa5a2d20a08a2e72941ce4d285234eaf",
+            "prompt.txt": "63d9f36b369f8f3b1164c27b9909b5a028f30a9ef54820b28eac3b282225dea1",
+            "hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+            "feedback.txt": "867a5a52b3c99a8c85899a40898217c3cd1a38402f8ebb1a673071674fefaaa5"
+          },
+          "paired_request_only_feedback_changed": true,
+          "candidate_sha256": "2e2d3ed015a1e83cf121af94b780ee21a34bc87403e40d08c6884b83f01799da",
+          "identical_to_initial_candidate": false,
+          "identical_to_feedback_candidate": false,
+          "checker_diagnostics": {
+            "parse": {
+              "stdout": "",
+              "stderr": "PROOF_AUDIT_REJECTED /input/body.leanproof:2:25: expected '↦', '=>'\n"
+            }
+          }
+        },
+        {
+          "round": 2,
+          "generation_run_id": "wd-repair-v1-think-r2",
+          "feedback_source_generation_run_id": "wd-repair-v1-think-r1",
+          "feedback_source_check_run_id": "wd-repair-v1-think-r1-check",
+          "diagnostic_stage": "parse",
+          "body_truncated": false,
+          "diagnostic_limit_bytes": 900,
+          "diagnostic_truncated": false,
+          "full_body_sha256": "2e2d3ed015a1e83cf121af94b780ee21a34bc87403e40d08c6884b83f01799da",
+          "full_diagnostic_sha256": "1d8900076b419f5640eda7d9948fb7ba570333c1c50910724ffd8ecffd31b100",
+          "feedback_sha256": "eceb33c35f0a94ed8276fd009034f1c38635a5e8dab382a414fb3871611babe9",
+          "previous_generation_failed": false,
+          "generation_status": "generated",
+          "usage": {
+            "total_duration": 65192077620,
+            "load_duration": 2550116141,
+            "prompt_eval_count": 1243,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 345992000,
+            "eval_count": 6917,
+            "eval_duration": 62292763000
+          },
+          "generation_request_wall_seconds": 65.19341139700191,
+          "generation_pipeline_wall_seconds": 65.19892383899787,
+          "check_run_id": "wd-repair-v1-think-r2-check",
+          "checker_status": "PARSE_REJECTED",
+          "checker_wall_seconds": 1.628376542001206,
+          "done_reason": "stop",
+          "generation_error": null,
+          "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+          "assistance": {
+            "condition": "proof_outline_and_compiler_feedback",
+            "hint_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/prompts/weak_duality_partition_hint.txt",
+            "hint_sha256": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+            "hint_bytes": 885,
+            "hint_snapshot": "hint.txt",
+            "feedback_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/runs/proofs/wd-repair-v1-think/feedback-r2.txt",
+            "feedback_sha256": "eceb33c35f0a94ed8276fd009034f1c38635a5e8dab382a414fb3871611babe9",
+            "feedback_bytes": 816,
+            "feedback_snapshot": "feedback.txt"
+          },
+          "raw_prompt_sha256": "2e968bdeb87e977837039a8fa5e52547689d50bdc7ce51c5d975916a411dbc33",
+          "response_characters": 544,
+          "thinking_characters": 21912,
+          "raw_artifact_sha256": {
+            "request.json": "84c04eb2134d2d2e42e002b8d4ab04bafc4b2a5afa3679cf564e980b43900d7f",
+            "response.json": "22ff758726372cfcef9f87416d79b01c7b74d28f0fa5def2f8005a27e1a9229d",
+            "metadata.json": "6626a4a4cfe45d7bc955eb0ebf594a55fe0300d6ef2ef1afb7479e89092271a0",
+            "prompt.txt": "cd9b417fe8ab0305faf614a82a45048408367dd9fd553865dd2478c11d613739",
+            "hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+            "feedback.txt": "eceb33c35f0a94ed8276fd009034f1c38635a5e8dab382a414fb3871611babe9"
+          },
+          "paired_request_only_feedback_changed": true,
+          "candidate_sha256": "2e2d3ed015a1e83cf121af94b780ee21a34bc87403e40d08c6884b83f01799da",
+          "identical_to_initial_candidate": false,
+          "identical_to_feedback_candidate": true,
+          "checker_diagnostics": {
+            "parse": {
+              "stdout": "",
+              "stderr": "PROOF_AUDIT_REJECTED /input/body.leanproof:2:25: expected '↦', '=>'\n"
+            }
+          }
+        },
+        {
+          "round": 3,
+          "generation_run_id": "wd-repair-v1-think-r3",
+          "feedback_source_generation_run_id": "wd-repair-v1-think-r2",
+          "feedback_source_check_run_id": "wd-repair-v1-think-r2-check",
+          "diagnostic_stage": "parse",
+          "body_truncated": false,
+          "diagnostic_limit_bytes": 900,
+          "diagnostic_truncated": false,
+          "full_body_sha256": "2e2d3ed015a1e83cf121af94b780ee21a34bc87403e40d08c6884b83f01799da",
+          "full_diagnostic_sha256": "1d8900076b419f5640eda7d9948fb7ba570333c1c50910724ffd8ecffd31b100",
+          "feedback_sha256": "c198c9adaccc76a400b9b6328e83b6e9a0bbe131d7f8e4b4496a4b91b55df78b",
+          "previous_generation_failed": false,
+          "generation_status": "generated",
+          "usage": {
+            "total_duration": 68985409563,
+            "load_duration": 2276664652,
+            "prompt_eval_count": 1243,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 292022000,
+            "eval_count": 7358,
+            "eval_duration": 66412907000
+          },
+          "generation_request_wall_seconds": 68.98671569400176,
+          "generation_pipeline_wall_seconds": 68.99081645100159,
+          "check_run_id": "wd-repair-v1-think-r3-check",
+          "checker_status": "PARSE_REJECTED",
+          "checker_wall_seconds": 1.6308438859996386,
+          "done_reason": "stop",
+          "generation_error": null,
+          "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+          "assistance": {
+            "condition": "proof_outline_and_compiler_feedback",
+            "hint_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/prompts/weak_duality_partition_hint.txt",
+            "hint_sha256": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+            "hint_bytes": 885,
+            "hint_snapshot": "hint.txt",
+            "feedback_source": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/runs/proofs/wd-repair-v1-think/feedback-r3.txt",
+            "feedback_sha256": "c198c9adaccc76a400b9b6328e83b6e9a0bbe131d7f8e4b4496a4b91b55df78b",
+            "feedback_bytes": 816,
+            "feedback_snapshot": "feedback.txt"
+          },
+          "raw_prompt_sha256": "3737352d8507190b26b28d0d4881e70e4c43e9708c955a5b750e455dc0168c46",
+          "response_characters": 518,
+          "thinking_characters": 21213,
+          "raw_artifact_sha256": {
+            "request.json": "b0717e05969f20676fe0d9f74bb53eea7b6b660713673d6be594aa887746f4ff",
+            "response.json": "bb435b429b417616319758e683ef7c769aa49c90fc23e5d1f9bca2b59c45b7f7",
+            "metadata.json": "613d1c1a0dc49a248a53968a37916ab2a83fd45228a56a38d7ea466f2fd42dac",
+            "prompt.txt": "9f6c9d02382f5330bf115b0763656457b4d8332275a619e8ddf05ff5bc245225",
+            "hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+            "feedback.txt": "c198c9adaccc76a400b9b6328e83b6e9a0bbe131d7f8e4b4496a4b91b55df78b"
+          },
+          "paired_request_only_feedback_changed": true,
+          "candidate_sha256": "cd367beae226267df00427ca4e8f284d3eaa13bb5e9cd0f3999271f6584e70b4",
+          "identical_to_initial_candidate": false,
+          "identical_to_feedback_candidate": false,
+          "checker_diagnostics": {
+            "parse": {
+              "stdout": "",
+              "stderr": "PROOF_AUDIT_REJECTED /input/body.leanproof:2:25: expected '↦', '=>'\n"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "incremental_cost": {
+    "generation_attempts": 6,
+    "known_input_tokens": 7898,
+    "known_output_tokens": 17736,
+    "generations_with_unavailable_usage": 0,
+    "generation_request_wall_seconds": 177.22651259299892,
+    "generation_pipeline_wall_seconds": 177.26548185099819,
+    "checker_wall_seconds": 13.253000402004545,
+    "token_totals_complete": true
+  },
+  "cumulative_hint_plus_repair_cost": {
+    "generation_attempts": 8,
+    "known_input_tokens": 9802,
+    "known_output_tokens": 25423,
+    "generations_with_unavailable_usage": 0,
+    "generation_request_wall_seconds": 255.16742959100156,
+    "generation_pipeline_wall_seconds": 255.22990189399934,
+    "checker_wall_seconds": 18.769339671001944,
+    "token_totals_complete": true
+  },
+  "comparison": {
+    "unassisted": {
+      "generation_attempts": 2,
+      "input_tokens": 1462,
+      "output_tokens": 8517,
+      "accepted_trajectories": 0
+    },
+    "hint_only": {
+      "generation_attempts": 2,
+      "input_tokens": 1904,
+      "output_tokens": 7687,
+      "accepted_trajectories": 0
+    },
+    "hint_plus_up_to_three_repairs": {
+      "generation_attempts": 8,
+      "input_tokens": 9802,
+      "output_tokens": 25423,
+      "accepted_trajectories": 0
+    }
+  },
+  "historical_campaign": {
+    "generation_attempts": 10,
+    "input_tokens": 11264,
+    "output_tokens": 33940,
+    "scope": "Unassisted calls + initial hinted calls + new repairs, each counted once; no duplicate hint-only cost."
+  },
+  "interpretation": "All six new candidates failed parsing; no elaboration or independent kernel replay was reached. Repeated raw verifier feedback did not remove the first syntax error in either trajectory.",
+  "timing_scope": "Sums of measured generation/check stages, not full elapsed task time. Hint authoring, controller implementation, testing, and human/assistant analysis excluded.",
+  "validation": "25 generator tests and19 repair-controller tests passed. All six actual requests and proof/report lineages audited against frozen inputs; no feedback clipping occurred."
+}

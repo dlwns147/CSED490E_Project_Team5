@@ -1,0 +1,33 @@
+Repair 1 of at most 3. Return a replacement proof for the same declaration and hint.
+Last checked proof body:
+by {
+  let ML := M.filter (λ e, e.1 ∈ CL),
+  let MR := M.filter (λ e, ¬ (e.1 ∈ CL)),
+  have h1 : ML.card ≤ CL.card,
+  { have h : (ML.map Prod.fst).toSet ⊆ CL,
+    { intros e, cases e with l r, rw Prod.fst, exact hM.1.2 (hM.1.1) (hM.1.2) },
+    exact (ML.map Prod.fst).toSet.card ≤ CL.card,
+  },
+  have h2 : MR.card ≤ CR.card,
+  { have h : (MR.map Prod.snd).toSet ⊆ CR,
+    { intros e, cases e with l r, rw Prod.snd, exact hC.1 (e.1, e.2) },
+    have h2 : ¬ (e.1 ∈ CL),
+    { rw Set.mem_set_of_finset,
+      intros x, cases x with l' r',
+      rw Prod.fst,
+      exact hM.1.2 (hM.1.1) (hM.1.2) },
+    have h3 : e.2 ∈ CR,
+    { cases hC.1 (e.1, e.2) with h4 h5,
+      cases h4 with h6 h7,
+      have h8 : false,
+      { exact h2 },
+      contradiction },
+      exact h5 },
+    exact (MR.map Prod.snd).toSet.card ≤ CR.card,
+  },
+  exact ML.card + MR.card ≤ CL.card + CR.card,
+}
+
+Verifier status: PARSE_REJECTED (stage: parse)
+Verifier diagnostics:
+PROOF_AUDIT_REJECTED /input/body.leanproof:2:25: expected '↦', '=>'

@@ -21,7 +21,7 @@ useful for intuition and counterexample discovery, but they are a separate track
 | Exact certificate checking | Lean term elaboration and independent kernel replay | Implemented |
 | Lean rule library | Generic finite-set library plus separately checked domain lemmas | Eight reference proofs |
 | Failure analysis | Parsing, elaboration, assumptions, target mismatch, resource failures | Recorded by the checker |
-| Guided improvement and certified fallback | Bounded compiler feedback, lemma-assisted search, alternative proof routes | Planned next experiments |
+| Guided improvement and certified fallback | Bounded compiler feedback, lemma-assisted search, alternative proof routes | Three-repair controller and first experiment implemented; richer assistance/search pending |
 | Correctness/cost comparison | Verified task success and all-attempt tokens/time | Logging implemented; initial weak-duality baseline/hint comparisons recorded |
 
 There is no need to create Euclidean coordinates or geometric diagrams for a
@@ -78,8 +78,10 @@ neither produced a verified model proof. See WEAK_DUALITY_EXPERIMENT_V1.md.
 A subsequent partition-hint condition kept the per-mode settings fixed and
 produced two candidates, both rejected by the Lean parser. See
 WEAK_DUALITY_HINT_EXPERIMENT_V1.md for the paired token and verification comparison.
-The repair controller, broader repeated-trial comparison, and general-theorem
-proof remain future work.
+A bounded controller then continued each hinted trajectory with up to three
+compiler-feedback repairs. All six new candidates failed parsing; full cumulative
+costs are recorded in WEAK_DUALITY_REPAIR_EXPERIMENT_V1.md. Broader repeated-trial
+comparisons and the general-theorem proof remain future work.
 
 ## Route toward the difficult theorem
 

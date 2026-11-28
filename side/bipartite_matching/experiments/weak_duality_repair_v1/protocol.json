@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "experiment_id": "weak-duality-repair-v1",
+  "created_utc": "2026-11-28T17:06:34.412906+00:00",
+  "git_commit": "130f8f9f1c9fd599afc6769acd282252dc1e51f2",
+  "purpose": "Continue each previous hinted proof trajectory with at most three compiler-feedback repairs.",
+  "task": {
+    "id": "weak_duality",
+    "title": "Matching-cover weak duality",
+    "statement_en": "Every matching has cardinality at most the total cardinality of every vertex cover.",
+    "imports": [
+      "MatchingProofs.Basic"
+    ],
+    "declaration": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E M : Finset (L × R)} {CL : Finset L} {CR : Finset R} (hM : MatchingProofs.IsMatching E M) (hC : MatchingProofs.IsCover E CL CR) : M.card ≤ CL.card + CR.card",
+    "status": "reference_checked",
+    "reference_file": "proofs/references/weak_duality.leanproof",
+    "split": "development",
+    "allowed_local_lemmas": []
+  },
+  "config": {
+    "model": "qwen3:4b-q4_K_M",
+    "host": "127.0.0.1:11435",
+    "options": {
+      "num_ctx": 16384,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20
+    },
+    "budgets": {
+      "cheap": 2048,
+      "think": 8192
+    },
+    "prompt_format": "qwen3-official-raw-v1"
+  },
+  "model_lock": {
+    "model": {
+      "name": "qwen3:4b-q4_K_M",
+      "model": "qwen3:4b-q4_K_M",
+      "modified_at": "2026-11-29T00:04:23.814376795+09:00",
+      "size": 2620788260,
+      "digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "4.0B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 40960,
+        "embedding_length": 2560,
+        "runner": "ggml"
+      },
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ]
+    },
+    "thinking": {
+      "values": [
+        false,
+        true
+      ],
+      "default": true
+    },
+    "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+    "engine_version": "0.40.19"
+  },
+  "hint": {
+    "path": "prompts/weak_duality_partition_hint.txt",
+    "sha256": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+    "text": "Partition the matching according to whether its left endpoint belongs to CL.\n\nLet ML contain the edges of M whose left endpoint is in CL.\nLet MR contain the edges of M whose left endpoint is not in CL.\nThese two groups are disjoint and together contain every edge of M, so\n|M| = |ML| + |MR|.\n\nFor ML, map each edge to its left endpoint. The image is contained in CL.\nThis map is injective because distinct matching edges cannot share a left\nendpoint. Therefore |ML| <= |CL|.\n\nFor MR, each edge belongs to E because M is a subset of E. The cover property\nand the absence of its left endpoint from CL force its right endpoint to be\nin CR. Map each such edge to its right endpoint. This map is injective because\nM is a matching, and its image is contained in CR. Therefore |MR| <= |CR|.\n\nAdd the two inequalities and use the partition cardinality equality to conclude\n|M| <= |CL| + |CR|.\n",
+    "condition": "proof_outline_hint",
+    "contains_lean_proof": false,
+    "contains_library_lemma_names": false
+  },
+  "source_sha256": {
+    "proofs/tasks.json": "251e5e975d4e9fa3389b58bf672c79dc15fd878227fd563d079ad077d76e901f",
+    "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+    "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+    "lean/lake-manifest.json": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+    "scripts/proof_model.py": "76ef397563c2e764c9c773887f14d7a40d4926288f9d93501780281653865cee",
+    "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+    "configs/model.json": "8fa6415544412fac19d29bda7ad1251ddf65f8db52998076cb37ae20542fb022",
+    "configs/model-lock.json": "84f678d16c3d0555f92cb14e7a007c6edf39a2a3a099a85dbeda26514f0665e6",
+    "configs/qwen3-official-chat-template.txt": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "prompts/weak_duality_partition_hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+    "tests/test_proof_model.py": "0fc03dfb7659a89cb355d0ee716a8e007393ecf419549eb7fd174e7aa2b11b5f",
+    "scripts/proof_repair.py": "8e6559f023465d840c066bed5698f2a9969b6807e5f81dc0dbeab5e1cb50831c",
+    "tests/test_proof_repair.py": "6ae3d9d33340e7c68af9f385f855144e3e629e69e730c0c8ff9446e34f64fe02"
+  },
+  "previous_hint_protocol_sha256": "9fb32aee4131613344268fe5c0734035a5c4c6d12b1b441e73937fa1264acfdf",
+  "previous_hint_results_sha256": "07f3664afcf219f68d6a41fd6bf26e6bfe8b18acd9f36cbac6cf9b9264a3213c",
+  "previous_unassisted_results_sha256": "cc05ad3c075fac8cd2755a0509c5ac2ef85ccb3b70cb4722d51f4c856d3bcbab",
+  "trajectories": [
+    {
+      "mode": "cheap",
+      "seed": 0,
+      "initial_generation_run_id": "wd-hint-v1-cheap-s0",
+      "initial_check_run_id": "wd-hint-v1-cheap-s0-check",
+      "initial_artifact_sha256": {
+        "request.json": "bf50fe88f0d96bc48f3e4d36584b9e2ab6575b1cbda5aaa4e88cf47024d1c5b8",
+        "response.json": "33f9fde6bb5984da40366136b0ce1444e46f8a856640adc10265145fe4f010fc",
+        "metadata.json": "837ec1844fe7cff78726ba6d3a69f52ed84146bfda14c7be7d6bfde4877e02a3",
+        "hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+        "candidate.leanproof": "7d5bbc4cfc060575817190979734ab1c3beaddf29789b53e473cacb86f50a940"
+      },
+      "initial_check_sha256": "01f71c2a8506f4711b21e919569392c693380b10be7e70800cb011f5dff9f055",
+      "run_prefix": "wd-repair-v1-cheap",
+      "max_repairs": 3,
+      "output_token_cap": 2048,
+      "first_feedback_sha256": "c3e14400840ef02700f85e993f8f4a436540fbb9abc6b4f5d6ff217b977f6e91",
+      "first_expected_raw_prompt_sha256": "85dc95980f19567f13dd7574248da282b10deca07edd12503fee7adb95f0668a"
+    },
+    {
+      "mode": "think",
+      "seed": 0,
+      "initial_generation_run_id": "wd-hint-v1-think-s0",
+      "initial_check_run_id": "wd-hint-v1-think-s0-check",
+      "initial_artifact_sha256": {
+        "request.json": "deb3502aafb808f1d15a70f7664226392ee36a0b96cfdfdcaf609b28deed2bae",
+        "response.json": "23cd3041672c9d280bf9fa9d41c736732c81186e37a7f47f4e9caae16e75d2c2",
+        "metadata.json": "df103116e66663393a8d887e19bfa76b371e57a9a40f758038dd030672bf66d1",
+        "hint.txt": "b1ae22650dbf03e086ca4e84f2f512290f90598ad137fcc7f69d47f0fca67956",
+        "candidate.leanproof": "eeb3b1fe93be34473941b11e656815031384fb3ecaeddde74e36d58a4d7cdac4"
+      },
+      "initial_check_sha256": "9b52f7889f9ff8526cc3ea6637c6373bf3766438600a9736b44e071a95559e2f",
+      "run_prefix": "wd-repair-v1-think",
+      "max_repairs": 3,
+      "output_token_cap": 8192,
+      "first_feedback_sha256": "867a5a52b3c99a8c85899a40898217c3cd1a38402f8ebb1a673071674fefaaa5",
+      "first_expected_raw_prompt_sha256": "86d19a6aff43adb5df2f407cc7a4b67dd8d01d20515a75788e90455e921f36eb"
+    }
+  ],
+  "feedback_policy": {
+    "fixed_hint": true,
+    "previous_body": "Most recent checked candidate, exact UTF-8 prefix when clipping is necessary.",
+    "diagnostics": "Raw stdout followed by stderr from actual failed audit/compile/parse stage; otherwise actual checker reason/status.",
+    "max_body_excerpt_bytes": 1800,
+    "max_diagnostic_excerpt_bytes": 900,
+    "max_total_feedback_bytes": 3000,
+    "clipping": "Marked UTF-8 prefixes; excerpt limits include markers. Diagnostic budget can shrink to fit headers. Full files and hashes retained.",
+    "compiler_line_note": "Compile diagnostics reference a wrapper: line4 is body line1; parser diagnostics reference body directly.",
+    "generation_failure": "Count the failed generation; next allowed round retains last checked proof/error and explicitly states no new candidate was produced.",
+    "history": "Each request contains fixed definitions, declaration, hint, and only the last checked proof/error, not the full conversation."
+  },
+  "stopping_rule": "Stop that trajectory immediately on ACCEPTED; otherwise at most3 new model calls. No manual edits, reference proof, added library signatures, hint changes, or token-cap increases. Infrastructure failures stop and are reported separately.",
+  "scheduling": "Run cheap trajectory then think trajectory; no concurrent GPU generations.",
+  "cost_policy": "Report new repair cost and cumulative initial-hinted-generation-plus-repairs cost separately. Count reused initial artifacts once, including their existing checks. Unknown usage is explicit. Historical campaign adds unassisted trials once; do not double count the hint-only baseline.",
+  "comparison_limit": "One theorem, two mode trajectories, seed0 throughout. Repairs receive more calls and feedback; compare correctness with full cumulative cost, not independent-task success rates.",
+  "acceptance": "Fixed type, Basic-only imports, full term parsing, Lean elaboration, independent kernel replay, foundational axiom allowlist.",
+  "validation": "25 generation tests and19 controller tests passed without GPU calls before the experiment."
+}

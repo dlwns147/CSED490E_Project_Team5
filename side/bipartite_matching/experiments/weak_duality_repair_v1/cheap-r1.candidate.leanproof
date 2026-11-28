@@ -1,0 +1,12 @@
+by
+rintro ⟨m, cl, cr⟩ (hM : MatchingProofs.IsMatching E m) (hC : MatchingProofs.IsCover E cl cr)
+let ML : Finset (L × R) := {e | e ∈ m ∧ e.1 ∈ cl}
+let MR : Finset (L × R) := {e | e ∈ m ∧ ¬e.1 ∈ cl}
+have h1 : ML ∪ MR = m, by simp [ML, MR]
+have h2 : ML ∩ MR = ∅, by simp [ML, MR]
+have h3 : ML.card + MR.card = m.card, by rw [card_union, h1, h2]
+have h4 : Set.InjOn Prod.fst (↑ML : Set (L × R)) := (Set.InjOn Prod.fst (↑m : Set (L × R)))'.image (λ e, e.1)
+have h5 : ML.card ≤ cl.card, by rw [card_image, h4, Set.image_subset, Set.image_subset, Set.image_subset, Set.image_subset]
+have h6 : Set.InjOn Prod.snd (↑MR : Set (Lwhere e, e.2)
+have h7 : MR.card ≤ cr.card, by rw [card_image, h6, Set.image_subset, Set.image_subset, Set.image_subset, Set.image_subset]
+rw [h3, h5, h7]

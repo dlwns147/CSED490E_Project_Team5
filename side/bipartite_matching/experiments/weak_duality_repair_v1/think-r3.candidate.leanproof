@@ -1,0 +1,15 @@
+by {
+  let ML := M.filter (λ e, e.1 ∈ CL),
+  let MR := M.filter (λ e, ¬ (e.1 ∈ CL)),
+  have h1 : ML.card ≤ CL.card,
+  { have h : (ML.map Prod.fst).toSet ⊆ CL,
+    { intros e, cases e with l r, exact hM.1.2 (hM.1.1) (hM.1.2) },
+    exact (ML.map Prod.fst).toSet.card ≤ CL.card,
+  },
+  have h2 : MR.card ≤ CR.card,
+  { have h : (MR.map Prod.snd).toSet ⊆ CR,
+    { intros e, cases e with l r, exact hC.1 (e.1, e.2) },
+    exact (MR.map Prod.snd).toSet.card ≤ CR.card,
+  },
+  exact ML.card + MR.card ≤ CL.card + CR.card,
+}
