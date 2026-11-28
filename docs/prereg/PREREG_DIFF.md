@@ -2063,3 +2063,18 @@ NE 72.4% @ 1.22k (71.79), lost 13.6% (the stored seed-1 estimate, 13.2%, reprodu
 **What the miss shows (post hoc, two sets):** the gain tracks how many lost answers the interface removes — optibench: lost 13.6 → 5.9% (−7.7 points), accuracy +2.2 (0.29 of the reduction); Project Euler seeds 1–2: never-printed answers 32.4 → 17.6% (−14.7 points), accuracy +5.0 (0.34; seeds 3–4 +3.2). Tested prospectively next (OPT-L), not claimed from these two.
 ## Addendum OPT-L (registered 2026-11-28 18:35 UTC, before any row): the conversion rule across ten more sets
 **Rule under test (fixed now from optibench and Euler):** per set, S0 − NE accuracy ≈ 0.3 × (lost_NE − lost_S0), and lost_S0 ≈ 0.45 × lost_NE, so the predicted gain ≈ 0.17 × lost_NE (lost as defined in OPT-S, measured on the new NE rows). **Run:** S0 and NE, seeds 1–2, on bwor (82), easyc (642), indc (99), logior (92), mamoc (210), nl4c (245), omtf (300), optc (128), optmath (100), optnew (93). **Tests:** (1) the slope of per-set gain on lost_NE (weighted by set size) — predicted 0.17; falsified if its 95% interval (bootstrap over problems within sets) excludes 0.17 *and* the per-set predictions miss by more than 2 points on half the sets; (2) the pooled S0 − NE utility over all ten sets (descriptive). Also stated: conversion ratio per set, tokens.
+### OPT-L result (written 2026-11-28 20:17 UTC; python poc/opt_l_score.py; ten OR word-problem sets, 1,991 problems, seeds 1–2, both arms run now)
+| set (n) | NE → S0 accuracy | gain (predicted 0.17·lost_NE) | lost NE → S0 | tokens NE → S0 |
+|---|---|---|---|---|
+| bwor (82) | 74.4 → 78.0 | +3.66 (+1.35) | 7.9 → 2.4% | 2.20 → 1.76k |
+| easyc (642) | 93.8 → 93.5 | −0.39 (+0.24) | 1.4 → 1.3% | 0.99 → 0.92k |
+| indc (99) | 79.3 → 81.3 | +2.02 (+1.29) | 7.6 → 2.5% | 2.09 → 1.71k |
+| logior (92) | 74.5 → 70.7 | −3.80 (+1.76) | 10.3 → 6.5% | 2.71 → 2.36k |
+| mamoc (210) | 89.3 → 86.7 | −2.62 (+0.32) | 1.9 → 0.0% | 1.39 → 1.17k |
+| nl4c (245) | 89.0 → 88.6 | −0.41 (+0.83) | 4.9 → 2.9% | 0.88 → 0.77k |
+| omtf (300) | 83.3 → 83.0 | −0.33 (+1.73) | 10.2 → 5.7% | 1.03 → 0.97k |
+| optc (128) | 88.7 → 90.6 | +1.95 (+0.46) | 2.7 → 1.6% | 1.71 → 1.61k |
+| optmath (100) | 56.0 → 58.0 | +2.00 (+1.79) | 10.5 → 5.5% | 1.86 → 1.83k |
+| optnew (93) | 48.4 → 49.5 | +1.08 (+2.92) | 17.2 → 13.4% | 1.80 → 1.89k |
+**Slope of gain on lost_NE 0.019 [−0.109, +0.162]: excludes the predicted 0.17**; per-set misses > 2 points: 4 of 10 (the registered falsifier needed both conditions, with misses on half the sets; formally not met, but the rule is not supported). **Pooled over the ten sets: accuracy −0.15, utility −0.09 — the optibench gain (+2.2) does not generalise to OR word problems.**
+**What holds and what does not:** the interface removes lost answers almost everywhere (lost falls in 10 of 10 sets, by about half) and saves tokens in 9 of 10, but on these sets the recovered attempts are mostly not right — a "lost" answer here is a model that had already failed, not one that had the answer and dropped it. The quantitative conversion rule (fitted post hoc on optibench and Euler) fails prospectively. **Stated claim for the interface, all evidence together:** it pays where the plain tool loses *correct work* at the exit — constructions (MathConstraint +10.7: 23% of plain-tool attempts end with no readable answer; MathConstruct +5.3) and, less clearly, Project Euler (+4.6 / +3.1); it is neutral to slightly negative where answers are already read out reliably (competition answers −1.9; ten OR sets pooled −0.1); its token saving is general. The OR word-problem recipe stays RETRY.
