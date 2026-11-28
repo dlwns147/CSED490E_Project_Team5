@@ -1,0 +1,6 @@
+by
+  refine ⟨fun e he => hM.1 (hNM he), ?_, ?_⟩
+  · intro e he f hf h
+    exact hM.2.1 (hNM he) (hNM hf) h
+  · intro e he f hf h
+    exact hM.2.2 (hNM he) (hNM hf) h

@@ -1,0 +1,2 @@
+by
+  exact ⟨Finset.card_image_of_injOn hM.2.1, Finset.card_image_of_injOn hM.2.2⟩

@@ -1,0 +1,12 @@
+by
+  refine ⟨{(l, r)}, {l}, ∅, ?_, ?_, ?_⟩
+  · refine ⟨Finset.Subset.refl _, ?_, ?_⟩
+    · intro e he f hf _
+      exact (Finset.mem_singleton.mp he).trans (Finset.mem_singleton.mp hf).symm
+    · intro e he f hf _
+      exact (Finset.mem_singleton.mp he).trans (Finset.mem_singleton.mp hf).symm
+  · intro e he
+    have h := Finset.mem_singleton.mp he
+    subst e
+    exact Or.inl (Finset.mem_singleton_self l)
+  · simp

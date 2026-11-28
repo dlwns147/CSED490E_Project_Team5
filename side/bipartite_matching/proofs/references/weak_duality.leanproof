@@ -1,0 +1,32 @@
+by
+  let ML := M.filter (fun e => e.1 ∈ CL)
+  let MR := M.filter (fun e => e.1 ∉ CL)
+  have hLI : Set.InjOn Prod.fst (↑ML : Set (L × R)) := by
+    intro e he f hf h
+    exact hM.2.1 (Finset.mem_filter.mp he).1 (Finset.mem_filter.mp hf).1 h
+  have hRI : Set.InjOn Prod.snd (↑MR : Set (L × R)) := by
+    intro e he f hf h
+    exact hM.2.2 (Finset.mem_filter.mp he).1 (Finset.mem_filter.mp hf).1 h
+  have hLS : ML.image Prod.fst ⊆ CL := by
+    intro l hl
+    rcases Finset.mem_image.mp hl with ⟨e, he, rfl⟩
+    exact (Finset.mem_filter.mp he).2
+  have hRS : MR.image Prod.snd ⊆ CR := by
+    intro r hr
+    rcases Finset.mem_image.mp hr with ⟨e, he, rfl⟩
+    have heM := (Finset.mem_filter.mp he).1
+    have heL := (Finset.mem_filter.mp he).2
+    rcases hC e (hM.1 heM) with hl | hr
+    · exact False.elim (heL hl)
+    · exact hr
+  have hLC : ML.card ≤ CL.card := by
+    rw [← Finset.card_image_of_injOn hLI]
+    exact Finset.card_le_card hLS
+  have hRC : MR.card ≤ CR.card := by
+    rw [← Finset.card_image_of_injOn hRI]
+    exact Finset.card_le_card hRS
+  calc
+    M.card = ML.card + MR.card :=
+      (Finset.filter_card_add_filter_neg_card_eq_card
+        (s := M) (fun e : L × R => e.1 ∈ CL)).symm
+    _ ≤ CL.card + CR.card := Nat.add_le_add hLC hRC

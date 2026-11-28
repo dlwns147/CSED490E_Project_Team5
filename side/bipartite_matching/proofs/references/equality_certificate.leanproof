@@ -1,0 +1,10 @@
+by
+  constructor
+  · refine ⟨hM, ?_⟩
+    intro N hN
+    rw [heq]
+    exact hbound N CL CR hN hC
+  · refine ⟨hC, ?_⟩
+    intro DL DR hD
+    rw [← heq]
+    exact hbound M DL DR hM hD

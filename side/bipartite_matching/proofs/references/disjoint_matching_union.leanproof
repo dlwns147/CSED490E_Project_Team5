@@ -1,0 +1,28 @@
+by
+  refine ⟨?_, ?_, ?_⟩
+  · intro e he
+    rcases Finset.mem_union.mp he with hm | hn
+    · exact hM.1 hm
+    · exact hN.1 hn
+  · intro e he f hf h
+    rcases Finset.mem_union.mp he with he | he <;>
+      rcases Finset.mem_union.mp hf with hf | hf
+    · exact hM.2.1 he hf h
+    · exact False.elim (Finset.disjoint_left.mp hL
+        (Finset.mem_image.mpr ⟨e, he, rfl⟩)
+        (Finset.mem_image.mpr ⟨f, hf, h.symm⟩))
+    · exact False.elim (Finset.disjoint_left.mp hL
+        (Finset.mem_image.mpr ⟨f, hf, rfl⟩)
+        (Finset.mem_image.mpr ⟨e, he, h⟩))
+    · exact hN.2.1 he hf h
+  · intro e he f hf h
+    rcases Finset.mem_union.mp he with he | he <;>
+      rcases Finset.mem_union.mp hf with hf | hf
+    · exact hM.2.2 he hf h
+    · exact False.elim (Finset.disjoint_left.mp hR
+        (Finset.mem_image.mpr ⟨e, he, rfl⟩)
+        (Finset.mem_image.mpr ⟨f, hf, h.symm⟩))
+    · exact False.elim (Finset.disjoint_left.mp hR
+        (Finset.mem_image.mpr ⟨f, hf, rfl⟩)
+        (Finset.mem_image.mpr ⟨e, he, h⟩))
+    · exact hN.2.2 he hf h

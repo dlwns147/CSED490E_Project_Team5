@@ -1,247 +1,162 @@
-# Bipartite Matching Experiments
+# Kőnig Theorem Proof Experiments
 
-The intended scope is the complete proof-oriented workflow used by the parent side
-project: formalization, construction/search, proof certificates, independent
-checking, Lean verification, failure analysis, and cost-aware method improvement.
-The current code-generation and grading tools are only the initial infrastructure.
-Lean and the matching-certificate checker have not yet been implemented.
-See [the experiment plan](docs/EXPERIMENT_PLAN.md) for the stage-by-stage mapping.
+This subproject studies **correct general mathematical proofs at low LLM inference
+and repair cost**, beginning with Kőnig's theorem and related lemmas in
+combinatorial optimization. It lives in the existing Team 5 repository under
+`side/bipartite_matching`, on `codex/side-work`.
 
-Goal: obtain correct maximum bipartite matching programs from an LLM at low
-generation and reasoning cost. This experiment belongs to the existing Team 5
-project and is developed on the parent repository's `codex/side-work` branch.
-The code and documents live under `side/bipartite_matching`; its Python
-environment, model files, data, and run artifacts are kept within this directory.
-There is no nested Git repository for the experiment.
+The current task is to prove statements about arbitrary finite bipartite graphs
+in Lean. Existing graph datasets and C++ grading tools remain available as a
+supporting [programming track](docs/PROGRAMMING_TRACK.md). They do not constitute
+proofs of the general theorem.
 
-The experiment cycle is: understand the problem, construct and validate input
-graphs, generate a candidate program, run checks, grade the candidate, inspect
-failures and costs, and design the next comparison. The initial environment
-supports generation and grading. Automatic repair and domain-based online checks
-are planned extensions, not implemented features.
+All persisted documentation is English. Existing sibling files in `side` are
+preserved. Large dependencies, models, generated data, and trial logs are ignored
+by Git.
 
-## 1. Open the experiment
+## Start here
 
-In a WSL Ubuntu terminal:
+The environment is already installed on this machine. In a WSL terminal:
 
 ```bash
 cd /home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching
 source .venv/bin/activate
-code .
+python scripts/lean_env.py lake build
+python scripts/proof_check.py list
 ```
 
-Select this directory's `.venv/bin/python` as the VS Code Python interpreter.
+Read [PROOF_TASKS.md](docs/PROOF_TASKS.md) for the mathematical definitions,
+statements, and proof dependencies. Read [EXPERIMENT_PLAN.md](docs/EXPERIMENT_PLAN.md)
+for the research sequence and comparisons.
 
-For a fresh checkout, bootstrap the data and grading environment before activating
-the virtual environment:
+## 1. Formalize the mathematics
+
+`lean/MatchingProofs/Basic.lean` defines a finite edge set, a matching, a vertex
+cover, maximum/minimum optimality, and the proposition `KonigGoal`.
+
+The main goal is an equal-size pair: for every finite bipartite graph, there exist
+a matching M and a cover (CL, CR) such that `|M| = |CL| + |CR|`. The
+weak-duality lemma implies that this matching is maximum and this cover minimum.
+
+`proofs/tasks.json` freezes each exact Lean declaration, English explanation,
+allowed imports, and initial split. The model fills only a proof body.
+
+## 2. Verify the reference environment
+
+Eight onboarding/development lemmas have checked reference proofs. The general
+Kőnig theorem is a **pending challenge**, not a proved result.
 
 ```bash
-python3 scripts/bootstrap.py
-source .venv/bin/activate
+python scripts/proof_check.py reference-suite --run-prefix my-reference-check
 ```
 
-To include the local model runtime and model download:
+This runs every reference through the same isolation and independent kernel audit
+used for generated proofs. Use a new run prefix each time; previous results are
+never overwritten. Reference proofs are not included in model prompts.
+
+## 3. Generate one proof locally
+
+Start with `empty_matching`, then `matching_subset` and `weak_duality`.
+
+```bash
+python scripts/proof_model.py --task empty_matching --mode cheap --seed 0 --run-id my-empty-cheap-s0
+```
+
+The command starts the managed local Ollama server when needed and uses the
+pinned original hybrid Qwen3 4B Q4_K_M model. It supplies the definitions and
+exact declaration, requests a `by ...` proof, and saves the full request,
+response, thinking, token counts, and timings.
+
+The default cheap output cap is 2,048 tokens; think mode permits 8,192.
+Generation alone is not acceptance. A token-limited or malformed response is
+retained as a failed attempt.
+
+## 4. Check the generated proof
+
+```bash
+python scripts/proof_check.py check --task empty_matching --source runs/proofs/my-empty-cheap-s0/candidate.leanproof --run-id my-empty-cheap-s0-check
+```
+
+The checker performs three separate stages:
+
+1. Parse exactly one complete Lean term, rejecting appended declarations.
+2. Compile it against the fixed statement with Basic-only imports.
+3. In a fresh process, read its module data without importing candidate code,
+   replay declarations through the Lean kernel, compare the exact target type,
+   and audit axiom dependencies.
+
+Each stage runs in bubblewrap without host home, reference proofs, graph data, or
+network access. Only generic dependency libraries and the trusted Basic module are
+available. Limits are 30 CPU seconds, 45 wall seconds, and 3 GiB address space per
+stage. Preliminary feature restrictions are conservative; they are not a
+substitute for the kernel audit.
+
+The permitted foundational axioms are `propext`, `Classical.choice`, and
+`Quot.sound`. Unfinished proofs, additional axioms, altered goals, and target
+reference imports are rejected. This does not eliminate the need to review
+whether the fixed mathematical statement expresses the intended problem.
+
+## 5. Inspect the outcome before changing the method
+
+`runs/proofs/<run-id>/report.json` separates parsing, elaboration, kernel-audit,
+resource, and infrastructure failures. Generation metadata lives in its own run
+directory. Keep failed attempts and count their cost.
+
+The first setup model attempt failed Lean elaboration. That is a recorded model
+failure, not evidence that the environment failed. All eight reference proofs
+passed the isolated replay path. See [PROOF_SETUP_VERIFICATION.md](docs/PROOF_SETUP_VERIFICATION.md).
+
+Next, use compiler diagnostics to design bounded repair and compare it with
+one-shot cheap and think generation. Automatic repair and alternating-path proof
+search are planned extensions; the current tools generate and check individual
+attempts.
+
+## Reproduce the environment on a fresh checkout
+
+Use WSL Ubuntu x86_64:
 
 ```bash
 python3 scripts/bootstrap.py --with-model
+source .venv/bin/activate
+python scripts/bootstrap_lean.py
+python scripts/lean_env.py lake build
+python -m unittest discover -s tests -p 'test_proof*.py'
 ```
 
-Bootstrap downloads dependencies and prepares the environment; it is separate
-from generating model answers or running a performance comparison.
+The first bootstrap prepares the Python environment, bubblewrap, existing graph
+tools, and local model. The Lean bootstrap installs Lean 4.15.0 under `tools`,
+uses the committed Lake dependency manifest, obtains the required Mathlib cache,
+and builds the trusted library. It does not modify shell profiles or global Lean
+installations.
 
-## 2. What each file does
+Use `python scripts/lean_env.py lake ...` to select the exact local toolchain.
+The CLI is configured; VS Code Lean extension installation/configuration is a
+separate editor convenience.
 
-| Location | Purpose |
-|---|---|
-| `prompts/matching.txt` | Problem statement and the official public example supplied to the model |
-| `data/public` | One official public example |
-| `data/dev` | Forty small graphs for developing prompts and checks |
-| `data/evaluation` | Forty-three official inputs reserved for final candidate grading |
-| `data/manifest.json` | Input and answer hashes, provenance, generation seeds, and splits |
-| `vendor/library-checker-problems` | Pinned official problem, generators, reference solution, and checker |
-| `scripts/bootstrap.py` | Prepare a fresh data/grading environment; optionally install the local model |
-| `scripts/local_model.py` | Start/stop the local model server, download a model, and generate code |
-| `scripts/judge.py` | Compile and execute C++ in isolation, then grade using reference answers |
-| `scripts/prepare_data.py` | Reproduce the data and cross-check small-graph optimum values |
-| `scripts/doctor.py` | Inspect environment versions and data integrity |
-| `configs/model.json` | Model, sampling settings, context size, generation caps, and prompt format |
-| `configs/qwen3-official-chat-template.txt` | Audited official Qwen3 template used to define the raw one-turn rendering |
-| `configs/environment.json`, `configs/model-lock.json` | Recorded environment versions and model identity |
-| `examples/greedy_wrong.cpp` | A deliberately incorrect greedy solution that can return a nonmaximum matching |
-| `runs` | Requests, complete responses, token/time metadata, candidate code, and grading reports |
-| `docs/EXPERIMENT_PLAN.md` | Experimental sequence, comparisons, and evaluation rules |
-| `docs/SETUP_VERIFICATION.md` | Setup checks, observed results, and limitations |
+Lean is pinned to 4.15.0, matching the version documented by the existing geometry
+work. Mathlib is pinned to `9837ca9d65d9de6fad1ef4381750ca688774e608`.
+The release archive has a recorded reproducibility SHA-256; its old GitHub release
+does not expose an independently authenticated digest. See
+`configs/lean-release.json` and `lean/lake-manifest.json`.
 
-The recorded environment uses Python 3.12.3, g++ 13.3.0, and Ollama 0.40.19.
-The configured model is the original hybrid Qwen3 4B, selected explicitly as
-`qwen3:4b-q4_K_M` with `Q4_K_M` quantization, on an RTX 4070 SUPER.
-The explicit variant tag avoids using a convenience alias that can resolve to
-a different checkpoint; each run also records the actual model digest.
-Python dependency versions are pinned in `requirements.txt`. Consult
-`docs/SETUP_VERIFICATION.md` for the actual checks and observations; environment
-setup does not establish a model-performance result.
+## File map
 
-## 3. Understand the problem
+| Path | Purpose |
+| --- | --- |
+| `lean/MatchingProofs/Basic.lean` | Definitions available to candidates |
+| `lean/MatchingProofs/Reference.lean` | Eight independently checked reference lemmas |
+| `lean/ProofAudit.lean` | Trusted full-term parser and independent kernel replay |
+| `proofs/tasks.json` | Frozen theorem statements and assistance policy |
+| `proofs/references/` | Reference proof bodies; excluded from candidate context |
+| `scripts/bootstrap_lean.py` | Reproduce the pinned Lean environment |
+| `scripts/lean_env.py` | Run the project-local Lean/Lake |
+| `scripts/proof_model.py` | Generate a proof and record model cost |
+| `scripts/proof_check.py` | Isolate, compile, audit, and record a proof attempt |
+| `tests/test_proof*.py` | Generation and proof-audit regression controls |
+| `docs/PROOF_TASKS.md` | Mathematical walkthrough and routes toward Kőnig |
+| `docs/EXPERIMENT_PLAN.md` | Research design and milestones |
+| `docs/PROOF_SETUP_VERIFICATION.md` | Observed checks and limitations |
+| `runs/proofs/` | Ignored raw proof experiment artifacts |
 
-The input consists of `L` left vertices, `R` right vertices, and `M` edges
-between the two sides. Select as many edges as possible, using each vertex at most
-once. Output the matching size `K` and its `K` edges. Different maximum
-matchings are all valid answers.
-
-Start with a small development input:
-
-```bash
-cat data/dev/greedy_trap.in
-cat data/dev/greedy_trap.out
-```
-
-Choosing edge `(0,0)` first can leave a greedy procedure with a matching of size
-one. Choosing `(0,1)` and `(1,0)` gives size two. Successful execution and a
-valid matching do not establish optimality.
-
-- [Official problem](https://judge.yosupo.jp/problem/bipartitematching)
-- [Official source repository](https://github.com/yosupo06/library-checker-problems)
-
-## 4. Check the environment
-
-```bash
-python scripts/doctor.py
-```
-
-This checks versions and dataset hashes. It does not generate model answers or
-run GPU inference. The data and grading tools can be used while the model server
-is stopped.
-
-## 5. Generate one program locally
-
-```bash
-python scripts/local_model.py generate --mode cheap --seed 0 --run-id user-cheap-s0
-```
-
-The command starts the managed server if needed. It sends the problem prompt and
-a fixed system instruction to the local model; development/evaluation inputs and
-their reference answers are not included. No API key is required.
-
-Artifacts are saved in `runs/user-cheap-s0`. Existing run IDs are rejected rather
-than overwritten. `candidate.cpp` is generated but not automatically executed.
-
-The active configuration is `prompt_format: qwen3-official-raw-v1`. It renders
-one system message and one user message using the official Qwen3 one-turn form,
-then sends the complete prompt with `raw=true` so the Ollama server template is
-bypassed:
-
-| Mode | Output-token cap | Assistant generation prefix |
-|---|---:|---|
-| `cheap` | 2,048 | Official non-thinking form: an already closed, empty `<think>` block |
-| `think` | 8,192 | Official thinking-enabled form: the assistant prefix is left open |
-
-The active renderer does not append `/no_think` or `/think` instructions.
-Both modes use a 16,384-token context, temperature 0.6, `top_p=0.95`, and
-`top_k=20`. The full raw prompt and its hash, official-template hash, model
-digest, server-template metadata, and requested mode are recorded per run.
-Server-template metadata is retained for provenance even though that template is
-bypassed. An absent API `thinking` field alone is not evidence that no reasoning
-occurred; retain and inspect the complete response and actual token usage.
-
-A response cut off by its output-token limit is recorded as a failure and does
-not produce `candidate.cpp`. The raw response and cost metadata remain available.
-Do not discard failed runs or report only successful generations.
-`keep_alive=0` requests that the model be unloaded after generation.
-
-## 6. Grade the generated code on development data
-
-After generation succeeds:
-
-```bash
-python scripts/judge.py --source runs/user-cheap-s0/candidate.cpp --split dev --run-id user-cheap-s0-dev
-```
-
-Compilation uses C++17 with `-O2 -pipe -fsplit-stack`. Each input is executed in
-a fresh bubblewrap sandbox without network access or host home/data directory
-mounts. The parent grading process retains the reference answers and checks the
-candidate's output.
-
-Default execution limits per input are 5 CPU seconds, 10 wall-clock seconds,
-1 GiB address space, 256 MiB stack, and 8 MiB output. Compilation has separate
-limits. These are the local experiment's conditions; they are not identical to
-the official online judge's hardware and environment.
-
-The report is saved as `runs/user-cheap-s0-dev/report.json`. It distinguishes
-`ACCEPTED`, `WRONG_ANSWER`, `TIME_LIMIT`, `RUNTIME_ERROR`,
-`OUTPUT_LIMIT`, and `COMPILE_ERROR`. A grading command exits with code 1 when
-the candidate fails; this does not by itself mean the grader is broken.
-
-Use `--split evaluation` only after freezing the experimental settings.
-If evaluation feedback guides a prompt or checker change, reclassify those inputs
-as development data and obtain a fresh final evaluation set.
-
-## 7. Compare a larger reasoning budget
-
-```bash
-python scripts/local_model.py generate --mode think --seed 0 --run-id user-think-s0
-python scripts/judge.py --source runs/user-think-s0/candidate.cpp --split dev --run-id user-think-s0-dev
-```
-
-Use seed 0 first to understand the full generation-and-grading cycle. For a
-formal comparison, freeze the settings and repeat with multiple seeds.
-The next extension will compare repair triggered by public-example failures with
-repair triggered by domain-based checks. Neither the automatic repair loop nor
-a gold-free optimality checker is implemented yet.
-
-Read candidate code, failure categories, and generation costs together.
-A higher input pass rate does not necessarily mean a higher fraction of programs
-that solve the entire task.
-
-## 8. Manage the local server
-
-```bash
-python scripts/local_model.py status
-python scripts/local_model.py stop
-python scripts/local_model.py start
-```
-
-The server listens on `127.0.0.1:11435`. Model files are stored in this
-experiment's `models` directory and the runtime in `tools/ollama`.
-No system service or automatic startup entry is registered.
-
-To download the initial model again if it is missing:
-
-```bash
-python scripts/local_model.py pull qwen3:4b-q4_K_M
-```
-
-## 9. Recheck the data and grading harness
-
-```bash
-python scripts/prepare_data.py
-python tests/test_harness.py
-```
-
-`prepare_data.py` expects the official generated files to exist.
-If those files are missing, first run:
-
-```bash
-python vendor/library-checker-problems/generate.py -p bipartitematching
-```
-
-The upstream revision is pinned in `configs/environment.json` and checked by
-the preparation script. Development data consists of eight hand-designed
-structures and 32 small random graphs with fixed seeds. Each optimum size must
-agree between the official reference solution and an independent exhaustive
-oracle. Data drift is detected by hashes; do not silently replace frozen
-evaluation data.
-
-## 10. Interpret results correctly
-
-- The official checker reads the gold optimum size. It is a gold-aware grader,
-  not a gold-free online check.
-- Official evaluation inputs are public upstream. Their absence from model
-  pretraining is not guaranteed.
-- There are 84 graph inputs for one bipartite matching programming task, not
-  84 independent LLM tasks.
-- Count token cost per generation and repair call. Do not divide it by the
-  number of test inputs to make generation appear cheaper.
-- Passing a finite test suite is not a proof of correctness for every valid input.
-- The virtual environment, generated data, models, tool binaries, and raw run
-  artifacts are excluded from Git. Code and documents belong to the parent
-  repository.
+The user authorizes coherent verified commits on the current side branch. Pushing
+requires an explicit request.

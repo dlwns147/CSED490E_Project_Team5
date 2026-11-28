@@ -1,0 +1,5 @@
+by
+  intro e he
+  rcases hC e he with hl | hr
+  · exact Or.inl (hL hl)
+  · exact Or.inr (hR hr)

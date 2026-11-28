@@ -1,0 +1,12 @@
+{
+  "tag": "v4.15.0",
+  "assets": [
+    {
+      "name": "lean-4.15.0-linux.tar.zst",
+      "size": 264855734,
+      "browser_download_url": "https://github.com/leanprover/lean4/releases/download/v4.15.0/lean-4.15.0-linux.tar.zst",
+      "digest": null
+    }
+  ],
+  "observed_archive_sha256": "af71a2569a9f68337de2434829b3008cd8e32c436e9cb6bd8c84a2c2ba3585c9"
+}

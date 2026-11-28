@@ -3,7 +3,7 @@
 This subproject lives in CSED490E_Project_Team5/side/bipartite_matching.
 The user wants to work through the complete experiment and verification cycle
 using a computational-geometry/combinatorial-optimization problem, starting with
-maximum bipartite matching. Preserve existing sibling files in side.
+Kőnig theorem and related general matching lemmas. Preserve existing sibling files in side.
 Use the parent repository and its current codex/side-work branch; do not create a nested repository.
 
 Goal: reproduce the full side proof workflow on new domain problems at low total cost, including formalization, construction/search, certificates, independent checking, Lean, failure analysis, and method improvement. Code generation plus tests is supporting infrastructure, not the entire scope.
@@ -22,3 +22,5 @@ in English, including future READMEs, plans, reports, and experiment notes.
 - If evaluation results guide changes, reclassify that set as development and use a fresh final set.
 - Keep .venv, vendor, tools, models, data and runs out of Git. The user has authorized ongoing commits on codex/side-work: commit coherent, verified changes without asking again. Push only on an explicit request.
 - Continue with bipartite matching unless the user broadens scope.
+
+Current primary track: general Lean theorem proofs, not only graph-instance programs. Read docs/PROOF_TASKS.md and docs/PROOF_SETUP_VERIFICATION.md. Generated Lean must go through scripts/proof_check.py; never accept compiler exit status alone. Keep fixed declarations, Basic-only imports, full-term parsing, independent kernel replay, and axiom auditing. References are development artifacts and must not appear in candidate prompts. The general Kőnig theorem remains pending until an actual full proof passes.

@@ -1,0 +1,8 @@
+by
+  constructor
+  · exact Finset.empty_subset E
+  constructor
+  · intro e he
+    exact False.elim (Finset.not_mem_empty e he)
+  · intro e he
+    exact False.elim (Finset.not_mem_empty e he)
