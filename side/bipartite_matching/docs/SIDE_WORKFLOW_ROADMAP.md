@@ -1,0 +1,160 @@
+# Adapting the Side Proof Workflow to Matching
+
+Status: development roadmap, 2026-11-29. The components marked **planned** below
+do not exist yet. This document changes the next development priority; it does
+not report a new model trial or a completed symbolic proof engine.
+
+## Why there are already Python files
+
+The lab contains 11 Python scripts and five Python test modules. Python currently
+manages installation, data, model calls, Lean checking, bounded repair, isolation,
+and accounting. Lean expresses the general mathematical statements and checks
+proofs.
+
+The substantive gap is domain-specific proof search. The current model writes a
+complete Lean proof body. We have not yet implemented the matching counterpart of
+the geometry engine's rule search, certificate representation, and deterministic
+Lean export.
+
+| Original side component | Role | Current matching counterpart |
+| --- | --- | --- |
+| `geo_translate.py` | Propose formalizations and auxiliary objects | Human-reviewed statements in `proofs/tasks.json`; automated translation is not currently needed |
+| `geo_decl.py` | Declare objects and constraints; construct numerical figures | `Basic.lean` defines matching objects; graph data supports examples, not general proofs |
+| `geo_closure.py` | Search domain rules and auxiliary constructions; record derivations | **Planned:** structured finite-set proof plans and bounded rule search |
+| `geo_check.py` | Independently replay exact certificate steps, subject to stated limitations | **Planned:** plan validation; the existing Lean audit remains the final correctness gate |
+| `geo_lean.py` | Deterministically export certificates using proved rules | **Planned:** deterministic matching-plan-to-Lean export |
+| Model runs and failure analysis | Measure methods, inspect failures, improve search | `proof_model.py`, `proof_check.py`, `proof_repair.py`, reports and regression controls |
+
+Numerical figures in the geometry workflow guide search; they are not universal
+proofs. Its Python certificate checker also documents limitations concerning
+nondegeneracy and configuration readings. The transferable idea is to separate
+proposal, search, checking, and export, with explicit assumptions at each stage.
+
+## What the initial experiments established
+
+The direct-Lean baseline, partition-hint condition, and bounded feedback repairs
+are documented in:
+
+- [Unassisted experiment](WEAK_DUALITY_EXPERIMENT_V1.md).
+- [Partition-hint experiment](WEAK_DUALITY_HINT_EXPERIMENT_V1.md).
+- [Compiler-feedback repair experiment](WEAK_DUALITY_REPAIR_EXPERIMENT_V1.md).
+
+No model proof was accepted. Every candidate from the hinted and repair
+conditions failed parsing. This is narrow development evidence from one theorem
+and seed, not a general model ranking. It motivates separating mathematical
+choices from Lean syntax in the next implementation.
+
+The existing pipeline and failed runs remain useful comparison baselines. The
+next priority is a small structured-proof implementation, rather than additional
+unchanged retries.
+
+## First milestone: a symbolic weak-duality plan
+
+Keep the exact general theorem: for arbitrary finite bipartite edges, a matching
+`M`, and a cover `(CL, CR)`, prove `M.card ≤ CL.card + CR.card`.
+
+Represent a derivation over symbolic sets and hypotheses, not over a particular
+sampled graph:
+
+1. Define `ML = {e ∈ M | e.1 ∈ CL}` and
+   `MR = {e ∈ M | e.1 ∉ CL}`.
+2. Derive that these filters partition `M`, hence
+   `|M| = |ML| + |MR|`.
+3. Restrict matching endpoint injectivity to each filtered set.
+4. Derive that the left image of `ML` lies in `CL`.
+5. Use `M ⊆ E`, the cover disjunction, and the negative filter condition
+   to derive that the right image of `MR` lies in `CR`.
+6. Apply image-cardinality and subset bounds, then add the inequalities.
+
+The model can eventually propose predicates, projections, intermediate
+obligations, and rule applications. It must not be able to introduce an
+unproved injectivity claim, strengthen the hypotheses, or change the target.
+
+Proposed files are design names, **not implemented commands**:
+
+| Planned component | Responsibility |
+| --- | --- |
+| `scripts/proof_plan.py` | Typed expressions, hypotheses, rule applications, and a derivation DAG |
+| `scripts/plan_check.py` | Validate types, rule contracts, premise references, side conditions, acyclicity, and the requested conclusion |
+| `scripts/lean_export.py` | Render supported, checked plans as deterministic Lean proof bodies |
+| `scripts/matching_search.py` | Later, bounded enumeration or model-guided selection of partitions, maps, and proof steps |
+
+Start with the smallest useful rule fragment: filter membership, subset
+composition, disjunction elimination, injectivity restriction, image inclusion,
+finite-set cardinality, and addition of bounds. Unsupported steps must fail
+explicitly. A schema-valid plan is not automatically a mathematical proof.
+
+The first exporter should use the existing Basic-only environment and generic
+finite-set facts. It must feed the unchanged exact theorem into
+`scripts/proof_check.py`, including independent kernel replay and axiom audit.
+If additional proved rule modules become necessary, introduce a separately
+versioned assistance condition and update the audit policy explicitly; never
+silently relax the current baseline.
+
+## Development gates
+
+1. **Document the rule fragment and proof obligations.** Review the symbolic
+   representation against the existing mathematical definitions.
+2. **Build a deterministic end-to-end control.** A human-authored weak-duality
+   plan must export to a proof accepted by the current checker. Label this as
+   infrastructure validation, not model discovery.
+3. **Add rejection controls.** Test missing premises, cycles, incorrect endpoint
+   types, a noncomplementary partition, omission of the cover premise, and
+   attempted replacement of the target or introduction of the target as an
+   assumption. The final Lean gate must reject invalid mathematical derivations.
+4. **Add bounded search.** Record which choices are supplied by the human,
+   enumerated by Python, or selected by the model, together with node/time
+   budgets. Include a deterministic search baseline.
+5. **Run a preregistered structured-output comparison.** Preserve the fixed
+   theorem, model identity, seed policy, and all cost records. Declare the rule
+   vocabulary and supplied mathematical assistance before generation.
+6. **Broaden only after this slice works.** Add related finite-set and matching
+   lemmas, then formalize path flipping, alternating reachability, and cover
+   construction toward Kőnig. These later constructions are not implemented.
+
+A template containing the entire weak-duality proof can validate the pipeline,
+but its success is not evidence that a model found the proof. Do not call
+`Reference.weak_duality` or provide its body to the model. Generic reusable
+rules, target-specific templates, and model-selected steps must be distinguished
+in reports.
+
+## Experiments and costs
+
+Compare four explicitly labelled conditions:
+
+- Direct Lean generation.
+- Direct Lean generation with the partition hint and bounded compiler feedback.
+- Deterministic structured-plan construction/search.
+- Model-assisted structured plans with deterministic export.
+
+The structured conditions supply a rule vocabulary and an exporter. Even if
+their mathematical hint is unchanged, their assistance differs from direct
+Lean generation. Report that difference rather than attributing all gains to
+model reasoning.
+
+Measure exact-statement verified success, all input/output tokens including
+thinking, failed attempts, search nodes, search time, export time, checking time,
+and total per-task cost. Count repair and model-selection calls. Report one-time
+rule-library/exporter development and validation separately from per-task
+inference cost; do not present hand-written engineering as free model reasoning.
+
+Weak duality is now a development task. Repeated success on it cannot establish
+generalization. Freeze additional theorem variants or families before a later
+evaluation; keep any final set untouched by method changes.
+
+## Mathematical boundaries
+
+Concrete matching/cover certificates establish claims about particular graphs.
+They are useful in the separate programming track and for debugging conjectures.
+They do not prove weak duality or Kőnig for every finite graph.
+
+The proposed plan is instead a symbolic derivation under arbitrary variables.
+Python validation provides early diagnostics; Lean establishes the resulting
+formal theorem. Human review still checks that the fixed formal statement
+faithfully expresses the intended mathematics.
+
+No Euclidean coordinates are needed. The relevant auxiliary objects are
+partitions, maps, paths, matchings, covers, and reachability sets.
+
+All implementation stays under `side/bipartite_matching`. Existing sibling
+work is preserved. Documentation is English; raw trial artifacts remain ignored.

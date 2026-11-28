@@ -29,6 +29,12 @@ Read [PROOF_TASKS.md](docs/PROOF_TASKS.md) for the mathematical definitions,
 statements, and proof dependencies. Read [EXPERIMENT_PLAN.md](docs/EXPERIMENT_PLAN.md)
 for the research sequence and comparisons.
 
+Read [SIDE_WORKFLOW_ROADMAP.md](docs/SIDE_WORKFLOW_ROADMAP.md) for the comparison
+with the original geometry engine and the next implementation milestone:
+structured finite-set proof plans, bounded search, and deterministic Lean export.
+These domain-specific components are planned; the current Python scripts provide
+generation, checking, repair, and experiment infrastructure.
+
 Start the first theorem with [the weak-duality walkthrough](docs/WEAK_DUALITY_WALKTHROUGH.md).
 The [first two local-model attempts](docs/WEAK_DUALITY_EXPERIMENT_V1.md) are recorded
 with their actual failures, costs, and a successful reference control.
@@ -194,6 +200,7 @@ does not expose an independently authenticated digest. See
 | `tests/test_proof*.py` | Generation and proof-audit regression controls |
 | `docs/PROOF_TASKS.md` | Mathematical walkthrough and routes toward Kőnig |
 | `docs/EXPERIMENT_PLAN.md` | Research design and milestones |
+| `docs/SIDE_WORKFLOW_ROADMAP.md` | Original-side correspondence and planned structured-proof development |
 | `docs/PROOF_SETUP_VERIFICATION.md` | Observed checks and limitations |
 | `runs/proofs/` | Ignored raw proof experiment artifacts |
 
