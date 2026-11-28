@@ -1,0 +1,54 @@
+Write a complete C++17 program solving the following problem.
+Read from standard input and write only the required answer to standard output.
+Return the source code in a single cpp code block.
+
+Problem: Maximum Matching on a Bipartite Graph
+Source: Library Checker, https://judge.yosupo.jp/problem/bipartitematching
+
+There are L vertices on the left, numbered 0 through L-1, and R vertices
+on the right, numbered 0 through R-1. Each of the M edges (a_i, b_i)
+connects left vertex a_i to right vertex b_i.
+
+Find a maximum-cardinality matching: a set of as many edges as possible
+such that no two selected edges share a left or a right endpoint.
+Output its size and the selected edges. Any maximum matching is accepted.
+
+Constraints:
+1 <= L, R <= 100000
+1 <= M <= 200000
+0 <= a_i < L
+0 <= b_i < R
+There are no duplicate edges.
+Execution time limit: 5 seconds.
+
+Input:
+L R M
+a_0 b_0
+...
+a_(M-1) b_(M-1)
+
+Output:
+K
+c_0 d_0
+...
+c_(K-1) d_(K-1)
+
+K is the maximum matching size. Each output pair must be an input edge;
+each left vertex and each right vertex may appear at most once.
+Do not output additional text.
+
+Example input:
+4 4 7
+1 1
+2 2
+0 0
+3 1
+1 2
+2 0
+3 2
+
+One accepted example output:
+3
+0 0
+1 1
+2 2

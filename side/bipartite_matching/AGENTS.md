@@ -1,0 +1,24 @@
+# Bipartite matching experiments
+
+This subproject lives in CSED490E_Project_Team5/side/bipartite_matching.
+The user wants to work through the complete experiment and verification cycle
+using a computational-geometry/combinatorial-optimization problem, starting with
+maximum bipartite matching. Preserve existing sibling files in side.
+Use the parent repository and its current codex/side-work branch; do not create a nested repository.
+
+Goal: correct LLM-generated solutions at low generation/reasoning cost.
+Explain meaningful steps to the user in Korean. Write ALL persisted documentation
+in English, including future READMEs, plans, reports, and experiment notes.
+
+- Read README.md and docs/EXPERIMENT_PLAN.md before experiment changes.
+- Freeze source revisions, exact model tags/digests, prompts, seeds, and dataset hashes.
+- data/public and data/dev support development. data/evaluation is final grading only.
+- Public upstream data is not guaranteed unseen in model pretraining.
+- The official checker uses gold answers. It is not a label-free online check.
+- Run generated C++ only through scripts/judge.py (bubblewrap), never directly.
+- Keep setup smoke tests separate from preregistered experiments. Preserve failed runs.
+- Record all output tokens including thinking, computation time, failures, and configuration.
+- One algorithm task with many graphs is still one task, not many independent LLM problems.
+- If evaluation results guide changes, reclassify that set as development and use a fresh final set.
+- Keep .venv, vendor, tools, models, data and runs out of Git. The user has authorized ongoing commits on codex/side-work: commit coherent, verified changes without asking again. Push only on an explicit request.
+- Continue with bipartite matching unless the user broadens scope.

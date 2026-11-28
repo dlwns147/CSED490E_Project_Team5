@@ -1,0 +1,13 @@
+{
+  "dataset": {
+    "url": "https://github.com/yosupo06/library-checker-problems.git",
+    "commit": "5994acc0f088a2fe84e8cc854a671053a9bfbaf6"
+  },
+  "bubblewrap": {
+    "filename": "bubblewrap_0.9.0-1ubuntu0.3_amd64.deb",
+    "version": "0.9.0-1ubuntu0.3",
+    "sha256": "2461f1beee9cb04c8942739fe1a2b37e7b7c2a3d518f0779dc75f9245baa3094",
+    "binary_sha256": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71"
+  },
+  "ollama_binary_sha256": "04debe59a42b00835bd60b34045f94d5611d75b169443e1b5ba6a16b6f2195d7"
+}

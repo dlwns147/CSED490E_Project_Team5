@@ -1,0 +1,17 @@
+{
+  "tag": "v0.40.19",
+  "assets": [
+    {
+      "name": "ollama-linux-amd64.tar.zst",
+      "size": 1649689331,
+      "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/ollama-linux-amd64.tar.zst",
+      "digest": "sha256:8eb99f9dd91c82f4c51a2c891415bfbdf07bd43f627d82514c47dfd613d2070f"
+    },
+    {
+      "name": "sha256sum.txt",
+      "size": 1368,
+      "browser_download_url": "https://github.com/ollama/ollama/releases/download/v0.40.19/sha256sum.txt",
+      "digest": "sha256:9f41f175fc86149112000b8d02c94beb2cb967cfb535880034dd2597ab8e96aa"
+    }
+  ]
+}

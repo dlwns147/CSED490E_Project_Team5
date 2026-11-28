@@ -1,0 +1,24 @@
+{
+  "root": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching",
+  "python": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "packages": {
+    "colorlog": "6.12.0",
+    "zstandard": "0.25.0"
+  },
+  "upstream_commit": "5994acc0f088a2fe84e8cc854a671053a9bfbaf6",
+  "bubblewrap": "bubblewrap 0.9.0",
+  "dataset_counts": {
+    "public": 1,
+    "dev": 40,
+    "evaluation": 43
+  },
+  "manifest_sha256": "38111782a149ec5ccbd42f65866116189c6055eee6c0483649541a835af88b71",
+  "gpu": "NVIDIA GeForce RTX 4070 SUPER, 12282 MiB",
+  "server": {
+    "host": "127.0.0.1:11435",
+    "models_directory": "/home/maz2r/projects/CSED490E_Project_Team5/side/bipartite_matching/models",
+    "version": "0.40.19"
+  }
+}
