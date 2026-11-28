@@ -124,10 +124,27 @@ The first setup model attempt failed Lean elaboration. That is a recorded model
 failure, not evidence that the environment failed. All eight reference proofs
 passed the isolated replay path. See [PROOF_SETUP_VERIFICATION.md](docs/PROOF_SETUP_VERIFICATION.md).
 
-Next, use compiler diagnostics to design bounded repair and compare it with
-one-shot cheap and think generation. Automatic repair and alternating-path proof
-search are planned extensions; the current tools generate and check individual
-attempts.
+Bounded repair is available for a previously generated and checked candidate:
+
+```bash
+python scripts/proof_repair.py --task weak_duality --mode cheap --initial-generation wd-hint-v1-cheap-s0 --initial-check wd-hint-v1-cheap-s0-check --hint-file prompts/weak_duality_partition_hint.txt --run-prefix my-weak-repair-cheap --max-repairs 3 --seed 0
+```
+
+The controller checks the prior proof/report binding, keeps the original hint
+and model settings, and supplies the last checked proof with the actual failing
+verifier output. It checks each new body and stops on acceptance or after at most
+three new generations. If a generation yields no candidate, its cost is retained;
+the next allowed round uses the last checked proof with an explicit failure notice.
+
+Feedback is capped at 3,000 UTF-8 bytes. The proof excerpt is at most 1,800 bytes
+and diagnostics at most 900 bytes, reduced if needed to fit the headers. Truncated
+excerpts are marked; complete artifacts and hashes remain available. The initial
+hinted generation is reused and counted once in cumulative costs. A separate
+incremental total counts only the new repair calls.
+
+For one manually controlled repair call, `scripts/proof_model.py` also accepts
+`--feedback-file`; the bounded controller is preferred for repeatable trajectories.
+Alternating-path proof search remains a planned extension.
 
 ## Reproduce the environment on a fresh checkout
 
@@ -170,6 +187,7 @@ does not expose an independently authenticated digest. See
 | `scripts/lean_env.py` | Run the project-local Lean/Lake |
 | `scripts/proof_model.py` | Generate a proof and record model cost |
 | `scripts/proof_check.py` | Isolate, compile, audit, and record a proof attempt |
+| `scripts/proof_repair.py` | Up to three feedback repairs with lineage and cumulative costs |
 | `tests/test_proof*.py` | Generation and proof-audit regression controls |
 | `docs/PROOF_TASKS.md` | Mathematical walkthrough and routes toward Kőnig |
 | `docs/EXPERIMENT_PLAN.md` | Research design and milestones |

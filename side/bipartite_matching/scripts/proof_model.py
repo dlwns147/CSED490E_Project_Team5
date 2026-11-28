@@ -11,7 +11,9 @@ import local_model as model
 from proof_check import ROOT, task_by_id, safe_run_id, sha256
 
 MAX_HINT_BYTES = 16 * 1024
+MAX_FEEDBACK_BYTES = 3000
 HINT_HEADER = "Proof-outline hint (additional mathematical guidance):\n"
+FEEDBACK_HEADER = "Previous candidate and verifier feedback (repair the same fixed declaration):\n"
 
 SYSTEM = ("You are a Lean 4.15 proof assistant. Return only a complete proof term "
           "starting with by, optionally in one lean code fence. Prove the exact "
@@ -48,10 +50,27 @@ def read_hint(hint_file):
             "sha256": hashlib.sha256(data).hexdigest()}
 
 
-def generate(task_id, mode, seed, run_id, timeout, hint_file=None):
+def read_feedback(feedback_file):
+    """Read a bounded repair context; retain exactly what the model receives."""
+    if feedback_file is None:
+        return None
+    path = Path(feedback_file).resolve()
+    with path.open("rb") as stream:
+        data = stream.read(MAX_FEEDBACK_BYTES + 1)
+    if len(data) > MAX_FEEDBACK_BYTES:
+        raise ValueError("Feedback file exceeds 3000 bytes.")
+    text = data.decode("utf-8")
+    if not text.strip():
+        raise ValueError("Feedback file must not be empty.")
+    return {"source": str(path), "bytes": data, "text": text,
+            "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def generate(task_id, mode, seed, run_id, timeout, hint_file=None, feedback_file=None):
     pipeline_start = time.monotonic()
     safe_run_id(run_id)
     hint = read_hint(hint_file)
+    feedback = read_feedback(feedback_file)
     task = task_by_id(task_id)
     config = model.load_config(required=True)
     name = model.model_name(config)
@@ -74,6 +93,8 @@ def generate(task_id, mode, seed, run_id, timeout, hint_file=None):
     )
     if hint is not None:
         prompt += HINT_HEADER + hint["text"] + "\n\n"
+    if feedback is not None:
+        prompt += FEEDBACK_HEADER + feedback["text"] + "\n\n"
     prompt += "Return only the proof body, beginning with by.\n"
     if re.search(r"<\|[^>]*\|>", prompt + SYSTEM):
         raise ValueError("Special chat tokens are not permitted in source prompts.")
@@ -99,12 +120,21 @@ def generate(task_id, mode, seed, run_id, timeout, hint_file=None):
         "engine": engine, "model": info,
         "generator_source_sha256": sha256(Path(__file__)),
         "proof_outline_supplied": hint is not None,
+        "compiler_feedback_supplied": feedback is not None,
         "assistance": {
-            "condition": "proof_outline_hint" if hint is not None else "none",
+            "condition": (
+                "proof_outline_and_compiler_feedback" if hint is not None and feedback is not None
+                else "compiler_feedback" if feedback is not None
+                else "proof_outline_hint" if hint is not None else "none"
+            ),
             "hint_source": hint["source"] if hint is not None else None,
             "hint_sha256": hint["sha256"] if hint is not None else None,
             "hint_bytes": len(hint["bytes"]) if hint is not None else 0,
             "hint_snapshot": "hint.txt" if hint is not None else None,
+            "feedback_source": feedback["source"] if feedback is not None else None,
+            "feedback_sha256": feedback["sha256"] if feedback is not None else None,
+            "feedback_bytes": len(feedback["bytes"]) if feedback is not None else 0,
+            "feedback_snapshot": "feedback.txt" if feedback is not None else None,
         },
         "task_manifest_sha256": sha256(ROOT / "proofs/tasks.json"),
         "basic_sha256": sha256(ROOT / "lean/MatchingProofs/Basic.lean"),
@@ -117,6 +147,8 @@ def generate(task_id, mode, seed, run_id, timeout, hint_file=None):
     }
     if hint is not None:
         (out / "hint.txt").write_bytes(hint["bytes"])
+    if feedback is not None:
+        (out / "feedback.txt").write_bytes(feedback["bytes"])
     model.save_json(out / "request.json", request)
     model.save_json(out / "metadata.json", metadata)
     (out / "prompt.txt").write_text(prompt)
@@ -156,8 +188,11 @@ def main():
     p.add_argument("--timeout", type=float, default=1800)
     p.add_argument("--hint-file", type=Path,
                    help="Optional UTF-8 proof outline (at most 16 KiB); saved and hashed with the run.")
+    p.add_argument("--feedback-file", type=Path,
+                   help="Optional UTF-8 previous candidate and verifier feedback (at most 3000 bytes); saved and hashed.")
     a = p.parse_args()
-    return 0 if generate(a.task, a.mode, a.seed, a.run_id, a.timeout, hint_file=a.hint_file) else 1
+    return 0 if generate(a.task, a.mode, a.seed, a.run_id, a.timeout,
+                         hint_file=a.hint_file, feedback_file=a.feedback_file) else 1
 
 
 if __name__ == "__main__":
