@@ -72,9 +72,11 @@ not that result. Standard foundational axioms are explicitly reported.
 7. Attempt the general theorem with an explicit dependency list. Report it as
    pending until the kernel verifies the full statement.
 
-Steps 1 and 2 are setup checks in the current change. The repair controller,
-paired comparison, and general-theorem proof have not yet been implemented or
-completed.
+Initial setup completed steps 1 and 2. The first weak-duality development run
+then froze its protocol and tried one cheap and one think generation at seed 0;
+neither produced a verified model proof. See WEAK_DUALITY_EXPERIMENT_V1.md.
+The repair controller, broader repeated-trial comparison, and general-theorem
+proof remain future work.
 
 ## Route toward the difficult theorem
 

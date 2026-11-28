@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "experiment_id": "weak-duality-v1",
+  "recorded_utc": "2026-11-28T16:41:24.183556+00:00",
+  "protocol_sha256": "3e9703ec96f7f88e2536a25262dcf2978d4b170d8260519e59e2b92f04b497cc",
+  "frozen_inputs_unchanged": true,
+  "trials": [
+    {
+      "mode": "cheap",
+      "seed": 0,
+      "generation_run_id": "wd-v1-cheap-s0",
+      "generation_status": "generated",
+      "done_reason": "stop",
+      "generation_error": null,
+      "usage": {
+        "total_duration": 7040017666,
+        "load_duration": 4106793448,
+        "prompt_eval_count": 733,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 319073000,
+        "eval_count": 325,
+        "eval_duration": 2610097000
+      },
+      "setup_wall_seconds": 0.013851400999556063,
+      "generation_request_wall_seconds": 7.045389676000923,
+      "generation_pipeline_wall_seconds": 7.059242290000839,
+      "response_characters": 614,
+      "thinking_characters": 0,
+      "candidate_sha256": "0b0e2c0482bc39822f9fd19a2c3fdf1b52cac888f75b39a9cb0ea71d22aae191",
+      "raw_prompt_sha256": "1708ecb4aec3fe1c5afa8191a15bfab72ae389022c948670672237915ac378e9",
+      "raw_artifact_sha256": {
+        "request.json": "25be1b8fc9fb501fb1cce37b4c00808759d28c1d1f094f3470b6f87d7473fa0c",
+        "response.json": "5135bce2bacef071459cf86bbb130bfbe69d25df41fb86eec820b8fe4b8defab",
+        "metadata.json": "f94e5dcac3bbb9f76aa5e5b202b6c02197b8d2c7511b683c41d3d4b8fda3e9ee",
+        "prompt.txt": "3080c6c8ef06576531fa499fda4010b37d0c518d9efaf9da8d06bb17952bedc9"
+      },
+      "checker_run_id": "wd-v1-cheap-s0-check",
+      "checker_status": "PARSE_REJECTED",
+      "checker_wall_seconds": 3.54923562499971,
+      "reference_proof_supplied": false,
+      "proof_outline_supplied": false
+    },
+    {
+      "mode": "think",
+      "seed": 0,
+      "generation_run_id": "wd-v1-think-s0",
+      "generation_status": "generation_failed",
+      "done_reason": "length",
+      "generation_error": "Incomplete or token-limited generation; no proof extracted.",
+      "usage": {
+        "total_duration": 79368219045,
+        "load_duration": 3724012548,
+        "prompt_eval_count": 729,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 198767000,
+        "eval_count": 8192,
+        "eval_duration": 75442258000
+      },
+      "setup_wall_seconds": 0.009834469001361867,
+      "generation_request_wall_seconds": 79.37061220599935,
+      "generation_pipeline_wall_seconds": 79.380470504002,
+      "response_characters": 0,
+      "thinking_characters": 30124,
+      "candidate_sha256": null,
+      "raw_prompt_sha256": "a2383e4512fd1013909959e17795febe0e16dd553b3737bf7da82874627a5fbe",
+      "raw_artifact_sha256": {
+        "request.json": "b466334517c271eb6e227f9a2e0349fafa54ca838c45b81f088090c4259e0bcb",
+        "response.json": "376239092e670bccc3df1d4f38a65dffdddf798a1886f60c360843dfeffb5fdc",
+        "metadata.json": "9ff3d02e50b69e0de911e2dbb4ed43f9e02436234e48660640b7cf1368edcc04",
+        "prompt.txt": "3080c6c8ef06576531fa499fda4010b37d0c518d9efaf9da8d06bb17952bedc9"
+      },
+      "checker_run_id": null,
+      "checker_status": "NOT_RUN_NO_CANDIDATE",
+      "checker_wall_seconds": 0.0,
+      "reference_proof_supplied": false,
+      "proof_outline_supplied": false
+    }
+  ],
+  "summary": {
+    "distinct_theorem_tasks": 1,
+    "model_generations": 2,
+    "accepted_model_proofs": 0,
+    "total_input_tokens_reported": 1462,
+    "total_output_tokens_reported": 8517,
+    "sum_generation_request_wall_seconds": 86.41600188200027,
+    "sum_generation_pipeline_wall_seconds": 86.43971279400284,
+    "sum_model_checker_wall_seconds": 3.54923562499971,
+    "sum_model_pipeline_and_checker_seconds": 89.98894841900255,
+    "timing_scope": "Sum of measured stage wall times, not experiment elapsed time; cheap checking overlapped think generation. Human analysis/documentation excluded."
+  },
+  "reference_control": {
+    "run_id": "wd-v1-reference-control",
+    "status": "ACCEPTED",
+    "wall_seconds": 4.005952429000899,
+    "audit": {
+      "type_matches": true,
+      "status": "accepted",
+      "kernel_replayed": true,
+      "declarations_replayed": 1,
+      "candidate": "candidate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    "counted_as_model_success": false
+  },
+  "artifacts_note": "The committed cheap candidate is an exact failed model output, not a trusted theorem. Full raw responses and thinking remain in ignored runs/proofs directories."
+}

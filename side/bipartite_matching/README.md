@@ -29,6 +29,10 @@ Read [PROOF_TASKS.md](docs/PROOF_TASKS.md) for the mathematical definitions,
 statements, and proof dependencies. Read [EXPERIMENT_PLAN.md](docs/EXPERIMENT_PLAN.md)
 for the research sequence and comparisons.
 
+Start the first theorem with [the weak-duality walkthrough](docs/WEAK_DUALITY_WALKTHROUGH.md).
+The [first two local-model attempts](docs/WEAK_DUALITY_EXPERIMENT_V1.md) are recorded
+with their actual failures, costs, and a successful reference control.
+
 ## 1. Formalize the mathematics
 
 `lean/MatchingProofs/Basic.lean` defines a finite edge set, a matching, a vertex

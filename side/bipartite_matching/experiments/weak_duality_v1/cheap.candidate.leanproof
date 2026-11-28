@@ -1,0 +1,15 @@
+by
+rw [MatchingProofs.IsMatching.2, MatchingProofs.IsMatching.3]
+cases hM with hM1 hM2 hM3
+have hM2' : Set.InjOn (Prod.fst) (↑M : Set (L × R)) := hM2
+have hM3' : Set.InjOn (Prod.snd) (↑M : Set (L × R)) := hM3
+have hM1' : M ⊆ E := hM1
+have hC : ∀ e ∈ E, e.1 ∈ CL ∨ e.2 ∈ CR := hC
+have hC1 : ∀ e ∈ M, e.1 ∈ CL ∨ e.2 ∈ CR := hC.mono hM1'
+have hC2 : ∀ e ∈ M, e.1 ∈ CL ∨ e.2 ∈ CR := hC1
+have hC3 : ∀ e ∈ M, e.1 ∈ CL ∨ e.2 ∈ CR := hC2
+have hC4 : ∀ e ∈ M, e.1 ∈ CL ∨ e.2 ∈ CR := hC3
+have hC5 : ∀ e ∈ M, e.1 ∈ CL ∨ e.2 ∈ CR := hC4
+have hC6 : ∀ e ∈ M, e.1 ∈ CL ∨ e.2 ∈ CR := hC5
+have hC7 : ∀ e ∈ M, e.1 ∈ CL ∨ e.2 ∈
+  sorry
