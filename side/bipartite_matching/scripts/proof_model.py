@@ -10,6 +10,9 @@ import time
 import local_model as model
 from proof_check import ROOT, task_by_id, safe_run_id, sha256
 
+MAX_HINT_BYTES = 16 * 1024
+HINT_HEADER = "Proof-outline hint (additional mathematical guidance):\n"
+
 SYSTEM = ("You are a Lean 4.15 proof assistant. Return only a complete proof term "
           "starting with by, optionally in one lean code fence. Prove the exact "
           "given declaration. Do not change its assumptions or conclusion. "
@@ -29,9 +32,26 @@ def extract_proof(answer):
     return text + "\n"
 
 
-def generate(task_id, mode, seed, run_id, timeout):
+def read_hint(hint_file):
+    """Read one bounded UTF-8 hint; preserve exact bytes for provenance."""
+    if hint_file is None:
+        return None
+    path = Path(hint_file).resolve()
+    with path.open("rb") as stream:
+        data = stream.read(MAX_HINT_BYTES + 1)
+    if len(data) > MAX_HINT_BYTES:
+        raise ValueError("Hint file exceeds 16 KiB.")
+    text = data.decode("utf-8")
+    if not text.strip():
+        raise ValueError("Hint file must not be empty.")
+    return {"source": str(path), "bytes": data, "text": text,
+            "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def generate(task_id, mode, seed, run_id, timeout, hint_file=None):
     pipeline_start = time.monotonic()
     safe_run_id(run_id)
+    hint = read_hint(hint_file)
     task = task_by_id(task_id)
     config = model.load_config(required=True)
     name = model.model_name(config)
@@ -51,8 +71,10 @@ def generate(task_id, mode, seed, run_id, timeout):
         "The full contents of Basic are:\n\n" + basic +
         "\nTask: " + task["statement_en"] + "\n\n"
         "Frozen declaration:\n" + task["declaration"] + " :=\n\n"
-        "Return only the proof body, beginning with by.\n"
     )
+    if hint is not None:
+        prompt += HINT_HEADER + hint["text"] + "\n\n"
+    prompt += "Return only the proof body, beginning with by.\n"
     if re.search(r"<\|[^>]*\|>", prompt + SYSTEM):
         raise ValueError("Special chat tokens are not permitted in source prompts.")
     rendered = ("<|im_start|>system\n" + SYSTEM + "<|im_end|>\n"
@@ -75,6 +97,15 @@ def generate(task_id, mode, seed, run_id, timeout):
         "started_utc": model.utc_now(), "task_id": task_id, "task": task,
         "run_id": run_id, "mode": mode, "seed": seed, "config": config,
         "engine": engine, "model": info,
+        "generator_source_sha256": sha256(Path(__file__)),
+        "proof_outline_supplied": hint is not None,
+        "assistance": {
+            "condition": "proof_outline_hint" if hint is not None else "none",
+            "hint_source": hint["source"] if hint is not None else None,
+            "hint_sha256": hint["sha256"] if hint is not None else None,
+            "hint_bytes": len(hint["bytes"]) if hint is not None else 0,
+            "hint_snapshot": "hint.txt" if hint is not None else None,
+        },
         "task_manifest_sha256": sha256(ROOT / "proofs/tasks.json"),
         "basic_sha256": sha256(ROOT / "lean/MatchingProofs/Basic.lean"),
         "model_lock_sha256": sha256(ROOT / "configs/model-lock.json"),
@@ -84,6 +115,8 @@ def generate(task_id, mode, seed, run_id, timeout):
         "context_allowance_bytes_plus_512": allowance, "status": "running",
         "token_note": "Ollama eval_count includes its reported output tokens; retain full thinking and response.",
     }
+    if hint is not None:
+        (out / "hint.txt").write_bytes(hint["bytes"])
     model.save_json(out / "request.json", request)
     model.save_json(out / "metadata.json", metadata)
     (out / "prompt.txt").write_text(prompt)
@@ -121,8 +154,10 @@ def main():
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--run-id", required=True)
     p.add_argument("--timeout", type=float, default=1800)
+    p.add_argument("--hint-file", type=Path,
+                   help="Optional UTF-8 proof outline (at most 16 KiB); saved and hashed with the run.")
     a = p.parse_args()
-    return 0 if generate(a.task, a.mode, a.seed, a.run_id, a.timeout) else 1
+    return 0 if generate(a.task, a.mode, a.seed, a.run_id, a.timeout, hint_file=a.hint_file) else 1
 
 
 if __name__ == "__main__":

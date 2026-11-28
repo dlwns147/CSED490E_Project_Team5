@@ -1,0 +1,18 @@
+Partition the matching according to whether its left endpoint belongs to CL.
+
+Let ML contain the edges of M whose left endpoint is in CL.
+Let MR contain the edges of M whose left endpoint is not in CL.
+These two groups are disjoint and together contain every edge of M, so
+|M| = |ML| + |MR|.
+
+For ML, map each edge to its left endpoint. The image is contained in CL.
+This map is injective because distinct matching edges cannot share a left
+endpoint. Therefore |ML| <= |CL|.
+
+For MR, each edge belongs to E because M is a subset of E. The cover property
+and the absence of its left endpoint from CL force its right endpoint to be
+in CR. Map each such edge to its right endpoint. This map is injective because
+M is a matching, and its image is contained in CR. Therefore |MR| <= |CR|.
+
+Add the two inequalities and use the partition cardinality equality to conclude
+|M| <= |CL| + |CR|.

@@ -75,6 +75,17 @@ The default cheap output cap is 2,048 tokens; think mode permits 8,192.
 Generation alone is not acceptance. A token-limited or malformed response is
 retained as a failed attempt.
 
+For a separately labelled proof-outline-assisted condition, supply a UTF-8 hint:
+
+```bash
+python scripts/proof_model.py --task weak_duality --mode cheap --seed 0 --hint-file prompts/weak_duality_partition_hint.txt --run-id my-weak-hint-cheap-s0
+```
+
+The hint is saved verbatim as `hint.txt` with its hash and assistance metadata.
+Omitting `--hint-file` preserves the original prompt exactly. The partition hint
+supplies mathematical strategy without a Lean proof or library-lemma names.
+It changes the assistance condition, not the fixed theorem or acceptance rules.
+
 ## 4. Check the generated proof
 
 ```bash
