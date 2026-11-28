@@ -17,7 +17,7 @@ useful for intuition and counterexample discovery, but they are a separate track
 | Natural-language statement and formal DSL | English statement plus fixed Lean declaration | Nine initial tasks |
 | Geometric objects and construction constraints | Distinct left/right endpoints, finite edge sets, matchings, covers | Defined in Basic |
 | Numerical figure construction | Small graph illustrations and witness construction | Existing graph tools; not a universal proof |
-| Symbolic proof search and auxiliary points | Structured rule search over partitions, maps, paths, matchings and covers | Typed human plans implemented; automatic rule search pending |
+| Symbolic proof search and auxiliary points | Structured rule search over partitions, maps, paths, matchings and covers | Bounded deterministic search implemented; first found plan passed Lean |
 | Exact certificate checking | Structured-plan validation plus final Lean kernel verification | Typed rule/premise checker and final Lean audit implemented |
 | Lean rule library and deterministic export | Generic finite-set facts, reusable domain rules, plan-to-Lean export | Generic finite-set rule exporter implemented; eight reference proofs excluded from candidate runtime |
 | Failure analysis | Parsing, elaboration, assumptions, target mismatch, resource failures | Recorded by the checker |
@@ -37,10 +37,17 @@ and deterministic Lean export. Human-authored left-first and right-first plans
 passed the unchanged Basic-only audit; missing-premise and corrupted-output
 controls were rejected. See [STRUCTURED_PROOF_PLANS.md](STRUCTURED_PROOF_PLANS.md).
 
-Next, add bounded or model-assisted plan search under a separately specified
-assistance condition. Human-provided proof plans validate infrastructure; they
-are not model discovery. Preserve the fixed declaration and acceptance policy.
-Any expanded rule library requires a separately versioned condition.
+Whole-plan model generation was tested in two explicitly versioned conditions;
+all four outputs failed JSON parsing. A separate bounded deterministic search
+found a 17-node plan and passed Lean. See
+[the model comparison](WEAK_DUALITY_PLAN_MODEL_EXPERIMENT.md) and
+[the search control](MATCHING_SEARCH.md).
+
+Next, compare model-guided choice among applicable rules with the deterministic
+baseline, or extend the mathematical fragment under a new protocol. Human plans,
+algorithmic search, and model discovery are different conditions. Preserve the
+fixed declaration and acceptance policy; expanded rule libraries require a
+separately versioned condition.
 
 ## Current task policy
 

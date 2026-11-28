@@ -1,27 +1,28 @@
 # Adapting the Side Proof Workflow to Matching
 
 Status: updated 2026-11-29. The first typed plan/check/export route is implemented
-and verified with human-authored controls. Automatic search and model-assisted
-plan generation remain planned. See [STRUCTURED_PROOF_PLANS.md](STRUCTURED_PROOF_PLANS.md)
-for implementation details and observed results.
+and verified with human-authored controls. Whole-plan model generation has been
+evaluated, and bounded deterministic search has produced a Lean-accepted plan.
+See [STRUCTURED_PROOF_PLANS.md](STRUCTURED_PROOF_PLANS.md),
+[the model results](WEAK_DUALITY_PLAN_MODEL_EXPERIMENT.md), and
+[algorithmic search](MATCHING_SEARCH.md). Model-guided rule selection remains planned.
 
 ## Why there are already Python files
 
-The lab now contains 14 Python scripts and seven Python test modules. Python
-manages installation, data, model calls, checking, repair, accounting, and the
-new symbolic plan validation and export. Lean expresses the general statements
+Python manages installation, data, model calls, checking, repair, accounting,
+symbolic plan validation/export, and bounded rule search. Lean expresses the general statements
 and provides the final proof check.
 
-The remaining substantive gap is automatic domain-specific proof search. The
-model experiments so far generated complete Lean bodies. A bounded symbolic
-plan representation, rule checker, and deterministic exporter now support
-human-authored weak-duality derivations.
+The initial domain-specific search gap is now filled for the small weak-duality
+fragment. The broader remaining work is richer auxiliary constructions, harder
+lemmas, and effective search guidance. Whole-plan model generation is available
+but its first four candidates failed JSON syntax.
 
 | Original side component | Role | Current matching counterpart |
 | --- | --- | --- |
 | `geo_translate.py` | Propose formalizations and auxiliary objects | Human-reviewed statements in `proofs/tasks.json`; automated translation is not currently needed |
 | `geo_decl.py` | Declare objects and constraints; construct numerical figures | `Basic.lean` defines matching objects; graph data supports examples, not general proofs |
-| `geo_closure.py` | Search domain rules and auxiliary constructions; record derivations | Typed finite-set plans implemented; bounded automatic search planned |
+| `geo_closure.py` | Search domain rules and auxiliary constructions; record derivations | Typed plans and bounded forward rule search implemented |
 | `geo_check.py` | Independently replay exact certificate steps, subject to stated limitations | Plan validation implemented; existing Lean audit remains the final correctness gate |
 | `geo_lean.py` | Deterministically export certificates using proved rules | Rule-by-rule deterministic Lean export implemented for the initial fragment |
 | Model runs and failure analysis | Measure methods, inspect failures, improve search | `proof_model.py`, `proof_check.py`, `proof_repair.py`, reports and regression controls |
@@ -46,8 +47,8 @@ and seed, not a general model ranking. It motivates separating mathematical
 choices from Lean syntax in the next implementation.
 
 The existing pipeline and failed runs remain useful comparison baselines. The
-next priority is bounded automatic or model-assisted plan search. The first
-structured plan/check/export implementation is complete.
+next priority is useful model guidance within search or broader mathematical
+fragments. The initial bounded deterministic search has passed Lean.
 
 ## First milestone: a symbolic weak-duality plan
 
@@ -78,7 +79,7 @@ Implemented components and the remaining search extension:
 | `scripts/proof_plan.py` | Typed expressions, hypotheses, rule applications, and a derivation DAG |
 | `scripts/plan_check.py` | Validate types, rule contracts, premise references, side conditions, acyclicity, and the requested conclusion |
 | `scripts/lean_export.py` | Render supported, checked plans as deterministic Lean proof bodies |
-| `scripts/matching_search.py` (**planned; absent**) | Later, bounded enumeration or model-guided selection of partitions, maps, and proof steps |
+| `scripts/matching_search.py` | Implemented bounded enumeration; model-guided rule ranking remains future work |
 
 Start with the smallest useful rule fragment: filter membership, subset
 composition, disjunction elimination, injectivity restriction, image inclusion,
@@ -94,8 +95,9 @@ silently relax the current baseline.
 
 ## Development gates
 
-Gates 1-3 below are complete for the initial rule fragment and human controls.
-Gates 4-6 remain future work.
+Gates 1-5 below have initial weak-duality development implementations/results,
+including failed model attempts and a successful deterministic control. Broader
+search comparisons and gate 6 remain future work.
 
 1. **Document the rule fragment and proof obligations.** Review the symbolic
    representation against the existing mathematical definitions.

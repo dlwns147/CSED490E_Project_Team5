@@ -34,7 +34,9 @@ with the original geometry engine and the next implementation milestone:
 structured finite-set proof plans, bounded search, and deterministic Lean export.
 The first structured plan checker and deterministic exporter are implemented;
 see [STRUCTURED_PROOF_PLANS.md](docs/STRUCTURED_PROOF_PLANS.md) for the human-authored
-weak-duality controls, commands, and results. Automatic search remains planned.
+weak-duality controls, commands, and results. The [model-plan comparison](docs/WEAK_DUALITY_PLAN_MODEL_EXPERIMENT.md)
+records four rejected JSON candidates. The [bounded Python search](docs/MATCHING_SEARCH.md)
+found a derivation that passed Lean.
 
 Start the first theorem with [the weak-duality walkthrough](docs/WEAK_DUALITY_WALKTHROUGH.md).
 The [first two local-model attempts](docs/WEAK_DUALITY_EXPERIMENT_V1.md) are recorded
@@ -168,9 +170,20 @@ python scripts/lean_export.py --plan proofs/plans/weak_duality.json --run-id my-
 ```
 
 Python derives every intermediate conclusion from allowed rules. The exporter
-renders individual steps using generic finite-set lemmas. Model-assisted plan
-generation and automatic rule search remain future work. These human controls
+renders individual steps using generic finite-set lemmas. These human controls
 measure infrastructure correctness, not model proof discovery.
+
+Local-model plan generation is now available with `scripts/plan_model.py`; the
+initial v1/v2 comparison produced no accepted model proof. Python can also search
+for a plan directly:
+
+```bash
+python scripts/matching_search.py --run-id my-search-01 --check
+```
+
+This bounded forward search found a 17-node weak-duality plan that passed Lean.
+Read [MATCHING_SEARCH.md](docs/MATCHING_SEARCH.md) for its candidate vocabulary,
+limits, controls, and distinction from model-generated proofs.
 
 ## Reproduce the environment on a fresh checkout
 
@@ -216,6 +229,8 @@ does not expose an independently authenticated digest. See
 | `scripts/proof_repair.py` | Up to three feedback repairs with lineage and cumulative costs |
 | `scripts/proof_plan.py`, `scripts/plan_check.py` | Typed symbolic plans and rule-premise validation |
 | `scripts/lean_export.py` | Deterministic rule-by-rule Lean export and optional existing kernel gate |
+| `scripts/plan_model.py` | Local-model JSON plans with versioned rule guidance and full usage accounting |
+| `scripts/matching_search.py` | Bounded deterministic rule search and derivation extraction |
 | `proofs/plans/` | Human-authored left-first and right-first weak-duality controls |
 | `docs/STRUCTURED_PROOF_PLANS.md` | Plan language, walkthrough, reproduction, and observed results |
 | `tests/test_proof*.py` | Generation and proof-audit regression controls |

@@ -128,7 +128,9 @@ using only `MatchingProofs.Basic` and its generic finite-set dependencies.
 There is no target-sized proof template selected by task name: changing the
 valid plan changes the sequence of rendered rule applications. The adapter is
 nevertheless intentionally limited to this task context and rule fragment.
-Automatic search and model-generated plans are not implemented.
+The initial human controls did not use automatic search or model generation.
+Subsequent implementations are documented in [MATCHING_SEARCH.md](MATCHING_SEARCH.md)
+and [the model experiment report](WEAK_DUALITY_PLAN_MODEL_EXPERIMENT.md).
 
 ## 4. Apply the unchanged Lean gate
 
@@ -216,10 +218,10 @@ implementation commit; source hashes identify the exact files, and Git state
 records the then-untracked implementation files. The result record also binds
 the test sources used for reproduction.
 
-## Next experiment
+## Subsequent experiments
 
-Next, define a bounded plan proposal/search policy and compare a deterministic
-baseline with model-assisted rule selection. Keep supplied rule vocabulary,
-mathematical hints, search budgets, and total checking/repair costs explicit.
-Success with today's human-authored plan is a prerequisite for those experiments,
-not an outcome of them.
+[Model-generated plans](WEAK_DUALITY_PLAN_MODEL_EXPERIMENT.md) were tested under
+two guide versions; all four candidates failed JSON parsing. Separately,
+[bounded deterministic search](MATCHING_SEARCH.md) found a plan that passed Lean.
+The human controls above remain infrastructure validation, not model results.
+Model-guided rule choice and broader theorem families remain future work.
