@@ -1,0 +1,60 @@
+Partition the matching according to whether its left endpoint belongs to CL.
+
+Let ML contain the edges of M whose left endpoint is in CL.
+Let MR contain the edges of M whose left endpoint is not in CL.
+These two groups are disjoint and together contain every edge of M, so
+|M| = |ML| + |MR|.
+
+For ML, map each edge to its left endpoint. The image is contained in CL.
+This map is injective because distinct matching edges cannot share a left
+endpoint. Therefore |ML| <= |CL|.
+
+For MR, each edge belongs to E because M is a subset of E. The cover property
+and the absence of its left endpoint from CL force its right endpoint to be
+in CR. Map each such edge to its right endpoint. This map is injective because
+M is a matching, and its image is contained in CR. Therefore |MR| <= |CR|.
+
+Add the two inequalities and use the partition cardinality equality to conclude
+|M| <= |CL| + |CR|.
+
+
+Additional Lean 4.15 API/syntax assistance (independent generic examples):
+- Parameters and hypotheses in the frozen declaration are already in context. Begin with "by"; do not introduce them again. Use "classical" when a local filter predicate needs decidability.
+- Use Lean 4 indentation, not comma-separated or braced Lean 3 tactics. A hypothesis h : P ∧ Q ∧ R has components h.1, h.2.1 and h.2.2; h.3 is invalid.
+- Set.InjOn f (↑S : Set α) is injectivity restricted to S. Function.Injective f instead ranges over the whole type.
+- A filter membership contains both original-set membership and the predicate. Restrict injectivity using the subset proof. The cardinality bound below needs both a map into T and injectivity on S.
+- The partition lemma takes p explicitly and S via (s := S); its equality has the sum on the left. Use .symm for the reverse direction. Use "calc" or rewriting to combine that equality with inequalities.
+
+These examples use arbitrary sets, maps and propositions. They are library building blocks, not a proof of the requested theorem.
+
+```lean
+example {α : Type*} (S : Finset α) (p : α → Prop)
+    [DecidablePred p] [∀ x, Decidable (¬ p x)] :
+    (S.filter p).card + (S.filter fun x => ¬ p x).card = S.card := by
+  exact Finset.filter_card_add_filter_neg_card_eq_card (s := S) p
+
+example {α : Type*} (S : Finset α) (p : α → Prop)
+    [DecidablePred p] {x : α} (hx : x ∈ S.filter p) : x ∈ S ∧ p x := by
+  exact Finset.mem_filter.mp hx
+
+example {α : Type*} (S : Finset α) (p : α → Prop)
+    [DecidablePred p] : S.filter p ⊆ S := by
+  exact Finset.filter_subset p S
+
+example {α β : Type*} {S T : Finset α} {f : α → β}
+    (hST : S ⊆ T) (h : Set.InjOn f (↑T : Set α)) :
+    Set.InjOn f (↑S : Set α) := by
+  intro x hx y hy hxy
+  exact h (hST hx) (hST hy) hxy
+
+example {α β : Type*} {S : Finset α} {T : Finset β}
+    (f : α → β) (hm : ∀ x ∈ S, f x ∈ T)
+    (hi : Set.InjOn f (↑S : Set α)) : S.card ≤ T.card := by
+  exact Finset.card_le_card_of_injOn f hm hi
+
+example {P Q : Prop} (h : P ∨ Q) (hn : ¬ P) : Q := by
+  exact h.resolve_left hn
+
+example {a b c d : Nat} (h₁ : a ≤ b) (h₂ : c ≤ d) : a + c ≤ b + d := by
+  exact Nat.add_le_add h₁ h₂
+```
