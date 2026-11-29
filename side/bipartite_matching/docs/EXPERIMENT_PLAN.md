@@ -227,3 +227,22 @@ The old weak-duality v1 thinking success is descriptive context, since schema,
 audit policy and seed count differ. The next proposed diagnostic is a frozen,
 same-seed v2 no-examples arm to isolate the example contribution before changing
 the representation guide or introducing repairs.
+
+
+## Matched v2 no-examples control completed
+
+The [registered no-examples control](../experiments/weak_duality_noexamples_v2/PROTOCOL.md)
+completed six new calls. Each actual request differed from the retained
+same-mode/same-seed examples request only by deleting the whole example appendix,
+including its accompanying reminders. Model, v2 schema, budgets and prospective
+audit policy remained fixed. Both modes again accepted 0/3; structure acceptance
+fell from 5/6 to 1/6. See [the results](WEAK_DUALITY_NOEXAMPLES_V2_RESULTS.md).
+
+New spending was 6,936 input + 9,378 output = 16,314 tokens, 639 more than the
+retained examples cohort. Cheap cost fell 16.0%, thinking cost rose 13.2%; both
+remain failure costs. Example removal alone was insufficient. Next, consider a
+separately registered structural-feedback or constrained-formatting condition,
+counting every additional call and keeping semantic faithfulness separate.
+One thinking output looked mathematically aligned but used the wrong goal key;
+that inspection is not a registered proof success or permission to silently
+repair outputs.

@@ -39,9 +39,17 @@ task-specific API guidance. All twelve new trajectories failed (48,259 total
 tokens). Example-assisted translation passed structure in five of six runs but
 none preserved the task; no model translation reached search. API failures were
 syntax/elaboration errors and two exhausted thinking budgets. The separately
-labelled human v2 backend control still passed Lean. A matched v2 no-examples
-diagnostic is the next proposed comparison; a lower-cost failed method is not a
-successful solver.
+labelled human v2 backend control still passed Lean. A lower-cost failed method
+is not a successful solver.
+
+The [matched v2 no-examples control](docs/WEAK_DUALITY_NOEXAMPLES_V2_RESULTS.md)
+then removed only the whole example appendix from six otherwise identical
+requests. Both modes remained 0/3; structure acceptance fell from 5/6 to 1/6.
+New spending was 16,314 tokens versus the retained example cohort's 15,675:
+1,944 fewer input tokens were outweighed by 2,583 more output tokens.
+This control did not establish example removal as a remedy. The next proposed
+condition targets structural adherence while preserving the independent
+faithfulness and final Lean gates.
 
 ## Start here
 

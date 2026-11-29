@@ -86,3 +86,19 @@ No production code or checker changed. Keep these negative results and
 predictions intact. Proposed next diagnostic: matched v2/no-examples arm,
 same seeds and prospective audit policy, before attributing failure to examples
 or changing guidance. Both tasks are development tasks, not held-out evidence.
+
+
+Weak-duality v2 no-examples control is complete; read
+docs/WEAK_DUALITY_NOEXAMPLES_V2_RESULTS.md. Six new calls removed exactly the
+example appendix (worked examples plus accompanying reminders/header), with
+all other actual request fields matching the retained example cohort.
+Both modes remain 0/3. Structure acceptance fell from 5/6 to 1/6; no candidate
+reached search or Lean. New cost: 6,936 input + 9,378 output = 16,314 tokens
+(cheap 4,097; think 12,217), versus prior examples 15,675 total. Combined
+comparison cost 31,989 is not new spending. Only one new output was structurally
+valid; it was unfaithful. Thinking seed 1 had correct-looking mathematical
+content but an unsupported goal key, not an accepted result. No output was
+repaired or rescored, and production sources stayed unchanged. Next proposed
+condition targets structure via bounded guard feedback or charged formatting,
+with the same independent faithfulness/Lean gates. Preserve all failures and
+do not treat cheaper failure as method superiority.
