@@ -10,11 +10,22 @@ The unit of work is a fixed theorem declaration. A large number of sampled graph
 does not establish a universal theorem. Graph instances and C++ algorithms remain
 useful for intuition and counterexample discovery, but they are a separate track.
 
+## Required model involvement
+
+The user requires a real model contribution in the primary experiments and
+replication of the existing side methods. Follow
+[MODEL_REQUIRED_WORKFLOW.md](MODEL_REQUIRED_WORKFLOW.md). The next primary route
+is English statement -> model-generated declarative statement -> structural
+checks/repair -> symbolic search -> certificate -> Lean. CPU-only runs are
+controls. Whole-proof JSON generation is a separate baseline, not this route.
+Faithfulness of the model statement must be assessed separately from proof
+verification, and failed model output must never be replaced silently.
+
 ## Adapting the existing side workflow
 
 | Existing geometry workflow | General combinatorial proof counterpart | Current state |
 | --- | --- | --- |
-| Natural-language statement and formal DSL | English statement plus fixed Lean declaration | Nine initial tasks |
+| Natural-language statement and model-generated formal DSL | Local model translates English into typed objects, hypotheses and goal | Model-statement frontend, structural controller and offline faithfulness audit implemented for weak_duality |
 | Geometric objects and construction constraints | Distinct left/right endpoints, finite edge sets, matchings, covers | Defined in Basic |
 | Numerical figure construction | Small graph illustrations and witness construction | Existing graph tools; not a universal proof |
 | Symbolic proof search and auxiliary points | Structured rule search over partitions, maps, paths, matchings and covers | Bounded deterministic search implemented; first found plan passed Lean |
@@ -43,11 +54,13 @@ found a 17-node plan and passed Lean. See
 [the model comparison](WEAK_DUALITY_PLAN_MODEL_EXPERIMENT.md) and
 [the search control](MATCHING_SEARCH.md).
 
-Next, compare model-guided choice among applicable rules with the deterministic
-baseline, or extend the mathematical fragment under a new protocol. Human plans,
-algorithmic search, and model discovery are different conditions. Preserve the
-fixed declaration and acceptance policy; expanded rule libraries require a
-separately versioned condition.
+The statement-translation route described in
+[MODEL_REQUIRED_WORKFLOW.md](MODEL_REQUIRED_WORKFLOW.md) is implemented, with
+actual model outputs consumed downstream and separate faithfulness assessment.
+The [registered development pilot](../experiments/weak_duality_statement_v1/PROTOCOL.md)
+compares cheap/thinking, real constrained output, and bounded structural-feedback repair.
+Rule ranking and auxiliary constructions are secondary experiments under explicit
+hypotheses. Preserve the audited target and final acceptance policy.
 
 ## Current task policy
 

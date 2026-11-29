@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "symbols": [
+    {
+      "name": "E",
+      "type": "edges"
+    },
+    {
+      "name": "M",
+      "type": "edges"
+    },
+    {
+      "name": "CL",
+      "type": "left"
+    },
+    {
+      "name": "CR",
+      "type": "right"
+    }
+  ],
+  "assumptions": [
+    {
+      "predicate": "matching",
+      "edges": "E",
+      "matching": "M"
+    },
+    {
+      "predicate": "cover",
+      "edges": "E",
+      "left": "CL",
+      "right": "CR"
+    }
+  ],
+  "goal": {
+    "relation": "le",
+    "left": [
+      "M"
+    ],
+    "right": [
+      "CL",
+      "CR"
+    ]
+  }
+}

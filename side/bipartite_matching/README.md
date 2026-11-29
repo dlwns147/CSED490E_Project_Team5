@@ -14,6 +14,13 @@ All persisted documentation is English. Existing sibling files in `side` are
 preserved. Large dependencies, models, generated data, and trial logs are ignored
 by Git.
 
+The primary research route [replicates the existing side translation workflow](docs/MODEL_REQUIRED_WORKFLOW.md):
+English theorem -> real model-produced statement -> structural guard ->
+independent translation-faithfulness audit -> symbolic search -> certificate ->
+Lean. The statement frontend and pipeline are implemented; the CPU-only search
+remains a backend/control. Direct Lean and whole-proof JSON generation remain
+historical comparison conditions.
+
 ## Start here
 
 The environment is already installed on this machine. In a WSL terminal:
@@ -48,6 +55,28 @@ The [three-repair continuation](docs/WEAK_DUALITY_REPAIR_EXPERIMENT_V1.md) recor
 six additional model calls, all rejected at parsing, with initial and repair
 costs counted separately.
 
+## Primary model-to-Lean workflow
+
+Read the [statement pilot protocol](experiments/weak_duality_statement_v1/PROTOCOL.md)
+before changing its task, prompts, or acceptance criteria. The model translates
+the statement; Python finds the proof. These are different responsibilities.
+
+~~~bash
+python scripts/statement_model.py --mode cheap --seed 0 --grammar --max-repairs 2 --run-id my-statement-cheap-01
+python scripts/statement_pipeline.py --generation-run-id my-statement-cheap-01 --run-id my-statement-cheap-01-proof
+~~~
+
+Use fresh IDs for each trajectory. The first command records every real draft,
+grammar-formatting call, structural finding, and token count. The second binds
+the actual response to the candidate, audits preservation of the English task
+before search, checks the discovered derivation, and runs the unchanged Lean
+audit. Wrong or unsupported translations stop without a reference fallback.
+The generic JSON grammar permits incorrect mathematics; it does not encode the
+answer. Reference-based faithfulness assessment is offline evaluation, not
+feedback to the model.
+
+The following direct-proof and supplied-plan routes are baselines and controls.
+
 ## 1. Formalize the mathematics
 
 `lean/MatchingProofs/Basic.lean` defines a finite edge set, a matching, a vertex
@@ -58,7 +87,8 @@ a matching M and a cover (CL, CR) such that `|M| = |CL| + |CR|`. The
 weak-duality lemma implies that this matching is maximum and this cover minimum.
 
 `proofs/tasks.json` freezes each exact Lean declaration, English explanation,
-allowed imports, and initial split. The model fills only a proof body.
+allowed imports, and initial split. In the direct-proof baseline the model fills
+only a proof body; the primary route instead translates the English statement.
 
 ## 2. Verify the reference environment
 
@@ -231,6 +261,9 @@ does not expose an independently authenticated digest. See
 | `scripts/lean_export.py` | Deterministic rule-by-rule Lean export and optional existing kernel gate |
 | `scripts/plan_model.py` | Local-model JSON plans with versioned rule guidance and full usage accounting |
 | `scripts/matching_search.py` | Bounded deterministic rule search and derivation extraction |
+| `scripts/statement_lang.py`, `statements/` | Typed declarative input, structural guard, and separate offline faithfulness audit |
+| `scripts/statement_model.py` | Real local translation, constrained reformatting, and bounded structural repair |
+| `scripts/statement_pipeline.py` | Actual-response lineage, statement compilation, search and unchanged Lean audit |
 | `proofs/plans/` | Human-authored left-first and right-first weak-duality controls |
 | `docs/STRUCTURED_PROOF_PLANS.md` | Plan language, walkthrough, reproduction, and observed results |
 | `tests/test_proof*.py` | Generation and proof-audit regression controls |

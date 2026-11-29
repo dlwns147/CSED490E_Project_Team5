@@ -147,6 +147,16 @@ Their nonzero exit status is expected. To run fast controls:
 .venv/bin/python -m unittest discover -s tests -p 'test_matching_search.py' -v
 ```
 
+## Role in the model-required workflow
+
+The user requires real model involvement in primary research experiments. This
+CPU-only implementation is now the backend/control for
+[the existing side-style translation route](MODEL_REQUIRED_WORKFLOW.md). Its
+success is not the final research direction. The statement frontend now consumes
+model-translated statements, assesses their faithfulness, and supplies the
+compiled context and goal to this search backend. The original zero-model
+control and its recorded source hashes remain historical results.
+
 ## What can improve next
 
 A model can rank applicable rule choices or propose useful auxiliary objects,

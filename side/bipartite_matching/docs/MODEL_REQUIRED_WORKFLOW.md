@@ -1,0 +1,165 @@
+# Model-Required Replication of the Side Workflow
+
+Updated 2026-11-29 (Asia/Seoul), following the user's clarification.
+
+## Requirement
+
+The primary research experiments must include a real local-model contribution
+to solving the original problem. The model's output must be consumed by the
+downstream system and affect whether the original task is solved.
+
+The CPU-only weak-duality search is an infrastructure control and an ablation.
+It is not the primary research deliverable. Retain its code and results as the
+symbolic backend and comparison point.
+
+A failed model output must not be replaced by the human reference and counted as
+a model-assisted success. Calling a model and then ignoring its output does not
+meet this requirement.
+
+## The existing method to replicate
+
+The main geometry route in [side/README.md](../../README.md) and
+[geo_translate.py](../../geo_translate.py) is:
+
+Natural-language problem -> model-generated formal statement -> structural and
+domain checks -> symbolic proof search -> certificate checking -> Lean.
+
+The model translates the statement; it does not have to write the whole proof.
+The existing implementation also tests grammar-constrained output, sampling,
+thinking, and repairs using actual guard findings. Its grammar mode includes an
+additional constrained model call, whose cost belongs in the total.
+
+The matching experiments that asked the model to write a complete Lean body or
+a complete JSON proof graph are useful baseline conditions, but they are not
+this primary translation-based method.
+
+The geometry experiments also include CPU-only engine studies and model-proposed
+auxiliary points. Those are distinct conditions. The recorded auxiliary-point
+arm did not improve coverage over random points, so it should not be presented
+as an established successful method. Its matching counterpart requires its own
+hypothesis and comparison.
+
+## Mapping the stages to matching proofs
+
+| Existing geometry stage | Matching counterpart | Status |
+| --- | --- | --- |
+| Natural-language geometry statement | English matching theorem | Available for the development task |
+| Model translates objects, hypotheses and goal | Model produces a typed declarative matching statement | Implemented for weak_duality |
+| Grammar-constrained final output | Real constrained statement decoding | Implemented using a second real JSON-schema-constrained call; earlier whole-plan JSON used prompt instructions only |
+| Guard feedback and bounded translator repair | Syntax/type/consistency feedback on the proposed statement | Implemented with up to two structural-feedback repairs |
+| Figure/auxiliary-object construction and CPU closure | Auxiliary sets/maps and matching-rule search | Bounded search accepts the compiled audited model context |
+| Exact certificate checking | Typed derivation checker | Implemented |
+| Lean export and final verification | Existing deterministic export and independent audit | Implemented |
+| Faithfulness assessment before proof outcomes | Check preservation of the original assumptions and goal | Implemented as conservative offline canonical agreement, persisted before search |
+
+Geometry's numeric figure construction has no literal coordinate counterpart
+here. The transferable stage is constructing and checking domain objects; for
+matching these are sets, maps, paths, matchings, and covers.
+
+## Implemented primary workflow
+
+Start with weak_duality as a development smoke task, then expand to related
+lemmas and harder matching proofs. A single known theorem is not a benchmark.
+
+1. Freeze the English task and a human-audited reference statement for evaluation.
+2. Define a small declarative statement language with typed objects, predicates,
+   quantifiers, hypotheses, and a goal. This is not a complete proof-plan language.
+3. Ask the local model to translate the English statement into that language.
+   The main natural-language arm must not receive the reference answer.
+4. Parse and validate the actual output. Give structural errors to the model in
+   a separately registered bounded-repair condition.
+5. Compile the actual accepted statement to the search context and goal. The
+   initial adapter supports the conservative equivalence class of weak_duality.
+6. Assess whether the statement preserves the original task, independently of
+   whether the prover can solve it.
+7. Search for a derivation and export/check it in Lean. Count end-to-end success
+   only when both statement faithfulness and final proof verification pass.
+
+The representation must not force the reference mathematical answer by allowing
+only one legal statement. Grammar should constrain syntax and types, not silently
+supply the correct hypotheses or conclusion.
+
+Do not fill missing assumptions from the reference, strengthen a translated
+hypothesis, weaken the goal, or invoke the fixed human task regardless of the
+model output. Keep unsupported translations and failures visible.
+
+The initial adapter may require exact canonical structural agreement with the
+audited task before proof. That is a conservative reference-based acceptance
+test with limited coverage, not a general semantic-equivalence solver.
+
+## Experimental conditions
+
+Use finite, preregistered comparisons rather than launching every combination:
+
+- **Direct proof baseline:** local model writes the proof, with the existing
+  cheap/thinking, mathematical-hint, and bounded-error-feedback variants.
+- **Primary side-style route:** local model translates the statement; the
+  symbolic engine finds and records the proof; Lean verifies it.
+- **Interface/repair comparison:** unrestricted versus truly grammar-constrained
+  statement output, and bounded repairs using actual structural findings.
+- **Diagnostic reference-assisted arm:** provide the audited formal statement
+  to the model, as the geometry work did, to distinguish translation failures
+  from prover limitations. Label the extra information explicitly.
+- **Secondary construction arm:** if a new hypothesis warrants it, the model
+  proposes auxiliary sets/maps/paths consumed by the prover. Compare with fixed
+  or random proposals at matched search budgets.
+- **CPU-only control:** human-audited formal input plus the same symbolic engine.
+  Use it to measure the backend and the cost/value of model involvement.
+
+Model-guided rule ranking is a possible later extension, not a substitute for
+replicating the existing statement-translation route.
+
+Match model, task, seeds, limits, engine and acceptance policy where possible.
+Different hardware, model sizes, mathematical languages and datasets mean this
+is a method replication in a new domain, not a numerical reproduction of the
+geometry benchmark.
+
+## Faithfulness and success
+
+A Lean proof establishes the formal statement it was given. It does not prove
+that an English problem was translated faithfully.
+
+Report separate stages: parseable translation, structurally admissible statement,
+faithful statement, symbolic proof found, and final Lean acceptance. Do not
+collapse those into one success count.
+
+Follow the existing side protocol's separation: judge translation faithfulness
+against the English/reference statement before inspecting proof outcomes.
+Initially this may require human/reference assessment. Clearly disclose it.
+Sampled graphs can expose some false statements, but cannot establish universal
+truth or complete translation faithfulness.
+
+Online repair feedback should initially be limited to structural and domain
+checks. If the reference statement or exact reference-mismatch information is
+fed back, label the condition reference-assisted and do not compare it as an
+unassisted natural-language translator.
+
+Count all model calls, including any extra grammar-formatting call, thinking,
+sampling and repairs. Report token usage, search and verification time, and
+task-level end-to-end success. Preserve rejected outputs and avoid double-counting
+shared initial generations.
+
+A main-run success requires an attributable model output, faithful interpretation,
+and a verified proof. The existing CPU-only success remains a separate result.
+
+## Current evidence and boundaries
+
+The 14 earlier direct-proof and whole-plan local-model calls produced no accepted model proof. The
+human-plan controls and bounded CPU search passed Lean for weak_duality. These
+establish useful components and baselines; they do not yet demonstrate the
+model-translation pipeline described above.
+
+The canonical task, rule checker and Lean gate remain the authority for this
+development theorem. Any broader statement support or added trusted rule library
+needs an explicit, reviewed extension rather than a silent relaxation.
+
+The statement frontend, constrained runner, and lineage-preserving pipeline are
+implemented. See [the frozen pilot protocol](../experiments/weak_duality_statement_v1/PROTOCOL.md).
+This implementation milestone alone is not a model success; actual outcomes are
+recorded separately after executing the protocol.
+
+The constrained request uses the official Ollama JSON-schema format interface:
+[structured outputs](https://docs.ollama.com/capabilities/structured-outputs) and
+[generate API](https://docs.ollama.com/api/generate). The schema is also included
+in the prompt. Both free drafting and constrained formatting are model calls,
+so both costs belong to the same trajectory.

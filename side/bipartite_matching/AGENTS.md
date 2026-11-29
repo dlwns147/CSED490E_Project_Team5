@@ -7,6 +7,7 @@ Kőnig theorem and related general matching lemmas. Preserve existing sibling fi
 Use the parent repository and its current codex/side-work branch; do not create a nested repository.
 
 Goal: reproduce the full side proof workflow on new domain problems at low total cost, including formalization, construction/search, certificates, independent checking, Lean, failure analysis, and method improvement. Code generation plus tests is supporting infrastructure, not the entire scope.
+Primary experiments MUST include real local-model output consumed by the solver. Replicate the existing side statement-translation -> guarded symbolic search -> certificate -> Lean workflow; read docs/MODEL_REQUIRED_WORKFLOW.md before choosing the next experiment. CPU-only search is a control/backend, not the primary deliverable. Never replace a failed model output with the reference and count it as model success.
 Explain meaningful steps to the user in Korean. Write ALL persisted documentation
 in English, including future READMEs, plans, reports, and experiment notes.
 

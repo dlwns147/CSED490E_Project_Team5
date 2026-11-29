@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Finite-set statement language v1",
+  "description": "Structural grammar only. Wrong mathematical statements are allowed. Runtime checks additionally enforce reference sorts, unique names, byte limits, and no explicit goal-as-premise.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "symbols",
+    "assumptions",
+    "goal"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "symbols": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/identifier"
+          },
+          "type": {
+            "enum": [
+              "edges",
+              "left",
+              "right"
+            ]
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 8,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "predicate",
+              "edges",
+              "matching"
+            ],
+            "properties": {
+              "predicate": {
+                "const": "matching"
+              },
+              "edges": {
+                "$ref": "#/$defs/identifier"
+              },
+              "matching": {
+                "$ref": "#/$defs/identifier"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "predicate",
+              "edges",
+              "left",
+              "right"
+            ],
+            "properties": {
+              "predicate": {
+                "const": "cover"
+              },
+              "edges": {
+                "$ref": "#/$defs/identifier"
+              },
+              "left": {
+                "$ref": "#/$defs/identifier"
+              },
+              "right": {
+                "$ref": "#/$defs/identifier"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "predicate",
+              "small",
+              "large"
+            ],
+            "properties": {
+              "predicate": {
+                "const": "subset"
+              },
+              "small": {
+                "$ref": "#/$defs/identifier"
+              },
+              "large": {
+                "$ref": "#/$defs/identifier"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "predicate",
+              "left",
+              "right"
+            ],
+            "properties": {
+              "predicate": {
+                "const": "card_le"
+              },
+              "left": {
+                "$ref": "#/$defs/sum_refs"
+              },
+              "right": {
+                "$ref": "#/$defs/sum_refs"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation",
+        "left",
+        "right"
+      ],
+      "properties": {
+        "relation": {
+          "enum": [
+            "le",
+            "eq",
+            "ge"
+          ]
+        },
+        "left": {
+          "$ref": "#/$defs/sum_refs"
+        },
+        "right": {
+          "$ref": "#/$defs/sum_refs"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$"
+    },
+    "sum_refs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/identifier"
+      }
+    }
+  }
+}

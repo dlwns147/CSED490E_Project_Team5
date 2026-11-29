@@ -116,17 +116,28 @@ def _validate_arguments(side_order, max_attempts, max_facts, max_rounds, timeout
 
 
 def search(side_order=("left", "right"), max_attempts=5000, max_facts=128,
-           max_rounds=20, timeout=10, disabled_rules=()):
-    """Search without reading files, model outputs, reference proofs, or human plans.
+           max_rounds=20, timeout=10, disabled_rules=(), context=None, goal=None):
+    """Search a supplied normalized statement context, or the CPU-only default.
 
+    Supplied contexts must use the frozen backend's exact roots and goal; no
+    additional premise or different theorem can enter the fixed Lean exporter.
+    The statement frontend constructs these roots from audited model data.
     max_facts caps newly admitted conclusions, including set definitions and
-    excluding the six fixed roots. Only successful final Lean audit proves the
-    fixed formal theorem; this function returns a candidate derivation.
+    excluding the six roots. This function returns a candidate derivation;
+    only a successful final Lean audit verifies the formal proof.
     """
     _validate_arguments(side_order, max_attempts, max_facts, max_rounds, timeout, disabled_rules)
+    if (context is None) != (goal is None):
+        raise ValueError("Provide both context and goal, or neither.")
+    if context is not None:
+        if not isinstance(context, dict) or context != ROOTS:
+            raise ValueError("Context is incompatible with the frozen weak_duality backend.")
+        if not isinstance(goal, Fact) or goal != GOAL:
+            raise ValueError("Goal is incompatible with the frozen weak_duality backend.")
+    target = GOAL if goal is None else goal
     started = time.monotonic()
     disabled = set(disabled_rules)
-    values = dict(ROOTS)
+    values = dict(ROOTS if context is None else context)
     known = set(values.values())
     nodes, attempted = [], set()
     metrics = {"attempts": 0, "accepted_facts": 0, "rejected_bindings": 0,
@@ -176,7 +187,7 @@ def search(side_order=("left", "right"), max_attempts=5000, max_facts=128,
                 known.add(value)
                 metrics["accepted_facts"] = len(nodes)
                 changed = True
-                if value == GOAL:
+                if value == target:
                     plan = _extract(nodes, name)
                     return finish("FOUND", "exact_goal_derived", plan)
         if not changed:

@@ -1,0 +1,22 @@
+Translate the supplied mathematical statement into a single JSON object in the finite-set statement language below. Output JSON only, without Markdown fences or commentary. Do not provide a proof or a proof plan. Preserve the stated assumptions and goal; do not add assumptions that would make the theorem easier.
+
+The top-level object has exactly four fields:
+- "schema_version": the integer 1.
+- "symbols": an array of 1 to 8 objects, each with exactly "name" and "type".
+- "assumptions": an array of 0 to 8 predicate objects.
+- "goal": an object with exactly "relation", "left", and "right".
+
+Symbol names are unique ASCII identifiers matching [A-Za-z][A-Za-z0-9_]{0,47}. Every symbol denotes a finite set. The available types are:
+- "edges": a finite set of pairs from an abstract left type and right type.
+- "left": a finite set of elements of the left type.
+- "right": a finite set of elements of the right type.
+
+Each assumption has a "predicate" field and exactly the fields specified here:
+- "matching": fields "edges" and "matching", both naming declared edge sets. This means the matching set is a subset of the edge set and neither endpoint projection repeats on distinct matching edges.
+- "cover": fields "edges", "left", and "right", naming an edge set, a left set, and a right set. Every edge has its left endpoint in the named left set or its right endpoint in the named right set.
+- "subset": fields "small" and "large", naming sets of the same type. The first set is a subset of the second.
+- "card_le": fields "left" and "right", each an array of 1 to 4 declared symbol names. The sum of cardinalities on the left is at most the sum on the right.
+
+In the goal, "relation" is "le" (at most), "eq" (equal), or "ge" (at least). "left" and "right" are each arrays of 1 to 4 declared symbol names; each array denotes a sum of cardinalities. Repeated names count repeatedly. The goal must not already be an explicit card_le assumption.
+
+Use only these fields, predicates, types, and relations. Do not output executable code, Lean terms, tactics, proof steps, or unstated helper assumptions. All declarations are universally quantified; the predicates are hypotheses, and the goal is the conclusion.

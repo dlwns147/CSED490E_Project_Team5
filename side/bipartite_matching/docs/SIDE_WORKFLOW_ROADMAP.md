@@ -7,6 +7,15 @@ See [STRUCTURED_PROOF_PLANS.md](STRUCTURED_PROOF_PLANS.md),
 [the model results](WEAK_DUALITY_PLAN_MODEL_EXPERIMENT.md), and
 [algorithmic search](MATCHING_SEARCH.md). Model-guided rule selection remains planned.
 
+## Updated primary direction
+
+The user requires model involvement in the main research route. Follow
+[MODEL_REQUIRED_WORKFLOW.md](MODEL_REQUIRED_WORKFLOW.md): replicate the original
+model statement translation, guarded symbolic search, certificate checking and
+Lean verification. The CPU engine below is a backend/control. The model-statement
+frontend, constrained decoding, structural repairs and offline faithfulness audit
+are implemented for weak_duality; see the registered statement pilot.
+
 ## Why there are already Python files
 
 Python manages installation, data, model calls, checking, repair, accounting,
@@ -47,8 +56,8 @@ and seed, not a general model ranking. It motivates separating mathematical
 choices from Lean syntax in the next implementation.
 
 The existing pipeline and failed runs remain useful comparison baselines. The
-next priority is useful model guidance within search or broader mathematical
-fragments. The initial bounded deterministic search has passed Lean.
+current primary route is the model-statement frontend and faithfulness evaluation in
+the existing side-style pipeline. The bounded CPU search is its backend/control.
 
 ## First milestone: a symbolic weak-duality plan
 
