@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "registered_utc": "2026-11-29T08:16:17.786983+00:00",
+  "implementation_commit": "79330d78dd81c4923963a62fcdaf61bc395db733",
+  "source_sha256": {
+    "configs/model-lock.json": "84f678d16c3d0555f92cb14e7a007c6edf39a2a3a099a85dbeda26514f0665e6",
+    "configs/model.json": "8fa6415544412fac19d29bda7ad1251ddf65f8db52998076cb37ae20542fb022",
+    "configs/qwen3-official-chat-template.txt": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "experiments/weak_duality_statement_v1/PROTOCOL.md": "e60342691af95732b83d6ad71dc07df75edebc8d7daa81c582ae91d63fc73a8d",
+    "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+    "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+    "lean/lake-manifest.json": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+    "prompts/statement_language_v1.txt": "47b043c01135d61844f616cae1d259489eebda414d354fe0510c9825261d3391",
+    "proofs/tasks.json": "251e5e975d4e9fa3389b58bf672c79dc15fd878227fd563d079ad077d76e901f",
+    "scripts/lean_env.py": "8166c9de709e4b9b241b6f208e9b4d00f3f3390ef355e235e10dc3a53c5e7492",
+    "scripts/lean_export.py": "e8027000f27af7c416ad108c21f74e3b89be4c083c52726763489624979a635d",
+    "scripts/local_model.py": "1d13504ebbdf32bd2763e1b22d2173bfe14b7bd98b2426e457cc549c94f22a93",
+    "scripts/matching_search.py": "d4eaf38fc80f6955e2805b589698e329abeabb012ca25709e9e9537b4da1061e",
+    "scripts/plan_check.py": "7fb08e1aeb398fbc3f973a83ceec4e464d49a6e8cd35e68bb44ca6e7d62b981d",
+    "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+    "scripts/proof_plan.py": "f0c7d4bb7ad976e3517e33ef20c8df46f1c3978762a31f4e2b993be9826662fd",
+    "scripts/statement_lang.py": "b25daf345d299ba2deb2d1b745f7c1d1de85dca140183eab41dab49e6cc4d38c",
+    "scripts/statement_model.py": "2b88ad32c7d704af9fed05baf24562844d4df46039232a76184f46a52ac2b1a3",
+    "scripts/statement_pipeline.py": "de0be876b7bd5797d3bd31ea74be20a9192fa58c24a9769a29f93633b8f423e9",
+    "statements/schema_v1.json": "9f2e6af157898d828ab3a16cfa67ac5937c69a03093656e805e4209427d0accc",
+    "statements/weak_duality.reference.json": "3dbe6c63372196ac56fcea23726c7c07fa76d082b344cafc2207466b226d19e2",
+    "statements/weak_duality.txt": "2fcc1e02f9d2569712b7f6e04046de3cc0bc6f602c8fc2817768d8965ad6746f",
+    "tests/test_statement_integration.py": "47049ee31f426fe512db687d459caf5cfa6c1daad82301dc0d72b4127c5205fb",
+    "tests/test_statement_lang.py": "70d0ae263bb6888927ab5bde7db130126bef360c5d5264a40752baff9145677b",
+    "tests/test_statement_model.py": "04cef0562861655b54235f49c64705ac64ba50f41e1c6db5fee3022bb11b2779",
+    "tests/test_statement_pipeline.py": "e5a73c447252d0097b59f8ebd34ee8254e66e7cccba35bfbac17a6983ed9af86"
+  },
+  "model_name": "qwen3:4b-q4_K_M",
+  "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+  "engine_version": "0.40.19",
+  "trajectories": [
+    {
+      "run_id": "wd-stmt-v1-free-cheap-s0",
+      "mode": "cheap",
+      "seed": 0,
+      "grammar": false,
+      "max_repairs": 0
+    },
+    {
+      "run_id": "wd-stmt-v1-free-think-s0",
+      "mode": "think",
+      "seed": 0,
+      "grammar": false,
+      "max_repairs": 0
+    },
+    {
+      "run_id": "wd-stmt-v1-grammar-cheap-s0",
+      "mode": "cheap",
+      "seed": 0,
+      "grammar": true,
+      "max_repairs": 2
+    },
+    {
+      "run_id": "wd-stmt-v1-grammar-think-s0",
+      "mode": "think",
+      "seed": 0,
+      "grammar": true,
+      "max_repairs": 2
+    }
+  ],
+  "max_model_calls": 14,
+  "max_total_output_tokens": 47104,
+  "search_limits": {
+    "max_attempts": 5000,
+    "max_facts": 128,
+    "max_rounds": 20,
+    "timeout": 10
+  },
+  "success_definition": "Actual model response lineage AND faithful task translation AND unchanged Lean ACCEPTED.",
+  "assistance": "English task, definitions, generic statement guide/schema; no reference statement/proof or proof hint.",
+  "faithfulness": "Offline exact canonical agreement under alpha-renaming, ordering, and sum commutation; no oracle feedback.",
+  "tests": {
+    "unit_tests_passed": 186,
+    "real_lean_control_tests_passed": 1,
+    "reference_control_id": "wd-stmt-v1-reference",
+    "reference_control_status": "ACCEPTED",
+    "reference_control_summary_sha256": "4528992f9a5bc67dcb5614d90fe80f639260fd0ad886adad3d05b6c330566a3d"
+  },
+  "usage_policy": "Sum every draft/formatter/repair call including failures; unknown usage remains null.",
+  "scope": "Development integration pilot, one theorem and one seed per mode; no broad positive research claim."
+}
