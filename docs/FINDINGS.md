@@ -7739,7 +7739,7 @@ Claims stated as: DIFF — an information-maximising, one-question-per-round que
 - **A rule that failed prospectively:** "gain ≈ 0.3 × the drop in lost answers", fitted on optibench and Euler, predicted the ten OR sets with slope 0.17; measured 0.019 [−0.109, +0.162]. On OR word problems a lost answer is mostly a model that had already failed.
 - **MCST-RT:** Opt-Verifier's round-trip structure check (ICML 2026), run fairly (mathematical problem only, after a first version whose prompt made the critic flag output format), flags 42–44% of attempts with AUROC 0.42–0.54 for "wrong"; as a gate it is worse than no gate (−2.25 [−3.77, −0.92] vs judging every disagreement); its refinement mostly re-solves right attempts. With first-attempt length (0.44–0.61) this makes two single-attempt signals that cannot see convention misreadings; two attempts that disagree, settled by a code-running judge (within-pair 0.81–0.94), remain the only signal found.
 
-## 2026-11-29 00:31 UTC — Standing after the third-pair checks (windows 11-28 11:13 and 18:43; PREREG_DIFF MCST … GATE-JP3)
+## 2026-11-29 00:29 UTC — Standing after the third-pair checks (windows 11-28 11:13 and 18:43; PREREG_DIFF MCST … GATE-JP3)
 | set | recipe now | strongest baseline measured | ours − baseline (utility) | how sure |
 |---|---|---|---|---|
 | MathConstruct (mcong 276) | OWN-EF-GJ: one attempt submitted from the session with a format check; a second attempt + code-running judge when the first used > 7,536 tokens | one OWN-EF attempt; S* / GenSelect-style judge always on | +2.33 [+1.06, +3.73] over one attempt (three prospective pairs; per pair +3.31, +2.34, +1.34) | shown, shrinking |
