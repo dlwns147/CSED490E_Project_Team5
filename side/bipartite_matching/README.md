@@ -25,13 +25,23 @@ passed the full route in both thinking conditions: 2 of 4 trajectories, six
 model calls totaling 7,841 input and 6,181 output tokens. This is a one-theorem
 development result, not a broad benchmark.
 
-The latest [API-guidance and translation-example comparison](docs/MATCHING_PROJECTIONS_GUIDANCE_RESULTS.md)
+The [matching-projections API-guidance and translation-example comparison](docs/MATCHING_PROJECTIONS_GUIDANCE_RESULTS.md)
 completed twelve additional model calls with no training or repairs. Example-assisted
 translation passed 3/3 in cheap mode (4,873 total tokens) and 3/3 in thinking mode
 (11,186); math-plus-API direct proof passed 0/3 cheap and 2/3 thinking (6,918).
 All costs include failures and guidance input. All six new translations passed
 the original strict faithfulness audit without normalization. This is a
 development result on the same theorem, not a general method ranking.
+
+The subsequent [fixed-example weak-duality transfer](docs/WEAK_DUALITY_GUIDANCE_RESULTS.md)
+kept those translation examples byte-identical and compared them with new
+task-specific API guidance. All twelve new trajectories failed (48,259 total
+tokens). Example-assisted translation passed structure in five of six runs but
+none preserved the task; no model translation reached search. API failures were
+syntax/elaboration errors and two exhausted thinking budgets. The separately
+labelled human v2 backend control still passed Lean. A matched v2 no-examples
+diagnostic is the next proposed comparison; a lower-cost failed method is not a
+successful solver.
 
 ## Start here
 

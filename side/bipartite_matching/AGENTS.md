@@ -72,3 +72,17 @@ benchmark. Generic guidance was selected using prior development failures.
 Preserve original protocols/results. Future transfer studies should freeze
 guidance before inspecting new outcomes, retain competing direct/API baselines,
 and keep all-attempt inference costs and human/engineering assistance explicit.
+
+
+Weak-duality fixed-example transfer is complete; read
+docs/WEAK_DUALITY_GUIDANCE_RESULTS.md before the next experiment. The exact
+statement_examples_v1.txt bytes were preserved in all six translation calls.
+All twelve new trajectories failed: API cheap/thinking 0/3 each (5,806/26,778
+total tokens), examples cheap/thinking 0/3 each (4,879/10,796).
+Total new usage: 18,768 input + 29,491 output = 48,259; both 8192-token failures count.
+Five translations failed faithfulness, one failed structure; none reached
+search/Lean. Human v2 backend control passed and is not a model success.
+No production code or checker changed. Keep these negative results and
+predictions intact. Proposed next diagnostic: matched v2/no-examples arm,
+same seeds and prospective audit policy, before attributing failure to examples
+or changing guidance. Both tasks are development tasks, not held-out evidence.

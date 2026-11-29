@@ -210,3 +210,20 @@ development-selected. Next, freeze them for transfer to independently selected
 matching lemmas and compare against direct/API-assisted alternatives before
 drawing a broader conclusion. General Kőnig and model-guided auxiliary/search
 selection remain separate future milestones.
+
+
+## Fixed-example transfer to weak duality
+
+The [registered transfer](../experiments/weak_duality_guidance_v1/PROTOCOL.md)
+is complete: twelve calls, zero accepted, 18,768 input + 29,491 output = 48,259
+tokens. Neither new API guidance nor the unchanged translation examples solved
+weak_duality in either mode. Five translations passed structure but failed
+faithfulness; one failed structure. None reached proof search. The human v2
+search/Lean control passed separately. See [the full result](WEAK_DUALITY_GUIDANCE_RESULTS.md).
+
+Do not treat the earlier matching-projections example successes as a method that
+has generalized to weak_duality. Retain all failures and capped generations.
+The old weak-duality v1 thinking success is descriptive context, since schema,
+audit policy and seed count differ. The next proposed diagnostic is a frozen,
+same-seed v2 no-examples arm to isolate the example contribution before changing
+the representation guide or introducing repairs.
