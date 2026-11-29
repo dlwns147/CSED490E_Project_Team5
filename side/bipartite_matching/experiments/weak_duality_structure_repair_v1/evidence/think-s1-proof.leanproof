@@ -1,0 +1,51 @@
+by
+  let p0 := (M.filter (fun e => e.1 ∈ CL))
+  let p1 := (M.filter (fun e => e.1 ∉ CL))
+  have p2 : M ⊆ E := by
+    exact hM.1
+  have p3 : Set.InjOn Prod.fst (↑M : Set (L × R)) := by
+    exact hM.2.1
+  have p4 : Set.InjOn Prod.snd (↑M : Set (L × R)) := by
+    exact hM.2.2
+  have p5 : p0 ⊆ M := by
+    intro e he
+    exact (Finset.mem_filter.mp he).1
+  have p6 : p1 ⊆ M := by
+    intro e he
+    exact (Finset.mem_filter.mp he).1
+  have p7 : (p0.image Prod.fst) ⊆ CL := by
+    intro v hv
+    rcases Finset.mem_image.mp hv with ⟨e, he, rfl⟩
+    exact (Finset.mem_filter.mp he).2
+  have p8 : (M).card = ((p0).card + (p1).card) := by
+    exact (Finset.filter_card_add_filter_neg_card_eq_card
+      (s := M) (fun e : L × R => e.1 ∈ CL)).symm
+  have p9 : p1 ⊆ E := by
+    intro e he
+    exact p2 (p6 he)
+  have p10 : Set.InjOn Prod.fst (↑p0 : Set (L × R)) := by
+    intro e he f hf hef
+    exact p3 (p5 he) (p5 hf) hef
+  have p11 : Set.InjOn Prod.snd (↑p1 : Set (L × R)) := by
+    intro e he f hf hef
+    exact p4 (p6 he) (p6 hf) hef
+  have p12 : (p1.image Prod.snd) ⊆ CR := by
+    intro v hv
+    rcases Finset.mem_image.mp hv with ⟨e, he, rfl⟩
+    have hn := (Finset.mem_filter.mp he).2
+    rcases hC e (p9 he) with hl | hr
+    · exact False.elim (hn hl)
+    · exact hr
+  have p13 : (p0).card ≤ (CL).card := by
+    rw [← Finset.card_image_of_injOn p10]
+    exact Finset.card_le_card p7
+  have p14 : (p1).card ≤ (CR).card := by
+    rw [← Finset.card_image_of_injOn p11]
+    exact Finset.card_le_card p12
+  have p15 : ((p0).card + (p1).card) ≤ ((CL).card + (CR).card) := by
+    exact Nat.add_le_add p13 p14
+  have p16 : (M).card ≤ ((CL).card + (CR).card) := by
+    calc
+      (M).card = ((p0).card + (p1).card) := p8
+      _ ≤ ((CL).card + (CR).card) := p15
+  exact p16

@@ -1,0 +1,1820 @@
+{
+  "schema_version": 1,
+  "run_id": "weak-duality-structure-repair-v1",
+  "task": "weak_duality",
+  "protocol_sha256": "1c8919a1f5b2475864cfeb71a5a93c1d5e2938f5a9ea091915ffe3f5a35913d2",
+  "started_utc": "2026-11-29T15:35:08.890102+00:00",
+  "status": "COMPLETED",
+  "records": [
+    {
+      "mode": "cheap",
+      "seed": 0,
+      "initial_generation_id": "wd-noexamples-v2-cheap-s0",
+      "run_id": "wd-structure-repair-v1-cheap-s0",
+      "repair_eligible": true,
+      "route": "structural_repair",
+      "task": "weak_duality",
+      "status": "TRANSLATION_REJECTED",
+      "accepted": false,
+      "generation_status": "STRUCTURE_REJECTED",
+      "model_calls": 4,
+      "input_tokens": 5385,
+      "output_tokens": 860,
+      "known_input_tokens": 5385,
+      "known_output_tokens": 860,
+      "usage_known": true,
+      "incremental_model_calls": 3,
+      "incremental_input_tokens": 4227,
+      "incremental_output_tokens": 645,
+      "known_incremental_input_tokens": 4227,
+      "known_incremental_output_tokens": 645,
+      "incremental_usage_known": true,
+      "generation_wall_seconds": 20.297173197999655,
+      "incremental_model_wall_seconds": 14.407522939000046,
+      "continuation_wall_seconds": 14.427836509999906,
+      "initial_generation_wall_seconds": 5.898562394000692,
+      "repair_rounds_used": 3,
+      "round_statuses": [
+        "STRUCTURE_REJECTED",
+        "STRUCTURE_REJECTED",
+        "STRUCTURE_REJECTED",
+        "STRUCTURE_REJECTED"
+      ],
+      "candidate_sha256": "8df638ca4dbe1c0599239936b783f65fef47bcb2f1e2417612cad1189c36340d",
+      "structural_error": "Conjunction goal must contain 2-4 comparisons.",
+      "structure_valid": false,
+      "faithful": false,
+      "faithfulness_evaluated": false,
+      "faithfulness_reason": null,
+      "removed_symbols": null,
+      "search": null,
+      "plan_nodes": null,
+      "plan_sha256": null,
+      "verification_seconds": null,
+      "pipeline_report_sha256": "48cd9b011a1c3385355b503b6d960ffd7fbb8835b7f5d55667dfd956f3179dca",
+      "generation_metadata_sha256": "98d69f9b5d8f6490620c0d7c722d0f4b61da0dd0d6c6530c44fcc5fb05a6ca9d"
+    },
+    {
+      "mode": "think",
+      "seed": 0,
+      "initial_generation_id": "wd-noexamples-v2-think-s0",
+      "run_id": "wd-structure-repair-v1-think-s0",
+      "repair_eligible": true,
+      "route": "structural_repair",
+      "task": "weak_duality",
+      "status": "FAITHFULNESS_REJECTED",
+      "accepted": false,
+      "generation_status": "STRUCTURE_VALID",
+      "model_calls": 2,
+      "input_tokens": 2518,
+      "output_tokens": 3496,
+      "known_input_tokens": 2518,
+      "known_output_tokens": 3496,
+      "usage_known": true,
+      "incremental_model_calls": 1,
+      "incremental_input_tokens": 1364,
+      "incremental_output_tokens": 1657,
+      "known_incremental_input_tokens": 1364,
+      "known_incremental_output_tokens": 1657,
+      "incremental_usage_known": true,
+      "generation_wall_seconds": 32.281724560998555,
+      "incremental_model_wall_seconds": 15.249204522999207,
+      "continuation_wall_seconds": 15.260197489000348,
+      "initial_generation_wall_seconds": 17.04066673700072,
+      "repair_rounds_used": 1,
+      "round_statuses": [
+        "STRUCTURE_REJECTED",
+        "STRUCTURE_VALID"
+      ],
+      "candidate_sha256": "08ed26d5722dfbab79d18f696ed411c61803a02b97762504b1d90258f7ea261a",
+      "structural_error": null,
+      "structure_valid": true,
+      "faithful": false,
+      "faithfulness_evaluated": true,
+      "faithfulness_reason": "Matching and cover must refer to the same graph, distinct from the matching set.",
+      "removed_symbols": [
+        "L",
+        "R"
+      ],
+      "search": null,
+      "plan_nodes": null,
+      "plan_sha256": null,
+      "verification_seconds": null,
+      "pipeline_report_sha256": "5a375cc2c7db5c7f1f12cef5a0ca2a8951f41a6b75c19f120b06f9764a5013e7",
+      "generation_metadata_sha256": "ffcf7169b5659c0e54cc9994aed08fdb8bae9a731e2063453b553516829bb8f2"
+    },
+    {
+      "mode": "cheap",
+      "seed": 1,
+      "initial_generation_id": "wd-noexamples-v2-cheap-s1",
+      "run_id": "wd-structure-repair-v1-cheap-s1",
+      "repair_eligible": true,
+      "route": "structural_repair",
+      "task": "weak_duality",
+      "status": "FAITHFULNESS_REJECTED",
+      "accepted": false,
+      "generation_status": "STRUCTURE_VALID",
+      "model_calls": 2,
+      "input_tokens": 2556,
+      "output_tokens": 436,
+      "known_input_tokens": 2556,
+      "known_output_tokens": 436,
+      "usage_known": true,
+      "incremental_model_calls": 1,
+      "incremental_input_tokens": 1398,
+      "incremental_output_tokens": 232,
+      "known_incremental_input_tokens": 1398,
+      "known_incremental_output_tokens": 232,
+      "incremental_usage_known": true,
+      "generation_wall_seconds": 7.803250597999067,
+      "incremental_model_wall_seconds": 3.878852427998936,
+      "continuation_wall_seconds": 3.8892699440002616,
+      "initial_generation_wall_seconds": 3.931998622001629,
+      "repair_rounds_used": 1,
+      "round_statuses": [
+        "STRUCTURE_REJECTED",
+        "STRUCTURE_VALID"
+      ],
+      "candidate_sha256": "9b17302ffd21bb4b5be9fae3474dbdf7c64c5fcc0ff0a86e9854e1df8936cd5c",
+      "structural_error": null,
+      "structure_valid": true,
+      "faithful": false,
+      "faithfulness_evaluated": true,
+      "faithfulness_reason": "Weak duality requires one comparison of declared set cardinalities.",
+      "removed_symbols": [
+        "L",
+        "R"
+      ],
+      "search": null,
+      "plan_nodes": null,
+      "plan_sha256": null,
+      "verification_seconds": null,
+      "pipeline_report_sha256": "4921b6f977ac5e67086289aefae1da9b7ff6b8a66206abd6995f4a6d212fc8b7",
+      "generation_metadata_sha256": "162aa32d550d0b35909f2371f57b73c3cdac55ff79404e90feb196ec5873a975"
+    },
+    {
+      "mode": "think",
+      "seed": 1,
+      "initial_generation_id": "wd-noexamples-v2-think-s1",
+      "run_id": "wd-structure-repair-v1-think-s1",
+      "repair_eligible": true,
+      "route": "structural_repair",
+      "task": "weak_duality",
+      "status": "ACCEPTED",
+      "accepted": true,
+      "generation_status": "STRUCTURE_VALID",
+      "model_calls": 2,
+      "input_tokens": 2499,
+      "output_tokens": 4366,
+      "known_input_tokens": 2499,
+      "known_output_tokens": 4366,
+      "usage_known": true,
+      "incremental_model_calls": 1,
+      "incremental_input_tokens": 1345,
+      "incremental_output_tokens": 948,
+      "known_incremental_input_tokens": 1345,
+      "known_incremental_output_tokens": 948,
+      "incremental_usage_known": true,
+      "generation_wall_seconds": 39.89891810299923,
+      "incremental_model_wall_seconds": 9.52087913899959,
+      "continuation_wall_seconds": 9.533028126999852,
+      "initial_generation_wall_seconds": 30.385754557000837,
+      "repair_rounds_used": 1,
+      "round_statuses": [
+        "STRUCTURE_REJECTED",
+        "STRUCTURE_VALID"
+      ],
+      "candidate_sha256": "dc6b6a89a446b7b02a1ce5afbdda64fe2b88f374adfb09ff588e95a4c53f9e0d",
+      "structural_error": null,
+      "structure_valid": true,
+      "faithful": true,
+      "faithfulness_evaluated": true,
+      "faithfulness_reason": "Agreement under alpha-renaming, ordering, and cardinality-sum commutation.",
+      "removed_symbols": [],
+      "search": {
+        "status": "FOUND",
+        "reason": "exact_goal_derived",
+        "lean_verified": false,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "attempts": 550,
+        "accepted_facts": 52,
+        "rejected_bindings": 496,
+        "duplicate_conclusions": 2,
+        "rounds": 7,
+        "wall_seconds": 0.002829143000781187,
+        "plan_nodes": 17
+      },
+      "plan_nodes": 17,
+      "plan_sha256": "8048218a906018d5aa176c26b87f72418a9a0377a720d1d845b08fb936a264de",
+      "verification_seconds": 5.462997713999357,
+      "pipeline_report_sha256": "2de69431bd96f132a4df68ea12889ce733de9ee3c47c46e315bf9ad550702f87",
+      "generation_metadata_sha256": "bd4a2fd62442f4ec1fd3136c5da5bcd25d4e79a0836748a0f3b1924d7a441955"
+    },
+    {
+      "mode": "cheap",
+      "seed": 2,
+      "initial_generation_id": "wd-noexamples-v2-cheap-s2",
+      "run_id": "wd-structure-repair-v1-cheap-s2",
+      "repair_eligible": true,
+      "route": "structural_repair",
+      "task": "weak_duality",
+      "status": "FAITHFULNESS_REJECTED",
+      "accepted": false,
+      "generation_status": "STRUCTURE_VALID",
+      "model_calls": 2,
+      "input_tokens": 2556,
+      "output_tokens": 436,
+      "known_input_tokens": 2556,
+      "known_output_tokens": 436,
+      "usage_known": true,
+      "incremental_model_calls": 1,
+      "incremental_input_tokens": 1398,
+      "incremental_output_tokens": 232,
+      "known_incremental_input_tokens": 1398,
+      "known_incremental_output_tokens": 232,
+      "incremental_usage_known": true,
+      "generation_wall_seconds": 8.322752170999593,
+      "incremental_model_wall_seconds": 4.337243529000261,
+      "continuation_wall_seconds": 4.350373892999414,
+      "initial_generation_wall_seconds": 3.993213260999255,
+      "repair_rounds_used": 1,
+      "round_statuses": [
+        "STRUCTURE_REJECTED",
+        "STRUCTURE_VALID"
+      ],
+      "candidate_sha256": "9b17302ffd21bb4b5be9fae3474dbdf7c64c5fcc0ff0a86e9854e1df8936cd5c",
+      "structural_error": null,
+      "structure_valid": true,
+      "faithful": false,
+      "faithfulness_evaluated": true,
+      "faithfulness_reason": "Weak duality requires one comparison of declared set cardinalities.",
+      "removed_symbols": [
+        "L",
+        "R"
+      ],
+      "search": null,
+      "plan_nodes": null,
+      "plan_sha256": null,
+      "verification_seconds": null,
+      "pipeline_report_sha256": "373c280faf0f30b8ec274feec048184ae5accb17597ecae2af7a3f583833a279",
+      "generation_metadata_sha256": "867fc5183bf272f8f8f7e9f8555698611eb2e70fa207b12fc85fc984ec70d1b3"
+    },
+    {
+      "mode": "think",
+      "seed": 2,
+      "initial_generation_id": "wd-noexamples-v2-think-s2",
+      "run_id": "wd-structure-repair-v1-think-s2",
+      "repair_eligible": false,
+      "route": "structural_repair",
+      "task": "weak_duality",
+      "status": "FAITHFULNESS_REJECTED",
+      "accepted": false,
+      "generation_status": "STRUCTURE_VALID",
+      "model_calls": 1,
+      "input_tokens": 1154,
+      "output_tokens": 3498,
+      "known_input_tokens": 1154,
+      "known_output_tokens": 3498,
+      "usage_known": true,
+      "incremental_model_calls": 0,
+      "incremental_input_tokens": 0,
+      "incremental_output_tokens": 0,
+      "known_incremental_input_tokens": 0,
+      "known_incremental_output_tokens": 0,
+      "incremental_usage_known": true,
+      "generation_wall_seconds": 30.655775037999774,
+      "incremental_model_wall_seconds": 0,
+      "continuation_wall_seconds": 0.005667662000632845,
+      "initial_generation_wall_seconds": 30.663987109999653,
+      "repair_rounds_used": 0,
+      "round_statuses": [
+        "STRUCTURE_VALID"
+      ],
+      "candidate_sha256": "7bcbde14e8f3aab17026fa42487d0d5dd347b4437908adace685396942c41800",
+      "structural_error": null,
+      "structure_valid": true,
+      "faithful": false,
+      "faithfulness_evaluated": true,
+      "faithfulness_reason": "Matching and cover must refer to the same graph, distinct from the matching set.",
+      "removed_symbols": [],
+      "search": null,
+      "plan_nodes": null,
+      "plan_sha256": null,
+      "verification_seconds": null,
+      "pipeline_report_sha256": "87c90a31eb26eeb96b006c5d95d39fc4667cea2ba47c385fdbd1d42b63997290",
+      "generation_metadata_sha256": "58e227c0e6aac5de731600748bb8835d959a269b16fbfbec58464c77a8d06930"
+    }
+  ],
+  "engine_version": "0.40.19",
+  "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+  "source_commit": "f3472f48121640fb8a28924921b3ffd697b210c8",
+  "cost_scope": "29,760 cumulative tokens include the six initial calls once (16,314) plus 7 new repair calls (13,446). Examples cost 15,675 separately; nonduplicated historical comparison spend is 45,435, not newly incurred.",
+  "active_trial": {
+    "mode": "think",
+    "seed": 2,
+    "initial_generation_id": "wd-noexamples-v2-think-s2",
+    "run_id": "wd-structure-repair-v1-think-s2",
+    "repair_eligible": false
+  },
+  "totals": {
+    "trajectories": 6,
+    "accepted": 1,
+    "known_model_calls": 13,
+    "model_calls": 13,
+    "known_input_tokens": 16668,
+    "input_tokens": 16668,
+    "known_output_tokens": 13092,
+    "output_tokens": 13092,
+    "usage_known": true,
+    "generation_wall_seconds": 139.25959366899588,
+    "verification_seconds": 5.462997713999357,
+    "total_tokens": 29760
+  },
+  "by_route_mode": [
+    {
+      "route": "structural_repair",
+      "mode": "cheap",
+      "trajectories": 3,
+      "accepted": 0,
+      "known_model_calls": 8,
+      "model_calls": 8,
+      "known_input_tokens": 10497,
+      "input_tokens": 10497,
+      "known_output_tokens": 1732,
+      "output_tokens": 1732,
+      "usage_known": true,
+      "generation_wall_seconds": 36.423175966998315,
+      "verification_seconds": 0
+    },
+    {
+      "route": "structural_repair",
+      "mode": "think",
+      "trajectories": 3,
+      "accepted": 1,
+      "known_model_calls": 5,
+      "model_calls": 5,
+      "known_input_tokens": 6171,
+      "input_tokens": 6171,
+      "known_output_tokens": 11360,
+      "output_tokens": 11360,
+      "usage_known": true,
+      "generation_wall_seconds": 102.83641770199756,
+      "verification_seconds": 5.462997713999357
+    }
+  ],
+  "incremental_totals": {
+    "model_calls": 7,
+    "known_model_calls": 7,
+    "input_tokens": 9732,
+    "known_input_tokens": 9732,
+    "output_tokens": 3714,
+    "known_output_tokens": 3714,
+    "usage_known": true,
+    "total_tokens": 13446
+  },
+  "incremental_by_mode": [
+    {
+      "mode": "cheap",
+      "model_calls": 5,
+      "known_model_calls": 5,
+      "input_tokens": 7023,
+      "known_input_tokens": 7023,
+      "output_tokens": 1109,
+      "known_output_tokens": 1109,
+      "usage_known": true
+    },
+    {
+      "mode": "think",
+      "model_calls": 2,
+      "known_model_calls": 2,
+      "input_tokens": 2709,
+      "known_input_tokens": 2709,
+      "output_tokens": 2605,
+      "known_output_tokens": 2605,
+      "usage_known": true
+    }
+  ],
+  "finished_utc": "2026-11-29T15:36:02.837202+00:00",
+  "wall_seconds": 53.00468326899863,
+  "implementation_commit": "113b6c0d958a3a2ccf97a76c2b5bc13a4d598df6",
+  "ledger_sha256": "3d7dfbda79a91777da09df10047a903159b4f3797a6d1444a4cd8f18ef23805e",
+  "classification": "Development continuation on one repeatedly studied theorem; not held-out evaluation.",
+  "cumulative_total_tokens": 29760,
+  "new_total_tokens": 13446,
+  "comparison_by_mode": [
+    {
+      "trajectories": 3,
+      "accepted": 0,
+      "known_model_calls": 3,
+      "model_calls": 3,
+      "known_input_tokens": 4446,
+      "input_tokens": 4446,
+      "known_output_tokens": 433,
+      "output_tokens": 433,
+      "usage_known": true,
+      "generation_wall_seconds": 10.805240490999495,
+      "verification_seconds": 0,
+      "condition": "examples",
+      "mode": "cheap",
+      "total_tokens": 4879,
+      "structure_valid": 3,
+      "faithful": 0,
+      "mean_output_tokens": 144.33333333333334,
+      "mean_project_utility": -0.07216666666666667,
+      "all_attempt_total_per_accepted": null
+    },
+    {
+      "trajectories": 3,
+      "accepted": 0,
+      "known_model_calls": 3,
+      "model_calls": 3,
+      "known_input_tokens": 4434,
+      "input_tokens": 4434,
+      "known_output_tokens": 6362,
+      "output_tokens": 6362,
+      "usage_known": true,
+      "generation_wall_seconds": 58.43757163900045,
+      "verification_seconds": 0,
+      "condition": "examples",
+      "mode": "think",
+      "total_tokens": 10796,
+      "structure_valid": 2,
+      "faithful": 0,
+      "mean_output_tokens": 2120.6666666666665,
+      "mean_project_utility": -1.0603333333333333,
+      "all_attempt_total_per_accepted": null
+    },
+    {
+      "trajectories": 3,
+      "accepted": 0,
+      "known_model_calls": 3,
+      "model_calls": 3,
+      "known_input_tokens": 3474,
+      "input_tokens": 3474,
+      "known_output_tokens": 623,
+      "output_tokens": 623,
+      "usage_known": true,
+      "generation_wall_seconds": 13.823774277001576,
+      "verification_seconds": 0,
+      "condition": "no_examples",
+      "mode": "cheap",
+      "total_tokens": 4097,
+      "structure_valid": 0,
+      "faithful": 0,
+      "mean_output_tokens": 207.66666666666666,
+      "mean_project_utility": -0.10383333333333333,
+      "all_attempt_total_per_accepted": null
+    },
+    {
+      "trajectories": 3,
+      "accepted": 0,
+      "known_model_calls": 3,
+      "model_calls": 3,
+      "known_input_tokens": 3462,
+      "input_tokens": 3462,
+      "known_output_tokens": 8755,
+      "output_tokens": 8755,
+      "usage_known": true,
+      "generation_wall_seconds": 78.09040840400121,
+      "verification_seconds": 0,
+      "condition": "no_examples",
+      "mode": "think",
+      "total_tokens": 12217,
+      "structure_valid": 1,
+      "faithful": 0,
+      "mean_output_tokens": 2918.3333333333335,
+      "mean_project_utility": -1.4591666666666667,
+      "all_attempt_total_per_accepted": null
+    },
+    {
+      "trajectories": 3,
+      "accepted": 0,
+      "known_model_calls": 8,
+      "model_calls": 8,
+      "known_input_tokens": 10497,
+      "input_tokens": 10497,
+      "known_output_tokens": 1732,
+      "output_tokens": 1732,
+      "usage_known": true,
+      "generation_wall_seconds": 36.423175966998315,
+      "verification_seconds": 0,
+      "condition": "structural_repair",
+      "mode": "cheap",
+      "total_tokens": 12229,
+      "structure_valid": 2,
+      "faithful": 0,
+      "mean_output_tokens": 577.3333333333334,
+      "mean_project_utility": -0.2886666666666667,
+      "all_attempt_total_per_accepted": null
+    },
+    {
+      "trajectories": 3,
+      "accepted": 1,
+      "known_model_calls": 5,
+      "model_calls": 5,
+      "known_input_tokens": 6171,
+      "input_tokens": 6171,
+      "known_output_tokens": 11360,
+      "output_tokens": 11360,
+      "usage_known": true,
+      "generation_wall_seconds": 102.83641770199756,
+      "verification_seconds": 5.462997713999357,
+      "condition": "structural_repair",
+      "mode": "think",
+      "total_tokens": 17531,
+      "structure_valid": 3,
+      "faithful": 1,
+      "mean_output_tokens": 3786.6666666666665,
+      "mean_project_utility": 31.44,
+      "all_attempt_total_per_accepted": 17531.0
+    }
+  ],
+  "stage_comparison": {
+    "examples": {
+      "trajectories": 6,
+      "structure_valid": 5,
+      "faithful": 0,
+      "search_found": 0,
+      "lean_accepted": 0
+    },
+    "no_examples": {
+      "trajectories": 6,
+      "structure_valid": 1,
+      "faithful": 0,
+      "search_found": 0,
+      "lean_accepted": 0
+    },
+    "structural_repair": {
+      "trajectories": 6,
+      "structure_valid": 5,
+      "faithful": 1,
+      "search_found": 1,
+      "lean_accepted": 1
+    }
+  },
+  "paired_trials": [
+    {
+      "mode": "cheap",
+      "seed": 0,
+      "examples_total_tokens": 1656,
+      "no_examples_total_tokens": 1373,
+      "repair_cumulative_total_tokens": 6245,
+      "new_repair_total_tokens": 4872,
+      "new_repair_calls": 3,
+      "examples_accepted": false,
+      "no_examples_accepted": false,
+      "repair_accepted": false
+    },
+    {
+      "mode": "think",
+      "seed": 0,
+      "examples_total_tokens": 3579,
+      "no_examples_total_tokens": 2993,
+      "repair_cumulative_total_tokens": 6014,
+      "new_repair_total_tokens": 3021,
+      "new_repair_calls": 1,
+      "examples_accepted": false,
+      "no_examples_accepted": false,
+      "repair_accepted": false
+    },
+    {
+      "mode": "cheap",
+      "seed": 1,
+      "examples_total_tokens": 1590,
+      "no_examples_total_tokens": 1362,
+      "repair_cumulative_total_tokens": 2992,
+      "new_repair_total_tokens": 1630,
+      "new_repair_calls": 1,
+      "examples_accepted": false,
+      "no_examples_accepted": false,
+      "repair_accepted": false
+    },
+    {
+      "mode": "think",
+      "seed": 1,
+      "examples_total_tokens": 3876,
+      "no_examples_total_tokens": 4572,
+      "repair_cumulative_total_tokens": 6865,
+      "new_repair_total_tokens": 2293,
+      "new_repair_calls": 1,
+      "examples_accepted": false,
+      "no_examples_accepted": false,
+      "repair_accepted": true
+    },
+    {
+      "mode": "cheap",
+      "seed": 2,
+      "examples_total_tokens": 1633,
+      "no_examples_total_tokens": 1362,
+      "repair_cumulative_total_tokens": 2992,
+      "new_repair_total_tokens": 1630,
+      "new_repair_calls": 1,
+      "examples_accepted": false,
+      "no_examples_accepted": false,
+      "repair_accepted": false
+    },
+    {
+      "mode": "think",
+      "seed": 2,
+      "examples_total_tokens": 3341,
+      "no_examples_total_tokens": 4652,
+      "repair_cumulative_total_tokens": 4652,
+      "new_repair_total_tokens": 0,
+      "new_repair_calls": 0,
+      "examples_accepted": false,
+      "no_examples_accepted": false,
+      "repair_accepted": false
+    }
+  ],
+  "trajectory_evidence": [
+    {
+      "run_id": "wd-structure-repair-v1-cheap-s0",
+      "stop_reason": "REPAIR_BUDGET_EXHAUSTED",
+      "rounds": [
+        {
+          "round": 0,
+          "status": "STRUCTURE_REJECTED",
+          "call_ids": [
+            "call-01"
+          ],
+          "candidate_file": "round-0-candidate.json",
+          "candidate_sha256": "8df638ca4dbe1c0599239936b783f65fef47bcb2f1e2417612cad1189c36340d",
+          "structural_error": "Conjunction goal must contain 2-4 comparisons.",
+          "reused_initial": true
+        },
+        {
+          "round": 1,
+          "status": "STRUCTURE_REJECTED",
+          "call_ids": [
+            "call-02"
+          ],
+          "reused_initial": false,
+          "feedback_source_round": 0,
+          "feedback_file": "round-1-feedback.txt",
+          "feedback_sha256": "442f4229fa75732d05cd13731fc13aba367956cce828375ef7bb40d51dc1c173",
+          "full_previous_answer_sha256": "2bd7e8284f43b3d515734ad7aff03fa752567c54a4923bdcc7d2bf04970b4702",
+          "full_structural_error_sha256": "e7ce73a24a9f4fc32b357a82d20738c112b62e133ed2043423949f558177fec8",
+          "structural_feedback": "Conjunction goal must contain 2-4 comparisons.",
+          "feedback_truncation": {
+            "candidate_truncated": false,
+            "diagnostic_truncated": false
+          },
+          "candidate_file": "round-1-candidate.json",
+          "candidate_sha256": "8df638ca4dbe1c0599239936b783f65fef47bcb2f1e2417612cad1189c36340d",
+          "structural_error": "Conjunction goal must contain 2-4 comparisons."
+        },
+        {
+          "round": 2,
+          "status": "STRUCTURE_REJECTED",
+          "call_ids": [
+            "call-03"
+          ],
+          "reused_initial": false,
+          "feedback_source_round": 1,
+          "feedback_file": "round-2-feedback.txt",
+          "feedback_sha256": "442f4229fa75732d05cd13731fc13aba367956cce828375ef7bb40d51dc1c173",
+          "full_previous_answer_sha256": "2bd7e8284f43b3d515734ad7aff03fa752567c54a4923bdcc7d2bf04970b4702",
+          "full_structural_error_sha256": "e7ce73a24a9f4fc32b357a82d20738c112b62e133ed2043423949f558177fec8",
+          "structural_feedback": "Conjunction goal must contain 2-4 comparisons.",
+          "feedback_truncation": {
+            "candidate_truncated": false,
+            "diagnostic_truncated": false
+          },
+          "candidate_file": "round-2-candidate.json",
+          "candidate_sha256": "8df638ca4dbe1c0599239936b783f65fef47bcb2f1e2417612cad1189c36340d",
+          "structural_error": "Conjunction goal must contain 2-4 comparisons."
+        },
+        {
+          "round": 3,
+          "status": "STRUCTURE_REJECTED",
+          "call_ids": [
+            "call-04"
+          ],
+          "reused_initial": false,
+          "feedback_source_round": 2,
+          "feedback_file": "round-3-feedback.txt",
+          "feedback_sha256": "442f4229fa75732d05cd13731fc13aba367956cce828375ef7bb40d51dc1c173",
+          "full_previous_answer_sha256": "2bd7e8284f43b3d515734ad7aff03fa752567c54a4923bdcc7d2bf04970b4702",
+          "full_structural_error_sha256": "e7ce73a24a9f4fc32b357a82d20738c112b62e133ed2043423949f558177fec8",
+          "structural_feedback": "Conjunction goal must contain 2-4 comparisons.",
+          "feedback_truncation": {
+            "candidate_truncated": false,
+            "diagnostic_truncated": false
+          },
+          "candidate_file": "round-3-candidate.json",
+          "candidate_sha256": "8df638ca4dbe1c0599239936b783f65fef47bcb2f1e2417612cad1189c36340d",
+          "structural_error": "Conjunction goal must contain 2-4 comparisons."
+        }
+      ],
+      "calls": [
+        {
+          "call_id": "call-01",
+          "round": 0,
+          "stage": "free",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 5888753924,
+            "load_duration": 3766212527,
+            "prompt_eval_count": 1158,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 378481000,
+            "eval_count": 215,
+            "eval_duration": 1740879000
+          },
+          "prompt_sha256": "d5e029df478b0f285ed07a1dcd26c93e162bb8ecbe96d127bc16094546b946be",
+          "request_file": "call-01/request.json",
+          "response_file": "call-01/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 0,
+            "num_predict": 2048
+          },
+          "response_sha256": "77135a8f59a9b5c156a97a04c8a0da62b71076096ba5714850c0302ab7801bfa",
+          "wall_seconds": 5.889650258999609,
+          "reused_initial": true,
+          "charged_this_run": false
+        },
+        {
+          "call_id": "call-02",
+          "round": 1,
+          "stage": "repair",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 5858255525,
+            "load_duration": 3720945113,
+            "prompt_eval_count": 1409,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 400596000,
+            "eval_count": 215,
+            "eval_duration": 1733129000
+          },
+          "prompt_sha256": "0de894881fc6d14a07c19d7c53eefa2291f0997279e15db5ef832a4efbe9b681",
+          "request_file": "call-02/request.json",
+          "response_file": "call-02/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 0,
+            "num_predict": 2048
+          },
+          "response_sha256": "e9b5f0d0bbdf672266e9c037a49caf7f9dff79db4cbd73d809b04d0940211ffc",
+          "wall_seconds": 5.859529073999511,
+          "reused_initial": false,
+          "charged_this_run": true
+        },
+        {
+          "call_id": "call-03",
+          "round": 2,
+          "stage": "repair",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 4286475282,
+            "load_duration": 2308470781,
+            "prompt_eval_count": 1409,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 283097000,
+            "eval_count": 215,
+            "eval_duration": 1691909000
+          },
+          "prompt_sha256": "0de894881fc6d14a07c19d7c53eefa2291f0997279e15db5ef832a4efbe9b681",
+          "request_file": "call-03/request.json",
+          "response_file": "call-03/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 0,
+            "num_predict": 2048
+          },
+          "response_sha256": "6c7270be256e447f2967ace30f2c5e4c8855d403bbe33c4a50c8316546ec9b44",
+          "wall_seconds": 4.287587797000015,
+          "reused_initial": false,
+          "charged_this_run": true
+        },
+        {
+          "call_id": "call-04",
+          "round": 3,
+          "stage": "repair",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 4259387262,
+            "load_duration": 2310811987,
+            "prompt_eval_count": 1409,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 292647000,
+            "eval_count": 215,
+            "eval_duration": 1647578000
+          },
+          "prompt_sha256": "0de894881fc6d14a07c19d7c53eefa2291f0997279e15db5ef832a4efbe9b681",
+          "request_file": "call-04/request.json",
+          "response_file": "call-04/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 0,
+            "num_predict": 2048
+          },
+          "response_sha256": "696858d6528581425946f4f267971d2b87c2ab3ed4241f817818c24ee68ba129",
+          "wall_seconds": 4.2604060680005205,
+          "reused_initial": false,
+          "charged_this_run": true
+        }
+      ],
+      "final_statement": {
+        "schema_version": 2,
+        "symbols": [
+          {
+            "name": "L",
+            "type": "left"
+          },
+          {
+            "name": "R",
+            "type": "right"
+          },
+          {
+            "name": "E",
+            "type": "edges"
+          },
+          {
+            "name": "M",
+            "type": "edges"
+          },
+          {
+            "name": "CL",
+            "type": "left"
+          },
+          {
+            "name": "CR",
+            "type": "right"
+          }
+        ],
+        "assumptions": [
+          {
+            "predicate": "matching",
+            "edges": "M",
+            "matching": "M"
+          },
+          {
+            "predicate": "cover",
+            "edges": "E",
+            "left": "CL",
+            "right": "CR"
+          }
+        ],
+        "goal": {
+          "all": [
+            {
+              "relation": "le",
+              "left": [
+                {
+                  "set": "M"
+                }
+              ],
+              "right": [
+                {
+                  "set": "CL"
+                },
+                {
+                  "set": "CR"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run_id": "wd-structure-repair-v1-think-s0",
+      "stop_reason": "STRUCTURE_VALID",
+      "rounds": [
+        {
+          "round": 0,
+          "status": "STRUCTURE_REJECTED",
+          "call_ids": [
+            "call-01"
+          ],
+          "candidate_file": "round-0-candidate.json",
+          "candidate_sha256": "9312c87a6463ea722509c5de0fb10aa49ba6b8b2213c47c107b2dc0ca2b7e775",
+          "structural_error": "Assumption requires exactly: edges, matching, predicate.",
+          "reused_initial": true
+        },
+        {
+          "round": 1,
+          "status": "STRUCTURE_VALID",
+          "call_ids": [
+            "call-02"
+          ],
+          "reused_initial": false,
+          "feedback_source_round": 0,
+          "feedback_file": "round-1-feedback.txt",
+          "feedback_sha256": "028a595f200b920db2cbdc2254bba5a8e2fe631e1b46af819e6d37f0e4a31ee9",
+          "full_previous_answer_sha256": "9cbada674c4d6cde752a97c1d2c26774a1001d991ab1a413b32c991ab75d4bee",
+          "full_structural_error_sha256": "52389c5653faf3a726601e1847f970f03522ea2aca4edf06ab454bb55d8f997d",
+          "structural_feedback": "Assumption requires exactly: edges, matching, predicate.",
+          "feedback_truncation": {
+            "candidate_truncated": false,
+            "diagnostic_truncated": false
+          },
+          "candidate_file": "round-1-candidate.json",
+          "candidate_sha256": "08ed26d5722dfbab79d18f696ed411c61803a02b97762504b1d90258f7ea261a"
+        }
+      ],
+      "calls": [
+        {
+          "call_id": "call-01",
+          "round": 0,
+          "stage": "free",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 17031421447,
+            "load_duration": 2068205253,
+            "prompt_eval_count": 1154,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 276566000,
+            "eval_count": 1839,
+            "eval_duration": 14684031000
+          },
+          "prompt_sha256": "a239906183ac753ec82a256eec4afdec32a04ab2a230f0990080fe9c66ed5295",
+          "request_file": "call-01/request.json",
+          "response_file": "call-01/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 0,
+            "num_predict": 8192
+          },
+          "response_sha256": "c004efd0a439b84fba0144ffa1615357f4c3a333ead058f8c716d7b29d23f4ee",
+          "wall_seconds": 17.032520037999348,
+          "reused_initial": true,
+          "charged_this_run": false
+        },
+        {
+          "call_id": "call-02",
+          "round": 1,
+          "stage": "repair",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 15248323412,
+            "load_duration": 2038619929,
+            "prompt_eval_count": 1364,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 312709000,
+            "eval_count": 1657,
+            "eval_duration": 12893943000
+          },
+          "prompt_sha256": "c8a5fb11b4ca06e5539183376f6b51eeed24be9588aa4f2b5004781d8ec45ee5",
+          "request_file": "call-02/request.json",
+          "response_file": "call-02/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 0,
+            "num_predict": 8192
+          },
+          "response_sha256": "a242904a0c02e5b9f804885461e9ca458da15790d9b7e0dea033b66955164792",
+          "wall_seconds": 15.249204522999207,
+          "reused_initial": false,
+          "charged_this_run": true
+        }
+      ],
+      "final_statement": {
+        "schema_version": 2,
+        "symbols": [
+          {
+            "name": "L",
+            "type": "left"
+          },
+          {
+            "name": "R",
+            "type": "right"
+          },
+          {
+            "name": "E",
+            "type": "edges"
+          },
+          {
+            "name": "M",
+            "type": "edges"
+          },
+          {
+            "name": "CL",
+            "type": "left"
+          },
+          {
+            "name": "CR",
+            "type": "right"
+          }
+        ],
+        "assumptions": [
+          {
+            "predicate": "matching",
+            "edges": "M",
+            "matching": "M"
+          },
+          {
+            "predicate": "cover",
+            "edges": "E",
+            "left": "CL",
+            "right": "CR"
+          }
+        ],
+        "goal": {
+          "relation": "le",
+          "left": [
+            "M"
+          ],
+          "right": [
+            "CL",
+            "CR"
+          ]
+        }
+      }
+    },
+    {
+      "run_id": "wd-structure-repair-v1-cheap-s1",
+      "stop_reason": "STRUCTURE_VALID",
+      "rounds": [
+        {
+          "round": 0,
+          "status": "STRUCTURE_REJECTED",
+          "call_ids": [
+            "call-01"
+          ],
+          "candidate_file": "round-0-candidate.json",
+          "candidate_sha256": "7ed40375255cd8993b14595f13434361d960e5ad91c363665cfc9c6bf806c28e",
+          "structural_error": "Conjunction goal must contain 2-4 comparisons.",
+          "reused_initial": true
+        },
+        {
+          "round": 1,
+          "status": "STRUCTURE_VALID",
+          "call_ids": [
+            "call-02"
+          ],
+          "reused_initial": false,
+          "feedback_source_round": 0,
+          "feedback_file": "round-1-feedback.txt",
+          "feedback_sha256": "d7fb71efc910b563a3d59540c0962162a2b0091f7103e2a0671f0bfeb476d4ca",
+          "full_previous_answer_sha256": "62b7d795c311f441f9500e9b36e19f87ae4259b94b559228e9ee4779ca2cf81c",
+          "full_structural_error_sha256": "e7ce73a24a9f4fc32b357a82d20738c112b62e133ed2043423949f558177fec8",
+          "structural_feedback": "Conjunction goal must contain 2-4 comparisons.",
+          "feedback_truncation": {
+            "candidate_truncated": false,
+            "diagnostic_truncated": false
+          },
+          "candidate_file": "round-1-candidate.json",
+          "candidate_sha256": "9b17302ffd21bb4b5be9fae3474dbdf7c64c5fcc0ff0a86e9854e1df8936cd5c"
+        }
+      ],
+      "calls": [
+        {
+          "call_id": "call-01",
+          "round": 0,
+          "stage": "free",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 3923574286,
+            "load_duration": 2042326352,
+            "prompt_eval_count": 1158,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 283877000,
+            "eval_count": 204,
+            "eval_duration": 1593848000
+          },
+          "prompt_sha256": "d5e029df478b0f285ed07a1dcd26c93e162bb8ecbe96d127bc16094546b946be",
+          "request_file": "call-01/request.json",
+          "response_file": "call-01/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 1,
+            "num_predict": 2048
+          },
+          "response_sha256": "3b8e5f3d1723acff957cc9b86a13ce9901b29ca74ab7fb9748cb114a16574325",
+          "wall_seconds": 3.9243981700001314,
+          "reused_initial": true,
+          "charged_this_run": false
+        },
+        {
+          "call_id": "call-02",
+          "round": 1,
+          "stage": "repair",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 3877795769,
+            "load_duration": 1768794135,
+            "prompt_eval_count": 1398,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 313191000,
+            "eval_count": 232,
+            "eval_duration": 1792894000
+          },
+          "prompt_sha256": "8cecaff40641a09ed2fa93a5bbe3c476411491f086d5cc77c582ac3ab4c1740d",
+          "request_file": "call-02/request.json",
+          "response_file": "call-02/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 1,
+            "num_predict": 2048
+          },
+          "response_sha256": "193d79d0b5b6cfc82a5290d3c8a79fa4999d5bd12aca57986b867c6422e459de",
+          "wall_seconds": 3.878852427998936,
+          "reused_initial": false,
+          "charged_this_run": true
+        }
+      ],
+      "final_statement": {
+        "schema_version": 2,
+        "symbols": [
+          {
+            "name": "L",
+            "type": "left"
+          },
+          {
+            "name": "R",
+            "type": "right"
+          },
+          {
+            "name": "E",
+            "type": "edges"
+          },
+          {
+            "name": "M",
+            "type": "edges"
+          },
+          {
+            "name": "CL",
+            "type": "left"
+          },
+          {
+            "name": "CR",
+            "type": "right"
+          }
+        ],
+        "assumptions": [
+          {
+            "predicate": "matching",
+            "edges": "M",
+            "matching": "M"
+          },
+          {
+            "predicate": "cover",
+            "edges": "E",
+            "left": "CL",
+            "right": "CR"
+          }
+        ],
+        "goal": {
+          "all": [
+            {
+              "relation": "le",
+              "left": [
+                "CL",
+                "CR"
+              ],
+              "right": [
+                "M"
+              ]
+            },
+            {
+              "relation": "le",
+              "left": [
+                "CL",
+                "M"
+              ],
+              "right": [
+                "CR"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run_id": "wd-structure-repair-v1-think-s1",
+      "stop_reason": "STRUCTURE_VALID",
+      "rounds": [
+        {
+          "round": 0,
+          "status": "STRUCTURE_REJECTED",
+          "call_ids": [
+            "call-01"
+          ],
+          "candidate_file": "round-0-candidate.json",
+          "candidate_sha256": "cfed18dd051be515cbde73f6baa9abea7b0506d717de7ed736524c8914055610",
+          "structural_error": "Goal comparison requires exactly: left, relation, right.",
+          "reused_initial": true
+        },
+        {
+          "round": 1,
+          "status": "STRUCTURE_VALID",
+          "call_ids": [
+            "call-02"
+          ],
+          "reused_initial": false,
+          "feedback_source_round": 0,
+          "feedback_file": "round-1-feedback.txt",
+          "feedback_sha256": "6ee74df2f1038b563b5a7a6d4c885adecf6974661db8a4553c8c29c406b2bf04",
+          "full_previous_answer_sha256": "a101c7ad6dbe09e7ef76190e72a9cefd8e4de1f40da804dd1e4325eb1a906859",
+          "full_structural_error_sha256": "047dc509747b7dfe3b237c3b9ae4c1d035742b05b4945f106f7a25fd3401c586",
+          "structural_feedback": "Goal comparison requires exactly: left, relation, right.",
+          "feedback_truncation": {
+            "candidate_truncated": false,
+            "diagnostic_truncated": false
+          },
+          "candidate_file": "round-1-candidate.json",
+          "candidate_sha256": "dc6b6a89a446b7b02a1ce5afbdda64fe2b88f374adfb09ff588e95a4c53f9e0d"
+        }
+      ],
+      "calls": [
+        {
+          "call_id": "call-01",
+          "round": 0,
+          "stage": "free",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 30377043114,
+            "load_duration": 2096898580,
+            "prompt_eval_count": 1154,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 337491000,
+            "eval_count": 3418,
+            "eval_duration": 27939825000
+          },
+          "prompt_sha256": "a239906183ac753ec82a256eec4afdec32a04ab2a230f0990080fe9c66ed5295",
+          "request_file": "call-01/request.json",
+          "response_file": "call-01/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 1,
+            "num_predict": 8192
+          },
+          "response_sha256": "e210c2da5832d2bdedaed147a5271b9902c631efa213df098c99ef7c8015028b",
+          "wall_seconds": 30.378038963999643,
+          "reused_initial": true,
+          "charged_this_run": false
+        },
+        {
+          "call_id": "call-02",
+          "round": 1,
+          "stage": "repair",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 9519121292,
+            "load_duration": 1826637693,
+            "prompt_eval_count": 1345,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 286008000,
+            "eval_count": 948,
+            "eval_duration": 7400832000
+          },
+          "prompt_sha256": "57e168892725c59ca81ecaa084311a5454fbbf160f73feec76cef80614301bea",
+          "request_file": "call-02/request.json",
+          "response_file": "call-02/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 1,
+            "num_predict": 8192
+          },
+          "response_sha256": "ed418e19f2f3017a611c647649838572dd2bacb5c093445f5988da743dff057f",
+          "wall_seconds": 9.52087913899959,
+          "reused_initial": false,
+          "charged_this_run": true
+        }
+      ],
+      "final_statement": {
+        "schema_version": 2,
+        "symbols": [
+          {
+            "name": "E",
+            "type": "edges"
+          },
+          {
+            "name": "M",
+            "type": "edges"
+          },
+          {
+            "name": "CL",
+            "type": "left"
+          },
+          {
+            "name": "CR",
+            "type": "right"
+          }
+        ],
+        "assumptions": [
+          {
+            "predicate": "matching",
+            "edges": "E",
+            "matching": "M"
+          },
+          {
+            "predicate": "cover",
+            "edges": "E",
+            "left": "CL",
+            "right": "CR"
+          }
+        ],
+        "goal": {
+          "relation": "le",
+          "left": [
+            "M"
+          ],
+          "right": [
+            "CL",
+            "CR"
+          ]
+        }
+      }
+    },
+    {
+      "run_id": "wd-structure-repair-v1-cheap-s2",
+      "stop_reason": "STRUCTURE_VALID",
+      "rounds": [
+        {
+          "round": 0,
+          "status": "STRUCTURE_REJECTED",
+          "call_ids": [
+            "call-01"
+          ],
+          "candidate_file": "round-0-candidate.json",
+          "candidate_sha256": "7ed40375255cd8993b14595f13434361d960e5ad91c363665cfc9c6bf806c28e",
+          "structural_error": "Conjunction goal must contain 2-4 comparisons.",
+          "reused_initial": true
+        },
+        {
+          "round": 1,
+          "status": "STRUCTURE_VALID",
+          "call_ids": [
+            "call-02"
+          ],
+          "reused_initial": false,
+          "feedback_source_round": 0,
+          "feedback_file": "round-1-feedback.txt",
+          "feedback_sha256": "d7fb71efc910b563a3d59540c0962162a2b0091f7103e2a0671f0bfeb476d4ca",
+          "full_previous_answer_sha256": "62b7d795c311f441f9500e9b36e19f87ae4259b94b559228e9ee4779ca2cf81c",
+          "full_structural_error_sha256": "e7ce73a24a9f4fc32b357a82d20738c112b62e133ed2043423949f558177fec8",
+          "structural_feedback": "Conjunction goal must contain 2-4 comparisons.",
+          "feedback_truncation": {
+            "candidate_truncated": false,
+            "diagnostic_truncated": false
+          },
+          "candidate_file": "round-1-candidate.json",
+          "candidate_sha256": "9b17302ffd21bb4b5be9fae3474dbdf7c64c5fcc0ff0a86e9854e1df8936cd5c"
+        }
+      ],
+      "calls": [
+        {
+          "call_id": "call-01",
+          "round": 0,
+          "stage": "free",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 3984662374,
+            "load_duration": 2077932287,
+            "prompt_eval_count": 1158,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 271122000,
+            "eval_count": 204,
+            "eval_duration": 1632843000
+          },
+          "prompt_sha256": "d5e029df478b0f285ed07a1dcd26c93e162bb8ecbe96d127bc16094546b946be",
+          "request_file": "call-01/request.json",
+          "response_file": "call-01/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 2,
+            "num_predict": 2048
+          },
+          "response_sha256": "37fc47b25ad6c9a268d7d8ce6ec99a8b1cc187854d00acc8ff29dee9060e5ea2",
+          "wall_seconds": 3.9855086419993313,
+          "reused_initial": true,
+          "charged_this_run": false
+        },
+        {
+          "call_id": "call-02",
+          "round": 1,
+          "stage": "repair",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 4336404472,
+            "load_duration": 2222742032,
+            "prompt_eval_count": 1398,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 335151000,
+            "eval_count": 232,
+            "eval_duration": 1774978000
+          },
+          "prompt_sha256": "8cecaff40641a09ed2fa93a5bbe3c476411491f086d5cc77c582ac3ab4c1740d",
+          "request_file": "call-02/request.json",
+          "response_file": "call-02/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 2,
+            "num_predict": 2048
+          },
+          "response_sha256": "ccc7d04e150ba0880e22bf6a19dadb1a0b53d4e561f3fbd59ff6930a68738ffc",
+          "wall_seconds": 4.337243529000261,
+          "reused_initial": false,
+          "charged_this_run": true
+        }
+      ],
+      "final_statement": {
+        "schema_version": 2,
+        "symbols": [
+          {
+            "name": "L",
+            "type": "left"
+          },
+          {
+            "name": "R",
+            "type": "right"
+          },
+          {
+            "name": "E",
+            "type": "edges"
+          },
+          {
+            "name": "M",
+            "type": "edges"
+          },
+          {
+            "name": "CL",
+            "type": "left"
+          },
+          {
+            "name": "CR",
+            "type": "right"
+          }
+        ],
+        "assumptions": [
+          {
+            "predicate": "matching",
+            "edges": "M",
+            "matching": "M"
+          },
+          {
+            "predicate": "cover",
+            "edges": "E",
+            "left": "CL",
+            "right": "CR"
+          }
+        ],
+        "goal": {
+          "all": [
+            {
+              "relation": "le",
+              "left": [
+                "CL",
+                "CR"
+              ],
+              "right": [
+                "M"
+              ]
+            },
+            {
+              "relation": "le",
+              "left": [
+                "CL",
+                "M"
+              ],
+              "right": [
+                "CR"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run_id": "wd-structure-repair-v1-think-s2",
+      "stop_reason": "INITIAL_STRUCTURE_VALID",
+      "rounds": [
+        {
+          "round": 0,
+          "status": "STRUCTURE_VALID",
+          "call_ids": [
+            "call-01"
+          ],
+          "candidate_file": "round-0-candidate.json",
+          "candidate_sha256": "7bcbde14e8f3aab17026fa42487d0d5dd347b4437908adace685396942c41800",
+          "reused_initial": true
+        }
+      ],
+      "calls": [
+        {
+          "call_id": "call-01",
+          "round": 0,
+          "stage": "free",
+          "status": "COMPLETED",
+          "usage": {
+            "total_duration": 30654757834,
+            "load_duration": 1790128205,
+            "prompt_eval_count": 1154,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 252227000,
+            "eval_count": 3498,
+            "eval_duration": 28609695000
+          },
+          "prompt_sha256": "a239906183ac753ec82a256eec4afdec32a04ab2a230f0990080fe9c66ed5295",
+          "request_file": "call-01/request.json",
+          "response_file": "call-01/response.json",
+          "options": {
+            "num_ctx": 16384,
+            "temperature": 0.6,
+            "top_p": 0.95,
+            "top_k": 20,
+            "seed": 2,
+            "num_predict": 8192
+          },
+          "response_sha256": "70bd788b5c110ae58fb542fe5f3f4fbc6fb564ee78b874f40208335a19f0af9d",
+          "wall_seconds": 30.655775037999774,
+          "reused_initial": true,
+          "charged_this_run": false
+        }
+      ],
+      "final_statement": {
+        "schema_version": 2,
+        "symbols": [
+          {
+            "name": "E",
+            "type": "edges"
+          },
+          {
+            "name": "M",
+            "type": "edges"
+          },
+          {
+            "name": "CL",
+            "type": "left"
+          },
+          {
+            "name": "CR",
+            "type": "right"
+          }
+        ],
+        "assumptions": [
+          {
+            "predicate": "matching",
+            "edges": "M",
+            "matching": "M"
+          },
+          {
+            "predicate": "cover",
+            "edges": "E",
+            "left": "CL",
+            "right": "CR"
+          }
+        ],
+        "goal": {
+          "relation": "le",
+          "left": [
+            "M"
+          ],
+          "right": [
+            "CL",
+            "CR"
+          ]
+        }
+      }
+    }
+  ],
+  "artifact_sha256": {
+    "runs/statements/wd-structure-repair-v1-cheap-s0/call-01/prompt.txt": "d5e029df478b0f285ed07a1dcd26c93e162bb8ecbe96d127bc16094546b946be",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/call-01/request.json": "5ed752219a0961b7376e1d08e0a316004e4c4f1fdf604eb624101ef82e081357",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/call-01/response.json": "77135a8f59a9b5c156a97a04c8a0da62b71076096ba5714850c0302ab7801bfa",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/call-02/prompt.txt": "0de894881fc6d14a07c19d7c53eefa2291f0997279e15db5ef832a4efbe9b681",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/call-02/request.json": "6fc55dcd1e44c54498d1049105c04c0320656151559513db38a85cfdb4a62f42",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/call-02/response.json": "e9b5f0d0bbdf672266e9c037a49caf7f9dff79db4cbd73d809b04d0940211ffc",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/call-03/prompt.txt": "0de894881fc6d14a07c19d7c53eefa2291f0997279e15db5ef832a4efbe9b681",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/call-03/request.json": "6fc55dcd1e44c54498d1049105c04c0320656151559513db38a85cfdb4a62f42",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/call-03/response.json": "6c7270be256e447f2967ace30f2c5e4c8855d403bbe33c4a50c8316546ec9b44",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/call-04/prompt.txt": "0de894881fc6d14a07c19d7c53eefa2291f0997279e15db5ef832a4efbe9b681",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/call-04/request.json": "6fc55dcd1e44c54498d1049105c04c0320656151559513db38a85cfdb4a62f42",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/call-04/response.json": "696858d6528581425946f4f267971d2b87c2ab3ed4241f817818c24ee68ba129",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/candidate.json": "8df638ca4dbe1c0599239936b783f65fef47bcb2f1e2417612cad1189c36340d",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/guide.txt": "35ba89bbcdf42016eaf0297de0beb59164cbde196519ab8217fdef977a62d0b4",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/initial_metadata.json": "0da311191f2230987741e5d8b168797cef4b91803e57dc0bc2704f0cf0e501f7",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/metadata.json": "98d69f9b5d8f6490620c0d7c722d0f4b61da0dd0d6c6530c44fcc5fb05a6ca9d",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/round-0-candidate.json": "8df638ca4dbe1c0599239936b783f65fef47bcb2f1e2417612cad1189c36340d",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/round-1-candidate.json": "8df638ca4dbe1c0599239936b783f65fef47bcb2f1e2417612cad1189c36340d",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/round-1-feedback.txt": "442f4229fa75732d05cd13731fc13aba367956cce828375ef7bb40d51dc1c173",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/round-2-candidate.json": "8df638ca4dbe1c0599239936b783f65fef47bcb2f1e2417612cad1189c36340d",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/round-2-feedback.txt": "442f4229fa75732d05cd13731fc13aba367956cce828375ef7bb40d51dc1c173",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/round-3-candidate.json": "8df638ca4dbe1c0599239936b783f65fef47bcb2f1e2417612cad1189c36340d",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/round-3-feedback.txt": "442f4229fa75732d05cd13731fc13aba367956cce828375ef7bb40d51dc1c173",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/schema.json": "18e2bf11ca930d57d64444e7880777554622a3796eb7bfd5a60c975c52cba85d",
+    "runs/statements/wd-structure-repair-v1-cheap-s0/task.txt": "2fcc1e02f9d2569712b7f6e04046de3cc0bc6f602c8fc2817768d8965ad6746f",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s0-proof/generation_metadata.json": "98d69f9b5d8f6490620c0d7c722d0f4b61da0dd0d6c6530c44fcc5fb05a6ca9d",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s0-proof/report.json": "48cd9b011a1c3385355b503b6d960ffd7fbb8835b7f5d55667dfd956f3179dca",
+    "runs/statements/wd-structure-repair-v1-think-s0/call-01/prompt.txt": "a239906183ac753ec82a256eec4afdec32a04ab2a230f0990080fe9c66ed5295",
+    "runs/statements/wd-structure-repair-v1-think-s0/call-01/request.json": "6b51057c22713280d8cce26461c8525dc6efe8c6a3da175d1305d67d57aed5fc",
+    "runs/statements/wd-structure-repair-v1-think-s0/call-01/response.json": "c004efd0a439b84fba0144ffa1615357f4c3a333ead058f8c716d7b29d23f4ee",
+    "runs/statements/wd-structure-repair-v1-think-s0/call-02/prompt.txt": "c8a5fb11b4ca06e5539183376f6b51eeed24be9588aa4f2b5004781d8ec45ee5",
+    "runs/statements/wd-structure-repair-v1-think-s0/call-02/request.json": "ab889511c89180fe33cfae1efbebf6810a22f359fb856e1978ca271577a28c88",
+    "runs/statements/wd-structure-repair-v1-think-s0/call-02/response.json": "a242904a0c02e5b9f804885461e9ca458da15790d9b7e0dea033b66955164792",
+    "runs/statements/wd-structure-repair-v1-think-s0/candidate.json": "08ed26d5722dfbab79d18f696ed411c61803a02b97762504b1d90258f7ea261a",
+    "runs/statements/wd-structure-repair-v1-think-s0/guide.txt": "35ba89bbcdf42016eaf0297de0beb59164cbde196519ab8217fdef977a62d0b4",
+    "runs/statements/wd-structure-repair-v1-think-s0/initial_metadata.json": "8342c98c513cfd05af79319ab453e3a763809d152a83593c16ac5c376e89cee6",
+    "runs/statements/wd-structure-repair-v1-think-s0/metadata.json": "ffcf7169b5659c0e54cc9994aed08fdb8bae9a731e2063453b553516829bb8f2",
+    "runs/statements/wd-structure-repair-v1-think-s0/round-0-candidate.json": "9312c87a6463ea722509c5de0fb10aa49ba6b8b2213c47c107b2dc0ca2b7e775",
+    "runs/statements/wd-structure-repair-v1-think-s0/round-1-candidate.json": "08ed26d5722dfbab79d18f696ed411c61803a02b97762504b1d90258f7ea261a",
+    "runs/statements/wd-structure-repair-v1-think-s0/round-1-feedback.txt": "028a595f200b920db2cbdc2254bba5a8e2fe631e1b46af819e6d37f0e4a31ee9",
+    "runs/statements/wd-structure-repair-v1-think-s0/schema.json": "18e2bf11ca930d57d64444e7880777554622a3796eb7bfd5a60c975c52cba85d",
+    "runs/statements/wd-structure-repair-v1-think-s0/task.txt": "2fcc1e02f9d2569712b7f6e04046de3cc0bc6f602c8fc2817768d8965ad6746f",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s0-proof/faithfulness.json": "6b6e0214f8bbdb7bb72f7bfe131d809b70328babae40ddce356538434ab3df46",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s0-proof/generation_metadata.json": "ffcf7169b5659c0e54cc9994aed08fdb8bae9a731e2063453b553516829bb8f2",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s0-proof/normalization.json": "ff780b4de2f75433f75b0c30ef5e21e4b09ca0a30d75c1ff9b674c0d4269b54f",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s0-proof/normalized_statement.json": "8f10e0a1eebb60f369fddaeb3cf2dae1e3bea5bad174acebc890e573ff0e4889",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s0-proof/report.json": "5a375cc2c7db5c7f1f12cef5a0ca2a8951f41a6b75c19f120b06f9764a5013e7",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s0-proof/statement.json": "08ed26d5722dfbab79d18f696ed411c61803a02b97762504b1d90258f7ea261a",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/call-01/prompt.txt": "d5e029df478b0f285ed07a1dcd26c93e162bb8ecbe96d127bc16094546b946be",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/call-01/request.json": "1826186462d2b3b3c1a99b6af1e0fbdb2942756582dbc739691c65a21320b5ab",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/call-01/response.json": "3b8e5f3d1723acff957cc9b86a13ce9901b29ca74ab7fb9748cb114a16574325",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/call-02/prompt.txt": "8cecaff40641a09ed2fa93a5bbe3c476411491f086d5cc77c582ac3ab4c1740d",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/call-02/request.json": "1f87e20c38c1e9a563f89a57443a7e7b0eb7a80fbfde8fe8e6474b5aa5963977",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/call-02/response.json": "193d79d0b5b6cfc82a5290d3c8a79fa4999d5bd12aca57986b867c6422e459de",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/candidate.json": "9b17302ffd21bb4b5be9fae3474dbdf7c64c5fcc0ff0a86e9854e1df8936cd5c",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/guide.txt": "35ba89bbcdf42016eaf0297de0beb59164cbde196519ab8217fdef977a62d0b4",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/initial_metadata.json": "2e60188aa2822de04d24184dc7a85d586db9b5579c7bbb64ff84bd4a76fccd36",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/metadata.json": "162aa32d550d0b35909f2371f57b73c3cdac55ff79404e90feb196ec5873a975",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/round-0-candidate.json": "7ed40375255cd8993b14595f13434361d960e5ad91c363665cfc9c6bf806c28e",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/round-1-candidate.json": "9b17302ffd21bb4b5be9fae3474dbdf7c64c5fcc0ff0a86e9854e1df8936cd5c",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/round-1-feedback.txt": "d7fb71efc910b563a3d59540c0962162a2b0091f7103e2a0671f0bfeb476d4ca",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/schema.json": "18e2bf11ca930d57d64444e7880777554622a3796eb7bfd5a60c975c52cba85d",
+    "runs/statements/wd-structure-repair-v1-cheap-s1/task.txt": "2fcc1e02f9d2569712b7f6e04046de3cc0bc6f602c8fc2817768d8965ad6746f",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s1-proof/faithfulness.json": "9fa266e1b07ac1e9b4a09ff76278f7a610f81de1c2c7ec544a586463119985b4",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s1-proof/generation_metadata.json": "162aa32d550d0b35909f2371f57b73c3cdac55ff79404e90feb196ec5873a975",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s1-proof/normalization.json": "98b6b82ce4d467f6b93cc22787379110037b4d7d170f95c04e3e7ad45189f34c",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s1-proof/normalized_statement.json": "df88b63daed02dceb49abae65227ee959b588efab49bd45b82958b805b84684f",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s1-proof/report.json": "4921b6f977ac5e67086289aefae1da9b7ff6b8a66206abd6995f4a6d212fc8b7",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s1-proof/statement.json": "9b17302ffd21bb4b5be9fae3474dbdf7c64c5fcc0ff0a86e9854e1df8936cd5c",
+    "runs/statements/wd-structure-repair-v1-think-s1/call-01/prompt.txt": "a239906183ac753ec82a256eec4afdec32a04ab2a230f0990080fe9c66ed5295",
+    "runs/statements/wd-structure-repair-v1-think-s1/call-01/request.json": "3af907627ad3a2bf57cba33960f6eaf3d657f45f8a00db4807fa2bbd4218574e",
+    "runs/statements/wd-structure-repair-v1-think-s1/call-01/response.json": "e210c2da5832d2bdedaed147a5271b9902c631efa213df098c99ef7c8015028b",
+    "runs/statements/wd-structure-repair-v1-think-s1/call-02/prompt.txt": "57e168892725c59ca81ecaa084311a5454fbbf160f73feec76cef80614301bea",
+    "runs/statements/wd-structure-repair-v1-think-s1/call-02/request.json": "3b1c3a430c6db858523f7d371314aa6cf22f2a9951b3df681a0a1f04460605cd",
+    "runs/statements/wd-structure-repair-v1-think-s1/call-02/response.json": "ed418e19f2f3017a611c647649838572dd2bacb5c093445f5988da743dff057f",
+    "runs/statements/wd-structure-repair-v1-think-s1/candidate.json": "dc6b6a89a446b7b02a1ce5afbdda64fe2b88f374adfb09ff588e95a4c53f9e0d",
+    "runs/statements/wd-structure-repair-v1-think-s1/guide.txt": "35ba89bbcdf42016eaf0297de0beb59164cbde196519ab8217fdef977a62d0b4",
+    "runs/statements/wd-structure-repair-v1-think-s1/initial_metadata.json": "87ce32f85bf0672579f5b8a24d70cb8170d308073496ce78e170efa8f72093f5",
+    "runs/statements/wd-structure-repair-v1-think-s1/metadata.json": "bd4a2fd62442f4ec1fd3136c5da5bcd25d4e79a0836748a0f3b1924d7a441955",
+    "runs/statements/wd-structure-repair-v1-think-s1/round-0-candidate.json": "cfed18dd051be515cbde73f6baa9abea7b0506d717de7ed736524c8914055610",
+    "runs/statements/wd-structure-repair-v1-think-s1/round-1-candidate.json": "dc6b6a89a446b7b02a1ce5afbdda64fe2b88f374adfb09ff588e95a4c53f9e0d",
+    "runs/statements/wd-structure-repair-v1-think-s1/round-1-feedback.txt": "6ee74df2f1038b563b5a7a6d4c885adecf6974661db8a4553c8c29c406b2bf04",
+    "runs/statements/wd-structure-repair-v1-think-s1/schema.json": "18e2bf11ca930d57d64444e7880777554622a3796eb7bfd5a60c975c52cba85d",
+    "runs/statements/wd-structure-repair-v1-think-s1/task.txt": "2fcc1e02f9d2569712b7f6e04046de3cc0bc6f602c8fc2817768d8965ad6746f",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s1-proof/compiled_context.json": "cc7989a43ed04519ce6892a2c74a322e29e751355e9e728b19df0aeae79e50a0",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s1-proof/faithfulness.json": "50ce8faa7de7a107128f15c400c77597d2530376eebabd8ef7beceb1ce426e95",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s1-proof/generation_metadata.json": "bd4a2fd62442f4ec1fd3136c5da5bcd25d4e79a0836748a0f3b1924d7a441955",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s1-proof/normalization.json": "8cfae897f8d409fee3f20250fdc8f33368adcacb4cbdcc6a1e0710f9af35263e",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s1-proof/normalized_statement.json": "0ca2ecbd313d893097a9c098d07b37e9a66c9a0f1b023a6707a68936019db56c",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s1-proof/plan.json": "8048218a906018d5aa176c26b87f72418a9a0377a720d1d845b08fb936a264de",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s1-proof/report.json": "2de69431bd96f132a4df68ea12889ce733de9ee3c47c46e315bf9ad550702f87",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s1-proof/statement.json": "dc6b6a89a446b7b02a1ce5afbdda64fe2b88f374adfb09ff588e95a4c53f9e0d",
+    "runs/plans/wd-structure-repair-v1-think-s1-proof/candidate.leanproof": "828b03014f7f1a16da4bc36c64939ce951fcc45069500f1102dc25ba031dbc45",
+    "runs/plans/wd-structure-repair-v1-think-s1-proof/plan.json": "8048218a906018d5aa176c26b87f72418a9a0377a720d1d845b08fb936a264de",
+    "runs/plans/wd-structure-repair-v1-think-s1-proof/report.json": "6407c3d54e48632acb637ddc1ee980492d2369908b03d463e8f8502634dd097f",
+    "runs/proofs/wd-structure-repair-v1-think-s1-proof-check/candidate.leanproof": "828b03014f7f1a16da4bc36c64939ce951fcc45069500f1102dc25ba031dbc45",
+    "runs/proofs/wd-structure-repair-v1-think-s1-proof-check/report.json": "8ae504a8c566ca31dcda9dc6b3b7cdbbf01b55c47a827056e8d899c860a6ba8e",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/call-01/prompt.txt": "d5e029df478b0f285ed07a1dcd26c93e162bb8ecbe96d127bc16094546b946be",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/call-01/request.json": "eada2a9100681e90af530dfa1a39fc472e2137d60a9828522b59c7181a5870d5",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/call-01/response.json": "37fc47b25ad6c9a268d7d8ce6ec99a8b1cc187854d00acc8ff29dee9060e5ea2",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/call-02/prompt.txt": "8cecaff40641a09ed2fa93a5bbe3c476411491f086d5cc77c582ac3ab4c1740d",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/call-02/request.json": "34e5cc0685c0a3b411fc243ec1a81b41f9f9729aed1f6f807e635d623489baa3",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/call-02/response.json": "ccc7d04e150ba0880e22bf6a19dadb1a0b53d4e561f3fbd59ff6930a68738ffc",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/candidate.json": "9b17302ffd21bb4b5be9fae3474dbdf7c64c5fcc0ff0a86e9854e1df8936cd5c",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/guide.txt": "35ba89bbcdf42016eaf0297de0beb59164cbde196519ab8217fdef977a62d0b4",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/initial_metadata.json": "79dc721c59f9c885f62d1d34df45d8655299a098155b2d4702bc9ea16ff71c43",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/metadata.json": "867fc5183bf272f8f8f7e9f8555698611eb2e70fa207b12fc85fc984ec70d1b3",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/round-0-candidate.json": "7ed40375255cd8993b14595f13434361d960e5ad91c363665cfc9c6bf806c28e",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/round-1-candidate.json": "9b17302ffd21bb4b5be9fae3474dbdf7c64c5fcc0ff0a86e9854e1df8936cd5c",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/round-1-feedback.txt": "d7fb71efc910b563a3d59540c0962162a2b0091f7103e2a0671f0bfeb476d4ca",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/schema.json": "18e2bf11ca930d57d64444e7880777554622a3796eb7bfd5a60c975c52cba85d",
+    "runs/statements/wd-structure-repair-v1-cheap-s2/task.txt": "2fcc1e02f9d2569712b7f6e04046de3cc0bc6f602c8fc2817768d8965ad6746f",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s2-proof/faithfulness.json": "9fa266e1b07ac1e9b4a09ff76278f7a610f81de1c2c7ec544a586463119985b4",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s2-proof/generation_metadata.json": "867fc5183bf272f8f8f7e9f8555698611eb2e70fa207b12fc85fc984ec70d1b3",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s2-proof/normalization.json": "98b6b82ce4d467f6b93cc22787379110037b4d7d170f95c04e3e7ad45189f34c",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s2-proof/normalized_statement.json": "df88b63daed02dceb49abae65227ee959b588efab49bd45b82958b805b84684f",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s2-proof/report.json": "373c280faf0f30b8ec274feec048184ae5accb17597ecae2af7a3f583833a279",
+    "runs/statement_pipeline/wd-structure-repair-v1-cheap-s2-proof/statement.json": "9b17302ffd21bb4b5be9fae3474dbdf7c64c5fcc0ff0a86e9854e1df8936cd5c",
+    "runs/statements/wd-structure-repair-v1-think-s2/call-01/prompt.txt": "a239906183ac753ec82a256eec4afdec32a04ab2a230f0990080fe9c66ed5295",
+    "runs/statements/wd-structure-repair-v1-think-s2/call-01/request.json": "2271b7a8a022e483d6ec6dc00eecf2868ad8bf28f61189a1af141d1498deacb6",
+    "runs/statements/wd-structure-repair-v1-think-s2/call-01/response.json": "70bd788b5c110ae58fb542fe5f3f4fbc6fb564ee78b874f40208335a19f0af9d",
+    "runs/statements/wd-structure-repair-v1-think-s2/candidate.json": "7bcbde14e8f3aab17026fa42487d0d5dd347b4437908adace685396942c41800",
+    "runs/statements/wd-structure-repair-v1-think-s2/guide.txt": "35ba89bbcdf42016eaf0297de0beb59164cbde196519ab8217fdef977a62d0b4",
+    "runs/statements/wd-structure-repair-v1-think-s2/initial_metadata.json": "d41a02270555514f7c57d8b0cb258f17269d5d131ff65ce3fe571feac9f55ab8",
+    "runs/statements/wd-structure-repair-v1-think-s2/metadata.json": "58e227c0e6aac5de731600748bb8835d959a269b16fbfbec58464c77a8d06930",
+    "runs/statements/wd-structure-repair-v1-think-s2/round-0-candidate.json": "7bcbde14e8f3aab17026fa42487d0d5dd347b4437908adace685396942c41800",
+    "runs/statements/wd-structure-repair-v1-think-s2/schema.json": "18e2bf11ca930d57d64444e7880777554622a3796eb7bfd5a60c975c52cba85d",
+    "runs/statements/wd-structure-repair-v1-think-s2/task.txt": "2fcc1e02f9d2569712b7f6e04046de3cc0bc6f602c8fc2817768d8965ad6746f",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s2-proof/faithfulness.json": "8a61cb5120a4c1a5fd5185965a7cc6206b89889df6dc22dab2506d2ab45f2c15",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s2-proof/generation_metadata.json": "58e227c0e6aac5de731600748bb8835d959a269b16fbfbec58464c77a8d06930",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s2-proof/normalization.json": "cdf166eaf3bc980f3d2322a8a5395412235ecd05f26f1f34d7765a9f9215a6df",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s2-proof/normalized_statement.json": "8f10e0a1eebb60f369fddaeb3cf2dae1e3bea5bad174acebc890e573ff0e4889",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s2-proof/report.json": "87c90a31eb26eeb96b006c5d95d39fc4667cea2ba47c385fdbd1d42b63997290",
+    "runs/statement_pipeline/wd-structure-repair-v1-think-s2-proof/statement.json": "7bcbde14e8f3aab17026fa42487d0d5dd347b4437908adace685396942c41800"
+  },
+  "successful_lean_evidence": {
+    "run_id": "wd-structure-repair-v1-think-s1-proof-check",
+    "proof_sha256": "828b03014f7f1a16da4bc36c64939ce951fcc45069500f1102dc25ba031dbc45",
+    "report_sha256": "8ae504a8c566ca31dcda9dc6b3b7cdbbf01b55c47a827056e8d899c860a6ba8e",
+    "reference_module_available": false,
+    "kernel_audit": {
+      "type_matches": true,
+      "status": "accepted",
+      "kernel_replayed": true,
+      "declarations_replayed": 1,
+      "candidate": "candidate",
+      "axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ]
+    },
+    "steps": {
+      "parse": {
+        "returncode": 0,
+        "wall_seconds": 3.320581141999355,
+        "timed_out": false,
+        "stdout": "PROOF_PARSE_OK\n",
+        "stderr": ""
+      },
+      "compile": {
+        "returncode": 0,
+        "wall_seconds": 0.5153787810013455,
+        "timed_out": false,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "returncode": 0,
+        "wall_seconds": 1.6173771419998957,
+        "timed_out": false,
+        "stdout": "PROOF_AUDIT_OK {\"type_matches\":true,\"status\":\"accepted\",\"kernel_replayed\":true,\"declarations_replayed\":1,\"candidate\":\"candidate\",\"axioms\":[\"propext\",\"Quot.sound\",\"Classical.choice\"]}\n",
+        "stderr": ""
+      }
+    },
+    "wall_seconds": 5.462997713999357
+  },
+  "predictions": {
+    "final_structure_valid_min_4": {
+      "observed": 5,
+      "supported": true
+    },
+    "thinking_accepted_min_1": {
+      "observed": 1,
+      "supported": true
+    },
+    "cheap_cumulative_total_below_think": {
+      "observed": [
+        12229,
+        17531
+      ],
+      "supported": true
+    }
+  },
+  "all_three_conditions_unique_model_calls": 19,
+  "all_three_conditions_unique_total_tokens": 45435,
+  "interpretation": "One schema-key error was recovered faithfully. Four structure-valid outputs remained unfaithful; feedback is not a general semantic repair mechanism. Fresh resampling at a matched budget remains untested.",
+  "validation": {
+    "focused_cpu_tests_passed": 16,
+    "related_cpu_tests_passed": 60,
+    "independent_postrun_audit": "PASS: 117 frozen hashes, six initial snapshots, seven exact repair requests, five valid candidate bindings, stopping and raw cumulative/incremental sums. No clipping, unknown usage or infrastructure failures.",
+    "accepted_evidence_sha256": {
+      "experiments/weak_duality_structure_repair_v1/evidence/think-s1-statement.json": "dc6b6a89a446b7b02a1ce5afbdda64fe2b88f374adfb09ff588e95a4c53f9e0d",
+      "experiments/weak_duality_structure_repair_v1/evidence/think-s1-proof.leanproof": "828b03014f7f1a16da4bc36c64939ce951fcc45069500f1102dc25ba031dbc45"
+    }
+  }
+}

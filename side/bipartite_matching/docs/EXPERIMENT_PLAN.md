@@ -246,3 +246,26 @@ counting every additional call and keeping semantic faithfulness separate.
 One thinking output looked mathematically aligned but used the wrong goal key;
 that inspection is not a registered proof success or permission to silently
 repair outputs.
+
+
+## Structural-feedback continuation completed
+
+The [registered continuation](../experiments/weak_duality_structure_repair_v1/PROTOCOL.md)
+reused the six frozen no-examples v2 responses. Five structural failures were
+eligible for at most three new repairs; the already valid but unfaithful output
+received none. Seven new calls cost 13,446 tokens, giving cumulative cost 29,760.
+Cheap remained 0/3 and thinking reached 1/3. Structure validity rose to 5/6,
+but four valid statements failed faithfulness. See the
+[full result](WEAK_DUALITY_STRUCTURE_REPAIR_RESULTS.md).
+
+The successful model repair changed an unsupported goal key while preserving
+the intended theorem. Python found a 17-node certificate and the unchanged Lean
+audit accepted it. Other repairs merely satisfied syntax or retained incorrect
+matching-graph relationships. The human reference was not supplied as feedback.
+
+This is a useful translation-interface diagnostic, not a broad method result.
+Following the [project alignment review](PROJECT_ALIGNMENT_REVIEW.md), the next
+bounded comparison should test feedback against fresh sampling at a matched
+budget before attributing the improvement to error information. Then freeze the
+frontend and use independently chosen held-out theorem families. More prompt
+variants on weak_duality alone are insufficient; general Konig remains pending.

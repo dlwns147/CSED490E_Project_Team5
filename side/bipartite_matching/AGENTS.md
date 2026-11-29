@@ -102,3 +102,24 @@ repaired or rescored, and production sources stayed unchanged. Next proposed
 condition targets structure via bounded guard feedback or charged formatting,
 with the same independent faithfulness/Lean gates. Preserve all failures and
 do not treat cheaper failure as method superiority.
+
+
+Weak-duality no-examples structural continuation is complete; read
+docs/WEAK_DUALITY_STRUCTURE_REPAIR_RESULTS.md and docs/PROJECT_ALIGNMENT_REVIEW.md.
+The six initial outputs were reused exactly; five were eligible for at most
+three new structural repairs, stopping at first structural validity. Seven new
+calls cost 9,732 input + 3,714 output = 13,446 tokens. Cumulative policy cost:
+13 calls, 16,668 input + 13,092 output = 29,760; never count shared initial calls
+twice. Final results: cheap 0/3 (12,229 total), thinking 1/3 (17,531 total).
+Structure validity rose from 1/6 to 5/6; only thinking seed 1 preserved the theorem
+and passed search and Lean (17-node certificate). Four structurally valid outputs
+remained unfaithful; cheap seed 0 repeated the same failure through three repairs.
+No semantic/reference/Lean feedback was sent. All original gates stayed unchanged.
+
+This establishes a recoverable schema-key error, not general superiority or token
+savings. Next useful control: fresh resampling at a matched budget, then frozen
+frontend evaluation on independently chosen theorem families. Three seeds on one
+repeatedly tuned theorem are development diagnostics, not problem-level evidence.
+Keep all attempts, output tokens and human-engineered assistance explicit. Raw
+initial artifacts are needed to replay the continuation; Git stores compact
+results and accepted evidence, not the ignored full archive.

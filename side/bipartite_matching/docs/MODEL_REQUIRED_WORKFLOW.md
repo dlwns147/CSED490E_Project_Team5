@@ -1,6 +1,6 @@
 # Model-Required Replication of the Side Workflow
 
-Updated 2026-11-29 (Asia/Seoul), following the user's clarification.
+Updated 2026-11-30 (Asia/Seoul), following the user's clarification.
 
 ## Requirement
 
@@ -46,7 +46,7 @@ hypothesis and comparison.
 | Natural-language geometry statement | English matching theorem | Available for the development task |
 | Model translates objects, hypotheses and goal | Model produces a typed declarative matching statement | Implemented for weak_duality |
 | Grammar-constrained final output | Real constrained statement decoding | Implemented using a second real JSON-schema-constrained call; earlier whole-plan JSON used prompt instructions only |
-| Guard feedback and bounded translator repair | Syntax/type/consistency feedback on the proposed statement | Implemented with up to two structural-feedback repairs |
+| Guard feedback and bounded translator repair | Syntax/type/consistency feedback on the proposed statement | Original generator supports two; frozen continuation supports up to three new structural repairs with separate cumulative/new costs |
 | Figure/auxiliary-object construction and CPU closure | Auxiliary sets/maps and matching-rule search | Bounded search accepts the compiled audited model context |
 | Exact certificate checking | Typed derivation checker | Implemented |
 | Lean export and final verification | Existing deterministic export and independent audit | Implemented |
@@ -176,3 +176,15 @@ is a no-training correctness/cost comparison; no workflow is a predetermined
 winner. V2 statements support endpoint images and conjunctions. The optional
 unused_symbols_v2 policy removes only unused universal finite-set binders;
 its initial posthoc replay is reported separately from the strict results.
+
+
+## Bounded continuation result
+
+The [no-examples structural-feedback experiment](WEAK_DUALITY_STRUCTURE_REPAIR_RESULTS.md)
+reuses actual initial responses and returns only Python structural errors to the
+model, stopping at the first valid statement. Seven new calls recovered one
+faithful, Lean-accepted translation in thinking mode. Cumulative success was 1/6
+at 29,760 tokens, with 13,446 newly spent. Format validity alone reached 5/6.
+The mathematical audit remained separate and never supplied repair feedback.
+The next method question is whether such feedback beats fresh sampling at a
+matched budget; this single-theorem diagnostic does not answer that question.

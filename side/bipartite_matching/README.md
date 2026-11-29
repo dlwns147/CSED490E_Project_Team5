@@ -47,9 +47,20 @@ then removed only the whole example appendix from six otherwise identical
 requests. Both modes remained 0/3; structure acceptance fell from 5/6 to 1/6.
 New spending was 16,314 tokens versus the retained example cohort's 15,675:
 1,944 fewer input tokens were outweighed by 2,583 more output tokens.
-This control did not establish example removal as a remedy. The next proposed
-condition targets structural adherence while preserving the independent
-faithfulness and final Lean gates.
+This control did not establish example removal as a remedy. The following
+structural-feedback continuation preserves the independent faithfulness and
+final Lean gates.
+
+
+The [bounded structural-feedback continuation](docs/WEAK_DUALITY_STRUCTURE_REPAIR_RESULTS.md)
+then reused all six no-examples responses and made seven new repair calls.
+Final success was 0/3 cheap and 1/3 thinking; structure acceptance rose from 1/6
+to 5/6. One schema-key correction preserved the theorem and reached Python search
+and the full Lean audit. Four structurally valid outputs remained unfaithful.
+New spending was 13,446 tokens; cumulative policy cost was 29,760 including the
+initial calls once. This establishes one recoverable interface error, not token
+savings. The next useful control is equally funded fresh sampling; see the
+[broader project alignment review](docs/PROJECT_ALIGNMENT_REVIEW.md).
 
 ## Start here
 
@@ -318,6 +329,7 @@ does not expose an independently authenticated digest. See
 | `scripts/matching_search.py` | Bounded deterministic rule search and derivation extraction |
 | `scripts/statement_lang.py`, `statements/` | Typed declarative input, structural guard, and separate offline faithfulness audit |
 | `scripts/statement_model.py` | Real local translation, constrained reformatting, and bounded structural repair |
+| `scripts/statement_repair.py`, `scripts/run_statement_repair_comparison.py` | Frozen initial-response continuation with at most three structural repairs and cumulative/new cost comparison |
 | `scripts/statement_pipeline.py` | Actual-response lineage, statement compilation, search and unchanged Lean audit |
 | `proofs/plans/` | Human-authored left-first and right-first weak-duality controls |
 | `docs/STRUCTURED_PROOF_PLANS.md` | Plan language, walkthrough, reproduction, and observed results |
