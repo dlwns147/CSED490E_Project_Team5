@@ -191,3 +191,22 @@ unused-universal-declaration false negatives without changing hypotheses/goals
 or generating new model output. Future comparisons must preregister the audit
 policy. The next method hypotheses concern generic Lean API guidance, statement
 examples and structural feedback, rather than model training.
+
+
+## Guidance comparison completed
+
+The preregistered [guidance experiment](../experiments/matching_projections_guidance_v1/PROTOCOL.md)
+tested mathematical outline plus generic Lean API/syntax examples for direct proof,
+and two generic English-to-JSON examples for translation. Twelve calls used
+27,275 total tokens and yielded eight accepted trajectories. Cheap examples
+achieved 3/3 with 4,873 tokens; thinking examples achieved 3/3 with 11,186.
+API guidance achieved 0/3 cheap and 2/3 thinking with 6,918 total input+output tokens in thinking mode.
+See [the full report](MATCHING_PROJECTIONS_GUIDANCE_RESULTS.md).
+
+The prospective unused_symbols_v2 policy removed nothing in the six new
+translations; each also passed the raw strict audit. Keep the historical
+posthoc-normalization distinction explicit. The generic prompts are now
+development-selected. Next, freeze them for transfer to independently selected
+matching lemmas and compare against direct/API-assisted alternatives before
+drawing a broader conclusion. General Kőnig and model-guided auxiliary/search
+selection remain separate future milestones.

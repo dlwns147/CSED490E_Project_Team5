@@ -60,3 +60,15 @@ Raw outputs and original results remain unchanged. unused_symbols_v2 is an
 explicit optional audit policy; strict_v1 remains default. Freeze the policy
 before future generations. Never count replay's reused generation costs twice
 or treat the adaptive audit correction as an independently confirmed method gain.
+
+
+Guidance comparison is complete; read docs/MATCHING_PROJECTIONS_GUIDANCE_RESULTS.md.
+Twelve fresh model calls used 17,070 input + 10,205 output tokens. API-assisted
+direct proof accepted 0/3 cheap and 2/3 think; example-assisted statement
+translation accepted 3/3 in each mode (4,873 cheap and 11,186 think total tokens).
+All six examples outputs pass raw strict faithfulness with no removed symbols.
+Do not attribute their gain to normalization or call 3/3 on one theorem a broad
+benchmark. Generic guidance was selected using prior development failures.
+Preserve original protocols/results. Future transfer studies should freeze
+guidance before inspecting new outcomes, retain competing direct/API baselines,
+and keep all-attempt inference costs and human/engineering assistance explicit.

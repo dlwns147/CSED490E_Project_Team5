@@ -25,6 +25,14 @@ passed the full route in both thinking conditions: 2 of 4 trajectories, six
 model calls totaling 7,841 input and 6,181 output tokens. This is a one-theorem
 development result, not a broad benchmark.
 
+The latest [API-guidance and translation-example comparison](docs/MATCHING_PROJECTIONS_GUIDANCE_RESULTS.md)
+completed twelve additional model calls with no training or repairs. Example-assisted
+translation passed 3/3 in cheap mode (4,873 total tokens) and 3/3 in thinking mode
+(11,186); math-plus-API direct proof passed 0/3 cheap and 2/3 thinking (6,918).
+All costs include failures and guidance input. All six new translations passed
+the original strict faithfulness audit without normalization. This is a
+development result on the same theorem, not a general method ranking.
+
 ## Start here
 
 The environment is already installed on this machine. In a WSL terminal:
