@@ -167,3 +167,15 @@ For more difficult matching theorems, extend the vocabulary to alternating paths
 path flipping, reachability and cover constructions. Choosing those objects and
 pruning unhelpful rule combinations is where domain expertise can improve the
 search. General Kőnig remains a pending theorem; this pilot proves weak duality.
+
+
+## Matching-projections task extension
+
+The search now accepts an explicit task. The original weak_duality vocabulary,
+counts and historical result remain unchanged. matching_projections uses the
+generic matching_injective, image_card and and_intro rules, with bounded
+enumeration of atomic equality conjunctions. It discovers a five-node certificate
+in six attempts over three rounds and exports through the unchanged Lean gate.
+See [the walkthrough](MATCHING_PROJECTIONS_WALKTHROUGH.md) and
+[model comparison](MATCHING_PROJECTIONS_RESULTS.md). CPU controls remain separate
+from actual model-statement results.

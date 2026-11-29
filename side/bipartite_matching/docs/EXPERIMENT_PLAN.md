@@ -31,7 +31,7 @@ verification, and failed model output must never be replaced silently.
 
 | Existing geometry workflow | General combinatorial proof counterpart | Current state |
 | --- | --- | --- |
-| Natural-language statement and model-generated formal DSL | Local model translates English into typed objects, hypotheses and goal | Model-statement frontend, structural controller and offline faithfulness audit implemented for weak_duality |
+| Natural-language statement and model-generated formal DSL | Local model translates English into typed objects, hypotheses and goal | Model-statement frontend, structural guard and offline faithfulness audits implemented for weak_duality and matching_projections |
 | Geometric objects and construction constraints | Distinct left/right endpoints, finite edge sets, matchings, covers | Defined in Basic |
 | Numerical figure construction | Small graph illustrations and witness construction | Existing graph tools; not a universal proof |
 | Symbolic proof search and auxiliary points | Structured rule search over partitions, maps, paths, matchings and covers | Bounded deterministic search implemented; first found plan passed Lean |
@@ -183,3 +183,11 @@ free translation, and grammar translation each run cheap/thinking modes with
 three seeds. No repairs or model training occur in this comparison. Maximum
 30 calls, with all failures and formatter costs included. Compare earlier
 weak_duality results descriptively because its language and seed count differ.
+
+
+The comparison is now complete; see [results](MATCHING_PROJECTIONS_RESULTS.md).
+All original 30 calls and failures are retained. A separate posthoc replay fixes
+unused-universal-declaration false negatives without changing hypotheses/goals
+or generating new model output. Future comparisons must preregister the audit
+policy. The next method hypotheses concern generic Lean API guidance, statement
+examples and structural feedback, rather than model training.

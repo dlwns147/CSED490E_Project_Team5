@@ -225,3 +225,13 @@ two guide versions; all four candidates failed JSON parsing. Separately,
 [bounded deterministic search](MATCHING_SEARCH.md) found a plan that passed Lean.
 The human controls above remain infrastructure validation, not model results.
 Model-guided rule choice and broader theorem families remain future work.
+
+## Task-aware projection extension
+
+The initial experiments above concern weak_duality. The current certificate
+checker also supports matching_projections, with E, M and the matching premise
+as roots and the conjunction of both image-cardinality equalities as its goal.
+The generic image_card and and_intro rules extend the library to 15 rules;
+the weak-duality search retains its original 13-rule vocabulary and counts.
+Each task is pinned to its existing exact Lean declaration. See
+[MATCHING_PROJECTIONS_WALKTHROUGH.md](MATCHING_PROJECTIONS_WALKTHROUGH.md).

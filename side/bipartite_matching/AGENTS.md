@@ -49,3 +49,14 @@ infrastructure milestones. See the registered matching_projections four-route,
 two-mode, three-seed comparison. Report engineering and offline reference-audit
 assistance explicitly; neither consumes model inference tokens, but neither is
 free infrastructure.
+
+
+Matching-projections comparison is complete: 24 trajectories, 30 calls, 31,066
+input and 52,419 output tokens; no training. Read
+docs/MATCHING_PROJECTIONS_RESULTS.md. Strict v1 accepted thinking translation
+and grammar seeds2 only (1/3 each). A separately frozen posthoc replay erased
+only unused universal Finset declarations and accepted seeds1+2 (2/3 each).
+Raw outputs and original results remain unchanged. unused_symbols_v2 is an
+explicit optional audit policy; strict_v1 remains default. Freeze the policy
+before future generations. Never count replay's reused generation costs twice
+or treat the adaptive audit correction as an independently confirmed method gain.

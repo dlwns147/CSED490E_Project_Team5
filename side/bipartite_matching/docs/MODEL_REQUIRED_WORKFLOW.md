@@ -165,3 +165,14 @@ The constrained request uses the official Ollama JSON-schema format interface:
 [generate API](https://docs.ollama.com/api/generate). The schema is also included
 in the prompt. Both free drafting and constrained formatting are model calls,
 so both costs belong to the same trajectory.
+
+
+## Matching-projections extension
+
+The [four-route comparison](MATCHING_PROJECTIONS_RESULTS.md) now evaluates
+direct Lean, mathematical hints, free translation and grammar translation on
+matching_projections with three seeds per mode. The overall research objective
+is a no-training correctness/cost comparison; no workflow is a predetermined
+winner. V2 statements support endpoint images and conjunctions. The optional
+unused_symbols_v2 policy removes only unused universal finite-set binders;
+its initial posthoc replay is reported separately from the strict results.

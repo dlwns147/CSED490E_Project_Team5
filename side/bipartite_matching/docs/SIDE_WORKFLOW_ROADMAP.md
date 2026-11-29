@@ -173,3 +173,13 @@ partitions, maps, paths, matchings, covers, and reachability sets.
 
 All implementation stays under `side/bipartite_matching`. Existing sibling
 work is preserved. Documentation is English; raw trial artifacts remain ignored.
+
+## Completed projection method comparison
+
+The statement frontend now supports matching_projections through language v2
+(endpoint images and conjunctions). The [completed comparison](MATCHING_PROJECTIONS_RESULTS.md)
+tests direct Lean, mathematical hints, free translation and grammar translation
+with fixed model weights and three seeds per mode. It reports original strict
+results separately from an explicit posthoc unused-symbol normalization replay.
+The objective remains choosing accurate, low-token workflows; a working symbolic
+backend is infrastructure for that comparison, not a predetermined winning method.

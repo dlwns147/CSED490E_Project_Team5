@@ -67,15 +67,21 @@ feedback, and model translation plus symbolic search are candidate workflows.
 The symbolic route is an implemented method to evaluate, not a predetermined
 winner. Count failures and extra calls, and keep input/output tokens separate.
 
-The next task, matching_projections, requires both endpoint-cardinality
+The matching_projections task requires both endpoint-cardinality
 equalities. Its [registered comparison](experiments/matching_projections_methods_v1/PROTOCOL.md)
-uses direct Lean, hinted Lean, free translation, and grammar translation in
+compared direct Lean, hinted Lean, free translation, and grammar translation in
 cheap/thinking modes with seeds 0, 1 and 2. V2 statements add endpoint images
 and conjunctions; the old weak_duality v1 artifacts remain preserved.
+The [completed results](docs/MATCHING_PROJECTIONS_RESULTS.md) report all 24
+trajectories and a separate posthoc normalization replay. Thinking translation
+and grammar translation each reached 1/3 under the original strict policy and
+2/3 after unused-binder normalization. Free translation used fewer tokens.
+These are development observations on one theorem, not a general winner.
+See [the walkthrough](docs/MATCHING_PROJECTIONS_WALKTHROUGH.md) for each stage.
 
 ~~~bash
 python scripts/statement_model.py --task matching_projections --mode think --seed 0 --run-id my-projection-01
-python scripts/statement_pipeline.py --task matching_projections --generation-run-id my-projection-01 --run-id my-projection-01-proof
+python scripts/statement_pipeline.py --task matching_projections --generation-run-id my-projection-01 --run-id my-projection-01-proof --audit-policy unused_symbols_v2
 ~~~
 
 ## Primary model-to-Lean workflow
