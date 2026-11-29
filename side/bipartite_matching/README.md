@@ -20,6 +20,10 @@ independent translation-faithfulness audit -> symbolic search -> certificate ->
 Lean. The statement frontend and pipeline are implemented; the CPU-only search
 remains a backend/control. Direct Lean and whole-proof JSON generation remain
 historical comparison conditions.
+The [first statement-translation pilot](docs/WEAK_DUALITY_STATEMENT_EXPERIMENT.md)
+passed the full route in both thinking conditions: 2 of 4 trajectories, six
+model calls totaling 7,841 input and 6,181 output tokens. This is a one-theorem
+development result, not a broad benchmark.
 
 ## Start here
 

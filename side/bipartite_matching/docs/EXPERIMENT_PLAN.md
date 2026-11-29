@@ -58,7 +58,12 @@ The statement-translation route described in
 [MODEL_REQUIRED_WORKFLOW.md](MODEL_REQUIRED_WORKFLOW.md) is implemented, with
 actual model outputs consumed downstream and separate faithfulness assessment.
 The [registered development pilot](../experiments/weak_duality_statement_v1/PROTOCOL.md)
-compares cheap/thinking, real constrained output, and bounded structural-feedback repair.
+compared cheap/thinking, real constrained output, and bounded structural-feedback
+repair. Two thinking trajectories passed the complete route; the two cheap
+trajectories failed structure or faithfulness. No repair was triggered. See
+[the results](WEAK_DUALITY_STATEMENT_EXPERIMENT.md). Next, preregister at least
+three seeds and extend the audited language/backend to additional matching
+lemmas before making a positive method claim.
 Rule ranking and auxiliary constructions are secondary experiments under explicit
 hypotheses. Preserve the audited target and final acceptance policy.
 

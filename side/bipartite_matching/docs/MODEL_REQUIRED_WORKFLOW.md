@@ -146,8 +146,8 @@ and a verified proof. The existing CPU-only success remains a separate result.
 
 The 14 earlier direct-proof and whole-plan local-model calls produced no accepted model proof. The
 human-plan controls and bounded CPU search passed Lean for weak_duality. These
-establish useful components and baselines; they do not yet demonstrate the
-model-translation pipeline described above.
+establish useful components and historical baselines; those earlier results
+alone do not demonstrate the model-translation pipeline described above.
 
 The canonical task, rule checker and Lean gate remain the authority for this
 development theorem. Any broader statement support or added trusted rule library
@@ -155,8 +155,10 @@ needs an explicit, reviewed extension rather than a silent relaxation.
 
 The statement frontend, constrained runner, and lineage-preserving pipeline are
 implemented. See [the frozen pilot protocol](../experiments/weak_duality_statement_v1/PROTOCOL.md).
-This implementation milestone alone is not a model success; actual outcomes are
-recorded separately after executing the protocol.
+The [completed pilot](WEAK_DUALITY_STATEMENT_EXPERIMENT.md) obtained two faithful,
+Lean-accepted model translations out of four trajectories. All six calls cost
+7,841 input and 6,181 output tokens. This demonstrates the connection on one
+known theorem; no broader performance claim follows.
 
 The constrained request uses the official Ollama JSON-schema format interface:
 [structured outputs](https://docs.ollama.com/capabilities/structured-outputs) and

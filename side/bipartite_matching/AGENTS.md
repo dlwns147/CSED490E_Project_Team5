@@ -29,3 +29,13 @@ Current primary track: general Lean theorem proofs, not only graph-instance prog
 Structured human-plan route: read docs/STRUCTURED_PROOF_PLANS.md. Keep the data-only typed rule language, exact conclusion checks, deterministic per-rule export, and unchanged final Lean audit. Human-authored plan controls are not model-discovery results. Local-model whole-plan generation and bounded deterministic search are implemented; read docs/WEAK_DUALITY_PLAN_MODEL_EXPERIMENT.md and docs/MATCHING_SEARCH.md. Model-guided selection during search remains future work.
 
 The user delegates routine experiment choices and execution within this subproject. Continue bounded, preregistered comparisons autonomously, explain meaningful stages in Korean, retain failures and all costs, and commit coherent verified work. Keep model successes, human controls, and deterministic-search controls separate.
+
+
+The statement-translation pipeline is implemented in statement_lang.py,
+statement_model.py, and statement_pipeline.py. Read
+docs/WEAK_DUALITY_STATEMENT_EXPERIMENT.md before the next trial. Pilot v1 used
+six real model calls; two of four trajectories passed faithful translation,
+bounded search and the unchanged Lean audit. No structural repair was triggered.
+The frontend currently accepts only the canonical weak_duality equivalence
+class. Do not present this as general translation equivalence, general Kőnig,
+model discovery of the derivation, or a broad positive benchmark claim.
