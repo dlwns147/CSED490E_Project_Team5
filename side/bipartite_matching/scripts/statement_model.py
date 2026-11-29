@@ -52,6 +52,8 @@ MAX_CANDIDATE_BYTES = 16384
 MAX_DRAFT_BYTES = 4096
 MAX_FEEDBACK_BYTES = 2200
 FORMAT_BUDGET = 1024
+MAX_EXAMPLES_BYTES = 2048
+EXAMPLES_HEADER = "\n\nAdditional translation examples (different statements; do not copy their premises or goals):\n"
 SYSTEM = (
     "Translate the supplied mathematical statement into the supplied declarative "
     "JSON language. Preserve its objects, assumptions, and conclusion. "
@@ -125,7 +127,19 @@ def make_feedback(candidate, error):
     return text, {"candidate_truncated": candidate_cut, "diagnostic_truncated": error_cut}
 
 
-def prepare(mode, seed, task="weak_duality", language_version=None):
+def read_examples(path):
+    if path is None:
+        return None
+    raw = Path(path).read_bytes()
+    if not raw or len(raw) > MAX_EXAMPLES_BYTES:
+        raise ValueError("Examples must contain 1..2048 UTF-8 bytes.")
+    text = raw.decode("utf-8")
+    if re.search(r"<\|[^>]*\|>", text):
+        raise ValueError("Special chat tokens are not permitted in examples.")
+    return raw
+
+
+def prepare(mode, seed, task="weak_duality", language_version=None, examples_file=None):
     if mode not in ("cheap", "think") or type(seed) is not int:
         raise ValueError("Expected cheap/think mode and an integer seed.")
     config = model.load_config(required=True)
@@ -142,6 +156,9 @@ def prepare(mode, seed, task="weak_duality", language_version=None):
             "\n\nJSON schema (syntax only, not an answer):\n" +
             json.dumps(schema, ensure_ascii=False, separators=(",", ":")) +
             "\n\nReturn exactly one complete JSON statement.\n")
+    examples = read_examples(examples_file)
+    if examples is not None:
+        base += EXAMPLES_HEADER + examples.decode("utf-8")
     render(SYSTEM, base, mode)
     return config, task, guide, schema, base
 
@@ -239,7 +256,7 @@ def invoke(out, metadata, round_number, stage, request, allowance, timeout):
 
 
 def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800,
-             task="weak_duality", language_version=None):
+             task="weak_duality", language_version=None, examples_file=None):
     """Generate and structurally check a statement; never evaluate faithfulness."""
     started = time.monotonic()
     safe_id(run_id)
@@ -252,7 +269,10 @@ def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800,
         raise FileExistsError("Run artifact already exists: " + str(out))
     task_id = task
     task_file, guide_file, schema_file, version = input_files(task_id, language_version)
-    config, task_text, guide, schema, base = prepare(mode, seed, task_id, version)
+    config, task_text, guide, schema, base = prepare(mode, seed, task_id, version, examples_file=examples_file)
+    examples = read_examples(examples_file)
+    if examples is not None and not base.endswith(EXAMPLES_HEADER + examples.decode("utf-8")):
+        raise ValueError("Examples changed while preparing the prompt.")
     name = model.model_name(config)
     # Validate context before touching the managed model process.
     make_request(name, config, base, mode, seed)
@@ -282,6 +302,9 @@ def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800,
         "source_commit": commit, "source_git_status": state, "source_sha256": hashes,
         "reference_statement_supplied": False, "reference_proof_supplied": False,
         "proof_hint_supplied": False, "faithfulness_feedback_supplied": False,
+        "translation_examples_supplied": examples is not None,
+        "examples_source": str(Path(examples_file).resolve()) if examples is not None else None,
+        "examples_sha256": digest(examples) if examples is not None else None,
         "feedback_policy": "Structural guard only; no reference comparison.",
         "draft_byte_limit": MAX_DRAFT_BYTES, "feedback_byte_limit": MAX_FEEDBACK_BYTES,
         "calls": [], "rounds": [], "lean_verified": False,
@@ -289,6 +312,8 @@ def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800,
     }
     for relative, destination in ((task_file, "task.txt"), (guide_file, "guide.txt"), (schema_file, "schema.json")):
         (out / destination).write_bytes(read_bytes(relative))
+    if examples is not None:
+        (out / "examples.txt").write_bytes(examples)
     feedback = ""
     try:
         for round_number in range(max_repairs + 1):
@@ -361,11 +386,12 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--grammar", action="store_true")
+    parser.add_argument("--examples-file", type=Path)
     parser.add_argument("--max-repairs", type=int, choices=(0, 1, 2), default=0)
     parser.add_argument("--timeout", type=float, default=1800)
     args = parser.parse_args()
     result = generate(args.mode, args.seed, args.run_id, args.grammar, args.max_repairs, args.timeout,
-                      task=args.task, language_version=args.language_version)
+                      task=args.task, language_version=args.language_version, examples_file=args.examples_file)
     return 0 if result["status"] == "STRUCTURE_VALID" else 1
 
 

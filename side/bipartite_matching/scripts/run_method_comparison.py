@@ -15,6 +15,8 @@ import statement_pipeline
 
 ROOT = proof_check.ROOT
 ROUTES = ("direct", "hint", "translate", "grammar")
+GUIDANCE_ROUTES = ("api_hint", "examples")
+DIRECT_ROUTES = ("direct", "hint", "api_hint")
 
 
 def aggregate(records):
@@ -48,6 +50,15 @@ def validate_protocol(protocol):
     trials = protocol["trials"]
     if not isinstance(trials, list) or not trials:
         raise ValueError("Protocol requires trials.")
+    if protocol.get("audit_policy", "strict_v1") not in ("strict_v1", "unused_symbols_v2"):
+        raise ValueError("Unsupported audit policy.")
+    for route, key in (("api_hint", "api_hint_file"), ("examples", "examples_file")):
+        if any(t.get("route") == route for t in trials):
+            relative = protocol.get(key)
+            if not isinstance(relative, str) or relative not in protocol.get("source_sha256", {}):
+                raise ValueError("Assistance file must be frozen: " + key)
+            if Path(relative).is_absolute() or ".." in Path(relative).parts:
+                raise ValueError("Assistance path must stay inside the lab.")
     seen, calls, tokens = set(), 0, 0
     config = model.load_config(required=True)
     for trial in trials:
@@ -56,7 +67,7 @@ def validate_protocol(protocol):
         if trial["run_id"] in seen:
             raise ValueError("Duplicate trajectory ID.")
         seen.add(trial["run_id"])
-        if trial["route"] not in ROUTES or trial["mode"] not in ("cheap", "think") or type(trial["seed"]) is not int:
+        if trial["route"] not in ROUTES + GUIDANCE_ROUTES or trial["mode"] not in ("cheap", "think") or type(trial["seed"]) is not int:
             raise ValueError("Unsupported trajectory settings.")
         calls += 2 if trial["route"] == "grammar" else 1
         tokens += config["budgets"][trial["mode"]] + (statement_model.FORMAT_BUDGET if trial["route"] == "grammar" else 0)
@@ -74,7 +85,8 @@ def verify_sources(protocol):
 
 def direct_trial(protocol, trial):
     run_id = trial["run_id"]
-    hint = ROOT / protocol["hint_file"] if trial["route"] == "hint" else None
+    hint_key = {"hint": "hint_file", "api_hint": "api_hint_file"}.get(trial["route"])
+    hint = ROOT / protocol[hint_key] if hint_key else None
     generated = proof_model.generate(protocol["task"], trial["mode"], trial["seed"],
                                      run_id, protocol["per_call_timeout_seconds"], hint_file=hint)
     out = ROOT / "runs/proofs" / run_id
@@ -90,7 +102,9 @@ def direct_trial(protocol, trial):
            "generation_metadata_sha256": proof_check.sha256(metadata_path),
            "raw_prompt_sha256": meta["raw_prompt_sha256"], "generation_error": meta.get("error"),
            "reference_proof_supplied": meta["reference_proof_supplied"],
-           "hint_supplied": hint is not None}
+           "hint_supplied": hint is not None,
+           "assistance": "math_plus_lean_api_v1" if trial["route"] == "api_hint" else trial["route"],
+           "hint_sha256": meta.get("assistance", {}).get("hint_sha256")}
     if generated:
         candidate = out / "candidate.leanproof"
         if proof_check.sha256(candidate) != meta["proof_sha256"]:
@@ -109,9 +123,10 @@ def translation_trial(protocol, trial):
     meta = statement_model.generate(trial["mode"], trial["seed"], trial["run_id"],
                                     grammar=trial["route"] == "grammar", max_repairs=0,
                                     timeout=protocol["per_call_timeout_seconds"],
-                                    task=protocol["task"], language_version=protocol["language_version"])
+                                    task=protocol["task"], language_version=protocol["language_version"],
+                                    examples_file=(ROOT / protocol["examples_file"] if trial["route"] == "examples" else None))
     checked = statement_pipeline.run(trial["run_id"], trial["run_id"] + "-proof",
-                                     task=protocol["task"])
+                                     task=protocol["task"], audit_policy=protocol.get("audit_policy", "strict_v1"))
     usage = meta["usage"]
     return {**trial, "task": protocol["task"], "status": checked["status"],
             "generation_status": meta["status"], "accepted": checked["end_to_end_success"],
@@ -129,7 +144,12 @@ def translation_trial(protocol, trial):
             "plan_sha256": checked.get("plan_sha256"), "repair_rounds_used": len(meta["rounds"]) - 1,
             "generation_metadata_sha256": proof_check.sha256(ROOT / "runs/statements" / trial["run_id"] / "metadata.json"),
             "pipeline_report_sha256": proof_check.sha256(ROOT / "runs/statement_pipeline" / (trial["run_id"] + "-proof") / "report.json"),
-            "reference_proof_supplied": False, "hint_supplied": False}
+            "reference_proof_supplied": False, "hint_supplied": False,
+            "audit_policy": protocol.get("audit_policy", "strict_v1"),
+            "examples_supplied": meta.get("translation_examples_supplied", False),
+            "examples_sha256": meta.get("examples_sha256"),
+            "removed_symbols": checked.get("removed_symbols"),
+            "normalized_statement_sha256": checked.get("normalized_statement_sha256")}
 
 
 def run(protocol_path):
@@ -166,12 +186,12 @@ def run(protocol_path):
             model.save_json(out / "ledger.json", ledger)
             print("START " + json.dumps(trial), flush=True)
             try:
-                row = (direct_trial(protocol, trial) if trial["route"] in ("direct", "hint")
+                row = (direct_trial(protocol, trial) if trial["route"] in DIRECT_ROUTES
                        else translation_trial(protocol, trial))
             except Exception as exc:
                 # A completed generation may already have paid costs. Preserve
                 # them before recording an infrastructure failure.
-                base = "runs/proofs" if trial["route"] in ("direct", "hint") else "runs/statements"
+                base = "runs/proofs" if trial["route"] in DIRECT_ROUTES else "runs/statements"
                 meta_path = ROOT / base / trial["run_id"] / "metadata.json"
                 meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
                 usage = meta.get("usage") or {}

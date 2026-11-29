@@ -1,0 +1,33 @@
+Treat the left and right endpoint maps separately. On a matching, two edges with the same endpoint on either chosen side must be the same edge. Thus the corresponding endpoint map is injective on the matching. An injective map on a finite set preserves the number of elements in its image. Establish the equality for each side and combine the two conclusions.
+
+Additional Lean 4.15 syntax/API assistance (generic examples, not a target proof):
+- The frozen theorem declaration already puts its parameters and hypotheses in context. Start the proof body with "by". Do not introduce those hypotheses again. Use "intro" only when the current goal is a forall or implication; inspect an existing conjunction with its .1 and .2 projections.
+- Use Lean 4 indentation and one tactic per line. After "constructor", use separate bullet subgoals as below. Do not use Lean 3 comma-separated tactics or braced tactic blocks.
+- Set.InjOn f (↑S : Set α) means f is injective only for elements of S: if x and y belong to S and f x = f y, then x = y. Function.Injective f instead quantifies over the entire domain; it does not take a set argument.
+- In the pinned Mathlib, Finset.card_image_of_injOn has implicit S and f and an explicit restricted-injectivity proof h. Its conclusion is (S.image f).card = S.card. Do not pass S and f as positional explicit arguments. With the expected type known, "exact Finset.card_image_of_injOn h" is the application.
+- For propositions P and Q, a conjunction proof can be written And.intro hP hQ or ⟨hP, hQ⟩. A proof h : P ∧ Q gives h.1 : P and h.2 : Q. Nested conjunctions require repeated projections.
+
+The following examples are independent library/syntax examples with arbitrary S, f, P, and Q. They illustrate APIs, not the solution to the requested matching theorem.
+
+```lean
+example {α β : Type*} [DecidableEq β] (S : Finset α) (f : α → β)
+    (h : Set.InjOn f (↑S : Set α)) : (S.image f).card = S.card := by
+  exact Finset.card_image_of_injOn h
+
+example {P Q : Prop} (hP : P) (hQ : Q) : P ∧ Q := by
+  constructor
+  · exact hP
+  · exact hQ
+
+example {P Q : Prop} (hP : P) (hQ : Q) : P ∧ Q :=
+  And.intro hP hQ
+
+example {P Q : Prop} (hP : P) (hQ : Q) : P ∧ Q :=
+  ⟨hP, hQ⟩
+
+example {P Q : Prop} (h : P ∧ Q) : P := by
+  exact h.1
+
+example {P Q : Prop} (h : P ∧ Q) : Q := by
+  exact h.2
+```

@@ -1,0 +1,15 @@
+Language examples only; translate the givens, not a proof. L and R are abstract types, not finite-set symbols. Declare only the finite sets used by the statement. Images need no fresh symbols. Do not infer extra premises.
+
+Example 1
+English: Let A and B be finite sets of pairs from L x R, with A a subset of B. The number of distinct left endpoints in A is at most the number of pairs in B.
+```json
+{"schema_version":2,"symbols":[{"name":"A","type":"edges"},{"name":"B","type":"edges"}],"assumptions":[{"predicate":"subset","small":"A","large":"B"}],"goal":{"relation":"le","left":[{"image":"left","set":"A"}],"right":["B"]}}
+```
+Here ["B"] counts pairs; an image expression counts distinct endpoints.
+
+Example 2
+English: Let U be a finite subset of L and V a finite subset of R. With no additional assumptions, |U| <= |U| + |V| and |V| <= |U| + |V|.
+```json
+{"schema_version":2,"symbols":[{"name":"U","type":"left"},{"name":"V","type":"right"}],"assumptions":[],"goal":{"all":[{"relation":"le","left":["U"],"right":["U","V"]},{"relation":"le","left":["V"],"right":["U","V"]}]}}
+```
+These are unrelated translation demonstrations, not answers to the supplied task.
