@@ -188,3 +188,16 @@ at 29,760 tokens, with 13,446 newly spent. Format validity alone reached 5/6.
 The mathematical audit remained separate and never supplied repair feedback.
 The next method question is whether such feedback beats fresh sampling at a
 matched budget; this single-theorem diagnostic does not answer that question.
+
+
+## Fresh-sampling control result
+
+The [matched maximum-budget fresh control](WEAK_DUALITY_FRESH_RESAMPLE_RESULTS.md)
+reused the same initial outputs, supplied no earlier output/error, and varied
+seeds on a registered schedule. It accepted zero of six at 43,918 cumulative
+tokens. Its historical seven-new-call prefix also accepted zero at 31,378,
+compared with repair's one success at 29,760. No fresh translation passed the
+independent faithfulness audit, so no fresh search or Lean call occurred.
+Fresh input was shorter but output/attempt costs outweighed that saving.
+The evidence concerns these complete policies on a development theorem; seed
+schedules differ, and neither generality nor a pure feedback-text effect follows.

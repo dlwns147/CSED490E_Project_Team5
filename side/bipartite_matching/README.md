@@ -59,8 +59,19 @@ to 5/6. One schema-key correction preserved the theorem and reached Python searc
 and the full Lean audit. Four structurally valid outputs remained unfaithful.
 New spending was 13,446 tokens; cumulative policy cost was 29,760 including the
 initial calls once. This establishes one recoverable interface error, not token
-savings. The next useful control is equally funded fresh sampling; see the
-[broader project alignment review](docs/PROJECT_ALIGNMENT_REVIEW.md).
+savings. See the [broader project alignment review](docs/PROJECT_ALIGNMENT_REVIEW.md)
+for the distinction between development diagnostics and general research claims.
+
+
+The [fresh-sampling control](docs/WEAK_DUALITY_FRESH_RESAMPLE_RESULTS.md)
+kept the same maximum calls/output allowance and reused the same initial outputs,
+but supplied no previous answer or error and used registered fresh seeds.
+Thirteen new calls cost 27,604 tokens. Final success was 0/3 in both modes at
+43,918 cumulative tokens, versus feedback's 1/6 at 29,760. A predeclared view
+capped at the same seven new call opportunities still yielded 0/6 at 31,378.
+No fresh candidate passed faithfulness, so none reached proof search or Lean.
+These complete-policy results favor the observed feedback arm; they do not
+isolate feedback text from the seed policy or establish broad superiority.
 
 ## Start here
 
@@ -330,6 +341,7 @@ does not expose an independently authenticated digest. See
 | `scripts/statement_lang.py`, `statements/` | Typed declarative input, structural guard, and separate offline faithfulness audit |
 | `scripts/statement_model.py` | Real local translation, constrained reformatting, and bounded structural repair |
 | `scripts/statement_repair.py`, `scripts/run_statement_repair_comparison.py` | Frozen initial-response continuation with at most three structural repairs and cumulative/new cost comparison |
+| `scripts/statement_resample.py`, `scripts/run_statement_resample_comparison.py` | Feedback-free fresh seeds with matched maximum budgets and historical call-prefix analysis |
 | `scripts/statement_pipeline.py` | Actual-response lineage, statement compilation, search and unchanged Lean audit |
 | `proofs/plans/` | Human-authored left-first and right-first weak-duality controls |
 | `docs/STRUCTURED_PROOF_PLANS.md` | Plan language, walkthrough, reproduction, and observed results |

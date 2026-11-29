@@ -269,3 +269,28 @@ bounded comparison should test feedback against fresh sampling at a matched
 budget before attributing the improvement to error information. Then freeze the
 frontend and use independently chosen held-out theorem families. More prompt
 variants on weak_duality alone are insufficient; general Konig remains pending.
+
+
+## Fresh-sampling control completed
+
+The [registered fresh control](../experiments/weak_duality_fresh_resample_v1/PROTOCOL.md)
+compared the repair policy with no-feedback generation under the same maximum
+new calls/output allowance and structural stopping rule. Fresh calls used only
+the unchanged base prompt and a fixed schedule of distinct new seeds. Thirteen
+new calls cost 27,604 tokens; cumulative cost was 43,918 with zero accepted
+trajectories. Repair's retained result was one of six at 29,760. See the
+[full results](WEAK_DUALITY_FRESH_RESAMPLE_RESULTS.md).
+
+The predeclared historical-call-cap view restricted each fresh trajectory to
+the number of calls used by repair: seven new calls in total, zero accepted,
+31,378 cumulative tokens. It is a derived prefix, not extra inference spending.
+Actual token totals differ even when call opportunities and output caps match.
+All fresh candidates failed before proof search or Lean; three were structurally
+valid but unfaithful. All three preregistered fresh predictions were refuted.
+
+The observed repair policy is better on aggregate success/cost here. This is
+still a one-theorem development result, and the policies differ in seed schedule
+as well as feedback. A causal feedback-text comparison would align per-round
+seeds. Broader claims now require a frozen frontend and independently chosen
+theorem families, not further unbounded tuning of weak_duality. Keep existing
+reference-based faithfulness and human-engineered search assistance explicit.

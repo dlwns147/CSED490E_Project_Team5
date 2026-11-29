@@ -123,3 +123,27 @@ repeatedly tuned theorem are development diagnostics, not problem-level evidence
 Keep all attempts, output tokens and human-engineered assistance explicit. Raw
 initial artifacts are needed to replay the continuation; Git stores compact
 results and accepted evidence, not the ignored full archive.
+
+
+Weak-duality fresh sampling control is complete; read
+docs/WEAK_DUALITY_FRESH_RESAMPLE_RESULTS.md. Same six initial responses and five
+eligible structural failures, same maximum three new calls and per-mode output caps, same
+stop-first-structure-valid rule. New requests have the original base prompt with
+only seed changed to 1000 + 10 * initial_seed + round; no previous answer/error.
+This matches maximum calls/output allowance, not realized token cost, and the
+seed policy differs from the prior fixed-seed repair policy.
+
+Fresh used 13 new calls, 15,038 input + 12,566 output = 27,604 new tokens.
+Cumulative: 19 calls, 21,974 input + 21,944 output = 43,918. Both modes accepted
+0/3 (cheap 16,498; thinking 27,420); structure 3/6, no faithful outputs, no new
+search/Lean calls. Prior repair accepted 1/6 at 29,760. The preregistered historical
+call-cap prefix [3,1,1,1,1,0] used seven new calls, accepted 0/6 at 31,378 cumulative
+(cheap 10,956; thinking 20,422). This derived view costs no additional inference;
+never add it to actual spending. All three fresh predictions were refuted.
+
+Evidence favors the observed repair policy on this development cohort, not a
+pure causal feedback-text claim or general superiority. Distinct fresh seeds
+still produced repeated identical invalid answers. Future causal feedback
+comparison needs the same per-round seed schedule; broader evaluation needs a
+frozen frontend and independently selected theorem families. Preserve all
+negative results, shared-initial accounting and unchanged acceptance gates.
