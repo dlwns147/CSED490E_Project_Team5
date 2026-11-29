@@ -19,7 +19,9 @@ SOURCE_FILES = (
     "scripts/proof_plan.py", "scripts/plan_check.py", "scripts/lean_export.py",
     "scripts/proof_check.py", "scripts/lean_env.py", "proofs/tasks.json",
     "statements/weak_duality.txt", "statements/weak_duality.reference.json",
-    "statements/schema_v1.json", "lean/MatchingProofs/Basic.lean",
+    "statements/schema_v1.json", "statements/schema_v2.json",
+    "statements/matching_projections.txt", "statements/matching_projections.reference.json",
+    "prompts/statement_language_v2.txt", "lean/MatchingProofs/Basic.lean",
     "lean/ProofAudit.lean", "lean/lake-manifest.json",
 )
 
@@ -66,7 +68,7 @@ def _bind_candidate(source, metadata):
     return candidate
 
 
-def run(generation_run_id, run_id, verify=True):
+def run(generation_run_id, run_id, verify=True, task=None):
     """Audit first, then solve only the supported faithful model statement."""
     safe_run_id(generation_run_id)
     safe_run_id(run_id)
@@ -86,7 +88,7 @@ def run(generation_run_id, run_id, verify=True):
         "faithful": False, "search_performed": False, "lean_verified": False,
         "end_to_end_success": False, "model_calls": None, "usage": None,
         "usage_known": False, "reference_assistance_in_model_prompt": False,
-        "faithfulness_policy": "Conservative reference-based alpha-renaming and sum-commutation audit; no semantic-equivalence oracle.",
+        "faithfulness_policy": "Task-specific conservative canonical agreement; no semantic-equivalence oracle.",
     }
     phase = "provenance"
     try:
@@ -109,6 +111,14 @@ def run(generation_run_id, run_id, verify=True):
                       known_usage=metadata.get("known_usage"),
                       unknown_usage_calls=metadata.get("unknown_usage_calls"),
                       generation_wall_seconds=metadata.get("total_wall_seconds"))
+        generation_task = metadata.get("task_id", "weak_duality")
+        if generation_task not in ("weak_duality", "matching_projections"):
+            raise ValueError("Unsupported generation task.")
+        if task is not None and task != generation_task:
+            raise ValueError("Requested task differs from the model generation record.")
+        task = generation_task
+        language_version = metadata.get("language_version", "v1")
+        report.update(task_id=task, language_version=language_version)
         if metadata.get("status") != "STRUCTURE_VALID":
             report["status"] = "TRANSLATION_REJECTED"
             return report
@@ -119,8 +129,12 @@ def run(generation_run_id, run_id, verify=True):
         report["statement_sha256"] = sha256(candidate_path)
         phase = "statement_structure"
         statement = statement_lang.load_statement(candidate_path)
+        if language_version not in ("v1", "v2") or statement["schema_version"] != int(language_version[1:]):
+            raise ValueError("Candidate language version differs from the generation contract.")
+        if task == "matching_projections" and language_version != "v2":
+            raise ValueError("matching_projections requires statement language v2.")
         phase = "faithfulness"
-        audit = statement_lang.audit_weak_duality(statement)
+        audit = statement_lang.audit_statement(statement, task=task)
         save_json(out / "faithfulness.json", audit)
         report["faithfulness_sha256"] = sha256(out / "faithfulness.json")
         report["faithfulness_reason"] = audit["reason"]
@@ -131,7 +145,7 @@ def run(generation_run_id, run_id, verify=True):
             report["status"] = "FAITHFULNESS_REJECTED"
             return report
         phase = "statement_compilation"
-        context, goal = statement_lang.compile_search_context(statement)
+        context, goal = statement_lang.compile_search_context(statement, task=task)
         save_json(out / "compiled_context.json", {
             "source_statement_sha256": report["statement_sha256"],
             "roots": {k: repr(v) for k, v in context.items()}, "goal": repr(goal),
@@ -140,7 +154,7 @@ def run(generation_run_id, run_id, verify=True):
         report["compiled_context_sha256"] = sha256(out / "compiled_context.json")
         phase = "search"
         report["search_performed"] = True
-        result = matching_search.search(context=context, goal=goal)
+        result = matching_search.search(task=task, context=context, goal=goal)
         report["search"] = {k: v for k, v in result.items() if k != "plan"}
         report["status"] = result["status"]
         if result["status"] != "FOUND":
@@ -179,10 +193,11 @@ def run(generation_run_id, run_id, verify=True):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--task", choices=("weak_duality", "matching_projections"))
     parser.add_argument("--generation-run-id", required=True)
     parser.add_argument("--run-id", required=True)
     args = parser.parse_args()
-    result = run(args.generation_run_id, args.run_id)
+    result = run(args.generation_run_id, args.run_id, task=args.task)
     return 0 if result["end_to_end_success"] else 1
 
 

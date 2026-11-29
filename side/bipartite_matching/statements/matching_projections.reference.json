@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "symbols": [
+    {
+      "name": "E",
+      "type": "edges"
+    },
+    {
+      "name": "M",
+      "type": "edges"
+    }
+  ],
+  "assumptions": [
+    {
+      "predicate": "matching",
+      "edges": "E",
+      "matching": "M"
+    }
+  ],
+  "goal": {
+    "all": [
+      {
+        "relation": "eq",
+        "left": [
+          {
+            "image": "left",
+            "set": "M"
+          }
+        ],
+        "right": [
+          "M"
+        ]
+      },
+      {
+        "relation": "eq",
+        "left": [
+          {
+            "image": "right",
+            "set": "M"
+          }
+        ],
+        "right": [
+          "M"
+        ]
+      }
+    ]
+  }
+}

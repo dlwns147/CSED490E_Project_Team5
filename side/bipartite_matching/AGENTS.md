@@ -36,6 +36,16 @@ statement_model.py, and statement_pipeline.py. Read
 docs/WEAK_DUALITY_STATEMENT_EXPERIMENT.md before the next trial. Pilot v1 used
 six real model calls; two of four trajectories passed faithful translation,
 bounded search and the unchanged Lean audit. No structural repair was triggered.
-The frontend currently accepts only the canonical weak_duality equivalence
-class. Do not present this as general translation equivalence, general Kőnig,
+The frontend supports conservative canonical equivalence classes for
+weak_duality (v1/v2) and matching_projections (v2). Do not present this as general translation equivalence, general Kőnig,
 model discovery of the derivation, or a broad positive benchmark claim.
+
+
+Research objective: without training or fine-tuning, compare complete model
+inference workflows by exact correctness and all-attempt input/output tokens.
+Direct proof, hints, repair, and translation plus symbolic search are candidate
+methods; no route is a predetermined winner. Keep method ranking separate from
+infrastructure milestones. See the registered matching_projections four-route,
+two-mode, three-seed comparison. Report engineering and offline reference-audit
+assistance explicitly; neither consumes model inference tokens, but neither is
+free infrastructure.

@@ -1,0 +1,1 @@
+Treat the left and right endpoint maps separately. On a matching, two edges with the same endpoint on either chosen side must be the same edge. Thus the corresponding endpoint map is injective on the matching. An injective map on a finite set preserves the number of elements in its image. Establish the equality for each side and combine the two conclusions.

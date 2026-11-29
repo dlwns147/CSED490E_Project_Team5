@@ -111,7 +111,8 @@ class PipelineTests(unittest.TestCase):
         real_search = matching_search.search
 
         def checked_search(**options):
-            self.assertEqual(set(options), {"context", "goal"})
+            self.assertEqual(set(options), {"context", "goal", "task"})
+            self.assertEqual(options["task"], "weak_duality")
             audit_path = self.root / "runs/statement_pipeline/pipeline-test/faithfulness.json"
             self.assertTrue(json.loads(audit_path.read_text())["faithful"])
             return real_search(**options)

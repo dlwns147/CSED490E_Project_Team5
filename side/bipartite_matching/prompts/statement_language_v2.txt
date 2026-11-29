@@ -1,0 +1,17 @@
+Translate the task into one JSON statement, not a proof. Preserve assumptions and conclusions. No added premises or code.
+
+Root fields: schema_version:2; symbols:1-8 declarations; assumptions:0-8 predicates; goal.
+Declaration: {"name":"identifier","type":"edges|left|right"}. Use one of the three type strings. Each symbol denotes a universally quantified finite set; edges are pairs from abstract left/right types. Names are unique ASCII identifiers.
+
+A set expression is a declared name, or {"image":"left","set":"name"} / {"image":"right","set":"name"} for the corresponding endpoint set of a declared edge set. Images do not require fresh declarations. A sum is an array of 1-4 set expressions, denoting their cardinalities added together; repeated items count repeatedly.
+
+Assumption forms (exact fields):
+matching: predicate, edges, matching (edge-set names); means subset and no repeated endpoint on distinct edges.
+cover: predicate, edges, left, right (edge/left/right-set names); every edge has a selected endpoint.
+subset: predicate, small, large (names of the same type).
+card_le: predicate, left, right (sums); left sum is at most right sum.
+Each predicate field contains its form's name.
+
+Comparison: {"relation":"le|eq|ge","left":[...],"right":[...]}. Use one relation string: at most, equal, at least.
+Goal: one comparison, or {"all":[comparison,comparison,...]} with 2-4 comparisons, meaning ALL hold. No nested conjunctions.
+Do not assume a conclusion through card_le premises. Output JSON only.

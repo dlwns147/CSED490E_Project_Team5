@@ -10,6 +10,7 @@ MAX_NODES = 128
 MAX_EXPRESSION_NODES = 2048
 MAX_EXPRESSION_DEPTH = 32
 ROOT_NAMES = frozenset({"E", "M", "CL", "CR", "hM", "hC"})
+SUPPORTED_TASKS = ("weak_duality", "matching_projections")
 
 
 class PlanError(ValueError):
@@ -72,6 +73,29 @@ def image(side, s):
 GOAL = Fact("le", (card(M), add(card(CL), card(CR))))
 
 
+def task_context(task_id):
+    """Return this adapter's exact hypotheses; callers receive a fresh dict."""
+    if task_id == "weak_duality":
+        return dict(ROOTS)
+    if task_id == "matching_projections":
+        edges = Term("symbol", "edges", ("E",))
+        matching = Term("symbol", "edges", ("M",))
+        return {"E": edges, "M": matching,
+                "hM": Fact("matching", (edges, matching))}
+    raise PlanError("Unsupported frozen task: " + str(task_id))
+
+
+def task_goal(task_id):
+    if task_id == "weak_duality":
+        return GOAL
+    roots = task_context(task_id)
+    matching = roots["M"]
+    return Fact("and", (
+        Fact("eq", (card(image("left", matching)), card(matching))),
+        Fact("eq", (card(image("right", matching)), card(matching))),
+    ))
+
+
 def identifier(value, label):
     if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,47}", value):
         raise PlanError(label + " must be a 1-48 character ASCII identifier.")
@@ -83,12 +107,12 @@ def parse_plan(raw):
         raise PlanError("Expected exactly schema_version, task, nodes, and result.")
     if type(raw["schema_version"]) is not int or raw["schema_version"] != 1:
         raise PlanError("Only schema_version 1 is supported.")
-    if raw["task"] != "weak_duality":
-        raise PlanError("Only the frozen weak_duality task is supported.")
+    if not isinstance(raw["task"], str) or raw["task"] not in SUPPORTED_TASKS:
+        raise PlanError("Unsupported frozen proof task.")
     nodes = raw["nodes"]
     if not isinstance(nodes, list) or not 1 <= len(nodes) <= MAX_NODES:
         raise PlanError(f"Expected 1-{MAX_NODES} ordered nodes.")
-    parsed, used = [], set(ROOT_NAMES)
+    parsed, used = [], set(task_context(raw["task"]))
     for n in nodes:
         if not isinstance(n, dict) or not {"id", "rule"} <= set(n):
             raise PlanError("Each node requires id and rule.")
@@ -108,7 +132,7 @@ def parse_plan(raw):
                 identifier(value, "Parameter value")
             params.append((key, value))
         parsed.append(Node(name, rule, tuple(sorted(params))))
-    return Plan(tuple(parsed), identifier(raw["result"], "Result"))
+    return Plan(tuple(parsed), identifier(raw["result"], "Result"), task=raw["task"])
 
 
 def to_dict(plan):

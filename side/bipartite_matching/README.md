@@ -59,6 +59,25 @@ The [three-repair continuation](docs/WEAK_DUALITY_REPAIR_EXPERIMENT_V1.md) recor
 six additional model calls, all rejected at parsing, with initial and repair
 costs counted separately.
 
+## Comparing methods without model training
+
+The research objective is to find accurate answers at low total inference cost
+using fixed model weights. Direct proof generation, mathematical hints, error
+feedback, and model translation plus symbolic search are candidate workflows.
+The symbolic route is an implemented method to evaluate, not a predetermined
+winner. Count failures and extra calls, and keep input/output tokens separate.
+
+The next task, matching_projections, requires both endpoint-cardinality
+equalities. Its [registered comparison](experiments/matching_projections_methods_v1/PROTOCOL.md)
+uses direct Lean, hinted Lean, free translation, and grammar translation in
+cheap/thinking modes with seeds 0, 1 and 2. V2 statements add endpoint images
+and conjunctions; the old weak_duality v1 artifacts remain preserved.
+
+~~~bash
+python scripts/statement_model.py --task matching_projections --mode think --seed 0 --run-id my-projection-01
+python scripts/statement_pipeline.py --task matching_projections --generation-run-id my-projection-01 --run-id my-projection-01-proof
+~~~
+
 ## Primary model-to-Lean workflow
 
 Read the [statement pilot protocol](experiments/weak_duality_statement_v1/PROTOCOL.md)

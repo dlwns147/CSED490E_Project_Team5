@@ -9,17 +9,24 @@ import subprocess
 import time
 
 from lean_env import ROOT
-from proof_plan import PlanError, Term, load_plan
+from proof_plan import PlanError, Term, load_plan, task_context
 from plan_check import validate_plan
 import proof_check
 
-# A deliberate adapter pin: v1 only knows these exact binders and hypothesis types.
+# Deliberate adapter pins: only these exact binders and hypothesis types are supported.
 DECLARATION = (
     "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] "
     "{E M : Finset (L × R)} {CL : Finset L} {CR : Finset R} "
     "(hM : MatchingProofs.IsMatching E M) (hC : MatchingProofs.IsCover E CL CR) : "
     "M.card ≤ CL.card + CR.card"
 )
+PROJECTION_DECLARATION = (
+    "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] "
+    "{E M : Finset (L × R)} (hM : MatchingProofs.IsMatching E M) : "
+    "(M.image Prod.fst).card = M.card ∧ (M.image Prod.snd).card = M.card"
+)
+DECLARATIONS = {"weak_duality": DECLARATION,
+                "matching_projections": PROJECTION_DECLARATION}
 
 
 class Renderer:
@@ -50,6 +57,12 @@ class Renderer:
         return "Prod.fst" if side == "left" else "Prod.snd"
 
     def fact(self, f):
+        if f.kind == "and":
+            return f"({self.fact(f.args[0])}) ∧ ({self.fact(f.args[1])})"
+        if f.kind == "matching":
+            return "MatchingProofs.IsMatching " + " ".join(self.term(t) for t in f.args)
+        if f.kind == "cover":
+            return "MatchingProofs.IsCover " + " ".join(self.term(t) for t in f.args)
         if f.kind == "injective":
             side, s = f.args
             return f"Set.InjOn {self.projection(side)} (↑{self.term(s)} : Set (L × R))"
@@ -61,7 +74,7 @@ class Renderer:
 
 def export_lean(plan):
     checked = validate_plan(plan)
-    names = {name: name for name in ("E", "M", "CL", "CR", "hM", "hC")}
+    names = {name: name for name in task_context(checked.plan.task)}
     render = Renderer()
     lines = ["by"]
     for i, node in enumerate(checked.plan.nodes):
@@ -82,6 +95,10 @@ def export_lean(plan):
         elif rule == "matching_injective":
             path = "2.1" if p["side"] == "left" else "2.2"
             body = [f"exact {ref('matching')}.{path}"]
+        elif rule == "image_card":
+            body = [f"exact Finset.card_image_of_injOn {ref('injective')}"]
+        elif rule == "and_intro":
+            body = [f"exact And.intro {ref('left')} {ref('right')}"]
         elif rule == "filter_subset":
             body = ["intro e he", "exact (Finset.mem_filter.mp he).1"]
         elif rule == "subset_trans":
@@ -132,9 +149,11 @@ def export_lean(plan):
 
 def run(plan_path, run_id, verify=False):
     proof_check.safe_run_id(run_id)
-    task = proof_check.task_by_id("weak_duality")
-    if task["declaration"] != DECLARATION:
-        raise PlanError("Frozen declaration changed; review and version the plan adapter.")
+    # Check the complete supported adapter registry before creating artifacts.
+    # A target change requires an explicit exporter review, not a plan rejection.
+    for task_id, declaration in DECLARATIONS.items():
+        if proof_check.task_by_id(task_id)["declaration"] != declaration:
+            raise PlanError("Frozen declaration changed; review and version the plan adapter.")
     check_id = run_id + "-check"
     proof_check.safe_run_id(check_id)
     if verify and (ROOT / "runs/proofs" / check_id).exists():
@@ -143,7 +162,7 @@ def run(plan_path, run_id, verify=False):
     out.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
     report = {
-        "schema_version": 1, "run_id": run_id, "task": "weak_duality",
+        "schema_version": 1, "run_id": run_id, "task": None,
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "status": "running", "condition": "supplied_structured_plan",
         "plan_authorship": "not_inferred_from_input",
@@ -174,6 +193,10 @@ def run(plan_path, run_id, verify=False):
         phase = "plan_validation"
         before = time.monotonic()
         plan = load_plan(snapshot)
+        task = proof_check.task_by_id(plan.task)
+        if task["declaration"] != DECLARATIONS[plan.task]:
+            raise PlanError("Frozen declaration changed; review and version the plan adapter.")
+        report["task"] = plan.task
         checked = validate_plan(plan)
         report["steps"]["plan_validation_seconds"] = time.monotonic() - before
         report["nodes"] = len(checked.plan.nodes)
@@ -188,7 +211,7 @@ def run(plan_path, run_id, verify=False):
         if verify:
             phase = "verification"
             report["verification_run_id"] = check_id
-            verification = proof_check.check("weak_duality", candidate, check_id)
+            verification = proof_check.check(plan.task, candidate, check_id)
             report["verification_status"] = verification["status"]
             report["steps"]["verification_seconds"] = verification["wall_seconds"]
             report["lean_verified"] = verification["status"] == "ACCEPTED"

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Bounded deterministic forward chaining in the existing matching-plan rule language.
 
-This searches a declared finite construction space, not arbitrary mathematics:
-four membership filters on M; addition only between atomic cardinality bounds.
+This searches declared finite task vocabularies, not arbitrary mathematics:
+weak duality uses four membership filters and atomic cardinality-bound addition;
+matching projections use injectivity, image cardinality, and conjunction.
 FOUND means a Python-valid plan was found. Lean verification is separate.
 """
 import argparse
@@ -16,10 +17,17 @@ import subprocess
 import time
 
 from proof_plan import (ROOTS, GOAL, MAX_NODES, Term, Fact, Node, Plan,
-                        PlanError, check_expression_size, to_dict)
+                        PlanError, check_expression_size, to_dict, task_context, task_goal, SUPPORTED_TASKS)
 from plan_check import RULES, derive, validate_plan
 import lean_export
 from proof_check import ROOT, safe_run_id, sha256
+
+# Keep the original weak-duality search vocabulary and iteration order fixed.
+# Projection search enumerates reusable inference rules, not a stored proof.
+SEARCH_RULES = {
+    "weak_duality": tuple(rule for rule in RULES if rule not in ("image_card", "and_intro")),
+    "matching_projections": ("matching_injective", "image_card", "and_intro"),
+}
 
 
 def _pools(values):
@@ -70,6 +78,15 @@ def _bindings(rule, values, side_order):
     elif rule == "commute_bound":
         choices = {"bound": [name for name in kind("le")
                              if values[name].args[1].op == "add"]}
+    elif rule == "image_card":
+        choices = {"injective": kind("injective")}
+    elif rule == "and_intro":
+        # Restrict this finite search vocabulary to pairs of atomic equalities;
+        # the checker itself implements ordinary conjunction introduction.
+        atomic = [name for name in kind("eq")
+                  if all(isinstance(t, Term) and t.op == "card"
+                         for t in values[name].args)]
+        choices = {"left": atomic, "right": atomic}
     else:
         raise RuntimeError("Search has no binding generator for rule: " + rule)
     keys = tuple(choices)
@@ -77,13 +94,14 @@ def _bindings(rule, values, side_order):
         yield dict(zip(keys, row))
 
 
-def _extract(nodes, final_id):
+def _extract(nodes, final_id, task="weak_duality"):
     """Keep only the discovered goal's ancestors, preserving discovery order."""
     by_id = {node.id: node for node in nodes}
+    roots = task_context(task)
     needed = set()
 
     def visit(name):
-        if name in ROOTS or name in needed:
+        if name in roots or name in needed:
             return
         node = by_id[name]
         needed.add(name)
@@ -92,7 +110,7 @@ def _extract(nodes, final_id):
                 visit(node.fields[key])
 
     visit(final_id)
-    plan = Plan(tuple(node for node in nodes if node.id in needed), final_id)
+    plan = Plan(tuple(node for node in nodes if node.id in needed), final_id, task=task)
     validate_plan(plan)
     return to_dict(plan)
 
@@ -116,28 +134,30 @@ def _validate_arguments(side_order, max_attempts, max_facts, max_rounds, timeout
 
 
 def search(side_order=("left", "right"), max_attempts=5000, max_facts=128,
-           max_rounds=20, timeout=10, disabled_rules=(), context=None, goal=None):
+           max_rounds=20, timeout=10, disabled_rules=(), context=None, goal=None,
+           task="weak_duality"):
     """Search a supplied normalized statement context, or the CPU-only default.
 
     Supplied contexts must use the frozen backend's exact roots and goal; no
     additional premise or different theorem can enter the fixed Lean exporter.
     The statement frontend constructs these roots from audited model data.
     max_facts caps newly admitted conclusions, including set definitions and
-    excluding the six roots. This function returns a candidate derivation;
+    excluding the fixed task roots. This function returns a candidate derivation;
     only a successful final Lean audit verifies the formal proof.
     """
     _validate_arguments(side_order, max_attempts, max_facts, max_rounds, timeout, disabled_rules)
+    roots, frozen_goal = task_context(task), task_goal(task)
     if (context is None) != (goal is None):
         raise ValueError("Provide both context and goal, or neither.")
     if context is not None:
-        if not isinstance(context, dict) or context != ROOTS:
-            raise ValueError("Context is incompatible with the frozen weak_duality backend.")
-        if not isinstance(goal, Fact) or goal != GOAL:
-            raise ValueError("Goal is incompatible with the frozen weak_duality backend.")
-    target = GOAL if goal is None else goal
+        if not isinstance(context, dict) or context != roots:
+            raise ValueError("Context is incompatible with the frozen " + task + " backend.")
+        if not isinstance(goal, Fact) or goal != frozen_goal:
+            raise ValueError("Goal is incompatible with the frozen " + task + " backend.")
+    target = frozen_goal if goal is None else goal
     started = time.monotonic()
     disabled = set(disabled_rules)
-    values = dict(ROOTS if context is None else context)
+    values = dict(roots if context is None else context)
     known = set(values.values())
     nodes, attempted = [], set()
     metrics = {"attempts": 0, "accepted_facts": 0, "rejected_bindings": 0,
@@ -154,7 +174,7 @@ def search(side_order=("left", "right"), max_attempts=5000, max_facts=128,
         metrics["rounds"] = round_no
         snapshot = dict(values)
         changed = False
-        for rule in RULES:
+        for rule in SEARCH_RULES[task]:
             if rule in disabled:
                 continue
             for params in _bindings(rule, snapshot, tuple(side_order)):
@@ -188,7 +208,7 @@ def search(side_order=("left", "right"), max_attempts=5000, max_facts=128,
                 metrics["accepted_facts"] = len(nodes)
                 changed = True
                 if value == target:
-                    plan = _extract(nodes, name)
+                    plan = _extract(nodes, name, task=task)
                     return finish("FOUND", "exact_goal_derived", plan)
         if not changed:
             return finish("SATURATED", "no_new_conclusions")
@@ -205,12 +225,14 @@ def run(run_id, verify=False, **options):
     out = ROOT / "runs/search" / run_id
     out.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
-    report = {"schema_version": 1, "run_id": run_id,
+    report = {"schema_version": 1, "run_id": run_id, "task": options.get("task", "weak_duality"),
               "created_utc": datetime.now(timezone.utc).isoformat(),
               "condition": "deterministic_bounded_forward_search",
               "status": "running", "lean_verified": False,
               "model_calls": 0, "input_tokens": 0, "output_tokens": 0,
-              "search_space": "Four filters on M; atomic-cardinality add_bounds; all existing rules.",
+              "search_space": ("Four filters on M; atomic-cardinality add_bounds; original 13 rules."
+                               if options.get("task", "weak_duality") == "weak_duality" else
+                               "Endpoint injectivity, image cardinality, and atomic equality conjunctions."),
               "accepted_facts_scope": "New conclusions including set definitions, excluding fixed roots.",
               "budgets_and_options": {"side_order": ["left", "right"], "max_attempts": 5000,
                                      "max_facts": 128, "max_rounds": 20, "timeout": 10,
@@ -255,6 +277,7 @@ def run(run_id, verify=False, **options):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-id", required=True)
+    parser.add_argument("--task", choices=SUPPORTED_TASKS, default="weak_duality")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--side-order", nargs=2, choices=("left", "right"), default=("left", "right"))
     parser.add_argument("--max-attempts", type=int, default=5000)
@@ -268,7 +291,7 @@ def main():
                    timeout=args.timeout, disabled_rules=tuple(args.disabled_rule))
     try:
         _validate_arguments(**options)
-        result = run(args.run_id, verify=args.check, **options)
+        result = run(args.run_id, verify=args.check, task=args.task, **options)
         return 0 if result["status"] == ("ACCEPTED" if args.check else "FOUND") else 1
     except (ValueError, OSError) as exc:
         parser.exit(2, str(exc) + "\n")

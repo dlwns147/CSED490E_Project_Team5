@@ -27,6 +27,27 @@ SOURCE_FILES = (
     TASK_FILE, GUIDE_FILE, SCHEMA_FILE, "configs/model.json", "configs/model-lock.json",
     "configs/qwen3-official-chat-template.txt",
 )
+TASK_IDS = ("weak_duality", "matching_projections")
+
+
+def input_files(task="weak_duality", language_version=None):
+    if task not in TASK_IDS:
+        raise ValueError("Unsupported statement task.")
+    version = language_version or ("v1" if task == "weak_duality" else "v2")
+    if version not in ("v1", "v2") or (task == "matching_projections" and version != "v2"):
+        raise ValueError("Task requires a supported statement-language version.")
+    return ("statements/" + task + ".txt",
+            "prompts/statement_language_" + version + ".txt",
+            "statements/schema_" + version + ".json", version)
+
+
+def source_files(task="weak_duality", language_version=None):
+    task_file, guide_file, schema_file, _ = input_files(task, language_version)
+    return tuple(dict.fromkeys(
+        tuple(f for f in SOURCE_FILES if f not in (TASK_FILE, GUIDE_FILE, SCHEMA_FILE))
+        + (task_file, guide_file, schema_file)))
+
+
 MAX_CANDIDATE_BYTES = 16384
 MAX_DRAFT_BYTES = 4096
 MAX_FEEDBACK_BYTES = 2200
@@ -104,15 +125,16 @@ def make_feedback(candidate, error):
     return text, {"candidate_truncated": candidate_cut, "diagnostic_truncated": error_cut}
 
 
-def prepare(mode, seed):
+def prepare(mode, seed, task="weak_duality", language_version=None):
     if mode not in ("cheap", "think") or type(seed) is not int:
         raise ValueError("Expected cheap/think mode and an integer seed.")
     config = model.load_config(required=True)
     if config.get("prompt_format") != "qwen3-official-raw-v1":
         raise ValueError("Unsupported prompt format.")
-    task = read_bytes(TASK_FILE).decode("utf-8")
-    guide = read_bytes(GUIDE_FILE).decode("utf-8")
-    schema = json.loads(read_bytes(SCHEMA_FILE))
+    task_file, guide_file, schema_file, _ = input_files(task, language_version)
+    task = read_bytes(task_file).decode("utf-8")
+    guide = read_bytes(guide_file).decode("utf-8")
+    schema = json.loads(read_bytes(schema_file))
     if not isinstance(schema, dict):
         raise ValueError("Statement schema must be an object.")
     base = ("Translate this English mathematical statement.\n\n" + task +
@@ -216,7 +238,8 @@ def invoke(out, metadata, round_number, stage, request, allowance, timeout):
     return record, response
 
 
-def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800):
+def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800,
+             task="weak_duality", language_version=None):
     """Generate and structurally check a statement; never evaluate faithfulness."""
     started = time.monotonic()
     safe_id(run_id)
@@ -227,11 +250,14 @@ def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800):
     out = ROOT / "runs/statements" / run_id
     if out.exists():
         raise FileExistsError("Run artifact already exists: " + str(out))
-    config, task, guide, schema, base = prepare(mode, seed)
+    task_id = task
+    task_file, guide_file, schema_file, version = input_files(task_id, language_version)
+    config, task_text, guide, schema, base = prepare(mode, seed, task_id, version)
     name = model.model_name(config)
     # Validate context before touching the managed model process.
     make_request(name, config, base, mode, seed)
-    hashes = {relative: digest(read_bytes(relative)) for relative in SOURCE_FILES}
+    files = source_files(task_id, version)
+    hashes = {relative: digest(read_bytes(relative)) for relative in files}
     lock = json.loads(read_bytes("configs/model-lock.json"))
     engine = model.server_start()
     info = model.model_info(name)
@@ -244,12 +270,12 @@ def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800):
     commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
                             capture_output=True, check=True).stdout.strip()
     state = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all",
-                            "--", *SOURCE_FILES], cwd=ROOT, text=True,
+                            "--", *files], cwd=ROOT, text=True,
                            capture_output=True, check=True).stdout.splitlines()
     out.mkdir(parents=True, exist_ok=False)
     metadata = {
         "schema_version": 1, "purpose": "development statement translation experiment",
-        "run_id": run_id, "run_directory": str(out), "task_id": "weak_duality",
+        "run_id": run_id, "run_directory": str(out), "task_id": task_id, "language_version": version,
         "started_utc": model.utc_now(), "status": "RUNNING", "mode": mode, "seed": seed,
         "grammar": grammar, "max_repairs": max_repairs, "max_model_calls": (1 + max_repairs) * (2 if grammar else 1),
         "config": config, "engine": engine, "model": info, "model_calls": 0,
@@ -261,7 +287,7 @@ def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800):
         "calls": [], "rounds": [], "lean_verified": False,
         "token_note": "All free, grammar-formatting and repair calls count. Runtime eval_count includes thinking. Missing usage is unknown, not zero.",
     }
-    for relative, destination in ((TASK_FILE, "task.txt"), (GUIDE_FILE, "guide.txt"), (SCHEMA_FILE, "schema.json")):
+    for relative, destination in ((task_file, "task.txt"), (guide_file, "guide.txt"), (schema_file, "schema.json")):
         (out / destination).write_bytes(read_bytes(relative))
     feedback = ""
     try:
@@ -329,6 +355,8 @@ def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--task", choices=TASK_IDS, default="weak_duality")
+    parser.add_argument("--language-version", choices=("v1", "v2"))
     parser.add_argument("--mode", choices=("cheap", "think"), required=True)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--run-id", required=True)
@@ -336,7 +364,8 @@ def main():
     parser.add_argument("--max-repairs", type=int, choices=(0, 1, 2), default=0)
     parser.add_argument("--timeout", type=float, default=1800)
     args = parser.parse_args()
-    result = generate(args.mode, args.seed, args.run_id, args.grammar, args.max_repairs, args.timeout)
+    result = generate(args.mode, args.seed, args.run_id, args.grammar, args.max_repairs, args.timeout,
+                      task=args.task, language_version=args.language_version)
     return 0 if result["status"] == "STRUCTURE_VALID" else 1
 
 

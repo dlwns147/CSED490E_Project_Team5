@@ -6,7 +6,8 @@ import json
 from types import MappingProxyType
 
 from proof_plan import (Plan, PlanError, Term, Fact, ROOTS, GOAL, card, add, image,
-                        load_plan, parse_plan, to_dict, check_expression_size)
+                        load_plan, parse_plan, to_dict, check_expression_size,
+                        task_context, task_goal)
 
 # ref means an earlier node or a fixed root; side and bool are finite literals.
 RULES = {
@@ -23,6 +24,8 @@ RULES = {
     "add_bounds": {"left": "ref", "right": "ref"},
     "rewrite_card": {"equality": "ref", "bound": "ref"},
     "commute_bound": {"bound": "ref"},
+    "image_card": {"injective": "ref"},
+    "and_intro": {"left": "ref", "right": "ref"},
 }
 
 
@@ -115,13 +118,22 @@ def derive(rule, a):
         lhs, rhs = fact(a["bound"], "le")
         term(rhs, "nat", "add")
         return Fact("le", (lhs, add(rhs.args[1], rhs.args[0])))
+    if rule == "image_card":
+        side, domain = fact(a["injective"], "injective")
+        require(side in ("left", "right"), "Unknown endpoint projection.")
+        term(domain, "edges")
+        return Fact("eq", (card(image(side, domain)), card(domain)))
+    if rule == "and_intro":
+        require(isinstance(a["left"], Fact) and isinstance(a["right"], Fact),
+                "Conjunction introduction requires two proved facts.")
+        return Fact("and", (a["left"], a["right"]))
     raise PlanError("Unknown rule: " + rule)
 
 
 def validate_plan(plan):
     # Revalidate even a programmatically constructed Plan at the public boundary.
     plan = parse_plan(to_dict(plan))
-    values = dict(ROOTS)
+    values = task_context(plan.task)
     for node in plan.nodes:
         spec = RULES.get(node.rule)
         require(spec is not None, "Unknown rule: " + node.rule)
@@ -147,7 +159,8 @@ def validate_plan(plan):
         except PlanError as exc:
             raise PlanError(node.id + ": " + str(exc)) from exc
     require(plan.result in values, "Unknown result reference.")
-    require(values[plan.result] == GOAL, "Final fact does not equal the frozen weak_duality goal.")
+    require(values[plan.result] == task_goal(plan.task),
+            "Final fact does not equal the frozen " + plan.task + " goal.")
     return CheckedPlan(plan, MappingProxyType(values))
 
 

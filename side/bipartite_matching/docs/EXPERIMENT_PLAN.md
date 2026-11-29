@@ -2,6 +2,12 @@
 
 ## Objective and scope
 
+The largest objective is a no-training comparison of inference methods: obtain
+exactly correct answers with fewer total tokens using a fixed local model.
+Compare direct generation, hints, error feedback, and model translation plus
+symbolic search as complete workflows. Do not select a winner in advance or
+mistake a successful new adapter for demonstrated method superiority.
+
 Produce correct general theorem proofs with a local language model at low total
 generation, checking, and repair cost. Start with finite bipartite matching,
 related structural lemmas, and Kőnig's matching-cover theorem.
@@ -166,3 +172,14 @@ Large dependencies, model weights, and raw trial artifacts remain ignored.
 
 All persisted documentation is English. Commit coherent verified changes on
 `codex/side-work`; do not push without an explicit request.
+
+
+## Matching-projections comparison
+
+The [registered v1 comparison](../experiments/matching_projections_methods_v1/PROTOCOL.md)
+extends the model-statement pipeline to both endpoint-cardinality equalities and
+compares four methods on the same fixed theorem. Direct/no-hint, direct/math-hint,
+free translation, and grammar translation each run cheap/thinking modes with
+three seeds. No repairs or model training occur in this comparison. Maximum
+30 calls, with all failures and formatter costs included. Compare earlier
+weak_duality results descriptively because its language and seed count differ.

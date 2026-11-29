@@ -23,19 +23,21 @@ class StatementIntegrationTests(unittest.TestCase):
         safe_run_id(run_id)
         out = ROOT / "runs/statement_controls" / run_id
         out.mkdir(parents=True, exist_ok=False)
-        source = ROOT / "statements/weak_duality.reference.json"
+        task = os.environ.get("STATEMENT_CONTROL_TASK", "weak_duality")
+        self.assertIn(task, ("weak_duality", "matching_projections"))
+        source = ROOT / "statements" / (task + ".reference.json")
         statement = statement_lang.load_statement(source)
-        audit = statement_lang.audit_weak_duality(statement)
+        audit = statement_lang.audit_statement(statement, task=task)
         self.assertTrue(audit["faithful"])
         save_json(out / "faithfulness.json", audit)
-        context, goal = statement_lang.compile_search_context(statement)
-        result = matching_search.search(context=context, goal=goal)
+        context, goal = statement_lang.compile_search_context(statement, task=task)
+        result = matching_search.search(task=task, context=context, goal=goal)
         self.assertEqual(result["status"], "FOUND")
         plan_path = out / "plan.json"
         save_json(plan_path, result["plan"])
         checked = lean_export.run(plan_path, run_id, verify=True)
         summary = {
-            "condition": "human_reference_statement_control", "run_id": run_id,
+            "condition": "human_reference_statement_control", "run_id": run_id, "task": task,
             "model_calls": 0, "input_tokens": 0, "output_tokens": 0,
             "reference_statement_sha256": sha256(source),
             "search": {k: v for k, v in result.items() if k != "plan"},
@@ -46,6 +48,7 @@ class StatementIntegrationTests(unittest.TestCase):
         self.assertTrue(checked["lean_verified"])
         self.assertEqual(checked["plan_sha256"], sha256(plan_path))
         proof = json.loads((ROOT / "runs/proofs" / (run_id + "-check") / "report.json").read_text())
+        self.assertEqual(proof["task"]["id"], task)
         self.assertEqual(set(proof["steps"]), {"parse", "compile", "audit"})
         self.assertIn('"type_matches":true', proof["steps"]["audit"]["stdout"])
         self.assertIn('"kernel_replayed":true', proof["steps"]["audit"]["stdout"])
