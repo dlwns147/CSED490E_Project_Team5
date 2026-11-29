@@ -10,11 +10,12 @@ import time
 import lean_export
 import matching_search
 import statement_lang
+from statement_normalize import erase_unused_symbols
 from local_model import save_json, utc_now
 from proof_check import ROOT, read_regular_bounded, safe_run_id, sha256
 
 SOURCE_FILES = (
-    "scripts/statement_pipeline.py", "scripts/statement_lang.py",
+    "scripts/statement_pipeline.py", "scripts/statement_lang.py", "scripts/statement_normalize.py",
     "scripts/statement_model.py", "scripts/matching_search.py",
     "scripts/proof_plan.py", "scripts/plan_check.py", "scripts/lean_export.py",
     "scripts/proof_check.py", "scripts/lean_env.py", "proofs/tasks.json",
@@ -68,8 +69,10 @@ def _bind_candidate(source, metadata):
     return candidate
 
 
-def run(generation_run_id, run_id, verify=True, task=None):
+def run(generation_run_id, run_id, verify=True, task=None, audit_policy="strict_v1"):
     """Audit first, then solve only the supported faithful model statement."""
+    if audit_policy not in ("strict_v1", "unused_symbols_v2"):
+        raise ValueError("Unknown faithfulness audit policy.")
     safe_run_id(generation_run_id)
     safe_run_id(run_id)
     safe_run_id(run_id + "-check")
@@ -85,6 +88,9 @@ def run(generation_run_id, run_id, verify=True, task=None):
         "schema_version": 1, "run_id": run_id, "generation_run_id": generation_run_id,
         "created_utc": utc_now(), "status": "running",
         "condition": "model_statement_translation_then_symbolic_search",
+        "audit_policy": audit_policy,
+        "new_model_calls": 0, "new_input_tokens": 0, "new_output_tokens": 0,
+        "cost_scope": "Attributed original generation costs; this backend makes no new model calls.",
         "faithful": False, "search_performed": False, "lean_verified": False,
         "end_to_end_success": False, "model_calls": None, "usage": None,
         "usage_known": False, "reference_assistance_in_model_prompt": False,
@@ -133,8 +139,31 @@ def run(generation_run_id, run_id, verify=True, task=None):
             raise ValueError("Candidate language version differs from the generation contract.")
         if task == "matching_projections" and language_version != "v2":
             raise ValueError("matching_projections requires statement language v2.")
+        interpreted_statement = statement
+        report["removed_symbols"] = []
+        if audit_policy == "unused_symbols_v2":
+            phase = "normalization"
+            normalized = erase_unused_symbols(statement)
+            interpreted_statement = normalized["statement"]
+            expected = {**statement, "symbols": [symbol for symbol in statement["symbols"]
+                        if symbol["name"] not in normalized["removed_symbols"]]}
+            if interpreted_statement != expected:
+                raise ValueError("Normalizer changed more than unused symbol declarations.")
+            save_json(out / "normalized_statement.json", interpreted_statement)
+            report["normalized_statement_sha256"] = sha256(out / "normalized_statement.json")
+            report["removed_symbols"] = normalized["removed_symbols"]
+            save_json(out / "normalization.json", {
+                "policy": audit_policy, "original_statement_sha256": report["statement_sha256"],
+                "normalized_statement_sha256": report["normalized_statement_sha256"],
+                "removed_declarations": [symbol for symbol in statement["symbols"]
+                                         if symbol["name"] in normalized["removed_symbols"]],
+                "logical_clauses_unchanged": (
+                    interpreted_statement["assumptions"] == statement["assumptions"]
+                    and interpreted_statement["goal"] == statement["goal"]),
+            })
         phase = "faithfulness"
-        audit = statement_lang.audit_statement(statement, task=task)
+        audit = statement_lang.audit_statement(interpreted_statement, task=task)
+        audit.update(policy=audit_policy, removed_symbols=report["removed_symbols"])
         save_json(out / "faithfulness.json", audit)
         report["faithfulness_sha256"] = sha256(out / "faithfulness.json")
         report["faithfulness_reason"] = audit["reason"]
@@ -145,9 +174,10 @@ def run(generation_run_id, run_id, verify=True, task=None):
             report["status"] = "FAITHFULNESS_REJECTED"
             return report
         phase = "statement_compilation"
-        context, goal = statement_lang.compile_search_context(statement, task=task)
+        context, goal = statement_lang.compile_search_context(interpreted_statement, task=task)
         save_json(out / "compiled_context.json", {
             "source_statement_sha256": report["statement_sha256"],
+            "normalized_statement_sha256": report.get("normalized_statement_sha256"),
             "roots": {k: repr(v) for k, v in context.items()}, "goal": repr(goal),
             "renaming": audit["renaming"],
         })
@@ -194,10 +224,11 @@ def run(generation_run_id, run_id, verify=True, task=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task", choices=("weak_duality", "matching_projections"))
+    parser.add_argument("--audit-policy", choices=("strict_v1", "unused_symbols_v2"), default="strict_v1")
     parser.add_argument("--generation-run-id", required=True)
     parser.add_argument("--run-id", required=True)
     args = parser.parse_args()
-    result = run(args.generation_run_id, args.run_id, task=args.task)
+    result = run(args.generation_run_id, args.run_id, task=args.task, audit_policy=args.audit_policy)
     return 0 if result["end_to_end_success"] else 1
 
 
