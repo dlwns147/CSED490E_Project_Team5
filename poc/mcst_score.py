@@ -5,7 +5,7 @@ solutions the verifier rejects; SAT / UNSAT splits, claims, tokens, calls, finis
 usage: python mcst_score.py   (GPU-server container, after poc/mcst_grade.py has written the .graded files)"""
 import collections, json, os, statistics, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import tir_score as S
-D = S.R + "/"; U = S.U; TAU = int(os.environ.get("TAU", 7536)); FIX = bool(os.environ.get("FIX"))
+D = S.R + "/" + os.environ.get("MCST_SUB", ""); U = S.U; TAU = int(os.environ.get("TAU", 7536)); FIX = bool(os.environ.get("FIX"))   # MCST-20: MCST_SUB=oss20/
 P = {p["name"]: p for p in map(json.loads, open(os.environ.get("MCST_DATA", "/dev/shm/sj_nlp/mcst/Math-Constraint/mathconstraint/problems.jsonl")))}
 BAD = set(json.load(open("/dev/shm/sj_nlp/mcst/ref_fail.json"))) if os.path.exists("/dev/shm/sj_nlp/mcst/ref_fail.json") else set()
 
