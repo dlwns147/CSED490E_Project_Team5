@@ -40,12 +40,13 @@ def run_euler():
 def run_or():
     os.environ["CONTENT"] = "values"
     import tir_native as T, tir_submit as TS, or_agg as O, vsimpl_or as V
-    path = f"{O.OUT}/recipe3_or_s51.jsonl"; done = {(json.loads(l)["set"], json.loads(l)["id"]) for l in open(path)} if os.path.exists(path) else set()
+    PA, PB = (int(x) for x in os.environ.get("R3POOL", "1,2").split(",")); AS = int(os.environ.get("R3SEED", 51))      # ORPOOL3 (11-30): pool 5 / 6, seed 57
+    path = f"{O.OUT}/recipe3_or_s{AS}" + ("" if (PA, PB) == (1, 2) else f"_p{PA}{PB}") + ".jsonl"; done = {(json.loads(l)["set"], json.loads(l)["id"]) for l in open(path)} if os.path.exists(path) else set()
     jobs = []
     for st in V.SETS:
         os.environ["NLOPT_SET"] = st; P, prompt, grade = T.task(st)
         L = lambda s: {z["id"]: z for z in map(json.loads, open(f"{T.R}/tirsub3_S0_{st}_medium_s{s}.jsonl"))}
-        A, B = L(1), L(2)
+        A, B = L(PA), L(PB)
         for p in P:
             if p["id"] in A and p["id"] in B:
                 jobs.append((st, p, prompt, grade, A[p["id"]], B[p["id"]]))
@@ -56,7 +57,7 @@ def run_or():
                "att_tokens": [int(a.get("out_tokens") or 0), int(b.get("out_tokens") or 0)]}
         if V.same({"one_pred": ga["pred"]}, {"one_pred": gb["pred"]}):
             return {**row, "how": "agree", "correct": bool(ga["correct"]), "agg_tokens": 0}
-        sd = 51 * 1000 + zlib.crc32(p["id"].encode()) % 997
+        sd = AS * 1000 + zlib.crc32(p["id"].encode()) % 997
         f = TS.solve(prompt(p) + O.AGG.format(c=O.cands({"one_pred": ga["pred"]}, {"one_pred": gb["pred"]})), "medium", sd + 4100, "S0", None)
         g = grade(p, f["final"]) if f["finish"] == "submitted" else None
         return {**row, "how": "agg" if g else "fallback", "pred": g["pred"] if g else None, "correct": bool(g["correct"]) if g else bool(ga["correct"]),
