@@ -20,8 +20,13 @@ AGG = ("\n\nBelow are two candidate answers to this problem, produced independen
 norm = lambda s: re.sub(r"\s+", "", s or "").upper()
 
 
+CONTENT = os.environ.get("CONTENT", "code")      # values: each candidate's submitted answer only (2026-11-30, MCST-AGGV)
+
+
 def cands(a, b):
     out = []
+    if CONTENT == "values":
+        return "\n".join(f"----- CANDIDATE {i} -----\nSubmitted answer: {(z.get('final') or '(no answer)')[-2500:]}" for i, z in enumerate((a, b), 1)) + "\n----- END OF CANDIDATES -----"
     for i, z in enumerate((a, b), 1):
         cs, os_ = z.get("codes") or [], z.get("outs") or []
         sub = [j for j, c in enumerate(cs) if len(c) > 200 or "submit(" not in c][-2:]
@@ -35,7 +40,7 @@ def L(s):
 
 
 def run(sa, sb, seed):
-    A, B = L(sa), L(sb); P = {p["name"]: p for p in MR.problems()}; path = f"{R}/mcst_AGG{sa}{sb}_s{seed}.jsonl"
+    A, B = L(sa), L(sb); P = {p["name"]: p for p in MR.problems()}; path = f"{R}/mcst_AGG{'V' if CONTENT == 'values' else ''}{sa}{sb}_s{seed}.jsonl"
     ks = [k for k in sorted(set(A) & set(B) & set(P)) if norm(A[k]["final"]) != norm(B[k]["final"])]
     done = {json.loads(l)["id"] for l in open(path)} if os.path.exists(path) else set()
 
