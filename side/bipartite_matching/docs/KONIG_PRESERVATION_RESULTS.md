@@ -255,6 +255,23 @@ thinking remain in ignored local runs. Default generation still omits the
 optional guide. Historical continuation source validation remains strict;
 guidance must not be silently dropped in a later continuation experiment.
 
+## Post-run runner hardening
+
+The results and evidence were committed as 37e9125 before a separate runner
+robustness fix. A returned pipeline INFRASTRUCTURE_ERROR now stops the run
+after saving the row and its known model-token usage, as raised errors already
+did. This prevents later cohorts from running after an infrastructure failure.
+
+No such error occurred in this study. The change makes no new model call,
+changes no score or cost, and does not alter the registered protocol or results.
+The executed experiment remains identified by registration commit 2595e37
+and its frozen source hashes; the later runner and test source intentionally
+differ from those executed versions.
+
+All fourteen runner CPU tests pass after the fix. The new mocked regression
+checks that the failed row and its charged input/output tokens survive and that
+no second generation, request verification or pipeline evaluation occurs.
+
 ## What this result supports
 
 A more explicit preservation instruction can help individual cases without

@@ -274,5 +274,41 @@ class PreservationRunnerTests(unittest.TestCase):
             self.assertEqual(ledger["records"][-1]["status"],"PIPELINE_ERROR")
             self.assertEqual(ledger["new_inference_spend"]["total_tokens"],56)
 
+    def test_returned_pipeline_error_preserves_row_cost_and_stops(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);proto,hist,config=self.fixture(root)
+            path=root/"protocol.json";path.write_text(json.dumps(proto));out=root/"run"
+            rid=proto["cohorts"][0]["run_ids"][runner.NEW_POLICY]
+            evaluated=copy.deepcopy(hist["records"][0])
+            evaluated.update(route=runner.NEW_POLICY,status="INFRASTRUCTURE_ERROR",
+                generation_status="STRUCTURE_VALID",pipeline_run_id=rid+"-proof",
+                input_tokens=23,output_tokens=41,incremental_input_tokens=23,
+                incremental_output_tokens=41,incremental_model_calls=1,
+                faithfulness_evaluated=False,lean_verified=False)
+            with patch.object(runner.comparison,"verify_sources"), \
+                 patch.object(runner.retained,"load_historical",return_value=hist), \
+                 patch.object(runner,"validate_protocol"), \
+                 patch.object(runner,"preflight_requests",return_value={rid:{}}), \
+                 patch.object(runner,"ensure_new_ids_unused",return_value=out), \
+                 patch.object(runner,"guide_path",return_value=root/"preservation.txt"), \
+                 patch.object(runner.model,"server_start",return_value={"version":proto["engine_version"]}), \
+                 patch.object(runner.model,"model_info",return_value={"digest":proto["model_digest"]}), \
+                 patch.object(runner.statement_model,"generate",return_value={"status":"STRUCTURE_VALID"}) as generate, \
+                 patch.object(runner,"verify_actual_request") as verify, \
+                 patch.object(runner,"evaluate",return_value=evaluated) as evaluate, \
+                 self.assertRaisesRegex(RuntimeError,"returned an infrastructure error"):
+                runner.run(path)
+            ledger=json.loads((out/"ledger.json").read_text())
+            self.assertEqual(ledger["status"],"INTERRUPTED")
+            self.assertEqual(len(ledger["records"]),19)
+            self.assertEqual(ledger["records"][-1],evaluated)
+            self.assertEqual(ledger["new_inference_spend"]["model_calls"],1)
+            self.assertEqual(ledger["new_inference_spend"]["input_tokens"],23)
+            self.assertEqual(ledger["new_inference_spend"]["output_tokens"],41)
+            self.assertEqual(ledger["new_inference_spend"]["total_tokens"],64)
+            self.assertEqual(generate.call_count,1)
+            self.assertEqual(verify.call_count,1)
+            self.assertEqual(evaluate.call_count,1)
+
 if __name__ == "__main__":
     unittest.main()

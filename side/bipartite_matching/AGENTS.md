@@ -230,3 +230,9 @@ was not weakened after statement_model.py changed. Future guided continuation
 must preserve and explicitly validate guidance, not silently omit it.
 Combined unique spending for transfer+seedcontrol+guidance: 86 calls, 237,505 tokens.
 General Konig remains pending.
+Post-run runner hardening follows result commit 37e9125. A returned pipeline
+INFRASTRUCTURE_ERROR must save the evaluated row/cost and halt before another
+model call. No such event occurred in the registered study, and no scores were
+changed. Executed source is preserved by registration commit 2595e37 and its
+hashes; the current runner/test differ deliberately. Do not rewrite the protocol
+or treat current source as the exact version that produced these results.

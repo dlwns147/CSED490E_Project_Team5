@@ -285,6 +285,11 @@ def run(protocol_path):
             ledger["records"].append(row)
             save()
             print("RESULT " + json.dumps(row), flush=True)
+            # The pipeline can return an error report instead of raising.
+            # Keep its charged row, then stop before any subsequent cohort.
+            if row["status"] == "INFRASTRUCTURE_ERROR":
+                raise RuntimeError("Verification pipeline returned an infrastructure error: "
+                                   + row["pipeline_run_id"])
         ledger["status"] = "COMPLETED"
         return ledger
     except Exception as exc:
