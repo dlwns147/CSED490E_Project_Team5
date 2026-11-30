@@ -102,5 +102,10 @@
   "new_budget": {
     "model_calls": 27,
     "output_tokens": 110592
-  }
+  },
+  "test_commands": [
+    "env PYTHONPATH=tests .venv/bin/python -m unittest test_statement_lang test_statement_model test_statement_pipeline test_statement_normalize test_statement_repair test_statement_resample test_statement_examples test_projection_statement test_projection_pipeline test_normalized_pipeline test_guidance_plumbing test_weak_guidance_transfer test_weak_noexamples_control test_statement_repair_seeds",
+    ".venv/bin/python -m unittest discover -s tests -p test_konig_seed_control.py"
+  ],
+  "independent_runner_review": "Passed; historical costs zeroed only for new spending, actual response pipeline retained, returned infrastructure/API failures saved then interrupted."
 }
