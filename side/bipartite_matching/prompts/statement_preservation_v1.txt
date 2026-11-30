@@ -1,0 +1,6 @@
+Before returning the JSON, check its meaning against the English task:
+
+1. Objects and roles. Keep each represented object tied to the same name and mathematical role throughout. An ambient collection and a selected subset are not interchangeable. Assign predicate arguments from their roles in the sentence and the supplied language definitions, not from which value would merely fill a required field.
+2. Assumptions. Preserve every stated condition, its arguments and its direction. Use the supplied compound predicates for the meanings they already express; do not duplicate a condition already contained in such a predicate. Do not invent a premise, drop one, or turn the desired conclusion into an assumption.
+3. Conclusion. Translate exactly what is requested, keeping the same objects, quantities, comparison direction and all required parts. Do not replace it with a reflexive statement, reverse a bound, repeat a claim to fill a conjunction, or add extra claims.
+4. Final consistency check. Read the proposed assumptions and conclusion back using the language definitions and compare them with the original task. Correct any mismatch before returning the answer. Keep this check internal and output only the requested JSON statement, not a checklist or a proof.

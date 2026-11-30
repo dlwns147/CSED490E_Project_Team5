@@ -53,7 +53,9 @@ MAX_DRAFT_BYTES = 4096
 MAX_FEEDBACK_BYTES = 2200
 FORMAT_BUDGET = 1024
 MAX_EXAMPLES_BYTES = 2048
+MAX_PRESERVATION_BYTES = 2048
 EXAMPLES_HEADER = "\n\nAdditional translation examples (different statements; do not copy their premises or goals):\n"
+PRESERVATION_HEADER = "\n\nTranslation preservation checklist:\n"
 SYSTEM = (
     "Translate the supplied mathematical statement into the supplied declarative "
     "JSON language. Preserve its objects, assumptions, and conclusion. "
@@ -139,9 +141,25 @@ def read_examples(path):
     return raw
 
 
-def prepare(mode, seed, task="weak_duality", language_version=None, examples_file=None):
+def read_preservation(path):
+    """Read a bounded translation checklist, separate from worked examples."""
+    if path is None:
+        return None
+    raw = Path(path).read_bytes()
+    if not raw or len(raw) > MAX_PRESERVATION_BYTES:
+        raise ValueError("Preservation guidance must contain 1..2048 UTF-8 bytes.")
+    text = raw.decode("utf-8")
+    if re.search(r"<\|[^>]*\|>", text):
+        raise ValueError("Special chat tokens are not permitted in preservation guidance.")
+    return raw
+
+
+def prepare(mode, seed, task="weak_duality", language_version=None, examples_file=None,
+            preservation_file=None):
     if mode not in ("cheap", "think") or type(seed) is not int:
         raise ValueError("Expected cheap/think mode and an integer seed.")
+    if examples_file is not None and preservation_file is not None:
+        raise ValueError("Examples and preservation guidance are mutually exclusive.")
     config = model.load_config(required=True)
     if config.get("prompt_format") != "qwen3-official-raw-v1":
         raise ValueError("Unsupported prompt format.")
@@ -159,6 +177,9 @@ def prepare(mode, seed, task="weak_duality", language_version=None, examples_fil
     examples = read_examples(examples_file)
     if examples is not None:
         base += EXAMPLES_HEADER + examples.decode("utf-8")
+    preservation = read_preservation(preservation_file)
+    if preservation is not None:
+        base += PRESERVATION_HEADER + preservation.decode("utf-8")
     render(SYSTEM, base, mode)
     return config, task, guide, schema, base
 
@@ -256,7 +277,8 @@ def invoke(out, metadata, round_number, stage, request, allowance, timeout):
 
 
 def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800,
-             task="weak_duality", language_version=None, examples_file=None):
+             task="weak_duality", language_version=None, examples_file=None,
+             preservation_file=None):
     """Generate and structurally check a statement; never evaluate faithfulness."""
     started = time.monotonic()
     safe_id(run_id)
@@ -269,10 +291,16 @@ def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800,
         raise FileExistsError("Run artifact already exists: " + str(out))
     task_id = task
     task_file, guide_file, schema_file, version = input_files(task_id, language_version)
-    config, task_text, guide, schema, base = prepare(mode, seed, task_id, version, examples_file=examples_file)
+    config, task_text, guide, schema, base = prepare(
+        mode, seed, task_id, version, examples_file=examples_file,
+        preservation_file=preservation_file)
     examples = read_examples(examples_file)
     if examples is not None and not base.endswith(EXAMPLES_HEADER + examples.decode("utf-8")):
         raise ValueError("Examples changed while preparing the prompt.")
+    preservation = read_preservation(preservation_file)
+    if preservation is not None and not base.endswith(
+            PRESERVATION_HEADER + preservation.decode("utf-8")):
+        raise ValueError("Preservation guidance changed while preparing the prompt.")
     name = model.model_name(config)
     # Validate context before touching the managed model process.
     make_request(name, config, base, mode, seed)
@@ -305,6 +333,9 @@ def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800,
         "translation_examples_supplied": examples is not None,
         "examples_source": str(Path(examples_file).resolve()) if examples is not None else None,
         "examples_sha256": digest(examples) if examples is not None else None,
+        "preservation_guidance_supplied": preservation is not None,
+        "preservation_source": str(Path(preservation_file).resolve()) if preservation is not None else None,
+        "preservation_sha256": digest(preservation) if preservation is not None else None,
         "feedback_policy": "Structural guard only; no reference comparison.",
         "draft_byte_limit": MAX_DRAFT_BYTES, "feedback_byte_limit": MAX_FEEDBACK_BYTES,
         "calls": [], "rounds": [], "lean_verified": False,
@@ -314,6 +345,8 @@ def generate(mode, seed, run_id, grammar=False, max_repairs=0, timeout=1800,
         (out / destination).write_bytes(read_bytes(relative))
     if examples is not None:
         (out / "examples.txt").write_bytes(examples)
+    if preservation is not None:
+        (out / "preservation.txt").write_bytes(preservation)
     feedback = ""
     try:
         for round_number in range(max_repairs + 1):
@@ -387,11 +420,13 @@ def main():
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--grammar", action="store_true")
     parser.add_argument("--examples-file", type=Path)
+    parser.add_argument("--preservation-file", type=Path)
     parser.add_argument("--max-repairs", type=int, choices=(0, 1, 2), default=0)
     parser.add_argument("--timeout", type=float, default=1800)
     args = parser.parse_args()
     result = generate(args.mode, args.seed, args.run_id, args.grammar, args.max_repairs, args.timeout,
-                      task=args.task, language_version=args.language_version, examples_file=args.examples_file)
+                      task=args.task, language_version=args.language_version,
+                      examples_file=args.examples_file, preservation_file=args.preservation_file)
     return 0 if result["status"] == "STRUCTURE_VALID" else 1
 
 
