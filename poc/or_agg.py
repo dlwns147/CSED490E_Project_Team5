@@ -76,7 +76,7 @@ def run(seed):
 def score():
     import tir_score as S
     U = S.U; SEEDS = [int(x) for x in os.environ.get("ORAGG_SEEDS", "47,48").split(",")]
-    G = {s: {(z["set"], z["id"]): z for z in map(json.loads, open(f"{OUT}/oragg_s{s}.jsonl"))} for s in SEEDS}
+    G = {s: {(z["set"], z["id"]): z for z in map(json.loads, open(f"{OUT}/oragg{'v' if CONTENT == 'values' else ''}_s{s}.jsonl"))} for s in SEEDS}
     J = {z["id"]: z for z in map(json.loads, open(V.OUT_J))}
     c = lambda z: float(bool(z["one_correct"])); arms = collections.defaultdict(dict); key = []; ks = []
     within = collections.defaultdict(list); bw = collections.defaultdict(list); kinds = collections.Counter()
