@@ -18,8 +18,13 @@ AGG = ("\n\nBelow are two candidate solutions to this problem, produced independ
        "or correct their mistakes, and determine the correct answer. You may recompute anything.\n{c}")
 
 
+CONTENT = os.environ.get("CONTENT", "code")      # ANCHOR (11-30): 'values' shows each candidate's submitted value only
+
+
 def cands(a, b):
     out = []
+    if CONTENT == "values":
+        return "\n".join(f"----- CANDIDATE {i} -----\nSubmitted answer: {z['one_pred']}" for i, z in enumerate((a, b), 1)) + "\n----- END OF CANDIDATES -----"
     for i, z in enumerate((a, b), 1):
         mc = V.model_cell(z); cs = z["codes"][: z.get("one_calls") or len(z["codes"])]
         j = max((n for n, c in enumerate(cs) if c[-3000:] == mc), default=None); o = (z.get("outs") or [])[j] if j is not None and j < len(z.get("outs") or []) else ""
@@ -41,7 +46,7 @@ def jobs():
 
 
 def run(seed):
-    X = [x for x in jobs() if not V.same(x[2], x[3])]; path = f"{OUT}/oragg_s{seed}.jsonl"
+    X = [x for x in jobs() if not V.same(x[2], x[3])]; path = f"{OUT}/oragg{'v' if CONTENT == 'values' else ''}_s{seed}.jsonl"
     done = {(json.loads(l)["set"], json.loads(l)["id"]) for l in open(path)} if os.path.exists(path) else set()
 
     def one(x):

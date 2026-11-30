@@ -24,8 +24,13 @@ def attempts(st):
     return A
 
 
+CONTENT = os.environ.get("CONTENT", "code")      # ANCHOR (11-30): 'values' shows each candidate's value only (no code, no message)
+
+
 def cands(att):
     out = []
+    if CONTENT == "values":
+        return "\n".join(f"----- CANDIDATE {i} -----\nAnswer: {E.ans(att[s].get('final')) or '(none)'}" for i, s in enumerate(SEEDS, 1)) + "\n----- END OF CANDIDATES -----"
     for i, s in enumerate(SEEDS, 1):
         z = att[s]; a = E.ans(z.get("final")); msg = (z.get("final") or "")[-E.MSGCAP:]
         cs, os_ = z.get("codes") or [], z.get("outs") or []
@@ -54,7 +59,7 @@ def main(seed):
     for st in ("euler", "eulert"):
         P, prompt, _ = T.task(st); A = attempts(st)
         jobs += [(st, p, prompt, A[p["id"]]) for p in P if len(A[p["id"]]) == K]
-    path = f"{E.OUT}/eulagg2_{POOL}_k{K}_s{seed}.jsonl"; done = {(json.loads(l)["set"], json.loads(l)["id"]) for l in open(path)} if os.path.exists(path) else set()
+    path = f"{E.OUT}/eulagg2_{POOL}_k{K}{'_v' if CONTENT == 'values' else ''}_s{seed}.jsonl"; done = {(json.loads(l)["set"], json.loads(l)["id"]) for l in open(path)} if os.path.exists(path) else set()
 
     def one(j):
         st, p, prompt, att = j; gold = RC.norm(p["answer"]); err = ""
