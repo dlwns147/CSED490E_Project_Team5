@@ -27,6 +27,9 @@ from proof_check import ROOT, safe_run_id, sha256
 SEARCH_RULES = {
     "weak_duality": tuple(rule for rule in RULES if rule not in ("image_card", "and_intro")),
     "matching_projections": ("matching_injective", "image_card", "and_intro"),
+    "submatching_projections": ("matching_injective", "restrict_injective", "image_card", "and_intro"),
+    "submatching_cover_bound": tuple(rule for rule in RULES if rule not in ("image_card", "and_intro")),
+    "expanded_left_cover_bound": tuple(rule for rule in RULES if rule not in ("image_card", "and_intro")),
 }
 
 
@@ -231,7 +234,10 @@ def run(run_id, verify=False, **options):
               "status": "running", "lean_verified": False,
               "model_calls": 0, "input_tokens": 0, "output_tokens": 0,
               "search_space": ("Four filters on M; atomic-cardinality add_bounds; original 13 rules."
-                               if options.get("task", "weak_duality") == "weak_duality" else
+                               if options.get("task", "weak_duality") in (
+                                   "weak_duality", "submatching_cover_bound", "expanded_left_cover_bound") else
+                               "Endpoint injectivity, restriction, image cardinality, and atomic equality conjunctions."
+                               if options.get("task") == "submatching_projections" else
                                "Endpoint injectivity, image cardinality, and atomic equality conjunctions."),
               "accepted_facts_scope": "New conclusions including set definitions, excluding fixed roots.",
               "budgets_and_options": {"side_order": ["left", "right"], "max_attempts": 5000,

@@ -4,8 +4,9 @@
 Structural validation never reads a reference statement or checks whether the
 translation is the intended theorem. Task audits recognize only conservative
 equivalence classes: alpha-renaming and ordering; cardinality-sum commutation
-for weak duality; conjunct ordering and equality symmetry for projections.
-They are not general semantic solvers. V1 behavior is explicitly preserved.
+for weak duality; conjunct ordering and equality symmetry for projections;
+bounded alpha-isomorphism for the registered transfer contracts. These are not
+general semantic solvers. V1 behavior is explicitly preserved.
 """
 import json
 from pathlib import Path
@@ -442,11 +443,235 @@ def audit_matching_projections(statement):
             "canonical": canonical, "renaming": renaming}
 
 
+
+# Prospective transfer adapters. These are offline task specifications only:
+# structural validation and model prompting do not consult these contracts.
+TRANSFER_TASKS = (
+    "submatching_projections", "submatching_cover_bound", "expanded_left_cover_bound",
+)
+
+
+def _transfer_contract(task):
+    """Return exact declaration roles for the three registered transfer tasks."""
+    if task == "submatching_projections":
+        symbols = [("E", "edges"), ("M", "edges"), ("N", "edges")]
+        premises = [
+            ("hM", {"predicate": "matching", "edges": "E", "matching": "M"}),
+            ("hNM", {"predicate": "subset", "small": "N", "large": "M"}),
+        ]
+        goal = {"all": [
+            {"relation": "eq", "left": [{"image": side, "set": "N"}], "right": ["N"]}
+            for side in ("left", "right")]}
+    elif task == "submatching_cover_bound":
+        symbols = [("E", "edges"), ("N", "edges"), ("M", "edges"),
+                   ("CL", "left"), ("CR", "right")]
+        premises = [
+            ("hN", {"predicate": "matching", "edges": "E", "matching": "N"}),
+            ("hMN", {"predicate": "subset", "small": "M", "large": "N"}),
+            ("hC", {"predicate": "cover", "edges": "E", "left": "CL", "right": "CR"}),
+        ]
+        goal = {"relation": "le", "left": ["M"], "right": ["CL", "CR"]}
+    elif task == "expanded_left_cover_bound":
+        symbols = [("E", "edges"), ("M", "edges"), ("CL", "left"),
+                   ("DL", "left"), ("CR", "right")]
+        premises = [
+            ("hM", {"predicate": "matching", "edges": "E", "matching": "M"}),
+            ("hC", {"predicate": "cover", "edges": "E", "left": "CL", "right": "CR"}),
+            ("hL", {"predicate": "subset", "small": "CL", "large": "DL"}),
+        ]
+        goal = {"relation": "le", "left": ["M"], "right": ["DL", "CR"]}
+    else:
+        raise StatementError("Unsupported transfer task: " + str(task))
+    return {
+        "symbols": [{"name": name, "type": sort} for name, sort in symbols],
+        "premises": premises, "goal": goal,
+    }
+
+
+def _json_key(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+
+def _rename_transfer_statement(parsed, renaming):
+    """Rename only typed symbol positions in actual parsed candidate data."""
+    def item(value):
+        if isinstance(value, str):
+            return renaming[value]
+        return {"image": value["image"], "set": renaming[value["set"]]}
+
+    def comparison(value):
+        return {"relation": value["relation"],
+                "left": [item(x) for x in value["left"]],
+                "right": [item(x) for x in value["right"]]}
+
+    assumptions = []
+    for actual in parsed["assumptions"]:
+        if actual["predicate"] == "card_le":
+            renamed = {"predicate": "card_le",
+                       "left": [item(x) for x in actual["left"]],
+                       "right": [item(x) for x in actual["right"]]}
+        else:
+            renamed = {key: value if key == "predicate" else renaming[value]
+                       for key, value in actual.items()}
+        assumptions.append(renamed)
+    actual_goal = parsed["goal"]
+    goal = ({"all": [comparison(x) for x in actual_goal["all"]]}
+            if "all" in actual_goal else comparison(actual_goal))
+    return {"schema_version": parsed["schema_version"],
+            "symbols": [{"name": renaming[x["name"]], "type": x["type"]}
+                        for x in parsed["symbols"]],
+            "assumptions": assumptions, "goal": goal}
+
+
+def _comparison_equivalence_key(comparison):
+    """Allow only sum order, equality symmetry and ge/le direction notation."""
+    left = tuple(sorted(_json_key(x) for x in comparison["left"]))
+    right = tuple(sorted(_json_key(x) for x in comparison["right"]))
+    relation = comparison["relation"]
+    if relation == "ge":
+        relation, left, right = "le", right, left
+    if relation == "eq" and right < left:
+        left, right = right, left
+    return relation, left, right
+
+
+def _ordered_actual_comparison(actual, expected):
+    """Orient/order an equivalent actual clause without inserting mathematical data."""
+    left, right = list(actual["left"]), list(actual["right"])
+    relation = actual["relation"]
+    if relation == "ge":
+        relation, left, right = "le", right, left
+    if relation == "eq" and _expr_sum_key(left) != _expr_sum_key(expected["left"]):
+        left, right = right, left
+
+    def ordered(items, presentation):
+        order = [_json_key(x) for x in presentation]
+        return sorted(items, key=lambda x: order.index(_json_key(x)))
+
+    return {"relation": relation,
+            "left": ordered(left, expected["left"]),
+            "right": ordered(right, expected["right"])}
+
+
+def audit_transfer_statement(statement, task):
+    """Conservative finite alpha-isomorphism audit; never model feedback.
+
+    The audited contract fixes all symbols, premises and conclusions. No dropped
+    premise, implication reasoning, new theorem rule or reference fallback is
+    admitted. Accepted canonical data is transformed from the actual candidate.
+    """
+    from itertools import permutations, product
+    contract = _transfer_contract(task)
+    try:
+        parsed = parse_statement(statement)
+    except StatementError as exc:
+        return {"faithful": False, "reason": "Invalid structure: " + str(exc)}
+    if parsed["schema_version"] != 2:
+        return {"faithful": False, "reason": "Transfer tasks require statement language v2."}
+    if sorted(x["type"] for x in parsed["symbols"]) != sorted(
+            x["type"] for x in contract["symbols"]):
+        return {"faithful": False, "reason": "Declared symbol roles differ from the fixed task."}
+    expected_assumptions = [clause for _, clause in contract["premises"]]
+    if len(parsed["assumptions"]) != len(expected_assumptions):
+        return {"faithful": False, "reason": "The task's exact premise count must be preserved."}
+    actual_goal, expected_goal = parsed["goal"], contract["goal"]
+    if ("all" in actual_goal) != ("all" in expected_goal):
+        return {"faithful": False, "reason": "The task's single/conjoined conclusion shape differs."}
+    actual_parts = actual_goal.get("all", [actual_goal])
+    expected_parts = expected_goal.get("all", [expected_goal])
+    if len(actual_parts) != len(expected_parts):
+        return {"faithful": False, "reason": "The exact number of goal comparisons must be preserved."}
+
+    sorts = sorted(SORTS)
+    domains = [[x["name"] for x in parsed["symbols"] if x["type"] == sort]
+               for sort in sorts]
+    targets = [[x["name"] for x in contract["symbols"] if x["type"] == sort]
+               for sort in sorts]
+    expected_premise_keys = sorted(_json_key(x) for x in expected_assumptions)
+    expected_goal_keys = sorted(_comparison_equivalence_key(x) for x in expected_parts)
+    # At most six maps for the current contracts. Candidate declarations were
+    # already required to have exactly the fixed sort multiplicities.
+    for choices in product(*(permutations(group) for group in targets)):
+        renaming = {source: target for sources, target_names in zip(domains, choices)
+                    for source, target in zip(sources, target_names)}
+        actual = _rename_transfer_statement(parsed, renaming)
+        if sorted(_json_key(x) for x in actual["assumptions"]) != expected_premise_keys:
+            continue
+        parts = actual["goal"].get("all", [actual["goal"]])
+        if sorted(_comparison_equivalence_key(x) for x in parts) != expected_goal_keys:
+            continue
+        symbol_order = [x["name"] for x in contract["symbols"]]
+        actual["symbols"].sort(key=lambda x: symbol_order.index(x["name"]))
+        # Lists, not sets, preserve duplicate assumptions and repeated summands.
+        remaining = list(actual["assumptions"])
+        ordered_premises = []
+        for expected in expected_assumptions:
+            index = next(i for i, clause in enumerate(remaining)
+                         if _json_key(clause) == _json_key(expected))
+            ordered_premises.append(remaining.pop(index))
+        actual["assumptions"] = ordered_premises
+        remaining = list(parts)
+        ordered_goals = []
+        for expected in expected_parts:
+            index = next(i for i, clause in enumerate(remaining)
+                         if _comparison_equivalence_key(clause) ==
+                         _comparison_equivalence_key(expected))
+            ordered_goals.append(_ordered_actual_comparison(remaining.pop(index), expected))
+        actual["goal"] = ({"all": ordered_goals} if "all" in expected_goal
+                          else ordered_goals[0])
+        return {"faithful": True,
+                "reason": "Agreement under alpha-renaming, premise/conjunct ordering, cardinality-sum commutation and comparison orientation.",
+                "canonical": actual, "renaming": renaming}
+    return {"faithful": False,
+            "reason": "Objects, premises and conclusions do not match the registered task under allowed canonical equivalences."}
+
+
+def _compile_transfer_context(statement, task):
+    """Construct context and goal from the audited actual candidate clauses."""
+    from proof_plan import Term, Fact, card, add, image
+    audit = audit_transfer_statement(statement, task)
+    if not audit["faithful"]:
+        raise StatementError("Statement is outside the audited task: " + audit["reason"])
+    actual = audit["canonical"]
+    context = {x["name"]: Term("symbol", x["type"], (x["name"],))
+               for x in actual["symbols"]}
+    names = [name for name, _ in _transfer_contract(task)["premises"]]
+    for name, clause in zip(names, actual["assumptions"]):
+        predicate = clause["predicate"]
+        if predicate == "matching":
+            args = (context[clause["edges"]], context[clause["matching"]])
+        elif predicate == "cover":
+            args = (context[clause["edges"]], context[clause["left"]], context[clause["right"]])
+        elif predicate == "subset":
+            args = (context[clause["small"]], context[clause["large"]])
+        else:
+            raise StatementError("Unsupported premise in transfer compiler.")
+        context[name] = Fact(predicate, args)
+
+    def cardinality_sum(items):
+        terms = [card(context[item]) if isinstance(item, str)
+                 else card(image(item["image"], context[item["set"]])) for item in items]
+        total = terms[0]
+        for term in terms[1:]:
+            total = add(total, term)
+        return total
+
+    def goal(value):
+        if "all" in value:
+            return Fact("and", tuple(goal(part) for part in value["all"]))
+        return Fact(value["relation"], (cardinality_sum(value["left"]),
+                                        cardinality_sum(value["right"])))
+
+    return context, goal(actual["goal"])
+
+
 def audit_statement(statement, task="weak_duality"):
     if task == "weak_duality":
         return audit_weak_duality(statement)
     if task == "matching_projections":
         return audit_matching_projections(statement)
+    if task in TRANSFER_TASKS:
+        return audit_transfer_statement(statement, task)
     raise StatementError("Unsupported statement task: " + str(task))
 
 
@@ -454,6 +679,8 @@ def compile_search_context(statement, task="weak_duality"):
     """Compile actual audited data; never replace a rejected candidate."""
     if task == "weak_duality":
         return _compile_search_context_v1(statement)
+    if task in TRANSFER_TASKS:
+        return _compile_transfer_context(statement, task)
     from proof_plan import Term, Fact, card, add, image
     audit = audit_statement(statement, task)
     if not audit["faithful"]:

@@ -27,14 +27,14 @@ SOURCE_FILES = (
     TASK_FILE, GUIDE_FILE, SCHEMA_FILE, "configs/model.json", "configs/model-lock.json",
     "configs/qwen3-official-chat-template.txt",
 )
-TASK_IDS = ("weak_duality", "matching_projections")
+TASK_IDS = ("weak_duality", "matching_projections") + statement_lang.TRANSFER_TASKS
 
 
 def input_files(task="weak_duality", language_version=None):
     if task not in TASK_IDS:
         raise ValueError("Unsupported statement task.")
     version = language_version or ("v1" if task == "weak_duality" else "v2")
-    if version not in ("v1", "v2") or (task == "matching_projections" and version != "v2"):
+    if version not in ("v1", "v2") or (task != "weak_duality" and version != "v2"):
         raise ValueError("Task requires a supported statement-language version.")
     return ("statements/" + task + ".txt",
             "prompts/statement_language_" + version + ".txt",

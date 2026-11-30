@@ -26,7 +26,10 @@ PROJECTION_DECLARATION = (
     "(M.image Prod.fst).card = M.card ∧ (M.image Prod.snd).card = M.card"
 )
 DECLARATIONS = {"weak_duality": DECLARATION,
-                "matching_projections": PROJECTION_DECLARATION}
+                "matching_projections": PROJECTION_DECLARATION,
+                "submatching_projections": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E M N : Finset (L × R)} (hM : MatchingProofs.IsMatching E M) (hNM : N ⊆ M) : (N.image Prod.fst).card = N.card ∧ (N.image Prod.snd).card = N.card",
+                "submatching_cover_bound": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E N M : Finset (L × R)} {CL : Finset L} {CR : Finset R} (hN : MatchingProofs.IsMatching E N) (hMN : M ⊆ N) (hC : MatchingProofs.IsCover E CL CR) : M.card ≤ CL.card + CR.card",
+                "expanded_left_cover_bound": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E M : Finset (L × R)} {CL DL : Finset L} {CR : Finset R} (hM : MatchingProofs.IsMatching E M) (hC : MatchingProofs.IsCover E CL CR) (hL : CL ⊆ DL) : M.card ≤ DL.card + CR.card"}
 
 
 class Renderer:

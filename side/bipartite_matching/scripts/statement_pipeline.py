@@ -14,6 +14,8 @@ from statement_normalize import erase_unused_symbols
 from local_model import save_json, utc_now
 from proof_check import ROOT, read_regular_bounded, safe_run_id, sha256
 
+TASK_IDS = ("weak_duality", "matching_projections") + statement_lang.TRANSFER_TASKS
+
 SOURCE_FILES = (
     "scripts/statement_pipeline.py", "scripts/statement_lang.py", "scripts/statement_normalize.py",
     "scripts/statement_model.py", "scripts/matching_search.py",
@@ -24,7 +26,8 @@ SOURCE_FILES = (
     "statements/matching_projections.txt", "statements/matching_projections.reference.json",
     "prompts/statement_language_v2.txt", "lean/MatchingProofs/Basic.lean",
     "lean/ProofAudit.lean", "lean/lake-manifest.json",
-)
+) + tuple("statements/" + task + suffix
+          for task in statement_lang.TRANSFER_TASKS for suffix in (".txt", ".reference.json"))
 
 
 def _read_json(path):
@@ -118,7 +121,7 @@ def run(generation_run_id, run_id, verify=True, task=None, audit_policy="strict_
                       unknown_usage_calls=metadata.get("unknown_usage_calls"),
                       generation_wall_seconds=metadata.get("total_wall_seconds"))
         generation_task = metadata.get("task_id", "weak_duality")
-        if generation_task not in ("weak_duality", "matching_projections"):
+        if generation_task not in TASK_IDS:
             raise ValueError("Unsupported generation task.")
         if task is not None and task != generation_task:
             raise ValueError("Requested task differs from the model generation record.")
@@ -137,8 +140,8 @@ def run(generation_run_id, run_id, verify=True, task=None, audit_policy="strict_
         statement = statement_lang.load_statement(candidate_path)
         if language_version not in ("v1", "v2") or statement["schema_version"] != int(language_version[1:]):
             raise ValueError("Candidate language version differs from the generation contract.")
-        if task == "matching_projections" and language_version != "v2":
-            raise ValueError("matching_projections requires statement language v2.")
+        if task != "weak_duality" and language_version != "v2":
+            raise ValueError("This task requires statement language v2.")
         interpreted_statement = statement
         report["removed_symbols"] = []
         if audit_policy == "unused_symbols_v2":
@@ -223,7 +226,7 @@ def run(generation_run_id, run_id, verify=True, task=None, audit_policy="strict_
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--task", choices=("weak_duality", "matching_projections"))
+    parser.add_argument("--task", choices=TASK_IDS)
     parser.add_argument("--audit-policy", choices=("strict_v1", "unused_symbols_v2"), default="strict_v1")
     parser.add_argument("--generation-run-id", required=True)
     parser.add_argument("--run-id", required=True)

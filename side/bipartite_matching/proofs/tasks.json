@@ -121,6 +121,45 @@
       "reference_file": null,
       "split": "challenge",
       "allowed_local_lemmas": []
+    },
+    {
+      "id": "submatching_projections",
+      "title": "Endpoint counts of a subset of a matching",
+      "statement_en": "Every subset of a matching has as many distinct left endpoints as edges and as many distinct right endpoints as edges.",
+      "imports": [
+        "MatchingProofs.Basic"
+      ],
+      "declaration": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E M N : Finset (L × R)} (hM : MatchingProofs.IsMatching E M) (hNM : N ⊆ M) : (N.image Prod.fst).card = N.card ∧ (N.image Prod.snd).card = N.card",
+      "status": "reference_checked",
+      "reference_file": "proofs/references/submatching_projections.leanproof",
+      "split": "prospective_transfer",
+      "allowed_local_lemmas": []
+    },
+    {
+      "id": "submatching_cover_bound",
+      "title": "Cover bound for a subset of a matching",
+      "statement_en": "Every subset of a matching has cardinality at most the total cardinality of every vertex cover of the same graph.",
+      "imports": [
+        "MatchingProofs.Basic"
+      ],
+      "declaration": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E N M : Finset (L × R)} {CL : Finset L} {CR : Finset R} (hN : MatchingProofs.IsMatching E N) (hMN : M ⊆ N) (hC : MatchingProofs.IsCover E CL CR) : M.card ≤ CL.card + CR.card",
+      "status": "reference_checked",
+      "reference_file": "proofs/references/submatching_cover_bound.leanproof",
+      "split": "prospective_transfer",
+      "allowed_local_lemmas": []
+    },
+    {
+      "id": "expanded_left_cover_bound",
+      "title": "Cover bound after enlarging the selected left vertices",
+      "statement_en": "If a matching and a vertex cover belong to the same graph, enlarging the selected left-vertex set preserves the matching-cardinality upper bound.",
+      "imports": [
+        "MatchingProofs.Basic"
+      ],
+      "declaration": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E M : Finset (L × R)} {CL DL : Finset L} {CR : Finset R} (hM : MatchingProofs.IsMatching E M) (hC : MatchingProofs.IsCover E CL CR) (hL : CL ⊆ DL) : M.card ≤ DL.card + CR.card",
+      "status": "reference_checked",
+      "reference_file": "proofs/references/expanded_left_cover_bound.leanproof",
+      "split": "prospective_transfer",
+      "allowed_local_lemmas": []
     }
   ]
 }

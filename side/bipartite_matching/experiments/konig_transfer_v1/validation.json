@@ -1,0 +1,440 @@
+{
+  "comparison_commit": "a6726da",
+  "byte_identical_files": {
+    "configs/model.json": "8fa6415544412fac19d29bda7ad1251ddf65f8db52998076cb37ae20542fb022",
+    "configs/model-lock.json": "84f678d16c3d0555f92cb14e7a007c6edf39a2a3a099a85dbeda26514f0665e6",
+    "configs/qwen3-official-chat-template.txt": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "prompts/statement_language_v2.txt": "35ba89bbcdf42016eaf0297de0beb59164cbde196519ab8217fdef977a62d0b4",
+    "statements/schema_v2.json": "18e2bf11ca930d57d64444e7880777554622a3796eb7bfd5a60c975c52cba85d",
+    "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+    "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+    "scripts/plan_check.py": "edde1e1d5014d3e62c1ee68787916e06b7da6ee36229f57c25ed3afadbcb3fd1",
+    "scripts/statement_repair.py": "be6e5a66e7c309b6f53921a45a5921f937354452b6b72d2b4085a5995f4f42ce",
+    "scripts/statement_resample.py": "f376eebf62b9dcad8b230278e99635de845eb2f134fed7f5c520f8810b41d58e",
+    "scripts/local_model.py": "1d13504ebbdf32bd2763e1b22d2173bfe14b7bd98b2426e457cc549c94f22a93",
+    "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+    "scripts/statement_normalize.py": "5b3bfee20fad8007a8a56974bb953105e0b5de1558e6bd1b12331dfa4c5102e8",
+    "scripts/lean_env.py": "8166c9de709e4b9b241b6f208e9b4d00f3f3390ef355e235e10dc3a53c5e7492"
+  },
+  "identical_core_functions": {
+    "scripts/statement_model.py": [
+      "prepare",
+      "make_request",
+      "invoke",
+      "generate",
+      "extract_statement",
+      "make_feedback"
+    ],
+    "scripts/statement_lang.py": [
+      "parse_statement",
+      "_validate_v2",
+      "_comparison",
+      "audit_weak_duality",
+      "audit_matching_projections"
+    ],
+    "scripts/matching_search.py": [
+      "_bindings",
+      "_extract",
+      "search"
+    ],
+    "scripts/lean_export.py": [
+      "Renderer",
+      "export_lean"
+    ],
+    "scripts/statement_pipeline.py": [
+      "_bind_candidate"
+    ]
+  },
+  "previous_task_definitions_unchanged": 9,
+  "tests": {
+    "new_transfer_cpu_passed": 22,
+    "existing_frontend_cpu_passed": 140,
+    "existing_backend_cpu_passed": 71
+  },
+  "human_controls": [
+    {
+      "task": "submatching_projections",
+      "run_id": "konig-transfer-v1-human-submatching_projections",
+      "search_report": {
+        "schema_version": 1,
+        "run_id": "konig-transfer-v1-human-submatching_projections",
+        "task": "submatching_projections",
+        "created_utc": "2026-11-30T07:40:23.229750+00:00",
+        "condition": "deterministic_bounded_forward_search",
+        "status": "ACCEPTED",
+        "lean_verified": true,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "search_space": "Endpoint injectivity, restriction, image cardinality, and atomic equality conjunctions.",
+        "accepted_facts_scope": "New conclusions including set definitions, excluding fixed roots.",
+        "budgets_and_options": {
+          "side_order": [
+            "left",
+            "right"
+          ],
+          "max_attempts": 5000,
+          "max_facts": 128,
+          "max_rounds": 20,
+          "timeout": 10,
+          "disabled_rules": [],
+          "task": "submatching_projections"
+        },
+        "source_sha256": {
+          "scripts/matching_search.py": "b7fbf9b014c13e6e51d2f8fd562d10b593562443e6a5775bebbf2f8ba860ab63",
+          "scripts/proof_plan.py": "e3d2e2851fdc97fcf0576b5f6e932e1c09875987a05365541398dd94ac7bccdc",
+          "scripts/plan_check.py": "edde1e1d5014d3e62c1ee68787916e06b7da6ee36229f57c25ed3afadbcb3fd1",
+          "scripts/lean_export.py": "dcc4c1927771fffa6eccd9bc8306177cc90b932ada06e08169de711699bd639a",
+          "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+          "scripts/lean_env.py": "8166c9de709e4b9b241b6f208e9b4d00f3f3390ef355e235e10dc3a53c5e7492",
+          "proofs/tasks.json": "b4d000b1721ba9601ba12dbe52b98f3390be4ddba3112c02fbc059a5a97127a1",
+          "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+          "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+          "lean/lake-manifest.json": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d"
+        },
+        "source_commit": "a6726da6d6d7de816323d523bf1e7bc7774ed13f",
+        "source_git_status": [
+          " M side/bipartite_matching/proofs/tasks.json",
+          " M side/bipartite_matching/scripts/lean_export.py",
+          " M side/bipartite_matching/scripts/matching_search.py",
+          " M side/bipartite_matching/scripts/proof_plan.py"
+        ],
+        "search": {
+          "status": "FOUND",
+          "reason": "exact_goal_derived",
+          "lean_verified": false,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "attempts": 22,
+          "accepted_facts": 20,
+          "rejected_bindings": 2,
+          "duplicate_conclusions": 0,
+          "rounds": 4,
+          "wall_seconds": 0.0004879320000554799,
+          "plan_nodes": 7
+        },
+        "plan_sha256": "1a1fa935def90502d3028fc74491fa704f5a6df15c03aee8942caf004a46756a",
+        "plan_run_id": "konig-transfer-v1-human-submatching_projections",
+        "verification_status": "ACCEPTED",
+        "wall_seconds": 5.970169341000087
+      },
+      "lean_report": {
+        "schema_version": 1,
+        "created_utc": "2026-11-30T07:40:23.244151+00:00",
+        "task": {
+          "id": "submatching_projections",
+          "title": "Endpoint counts of a subset of a matching",
+          "statement_en": "Every subset of a matching has as many distinct left endpoints as edges and as many distinct right endpoints as edges.",
+          "imports": [
+            "MatchingProofs.Basic"
+          ],
+          "declaration": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E M N : Finset (L × R)} (hM : MatchingProofs.IsMatching E M) (hNM : N ⊆ M) : (N.image Prod.fst).card = N.card ∧ (N.image Prod.snd).card = N.card",
+          "status": "reference_checked",
+          "reference_file": "proofs/references/submatching_projections.leanproof",
+          "split": "prospective_transfer",
+          "allowed_local_lemmas": []
+        },
+        "run_id": "konig-transfer-v1-human-submatching_projections-check",
+        "status": "ACCEPTED",
+        "limits_per_stage": {
+          "cpu_seconds": 30,
+          "wall_seconds": 45,
+          "memory_mib": 3072,
+          "file_mib": 64
+        },
+        "reference_module_available": false,
+        "steps": {
+          "parse": {
+            "returncode": 0,
+            "wall_seconds": 3.944800048999923,
+            "timed_out": false,
+            "stdout": "PROOF_PARSE_OK\n",
+            "stderr": ""
+          },
+          "compile": {
+            "returncode": 0,
+            "wall_seconds": 0.47056362700004684,
+            "timed_out": false,
+            "stdout": "",
+            "stderr": ""
+          },
+          "audit": {
+            "returncode": 0,
+            "wall_seconds": 1.5286362869999266,
+            "timed_out": false,
+            "stdout": "PROOF_AUDIT_OK {\"type_matches\":true,\"status\":\"accepted\",\"kernel_replayed\":true,\"declarations_replayed\":1,\"candidate\":\"candidate\",\"axioms\":[\"propext\",\"Quot.sound\",\"Classical.choice\"]}\n",
+            "stderr": ""
+          }
+        },
+        "proof_sha256": "16c25020cd8cb0a759712f64d6b24aee6aa4e518ccae4bf930257486617dba0e",
+        "manifest_sha256": "b4d000b1721ba9601ba12dbe52b98f3390be4ddba3112c02fbc059a5a97127a1",
+        "basic_source_sha256": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+        "basic_olean_sha256": "fb7c73038be6002a34be647efe4824656d1f81711c1b91fd6c084a6b72b6af88",
+        "audit_source_sha256": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+        "lake_manifest_sha256": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+        "lean_binary_sha256": "eacf754d25ae86ea076882a34b9444f2485659d9df4266b821443b28ca95a215",
+        "bubblewrap_sha256": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+        "checker_source_sha256": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+        "candidate_olean_sha256": "9ddfcf41e89cf6c51f556b7772f99196d318aa718e7d2f2589b89f6bf585dc0c",
+        "wall_seconds": 5.955322096000032
+      }
+    },
+    {
+      "task": "submatching_cover_bound",
+      "run_id": "konig-transfer-v1-human-submatching_cover_bound",
+      "search_report": {
+        "schema_version": 1,
+        "run_id": "konig-transfer-v1-human-submatching_cover_bound",
+        "task": "submatching_cover_bound",
+        "created_utc": "2026-11-30T07:40:29.201249+00:00",
+        "condition": "deterministic_bounded_forward_search",
+        "status": "ACCEPTED",
+        "lean_verified": true,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "search_space": "Four filters on M; atomic-cardinality add_bounds; original 13 rules.",
+        "accepted_facts_scope": "New conclusions including set definitions, excluding fixed roots.",
+        "budgets_and_options": {
+          "side_order": [
+            "left",
+            "right"
+          ],
+          "max_attempts": 5000,
+          "max_facts": 128,
+          "max_rounds": 20,
+          "timeout": 10,
+          "disabled_rules": [],
+          "task": "submatching_cover_bound"
+        },
+        "source_sha256": {
+          "scripts/matching_search.py": "b7fbf9b014c13e6e51d2f8fd562d10b593562443e6a5775bebbf2f8ba860ab63",
+          "scripts/proof_plan.py": "e3d2e2851fdc97fcf0576b5f6e932e1c09875987a05365541398dd94ac7bccdc",
+          "scripts/plan_check.py": "edde1e1d5014d3e62c1ee68787916e06b7da6ee36229f57c25ed3afadbcb3fd1",
+          "scripts/lean_export.py": "dcc4c1927771fffa6eccd9bc8306177cc90b932ada06e08169de711699bd639a",
+          "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+          "scripts/lean_env.py": "8166c9de709e4b9b241b6f208e9b4d00f3f3390ef355e235e10dc3a53c5e7492",
+          "proofs/tasks.json": "b4d000b1721ba9601ba12dbe52b98f3390be4ddba3112c02fbc059a5a97127a1",
+          "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+          "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+          "lean/lake-manifest.json": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d"
+        },
+        "source_commit": "a6726da6d6d7de816323d523bf1e7bc7774ed13f",
+        "source_git_status": [
+          " M side/bipartite_matching/proofs/tasks.json",
+          " M side/bipartite_matching/scripts/lean_export.py",
+          " M side/bipartite_matching/scripts/matching_search.py",
+          " M side/bipartite_matching/scripts/proof_plan.py"
+        ],
+        "search": {
+          "status": "FOUND",
+          "reason": "exact_goal_derived",
+          "lean_verified": false,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "attempts": 962,
+          "accepted_facts": 59,
+          "rejected_bindings": 889,
+          "duplicate_conclusions": 14,
+          "rounds": 7,
+          "wall_seconds": 0.004511683000032463,
+          "plan_nodes": 20
+        },
+        "plan_sha256": "b5b97a5b2092f60bbc539bbd053df7875de8eba4cfcd07b0da79c331188c804a",
+        "plan_run_id": "konig-transfer-v1-human-submatching_cover_bound",
+        "verification_status": "ACCEPTED",
+        "wall_seconds": 3.8788083539999434
+      },
+      "lean_report": {
+        "schema_version": 1,
+        "created_utc": "2026-11-30T07:40:29.218801+00:00",
+        "task": {
+          "id": "submatching_cover_bound",
+          "title": "Cover bound for a subset of a matching",
+          "statement_en": "Every subset of a matching has cardinality at most the total cardinality of every vertex cover of the same graph.",
+          "imports": [
+            "MatchingProofs.Basic"
+          ],
+          "declaration": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E N M : Finset (L × R)} {CL : Finset L} {CR : Finset R} (hN : MatchingProofs.IsMatching E N) (hMN : M ⊆ N) (hC : MatchingProofs.IsCover E CL CR) : M.card ≤ CL.card + CR.card",
+          "status": "reference_checked",
+          "reference_file": "proofs/references/submatching_cover_bound.leanproof",
+          "split": "prospective_transfer",
+          "allowed_local_lemmas": []
+        },
+        "run_id": "konig-transfer-v1-human-submatching_cover_bound-check",
+        "status": "ACCEPTED",
+        "limits_per_stage": {
+          "cpu_seconds": 30,
+          "wall_seconds": 45,
+          "memory_mib": 3072,
+          "file_mib": 64
+        },
+        "reference_module_available": false,
+        "steps": {
+          "parse": {
+            "returncode": 0,
+            "wall_seconds": 1.4227097620000677,
+            "timed_out": false,
+            "stdout": "PROOF_PARSE_OK\n",
+            "stderr": ""
+          },
+          "compile": {
+            "returncode": 0,
+            "wall_seconds": 0.5665936010000223,
+            "timed_out": false,
+            "stdout": "",
+            "stderr": ""
+          },
+          "audit": {
+            "returncode": 0,
+            "wall_seconds": 1.8685601429999679,
+            "timed_out": false,
+            "stdout": "PROOF_AUDIT_OK {\"type_matches\":true,\"status\":\"accepted\",\"kernel_replayed\":true,\"declarations_replayed\":1,\"candidate\":\"candidate\",\"axioms\":[\"propext\",\"Quot.sound\",\"Classical.choice\"]}\n",
+            "stderr": ""
+          }
+        },
+        "proof_sha256": "9412d26f4d9fbd70035d711f7f7af173355600830be05525181a501147838b1c",
+        "manifest_sha256": "b4d000b1721ba9601ba12dbe52b98f3390be4ddba3112c02fbc059a5a97127a1",
+        "basic_source_sha256": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+        "basic_olean_sha256": "fb7c73038be6002a34be647efe4824656d1f81711c1b91fd6c084a6b72b6af88",
+        "audit_source_sha256": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+        "lake_manifest_sha256": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+        "lean_binary_sha256": "eacf754d25ae86ea076882a34b9444f2485659d9df4266b821443b28ca95a215",
+        "bubblewrap_sha256": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+        "checker_source_sha256": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+        "candidate_olean_sha256": "70c6635d0f3d571b3de1a22bf51be89df5339b0b6bc90c0cbae944928791967f",
+        "wall_seconds": 3.8607950919999894
+      }
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "run_id": "konig-transfer-v1-human-expanded_left_cover_bound",
+      "search_report": {
+        "schema_version": 1,
+        "run_id": "konig-transfer-v1-human-expanded_left_cover_bound",
+        "task": "expanded_left_cover_bound",
+        "created_utc": "2026-11-30T07:40:33.080927+00:00",
+        "condition": "deterministic_bounded_forward_search",
+        "status": "ACCEPTED",
+        "lean_verified": true,
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "search_space": "Four filters on M; atomic-cardinality add_bounds; original 13 rules.",
+        "accepted_facts_scope": "New conclusions including set definitions, excluding fixed roots.",
+        "budgets_and_options": {
+          "side_order": [
+            "left",
+            "right"
+          ],
+          "max_attempts": 5000,
+          "max_facts": 128,
+          "max_rounds": 20,
+          "timeout": 10,
+          "disabled_rules": [],
+          "task": "expanded_left_cover_bound"
+        },
+        "source_sha256": {
+          "scripts/matching_search.py": "b7fbf9b014c13e6e51d2f8fd562d10b593562443e6a5775bebbf2f8ba860ab63",
+          "scripts/proof_plan.py": "e3d2e2851fdc97fcf0576b5f6e932e1c09875987a05365541398dd94ac7bccdc",
+          "scripts/plan_check.py": "edde1e1d5014d3e62c1ee68787916e06b7da6ee36229f57c25ed3afadbcb3fd1",
+          "scripts/lean_export.py": "dcc4c1927771fffa6eccd9bc8306177cc90b932ada06e08169de711699bd639a",
+          "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+          "scripts/lean_env.py": "8166c9de709e4b9b241b6f208e9b4d00f3f3390ef355e235e10dc3a53c5e7492",
+          "proofs/tasks.json": "b4d000b1721ba9601ba12dbe52b98f3390be4ddba3112c02fbc059a5a97127a1",
+          "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+          "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+          "lean/lake-manifest.json": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d"
+        },
+        "source_commit": "a6726da6d6d7de816323d523bf1e7bc7774ed13f",
+        "source_git_status": [
+          " M side/bipartite_matching/proofs/tasks.json",
+          " M side/bipartite_matching/scripts/lean_export.py",
+          " M side/bipartite_matching/scripts/matching_search.py",
+          " M side/bipartite_matching/scripts/proof_plan.py"
+        ],
+        "search": {
+          "status": "FOUND",
+          "reason": "exact_goal_derived",
+          "lean_verified": false,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "attempts": 749,
+          "accepted_facts": 79,
+          "rejected_bindings": 665,
+          "duplicate_conclusions": 5,
+          "rounds": 7,
+          "wall_seconds": 0.0040372449999495075,
+          "plan_nodes": 18
+        },
+        "plan_sha256": "fb106e996b6e1b717b67f35828e485d51370e88424cba5a0d342357966e98987",
+        "plan_run_id": "konig-transfer-v1-human-expanded_left_cover_bound",
+        "verification_status": "ACCEPTED",
+        "wall_seconds": 3.9711850610000283
+      },
+      "lean_report": {
+        "schema_version": 1,
+        "created_utc": "2026-11-30T07:40:33.096167+00:00",
+        "task": {
+          "id": "expanded_left_cover_bound",
+          "title": "Cover bound after enlarging the selected left vertices",
+          "statement_en": "If a matching and a vertex cover belong to the same graph, enlarging the selected left-vertex set preserves the matching-cardinality upper bound.",
+          "imports": [
+            "MatchingProofs.Basic"
+          ],
+          "declaration": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E M : Finset (L × R)} {CL DL : Finset L} {CR : Finset R} (hM : MatchingProofs.IsMatching E M) (hC : MatchingProofs.IsCover E CL CR) (hL : CL ⊆ DL) : M.card ≤ DL.card + CR.card",
+          "status": "reference_checked",
+          "reference_file": "proofs/references/expanded_left_cover_bound.leanproof",
+          "split": "prospective_transfer",
+          "allowed_local_lemmas": []
+        },
+        "run_id": "konig-transfer-v1-human-expanded_left_cover_bound-check",
+        "status": "ACCEPTED",
+        "limits_per_stage": {
+          "cpu_seconds": 30,
+          "wall_seconds": 45,
+          "memory_mib": 3072,
+          "file_mib": 64
+        },
+        "reference_module_available": false,
+        "steps": {
+          "parse": {
+            "returncode": 0,
+            "wall_seconds": 1.4174647280000272,
+            "timed_out": false,
+            "stdout": "PROOF_PARSE_OK\n",
+            "stderr": ""
+          },
+          "compile": {
+            "returncode": 0,
+            "wall_seconds": 0.6158208699999932,
+            "timed_out": false,
+            "stdout": "",
+            "stderr": ""
+          },
+          "audit": {
+            "returncode": 0,
+            "wall_seconds": 1.9188830559999133,
+            "timed_out": false,
+            "stdout": "PROOF_AUDIT_OK {\"type_matches\":true,\"status\":\"accepted\",\"kernel_replayed\":true,\"declarations_replayed\":1,\"candidate\":\"candidate\",\"axioms\":[\"propext\",\"Quot.sound\",\"Classical.choice\"]}\n",
+            "stderr": ""
+          }
+        },
+        "proof_sha256": "1d8b9d6b09c6a61f203cbc19a3a83aa9f1477da4cc4cfb867a7f55a417ce4799",
+        "manifest_sha256": "b4d000b1721ba9601ba12dbe52b98f3390be4ddba3112c02fbc059a5a97127a1",
+        "basic_source_sha256": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+        "basic_olean_sha256": "fb7c73038be6002a34be647efe4824656d1f81711c1b91fd6c084a6b72b6af88",
+        "audit_source_sha256": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+        "lake_manifest_sha256": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+        "lean_binary_sha256": "eacf754d25ae86ea076882a34b9444f2485659d9df4266b821443b28ca95a215",
+        "bubblewrap_sha256": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+        "checker_source_sha256": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+        "candidate_olean_sha256": "420c5a98eacf1fb054b370ee28c5a6650ce02e27c1b7bccd799a99d00b89c946",
+        "wall_seconds": 3.9553597919999675
+      }
+    }
+  ]
+}

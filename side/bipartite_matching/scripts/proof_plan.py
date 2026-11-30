@@ -10,7 +10,8 @@ MAX_NODES = 128
 MAX_EXPRESSION_NODES = 2048
 MAX_EXPRESSION_DEPTH = 32
 ROOT_NAMES = frozenset({"E", "M", "CL", "CR", "hM", "hC"})
-SUPPORTED_TASKS = ("weak_duality", "matching_projections")
+SUPPORTED_TASKS = ("weak_duality", "matching_projections", "submatching_projections",
+                   "submatching_cover_bound", "expanded_left_cover_bound")
 
 
 class PlanError(ValueError):
@@ -82,6 +83,20 @@ def task_context(task_id):
         matching = Term("symbol", "edges", ("M",))
         return {"E": edges, "M": matching,
                 "hM": Fact("matching", (edges, matching))}
+    if task_id == "submatching_projections":
+        smaller = Term("symbol", "edges", ("N",))
+        return {"E": E, "M": M, "N": smaller,
+                "hM": Fact("matching", (E, M)), "hNM": Fact("subset", (smaller, M))}
+    if task_id == "submatching_cover_bound":
+        larger = Term("symbol", "edges", ("N",))
+        return {"E": E, "N": larger, "M": M, "CL": CL, "CR": CR,
+                "hN": Fact("matching", (E, larger)), "hMN": Fact("subset", (M, larger)),
+                "hC": Fact("cover", (E, CL, CR))}
+    if task_id == "expanded_left_cover_bound":
+        expanded = Term("symbol", "left", ("DL",))
+        return {"E": E, "M": M, "CL": CL, "CR": CR, "DL": expanded,
+                "hM": Fact("matching", (E, M)), "hC": Fact("cover", (E, CL, CR)),
+                "hL": Fact("subset", (CL, expanded))}
     raise PlanError("Unsupported frozen task: " + str(task_id))
 
 
@@ -89,7 +104,11 @@ def task_goal(task_id):
     if task_id == "weak_duality":
         return GOAL
     roots = task_context(task_id)
-    matching = roots["M"]
+    if task_id == "submatching_cover_bound":
+        return Fact("le", (card(roots["M"]), add(card(roots["CL"]), card(roots["CR"]))))
+    if task_id == "expanded_left_cover_bound":
+        return Fact("le", (card(roots["M"]), add(card(roots["DL"]), card(roots["CR"]))))
+    matching = roots["N"] if task_id == "submatching_projections" else roots["M"]
     return Fact("and", (
         Fact("eq", (card(image("left", matching)), card(matching))),
         Fact("eq", (card(image("right", matching)), card(matching))),
