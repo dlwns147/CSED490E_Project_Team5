@@ -1,0 +1,663 @@
+{
+  "schema_version": 1,
+  "run_id": "konig-transfer-v1",
+  "registered_date": "2026-11-30 Asia/Seoul",
+  "registered_utc": "2026-11-30T07:49:02.145341+00:00",
+  "implementation_commit": "31506598687d55fea7e55d0e337878bd9a03673f",
+  "previous_method_commit": "a6726da6d6d7de816323d523bf1e7bc7774ed13f",
+  "tasks": [
+    "submatching_projections",
+    "submatching_cover_bound",
+    "expanded_left_cover_bound"
+  ],
+  "policies": [
+    "one_shot",
+    "structural_repair",
+    "fresh_resample"
+  ],
+  "model_name": "qwen3:4b-q4_K_M",
+  "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+  "engine_version": "0.40.19",
+  "training": false,
+  "language_version": "v2",
+  "audit_policy": "unused_symbols_v2",
+  "cohorts": [
+    {
+      "task": "submatching_projections",
+      "mode": "cheap",
+      "seed": 0,
+      "run_ids": {
+        "one_shot": "ktv1-sp-cheap-s0-base",
+        "structural_repair": "ktv1-sp-cheap-s0-repair",
+        "fresh_resample": "ktv1-sp-cheap-s0-fresh"
+      },
+      "fresh_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "repair_seeds": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "submatching_projections",
+      "mode": "think",
+      "seed": 0,
+      "run_ids": {
+        "one_shot": "ktv1-sp-think-s0-base",
+        "structural_repair": "ktv1-sp-think-s0-repair",
+        "fresh_resample": "ktv1-sp-think-s0-fresh"
+      },
+      "fresh_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "repair_seeds": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "submatching_projections",
+      "mode": "cheap",
+      "seed": 1,
+      "run_ids": {
+        "one_shot": "ktv1-sp-cheap-s1-base",
+        "structural_repair": "ktv1-sp-cheap-s1-repair",
+        "fresh_resample": "ktv1-sp-cheap-s1-fresh"
+      },
+      "fresh_seeds": [
+        1011,
+        1012,
+        1013
+      ],
+      "repair_seeds": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "task": "submatching_projections",
+      "mode": "think",
+      "seed": 1,
+      "run_ids": {
+        "one_shot": "ktv1-sp-think-s1-base",
+        "structural_repair": "ktv1-sp-think-s1-repair",
+        "fresh_resample": "ktv1-sp-think-s1-fresh"
+      },
+      "fresh_seeds": [
+        1011,
+        1012,
+        1013
+      ],
+      "repair_seeds": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "task": "submatching_projections",
+      "mode": "cheap",
+      "seed": 2,
+      "run_ids": {
+        "one_shot": "ktv1-sp-cheap-s2-base",
+        "structural_repair": "ktv1-sp-cheap-s2-repair",
+        "fresh_resample": "ktv1-sp-cheap-s2-fresh"
+      },
+      "fresh_seeds": [
+        1021,
+        1022,
+        1023
+      ],
+      "repair_seeds": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "task": "submatching_projections",
+      "mode": "think",
+      "seed": 2,
+      "run_ids": {
+        "one_shot": "ktv1-sp-think-s2-base",
+        "structural_repair": "ktv1-sp-think-s2-repair",
+        "fresh_resample": "ktv1-sp-think-s2-fresh"
+      },
+      "fresh_seeds": [
+        1021,
+        1022,
+        1023
+      ],
+      "repair_seeds": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "task": "submatching_cover_bound",
+      "mode": "cheap",
+      "seed": 0,
+      "run_ids": {
+        "one_shot": "ktv1-sc-cheap-s0-base",
+        "structural_repair": "ktv1-sc-cheap-s0-repair",
+        "fresh_resample": "ktv1-sc-cheap-s0-fresh"
+      },
+      "fresh_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "repair_seeds": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "submatching_cover_bound",
+      "mode": "think",
+      "seed": 0,
+      "run_ids": {
+        "one_shot": "ktv1-sc-think-s0-base",
+        "structural_repair": "ktv1-sc-think-s0-repair",
+        "fresh_resample": "ktv1-sc-think-s0-fresh"
+      },
+      "fresh_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "repair_seeds": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "submatching_cover_bound",
+      "mode": "cheap",
+      "seed": 1,
+      "run_ids": {
+        "one_shot": "ktv1-sc-cheap-s1-base",
+        "structural_repair": "ktv1-sc-cheap-s1-repair",
+        "fresh_resample": "ktv1-sc-cheap-s1-fresh"
+      },
+      "fresh_seeds": [
+        1011,
+        1012,
+        1013
+      ],
+      "repair_seeds": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "task": "submatching_cover_bound",
+      "mode": "think",
+      "seed": 1,
+      "run_ids": {
+        "one_shot": "ktv1-sc-think-s1-base",
+        "structural_repair": "ktv1-sc-think-s1-repair",
+        "fresh_resample": "ktv1-sc-think-s1-fresh"
+      },
+      "fresh_seeds": [
+        1011,
+        1012,
+        1013
+      ],
+      "repair_seeds": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "task": "submatching_cover_bound",
+      "mode": "cheap",
+      "seed": 2,
+      "run_ids": {
+        "one_shot": "ktv1-sc-cheap-s2-base",
+        "structural_repair": "ktv1-sc-cheap-s2-repair",
+        "fresh_resample": "ktv1-sc-cheap-s2-fresh"
+      },
+      "fresh_seeds": [
+        1021,
+        1022,
+        1023
+      ],
+      "repair_seeds": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "task": "submatching_cover_bound",
+      "mode": "think",
+      "seed": 2,
+      "run_ids": {
+        "one_shot": "ktv1-sc-think-s2-base",
+        "structural_repair": "ktv1-sc-think-s2-repair",
+        "fresh_resample": "ktv1-sc-think-s2-fresh"
+      },
+      "fresh_seeds": [
+        1021,
+        1022,
+        1023
+      ],
+      "repair_seeds": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "mode": "cheap",
+      "seed": 0,
+      "run_ids": {
+        "one_shot": "ktv1-ec-cheap-s0-base",
+        "structural_repair": "ktv1-ec-cheap-s0-repair",
+        "fresh_resample": "ktv1-ec-cheap-s0-fresh"
+      },
+      "fresh_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "repair_seeds": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "mode": "think",
+      "seed": 0,
+      "run_ids": {
+        "one_shot": "ktv1-ec-think-s0-base",
+        "structural_repair": "ktv1-ec-think-s0-repair",
+        "fresh_resample": "ktv1-ec-think-s0-fresh"
+      },
+      "fresh_seeds": [
+        1001,
+        1002,
+        1003
+      ],
+      "repair_seeds": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "mode": "cheap",
+      "seed": 1,
+      "run_ids": {
+        "one_shot": "ktv1-ec-cheap-s1-base",
+        "structural_repair": "ktv1-ec-cheap-s1-repair",
+        "fresh_resample": "ktv1-ec-cheap-s1-fresh"
+      },
+      "fresh_seeds": [
+        1011,
+        1012,
+        1013
+      ],
+      "repair_seeds": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "mode": "think",
+      "seed": 1,
+      "run_ids": {
+        "one_shot": "ktv1-ec-think-s1-base",
+        "structural_repair": "ktv1-ec-think-s1-repair",
+        "fresh_resample": "ktv1-ec-think-s1-fresh"
+      },
+      "fresh_seeds": [
+        1011,
+        1012,
+        1013
+      ],
+      "repair_seeds": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "mode": "cheap",
+      "seed": 2,
+      "run_ids": {
+        "one_shot": "ktv1-ec-cheap-s2-base",
+        "structural_repair": "ktv1-ec-cheap-s2-repair",
+        "fresh_resample": "ktv1-ec-cheap-s2-fresh"
+      },
+      "fresh_seeds": [
+        1021,
+        1022,
+        1023
+      ],
+      "repair_seeds": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "mode": "think",
+      "seed": 2,
+      "run_ids": {
+        "one_shot": "ktv1-ec-think-s2-base",
+        "structural_repair": "ktv1-ec-think-s2-repair",
+        "fresh_resample": "ktv1-ec-think-s2-fresh"
+      },
+      "fresh_seeds": [
+        1021,
+        1022,
+        1023
+      ],
+      "repair_seeds": [
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "max_new_calls_per_continuation": 3,
+  "max_unique_model_calls": 126,
+  "max_unique_output_tokens": 645120,
+  "per_call_timeout_seconds": 1800,
+  "search_limits": {
+    "max_attempts": 5000,
+    "max_facts": 128,
+    "max_rounds": 20,
+    "timeout": 10
+  },
+  "source_sha256": {
+    "configs/model-lock.json": "84f678d16c3d0555f92cb14e7a007c6edf39a2a3a099a85dbeda26514f0665e6",
+    "configs/model.json": "8fa6415544412fac19d29bda7ad1251ddf65f8db52998076cb37ae20542fb022",
+    "configs/qwen3-official-chat-template.txt": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "docs/KONIG_TRANSFER_TASK_SELECTION.md": "6e773c1390c5cdcf04f4003ff1dbfec97d6d5a51ec46af5d097510c8908349fb",
+    "experiments/konig_transfer_v1/PROTOCOL.md": "635667931a0c37e09c28ed72e696d7399c2776be925dd037a9a61a7639262612",
+    "experiments/konig_transfer_v1/validation.json": "8f51315f00480c17650ee5486f04b901c717f5e47228e4d82de1d439caebb72a",
+    "lean/MatchingProofs/Basic.lean": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+    "lean/ProofAudit.lean": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+    "lean/lake-manifest.json": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+    "prompts/statement_language_v2.txt": "35ba89bbcdf42016eaf0297de0beb59164cbde196519ab8217fdef977a62d0b4",
+    "proofs/references/expanded_left_cover_bound.leanproof": "1d8b9d6b09c6a61f203cbc19a3a83aa9f1477da4cc4cfb867a7f55a417ce4799",
+    "proofs/references/submatching_cover_bound.leanproof": "9412d26f4d9fbd70035d711f7f7af173355600830be05525181a501147838b1c",
+    "proofs/references/submatching_projections.leanproof": "16c25020cd8cb0a759712f64d6b24aee6aa4e518ccae4bf930257486617dba0e",
+    "proofs/tasks.json": "b4d000b1721ba9601ba12dbe52b98f3390be4ddba3112c02fbc059a5a97127a1",
+    "runs/plans/konig-transfer-v1-human-expanded_left_cover_bound/candidate.leanproof": "1d8b9d6b09c6a61f203cbc19a3a83aa9f1477da4cc4cfb867a7f55a417ce4799",
+    "runs/plans/konig-transfer-v1-human-expanded_left_cover_bound/plan.json": "fb106e996b6e1b717b67f35828e485d51370e88424cba5a0d342357966e98987",
+    "runs/plans/konig-transfer-v1-human-expanded_left_cover_bound/report.json": "3a8789ead03396316a99242b8f2bd0a009c4da622621d302ded5b16cfbe4c727",
+    "runs/plans/konig-transfer-v1-human-submatching_cover_bound/candidate.leanproof": "9412d26f4d9fbd70035d711f7f7af173355600830be05525181a501147838b1c",
+    "runs/plans/konig-transfer-v1-human-submatching_cover_bound/plan.json": "b5b97a5b2092f60bbc539bbd053df7875de8eba4cfcd07b0da79c331188c804a",
+    "runs/plans/konig-transfer-v1-human-submatching_cover_bound/report.json": "6a47349d88a5e134c0458dced65445e1ff2263214e98308cfe69c7590f479f47",
+    "runs/plans/konig-transfer-v1-human-submatching_projections/candidate.leanproof": "16c25020cd8cb0a759712f64d6b24aee6aa4e518ccae4bf930257486617dba0e",
+    "runs/plans/konig-transfer-v1-human-submatching_projections/plan.json": "1a1fa935def90502d3028fc74491fa704f5a6df15c03aee8942caf004a46756a",
+    "runs/plans/konig-transfer-v1-human-submatching_projections/report.json": "c524175ebbc09d22bea904e1ce28966b71e22a47a1deab3ce0cece624654ecce",
+    "runs/proofs/konig-transfer-v1-human-expanded_left_cover_bound-check/candidate.leanproof": "1d8b9d6b09c6a61f203cbc19a3a83aa9f1477da4cc4cfb867a7f55a417ce4799",
+    "runs/proofs/konig-transfer-v1-human-expanded_left_cover_bound-check/report.json": "4182d7677753e6a679d6d637f395e8358a88245a9d93da5cda80d331047924a6",
+    "runs/proofs/konig-transfer-v1-human-submatching_cover_bound-check/candidate.leanproof": "9412d26f4d9fbd70035d711f7f7af173355600830be05525181a501147838b1c",
+    "runs/proofs/konig-transfer-v1-human-submatching_cover_bound-check/report.json": "05ec95d69042d57ffe09eb1d544ad3d74f94432d74f31647aa702570d785bba8",
+    "runs/proofs/konig-transfer-v1-human-submatching_projections-check/candidate.leanproof": "16c25020cd8cb0a759712f64d6b24aee6aa4e518ccae4bf930257486617dba0e",
+    "runs/proofs/konig-transfer-v1-human-submatching_projections-check/report.json": "46e37605dd4c21fc08f48f9bdc2ce4ef2e520ee386e19f1acb654e4e916d4677",
+    "runs/search/konig-transfer-v1-human-expanded_left_cover_bound/plan.json": "fb106e996b6e1b717b67f35828e485d51370e88424cba5a0d342357966e98987",
+    "runs/search/konig-transfer-v1-human-expanded_left_cover_bound/report.json": "d94877b8d219e52eaed40a852a697bf200b1adee6c7172540ea7c65ecd8736ae",
+    "runs/search/konig-transfer-v1-human-submatching_cover_bound/plan.json": "b5b97a5b2092f60bbc539bbd053df7875de8eba4cfcd07b0da79c331188c804a",
+    "runs/search/konig-transfer-v1-human-submatching_cover_bound/report.json": "848fa9fbe0a99edc688291e4ffd73c423bfbb5a0bd626e0b1ecf16c52c0b33a3",
+    "runs/search/konig-transfer-v1-human-submatching_projections/plan.json": "1a1fa935def90502d3028fc74491fa704f5a6df15c03aee8942caf004a46756a",
+    "runs/search/konig-transfer-v1-human-submatching_projections/report.json": "18cf374b60fee21eb09e5b8a75e9cbf87c42c507bc411841cb3a787d19160294",
+    "scripts/lean_env.py": "8166c9de709e4b9b241b6f208e9b4d00f3f3390ef355e235e10dc3a53c5e7492",
+    "scripts/lean_export.py": "dcc4c1927771fffa6eccd9bc8306177cc90b932ada06e08169de711699bd639a",
+    "scripts/local_model.py": "1d13504ebbdf32bd2763e1b22d2173bfe14b7bd98b2426e457cc549c94f22a93",
+    "scripts/matching_search.py": "b7fbf9b014c13e6e51d2f8fd562d10b593562443e6a5775bebbf2f8ba860ab63",
+    "scripts/plan_check.py": "edde1e1d5014d3e62c1ee68787916e06b7da6ee36229f57c25ed3afadbcb3fd1",
+    "scripts/proof_check.py": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+    "scripts/proof_plan.py": "e3d2e2851fdc97fcf0576b5f6e932e1c09875987a05365541398dd94ac7bccdc",
+    "scripts/run_konig_transfer.py": "6397dcf2c22aee8fd5af8bf1cc711de672e4e036ad28f0dc4c045edbd08d5d68",
+    "scripts/run_method_comparison.py": "f45c56872cbf3d0bac00a8c73e4f0d178cfa06a69e7b4a0282700f7b891c640e",
+    "scripts/statement_lang.py": "5cfb9ccd36cec0454cc5ec7816c44abe3b56344f389e007cb88e833ad7f68384",
+    "scripts/statement_model.py": "16f50c4d94e8f7cb9c95831b14c2cd52fc8e0774aaba3750dec67c142d91863e",
+    "scripts/statement_normalize.py": "5b3bfee20fad8007a8a56974bb953105e0b5de1558e6bd1b12331dfa4c5102e8",
+    "scripts/statement_pipeline.py": "d457e7d12c8fe63f7f6bf25cfa65ca952e30fbaf8aa28ba49cec6bb623c42db7",
+    "scripts/statement_repair.py": "be6e5a66e7c309b6f53921a45a5921f937354452b6b72d2b4085a5995f4f42ce",
+    "scripts/statement_resample.py": "f376eebf62b9dcad8b230278e99635de845eb2f134fed7f5c520f8810b41d58e",
+    "statements/expanded_left_cover_bound.reference.json": "7c70b625b4c1a14a346295a4c4afc270ef49a9dd8b865671533a691e5af56698",
+    "statements/expanded_left_cover_bound.txt": "a4b8de5251b3fcd609c86035f297d30754b3d1aa55c282525cadfd2c18ecbcb7",
+    "statements/matching_projections.reference.json": "a0d4a2e054ccf0fcb547ff6df59ab6d8406269b9e86c10aaba0f49b316fe7954",
+    "statements/matching_projections.txt": "ed9f0df518b22f8b51aa63f8703a6b5ea0edef87bcb5c7b0fbc1666017c6a397",
+    "statements/schema_v1.json": "9f2e6af157898d828ab3a16cfa67ac5937c69a03093656e805e4209427d0accc",
+    "statements/schema_v2.json": "18e2bf11ca930d57d64444e7880777554622a3796eb7bfd5a60c975c52cba85d",
+    "statements/submatching_cover_bound.reference.json": "e3c4bfea3e93be9e1bc92d4301c42248300bfd4e0b424270be7baf45c0f1991d",
+    "statements/submatching_cover_bound.txt": "fbe52745cc9a0a56e4d0fb835b76cccaea98d38c944111881c152e8b67869e7a",
+    "statements/submatching_projections.reference.json": "fda2f77dc0a877c218b1298e6944c431819bd7cf4bd12172dc9a70b4f5ae6988",
+    "statements/submatching_projections.txt": "381ac908d4f063494ed31dd829c6f1ead6c5e50a958df7ab6e9739f9a71bad04",
+    "statements/weak_duality.reference.json": "3dbe6c63372196ac56fcea23726c7c07fa76d082b344cafc2207466b226d19e2",
+    "statements/weak_duality.txt": "2fcc1e02f9d2569712b7f6e04046de3cc0bc6f602c8fc2817768d8965ad6746f",
+    "tests/test_konig_transfer.py": "cf1934b4df97455b7bb75141b56d2abc35056cbe7151c9643de07e40d504290f"
+  },
+  "planned_initial_requests": [
+    {
+      "task": "submatching_projections",
+      "mode": "cheap",
+      "seed": 0,
+      "prompt_sha256": "5b94a5779f177d9fb0c5f73ce6e50549c6986466e9abefa527367aa243a20d45",
+      "request_canonical_sha256": "e681c8824ef5ddc026e0e6ca82706682cbf42aa5cdcf7620e216e69de15943be",
+      "context_allowance": 5435,
+      "worst_feedback_context_allowance": 7503,
+      "output_cap": 2048
+    },
+    {
+      "task": "submatching_projections",
+      "mode": "think",
+      "seed": 0,
+      "prompt_sha256": "3bb6919873ba2711425e10e67c2837b92a763bcbcdb4fc39af3633fd8f73d80f",
+      "request_canonical_sha256": "711666aa5df792e8eb158566c7566061425779e469562502fc2d6072a938f3e0",
+      "context_allowance": 5416,
+      "worst_feedback_context_allowance": 7484,
+      "output_cap": 8192
+    },
+    {
+      "task": "submatching_projections",
+      "mode": "cheap",
+      "seed": 1,
+      "prompt_sha256": "5b94a5779f177d9fb0c5f73ce6e50549c6986466e9abefa527367aa243a20d45",
+      "request_canonical_sha256": "d4e096839eb7cba9a55a5a280499d809416b68da40f0c5840ba0d79a439241e9",
+      "context_allowance": 5435,
+      "worst_feedback_context_allowance": 7503,
+      "output_cap": 2048
+    },
+    {
+      "task": "submatching_projections",
+      "mode": "think",
+      "seed": 1,
+      "prompt_sha256": "3bb6919873ba2711425e10e67c2837b92a763bcbcdb4fc39af3633fd8f73d80f",
+      "request_canonical_sha256": "64bc3371a301094770cfe9b9b49e06ad8d590e43f42b4d68230f9adce7539f67",
+      "context_allowance": 5416,
+      "worst_feedback_context_allowance": 7484,
+      "output_cap": 8192
+    },
+    {
+      "task": "submatching_projections",
+      "mode": "cheap",
+      "seed": 2,
+      "prompt_sha256": "5b94a5779f177d9fb0c5f73ce6e50549c6986466e9abefa527367aa243a20d45",
+      "request_canonical_sha256": "e213190d21c414d84b3450e17ac5c3e5ad5e07dd78f0cf4fef03dd05d31344d2",
+      "context_allowance": 5435,
+      "worst_feedback_context_allowance": 7503,
+      "output_cap": 2048
+    },
+    {
+      "task": "submatching_projections",
+      "mode": "think",
+      "seed": 2,
+      "prompt_sha256": "3bb6919873ba2711425e10e67c2837b92a763bcbcdb4fc39af3633fd8f73d80f",
+      "request_canonical_sha256": "27d169a4f046ba435bbcdddb8f277a52cda41a23cbb6cd86aa440cf78c277a1c",
+      "context_allowance": 5416,
+      "worst_feedback_context_allowance": 7484,
+      "output_cap": 8192
+    },
+    {
+      "task": "submatching_cover_bound",
+      "mode": "cheap",
+      "seed": 0,
+      "prompt_sha256": "7fc962ac45a5e93120b7b954463265dadddadce3ebc7b4073c6e689e760638c8",
+      "request_canonical_sha256": "f922ec1af23cf46b42fe83a212cf22651abb83f880012b4bdb3492a86d44d0f6",
+      "context_allowance": 5406,
+      "worst_feedback_context_allowance": 7474,
+      "output_cap": 2048
+    },
+    {
+      "task": "submatching_cover_bound",
+      "mode": "think",
+      "seed": 0,
+      "prompt_sha256": "1b4eba52bf2ac887a942fa58ce501a387fb8d9d3c7c4ca7ba3164e919b3cf6b0",
+      "request_canonical_sha256": "719ee0f6fa85e4e8c57597e15e4fe841f38310d315db6ee9275bf73235855e46",
+      "context_allowance": 5387,
+      "worst_feedback_context_allowance": 7455,
+      "output_cap": 8192
+    },
+    {
+      "task": "submatching_cover_bound",
+      "mode": "cheap",
+      "seed": 1,
+      "prompt_sha256": "7fc962ac45a5e93120b7b954463265dadddadce3ebc7b4073c6e689e760638c8",
+      "request_canonical_sha256": "d1e5871141f7aac48dceb855b13fb5e8b1ee9f03726f5cfbd4eee0735a26cb3a",
+      "context_allowance": 5406,
+      "worst_feedback_context_allowance": 7474,
+      "output_cap": 2048
+    },
+    {
+      "task": "submatching_cover_bound",
+      "mode": "think",
+      "seed": 1,
+      "prompt_sha256": "1b4eba52bf2ac887a942fa58ce501a387fb8d9d3c7c4ca7ba3164e919b3cf6b0",
+      "request_canonical_sha256": "79f794850b8b248dfcdfc31e1fd8682f016b45c97ee18d84cfd18c99291aed6c",
+      "context_allowance": 5387,
+      "worst_feedback_context_allowance": 7455,
+      "output_cap": 8192
+    },
+    {
+      "task": "submatching_cover_bound",
+      "mode": "cheap",
+      "seed": 2,
+      "prompt_sha256": "7fc962ac45a5e93120b7b954463265dadddadce3ebc7b4073c6e689e760638c8",
+      "request_canonical_sha256": "a8fa40b68140cfb0360fb14de74ad1e9dc51297bafe9fbd82c749c6ec4861a77",
+      "context_allowance": 5406,
+      "worst_feedback_context_allowance": 7474,
+      "output_cap": 2048
+    },
+    {
+      "task": "submatching_cover_bound",
+      "mode": "think",
+      "seed": 2,
+      "prompt_sha256": "1b4eba52bf2ac887a942fa58ce501a387fb8d9d3c7c4ca7ba3164e919b3cf6b0",
+      "request_canonical_sha256": "c64404067c4cf0377edbeb910c59563282348bf5c1185a776a729be35e5c8f15",
+      "context_allowance": 5387,
+      "worst_feedback_context_allowance": 7455,
+      "output_cap": 8192
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "mode": "cheap",
+      "seed": 0,
+      "prompt_sha256": "ff0a3328e795639f09495e43c7976c4950c1ede7659f4b1918e2ecc5f3713e21",
+      "request_canonical_sha256": "f9f6d96ff350fde1e42c5e4829eddcdcc353324026f5b62ab29988fc9ca7072a",
+      "context_allowance": 5407,
+      "worst_feedback_context_allowance": 7475,
+      "output_cap": 2048
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "mode": "think",
+      "seed": 0,
+      "prompt_sha256": "e4d56312e1c2c30cbcf5b32ee2c21ed1b40e70ed9c56349dd3ccfbf83c42f6ac",
+      "request_canonical_sha256": "945245fb6065ef83e3ec5a0bcb9a8f293f42fe78c73515b8a8e50d9e4f81f85b",
+      "context_allowance": 5388,
+      "worst_feedback_context_allowance": 7456,
+      "output_cap": 8192
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "mode": "cheap",
+      "seed": 1,
+      "prompt_sha256": "ff0a3328e795639f09495e43c7976c4950c1ede7659f4b1918e2ecc5f3713e21",
+      "request_canonical_sha256": "78ce33b0615f1bead7919d60dec2e6a50d3106aaa6565a42febf14e98673a3e7",
+      "context_allowance": 5407,
+      "worst_feedback_context_allowance": 7475,
+      "output_cap": 2048
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "mode": "think",
+      "seed": 1,
+      "prompt_sha256": "e4d56312e1c2c30cbcf5b32ee2c21ed1b40e70ed9c56349dd3ccfbf83c42f6ac",
+      "request_canonical_sha256": "9297cc4f2a9ddd211bab3a455f671981b7129919e143459dc5aa3572eb6328a0",
+      "context_allowance": 5388,
+      "worst_feedback_context_allowance": 7456,
+      "output_cap": 8192
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "mode": "cheap",
+      "seed": 2,
+      "prompt_sha256": "ff0a3328e795639f09495e43c7976c4950c1ede7659f4b1918e2ecc5f3713e21",
+      "request_canonical_sha256": "d13810cbeca9c2a49291a004bfd1d3ca79f821679c55cfde459cc6b4e7b88f3d",
+      "context_allowance": 5407,
+      "worst_feedback_context_allowance": 7475,
+      "output_cap": 2048
+    },
+    {
+      "task": "expanded_left_cover_bound",
+      "mode": "think",
+      "seed": 2,
+      "prompt_sha256": "e4d56312e1c2c30cbcf5b32ee2c21ed1b40e70ed9c56349dd3ccfbf83c42f6ac",
+      "request_canonical_sha256": "bd133d54e6c37e3e787ceaf21827adfdae892bd6cdec47dc03bb18b73ba3553e",
+      "context_allowance": 5388,
+      "worst_feedback_context_allowance": 7456,
+      "output_cap": 8192
+    }
+  ],
+  "predictions": {
+    "thinking_repair_accepted_min": 3,
+    "thinking_repair_accepted_more_than_fresh": true,
+    "cheap_cumulative_cost_below_thinking_each_policy": true
+  },
+  "validation": {
+    "new_cpu_tests": 22,
+    "existing_frontend_cpu_tests": 140,
+    "existing_backend_cpu_tests": 71,
+    "human_search_lean_controls": 3,
+    "invariant_files": 14,
+    "invariant_core_functions": 17,
+    "previous_task_definitions_unchanged": 9,
+    "independent_adapter_runner_reviews": "PASS; unique incremental timing corrected before freeze."
+  },
+  "cost_scope": "18 shared initials counted once in unique spend, once within each policy cumulative total. 54 dependent policy evaluations across 18 cohorts and 3 related theorem tasks.",
+  "selection_scope": "Three capability-selected related composition lemmas; two-sided cover expansion excluded before inference at fixed128-fact limit.",
+  "seed_policy": "Repair retains initialseed; fresh uses1000+10*initialseed+round. Complete-policy comparison, not pure feedback-text causal ablation.",
+  "acceptance": "Attributable model statement, separate conservative faithfulness, searched checked certificate and unchanged final Lean gate.",
+  "secondary_metric": "Mean utility =100*accepted_fraction -0.5*mean_output_tokens/1000."
+}
