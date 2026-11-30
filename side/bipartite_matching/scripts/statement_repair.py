@@ -187,8 +187,13 @@ def _verify_sources(hashes):
             raise ValueError("Frozen continuation source changed: " + relative)
 
 
-def continue_generation(initial_generation_id, run_id, max_repairs=3, timeout=1800):
-    """Reuse one completed call and perform at most three structural repairs."""
+def continue_generation(initial_generation_id, run_id, max_repairs=3, timeout=1800,
+                        *, repair_seeds=None):
+    """Reuse one completed call and perform at most three structural repairs.
+
+    The default retains the initial seed. An explicit per-round schedule changes
+    only request seeds, leaving the actual-error feedback and stopping rule intact.
+    """
     started = time.monotonic()
     sm.safe_id(run_id)
     if type(max_repairs) is not int or not 1 <= max_repairs <= MAX_REPAIRS:
@@ -203,13 +208,23 @@ def continue_generation(initial_generation_id, run_id, max_repairs=3, timeout=18
     original = initial["metadata"]
     task, version = original["task_id"], original["language_version"]
     mode, seed = original["mode"], original["seed"]
+    if repair_seeds is None:
+        seed_schedule = [seed] * max_repairs
+        seed_policy = "initial_seed_each_round"
+    else:
+        if (not isinstance(repair_seeds, (list, tuple))
+                or len(repair_seeds) != max_repairs
+                or any(type(value) is not int or value < 0 for value in repair_seeds)):
+            raise ValueError("repair_seeds must contain one nonnegative integer per repair round.")
+        seed_schedule = list(repair_seeds)
+        seed_policy = "explicit_per_round"
     hashes = dict(initial["source_sha256"])
     hashes["scripts/statement_repair.py"] = sm.digest(read_bytes(Path(__file__)))
     if initial["status"] == "STRUCTURE_REJECTED":
         first_feedback, _ = sm.make_feedback(initial["answer"], initial["structural_error"])
         # Fit the actual first feedback before starting a model server.
         sm.make_request(initial["name"], initial["config"],
-                        initial["base"] + "\n\n" + first_feedback, mode, seed)
+                        initial["base"] + "\n\n" + first_feedback, mode, seed_schedule[0])
     out.mkdir(parents=True, exist_ok=False)
     for relative, raw in initial["snapshots"].items():
         destination = out / relative
@@ -235,6 +250,7 @@ def continue_generation(initial_generation_id, run_id, max_repairs=3, timeout=18
         initial_generation_wall_seconds=original["total_wall_seconds"],
         max_repairs=max_repairs, max_new_model_calls=max_repairs,
         max_model_calls=1 + max_repairs,
+        repair_seed_schedule=seed_schedule, repair_seed_policy=seed_policy,
         feedback_policy="Actual structural guard error only; stop at first structurally valid output.",
         feedback_byte_limit=sm.MAX_FEEDBACK_BYTES,
         reference_statement_supplied=False, reference_proof_supplied=False,
@@ -263,6 +279,7 @@ def continue_generation(initial_generation_id, run_id, max_repairs=3, timeout=18
             raise ValueError("Repair runtime identity differs from the frozen model lock.")
         meta.update(engine=engine, model=info, runtime_validation="Pinned engine, model digest and family.")
         for number in range(1, max_repairs + 1):
+            repair_seed = seed_schedule[number - 1]
             _verify_sources(hashes)
             feedback, truncation = sm.make_feedback(answer, error)
             feedback_path = out / f"round-{number}-feedback.txt"
@@ -270,6 +287,7 @@ def continue_generation(initial_generation_id, run_id, max_repairs=3, timeout=18
             record = {
                 "round": number, "status": "RUNNING", "call_ids": [],
                 "reused_initial": False, "feedback_source_round": number - 1,
+                "repair_seed": repair_seed,
                 "feedback_file": feedback_path.name,
                 "feedback_sha256": sm.digest(feedback.encode()),
                 "full_previous_answer_sha256": sm.digest(answer.encode()),
@@ -283,9 +301,10 @@ def continue_generation(initial_generation_id, run_id, max_repairs=3, timeout=18
             meta.pop("error", None)
             request, allowance = sm.make_request(
                 initial["name"], initial["config"], initial["base"] + "\n\n" + feedback,
-                mode, seed)
+                mode, repair_seed)
             call, response = sm.invoke(out, meta, number, "repair", request, allowance, timeout)
-            call.update(reused_initial=False, charged_this_run=True)
+            call.update(reused_initial=False, charged_this_run=True,
+                        repair_seed=repair_seed)
             record["call_ids"].append(call["call_id"])
             if call["status"] != "COMPLETED":
                 record["status"] = meta["status"] = call["status"]
@@ -340,9 +359,12 @@ def main():
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--max-repairs", type=int, choices=(1, 2, 3), default=3)
     parser.add_argument("--timeout", type=float, default=1800)
+    parser.add_argument("--repair-seeds", type=int, nargs="+",
+                        help="Optional seed for each allowed repair round; otherwise reuse the initial seed.")
     args = parser.parse_args()
     result = continue_generation(args.initial_generation, args.run_id,
-                                 args.max_repairs, args.timeout)
+                                 args.max_repairs, args.timeout,
+                                 repair_seeds=args.repair_seeds)
     return 0 if result["status"] == "STRUCTURE_VALID" else 1
 
 
