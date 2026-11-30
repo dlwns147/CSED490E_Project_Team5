@@ -9,6 +9,20 @@ import mcst_run as M
 M.R = os.path.join(M.R, "oss20"); os.makedirs(M.R, exist_ok=True)
 import mcst_agg as A
 A.R = M.R
+import tir_native as _T
+_call = _T.Tool.call
+
+
+def _guarded(self, code, t):
+    """amendment 2026-11-30 18:3x: a sandbox line that is not JSON (seen once in the 20B judge run) is treated like a crashed session —
+    the process is restarted and the model is told so (tir_native.Tool.run does the same for EOF / OSError); nothing else changes"""
+    try:
+        return _call(self, code, t)
+    except ValueError:
+        self.kill(); return "The session produced unreadable output and was restarted; variables are lost."
+
+
+_T.Tool.call = _guarded
 
 if __name__ == "__main__":
     if sys.argv[1] == "agg":
