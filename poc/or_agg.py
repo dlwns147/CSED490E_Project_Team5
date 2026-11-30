@@ -19,6 +19,7 @@ AGG = ("\n\nBelow are two candidate solutions to this problem, produced independ
 
 
 CONTENT = os.environ.get("CONTENT", "code")      # ANCHOR (11-30): 'values' shows each candidate's submitted value only
+SWAP = bool(os.environ.get("SWAP"))                # ORDER (11-30): show seed 4's candidate first
 
 
 def cands(a, b):
@@ -46,14 +47,14 @@ def jobs():
 
 
 def run(seed):
-    X = [x for x in jobs() if not V.same(x[2], x[3])]; path = f"{OUT}/oragg{'v' if CONTENT == 'values' else ''}_s{seed}.jsonl"
+    X = [x for x in jobs() if not V.same(x[2], x[3])]; path = f"{OUT}/oragg{'v' if CONTENT == 'values' else ''}{'x' if SWAP else ''}_s{seed}.jsonl"
     done = {(json.loads(l)["set"], json.loads(l)["id"]) for l in open(path)} if os.path.exists(path) else set()
 
     def one(x):
         st, p, a, b, prompt, grade = x; sd = seed * 1000 + zlib.crc32(p["id"].encode()) % 997; err = ""
         for _ in range(2):
             try:
-                f = TS.solve(prompt(p) + AGG.format(c=cands(a, b)), "medium", sd + 4100, "S0", None); break
+                f = TS.solve(prompt(p) + AGG.format(c=cands(*((b, a) if SWAP else (a, b)))), "medium", sd + 4100, "S0", None); break
             except Exception as e:
                 f = None; err = repr(e)[:300]
         if f is None:
