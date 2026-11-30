@@ -96,6 +96,15 @@ cheaper (5/9 at 58,202 versus matched repair's 3/9 at 67,232). This known-task
 diagnostic controls the seed schedule, not previous-answer context or input
 length in the feedback package.
 
+The [common preservation checklist experiment](docs/KONIG_PRESERVATION_RESULTS.md)
+matched eighteen one-shot task/mode/seed requests and added only a shared
+appendix. Guided success was 2/18 at 50,307 tokens, versus the retained original
+3/18 at 50,775. Extra input was 4,248; output fell by 4,716. Two previously
+failed cases now passed actual search and Lean, but all three prior successful
+cases regressed. The first expanded-left-cover model proof is now verified,
+while projection lost all successes. This is a known-task development result;
+the optional guide is not adopted as the default.
+
 ## Start here
 
 The environment is already installed on this machine. In a WSL terminal:
@@ -365,6 +374,7 @@ does not expose an independently authenticated digest. See
 | `scripts/statement_model.py` | Real local translation, constrained reformatting, and bounded structural repair |
 | `scripts/statement_repair.py`, `scripts/run_statement_repair_comparison.py` | Frozen initial-response continuation with at most three structural repairs and cumulative/new cost comparison |
 | `scripts/statement_resample.py`, `scripts/run_statement_resample_comparison.py` | Feedback-free fresh seeds with matched maximum budgets and historical call-prefix analysis |
+| `scripts/run_konig_preservation.py`, `experiments/konig_preservation_v1/` | Matched one-shot common preservation guidance with paired gains/regressions |
 | `scripts/run_konig_seed_control.py`, `experiments/konig_seed_control_v1/` | Retained-cohort seed-matched feedback control with separate new spending |
 | `scripts/run_konig_transfer.py`, `experiments/konig_transfer_v1/` | Preregistered three-task transfer with paired policies and unique-cost accounting |
 | `scripts/statement_pipeline.py` | Actual-response lineage, statement compilation, search and unchanged Lean audit |

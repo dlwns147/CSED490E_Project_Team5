@@ -337,3 +337,21 @@ the conclusion, with separately registered common guidance and matched seeds.
 Keep fresh sampling as a comparison; do not send reference-semantic judgments
 as if they were a freely available online guard. Any design informed by these
 outputs needs independently selected tasks for later generalization claims.
+
+
+## Common preservation guidance completed
+
+The [registered one-shot intervention](../experiments/konig_preservation_v1/PROTOCOL.md)
+adds a common checklist for object roles, assumptions and conclusions while
+matching the original eighteen seeds, model/options and output caps. It makes
+eighteen new calls, with all added input charged. [Results](KONIG_PRESERVATION_RESULTS.md):
+2/18 at 50,307 tokens versus 3/18 at 50,775; two paired gains and three regressions.
+Both new faithful translations pass actual search and Lean, including the first
+expanded-left-cover model proof. Cheap remains 0/9.
+
+The checklist is retained as an experimental arm, not made the default.
+Next evidence could come from a separately registered replication on new seeds,
+followed by independently selected tasks with the guide fixed. Any combined
+prompt strategy needs an explicit budget and selection rule; the union of
+successful stored answers is not itself a deployable result. No extra calls
+or posthoc audit changes belong to this completed registration.

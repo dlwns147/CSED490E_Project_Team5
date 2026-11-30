@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "task": "expanded_left_cover_bound",
+  "nodes": [
+    {
+      "id": "n0",
+      "rule": "filter",
+      "positive": true,
+      "side": "left",
+      "source": "M",
+      "target": "CL"
+    },
+    {
+      "id": "n1",
+      "rule": "filter",
+      "positive": false,
+      "side": "left",
+      "source": "M",
+      "target": "CL"
+    },
+    {
+      "id": "n4",
+      "rule": "matching_subset",
+      "matching": "hM"
+    },
+    {
+      "id": "n5",
+      "rule": "matching_injective",
+      "matching": "hM",
+      "side": "left"
+    },
+    {
+      "id": "n6",
+      "rule": "matching_injective",
+      "matching": "hM",
+      "side": "right"
+    },
+    {
+      "id": "n7",
+      "rule": "filter_subset",
+      "set": "n0"
+    },
+    {
+      "id": "n8",
+      "rule": "filter_subset",
+      "set": "n1"
+    },
+    {
+      "id": "n11",
+      "rule": "filter_image",
+      "set": "n0"
+    },
+    {
+      "id": "n13",
+      "rule": "partition_card",
+      "negative": "n1",
+      "positive": "n0"
+    },
+    {
+      "id": "n16",
+      "rule": "subset_trans",
+      "first": "n8",
+      "second": "n4"
+    },
+    {
+      "id": "n19",
+      "rule": "subset_trans",
+      "first": "n11",
+      "second": "hL"
+    },
+    {
+      "id": "n20",
+      "rule": "restrict_injective",
+      "injective": "n5",
+      "subset": "n7"
+    },
+    {
+      "id": "n25",
+      "rule": "restrict_injective",
+      "injective": "n6",
+      "subset": "n8"
+    },
+    {
+      "id": "n28",
+      "rule": "cover_image",
+      "cover": "hC",
+      "set": "n1",
+      "subset": "n16"
+    },
+    {
+      "id": "n31",
+      "rule": "card_bound",
+      "image_subset": "n19",
+      "injective": "n20"
+    },
+    {
+      "id": "n35",
+      "rule": "card_bound",
+      "image_subset": "n28",
+      "injective": "n25"
+    },
+    {
+      "id": "n49",
+      "rule": "add_bounds",
+      "left": "n31",
+      "right": "n35"
+    },
+    {
+      "id": "n78",
+      "rule": "rewrite_card",
+      "bound": "n49",
+      "equality": "n13"
+    }
+  ],
+  "result": "n78"
+}

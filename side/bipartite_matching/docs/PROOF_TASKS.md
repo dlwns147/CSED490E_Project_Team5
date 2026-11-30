@@ -132,6 +132,12 @@ It freezes one-shot, structural-feedback and fresh-sampling policies before
 seeing model output, with shared initial generations and explicit unique costs.
 
 The [completed model results](KONIG_TRANSFER_RESULTS.md) solve the first two
-tasks in some thinking trajectories. No model output for the enlarged-left-cover
-task passes faithfulness. Reference-checked status denotes the separate human
+tasks in some thinking trajectories. In that transfer study, no model output
+for the enlarged-left-cover task passed faithfulness. Reference-checked status denotes the separate human
 control, not successful model proof generation.
+
+The subsequent [common preservation guide study](KONIG_PRESERVATION_RESULTS.md)
+produced the first faithful model statement and searched Lean proof for
+expanded_left_cover_bound (thinking seed 0). It also produced a submatching-cover
+proof, while losing the original projection successes. These are experimental
+outcomes, not a proof of general Konig or uniformly improved task coverage.

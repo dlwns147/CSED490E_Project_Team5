@@ -200,3 +200,33 @@ error + input length), not isolated diagnostic wording or held-out generalizatio
 The next registered intervention may target assumption/goal preservation, using
 these tasks as development data and fresh tasks for later evaluation. Preserve
 failed outputs.
+
+
+Common preservation guidance is complete; read docs/KONIG_PRESERVATION_RESULTS.md
+and experiments/konig_preservation_v1/results.json. A 1,272-byte common checklist
+was added to 18 fresh one-shot requests, matching all baseline non-prompt fields,
+seeds and output caps. Every request adds 236 input tokens. Default generation
+has no appendix; preservation_file is optional and separate from examples.
+
+New spending: 18 calls, 25,194 input + 25,113 output = 50,307. Original one shot:
+3/18 at 50,775; guided: 2/18 at 50,307, structure 10/18. Pairing gives 2 gains,
+3 regressions, zero shared successes, 13 shared failures. The two guided successes
+(sc-think1 and ec-think0) pass strict raw faithfulness, actual search and Lean
+with 20/18-node certificates. The first expanded-left-cover model proof now
+exists. Task coverage remains 2/3 with different targets; do not claim a free
+combined solver from the union. All cheap guided outputs fail.
+
+The guide increases input by 4,248 and reduces output by 4,716; net 468 fewer
+tokens is not an overall improvement with lower success. Keep the version experimental,
+preserve failures and all predictions, and do not promote it to the default.
+Known tasks and prior-failure-informed guidance make this development evidence.
+Semantic-contract rejections do not establish every altered statement is false;
+the projection matching(M,M) case may still imply its conclusion. Do not relax
+the frozen audit after outcomes.
+
+Primary controls are matched one-shot; earlier repair/fresh multi-call policies
+are descriptive context only. Strict historical continuation source validation
+was not weakened after statement_model.py changed. Future guided continuation
+must preserve and explicitly validate guidance, not silently omit it.
+Combined unique spending for transfer+seedcontrol+guidance: 86 calls, 237,505 tokens.
+General Konig remains pending.

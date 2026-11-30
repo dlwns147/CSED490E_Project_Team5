@@ -239,3 +239,18 @@ reused initials, and no new search or Lean run occurs. Structure validity reache
 accurate within thinking mode. This strengthens the observed distinction between
 format compliance and theorem preservation on these known tasks, without
 establishing general superiority or isolating error wording from context.
+
+
+## Common preservation checklist
+
+The [matched one-shot study](KONIG_PRESERVATION_RESULTS.md) adds ordinary guidance
+inside the model's single translation call. It does not change the data language,
+guard, search rules or Lean verification. Actual model outputs still determine
+the facts and goal consumed by the backend.
+
+Guidance yields 2/18 full successes at 50,307 tokens versus the original 3/18 at 50,775.
+The two new proofs cover submatching_cover_bound and expanded_left_cover_bound;
+both pass actual search and independent Lean checks. All three original
+successful cohorts regress. This reinforces the need to record paired losses
+as well as gains. The common checklist remains optional and developmental;
+no reference answer or semantic audit error was supplied to the model.

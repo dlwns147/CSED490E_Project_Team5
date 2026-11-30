@@ -1,0 +1,60 @@
+by
+  let p0 := (M.filter (fun e => e.1 ∈ CL))
+  let p1 := (M.filter (fun e => e.1 ∉ CL))
+  have p2 : N ⊆ E := by
+    exact hN.1
+  have p3 : Set.InjOn Prod.fst (↑N : Set (L × R)) := by
+    exact hN.2.1
+  have p4 : Set.InjOn Prod.snd (↑N : Set (L × R)) := by
+    exact hN.2.2
+  have p5 : p0 ⊆ M := by
+    intro e he
+    exact (Finset.mem_filter.mp he).1
+  have p6 : p1 ⊆ M := by
+    intro e he
+    exact (Finset.mem_filter.mp he).1
+  have p7 : M ⊆ E := by
+    intro e he
+    exact p2 (hMN he)
+  have p8 : Set.InjOn Prod.fst (↑M : Set (L × R)) := by
+    intro e he f hf hef
+    exact p3 (hMN he) (hMN hf) hef
+  have p9 : Set.InjOn Prod.snd (↑M : Set (L × R)) := by
+    intro e he f hf hef
+    exact p4 (hMN he) (hMN hf) hef
+  have p10 : (p0.image Prod.fst) ⊆ CL := by
+    intro v hv
+    rcases Finset.mem_image.mp hv with ⟨e, he, rfl⟩
+    exact (Finset.mem_filter.mp he).2
+  have p11 : (M).card = ((p0).card + (p1).card) := by
+    exact (Finset.filter_card_add_filter_neg_card_eq_card
+      (s := M) (fun e : L × R => e.1 ∈ CL)).symm
+  have p12 : p1 ⊆ E := by
+    intro e he
+    exact p7 (p6 he)
+  have p13 : Set.InjOn Prod.fst (↑p0 : Set (L × R)) := by
+    intro e he f hf hef
+    exact p8 (p5 he) (p5 hf) hef
+  have p14 : Set.InjOn Prod.snd (↑p1 : Set (L × R)) := by
+    intro e he f hf hef
+    exact p9 (p6 he) (p6 hf) hef
+  have p15 : (p1.image Prod.snd) ⊆ CR := by
+    intro v hv
+    rcases Finset.mem_image.mp hv with ⟨e, he, rfl⟩
+    have hn := (Finset.mem_filter.mp he).2
+    rcases hC e (p12 he) with hl | hr
+    · exact False.elim (hn hl)
+    · exact hr
+  have p16 : (p0).card ≤ (CL).card := by
+    rw [← Finset.card_image_of_injOn p13]
+    exact Finset.card_le_card p10
+  have p17 : (p1).card ≤ (CR).card := by
+    rw [← Finset.card_image_of_injOn p14]
+    exact Finset.card_le_card p15
+  have p18 : ((p0).card + (p1).card) ≤ ((CL).card + (CR).card) := by
+    exact Nat.add_le_add p16 p17
+  have p19 : (M).card ≤ ((CL).card + (CR).card) := by
+    calc
+      (M).card = ((p0).card + (p1).card) := p11
+      _ ≤ ((CL).card + (CR).card) := p18
+  exact p19
