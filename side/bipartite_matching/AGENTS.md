@@ -175,3 +175,28 @@ seed schedules, so the comparison does not isolate feedback text causally.
 These three related capability-selected tasks are not a broad hard benchmark.
 If their failures guide new prompts/adapters, treat them as development data
 and preregister fresh tasks for subsequent evaluation. Preserve original evidence.
+
+
+Seed-matched feedback control is complete; read docs/KONIG_SEED_CONTROL_RESULTS.md
+and experiments/konig_seed_control_v1/results.json. The optional repair_seeds
+controller argument preserves default fixed-seed behavior. The new arm reused
+all eighteen exact transfer initials, continued only nine structural failures,
+and matched the prior fresh seed schedule. No prompt guide, parser, mathematical
+rule, search or Lean gate changed.
+
+New spending: 13 calls, 18,299 input + 21,266 output = 39,565 tokens.
+Cumulative matched-repair policy: 3/18 at 90,340, structure 17/18. All three
+successes reuse accepted initials; no new faithful statement, search or Lean
+run. Thinking matched repair is 3/9 at 67,232 versus fresh 5/9 at 58,202.
+Pooled fresh costs 96,248, above matched 90,340, so do not claim pooled dominance.
+One shot remains 3/18 at 50,775. Across both studies unique spending is 68 calls
+and 187,198 tokens; do not sum dependent policy totals.
+
+First-new-call endpoint: matched repair 7/9 structurally valid but 0/9 exact
+success; fresh 2/9 valid and 2/9 successful. Matching(N,N) loses the
+graph-membership premise. Same seeds did not recover this semantic gap. This is
+a posthoc known-task diagnostic of the full feedback package (prior answer +
+error + input length), not isolated diagnostic wording or held-out generalization.
+The next registered intervention may target assumption/goal preservation, using
+these tasks as development data and fresh tasks for later evaluation. Preserve
+failed outputs.

@@ -223,3 +223,19 @@ The structural-only stopping rule does not continue after structurally valid
 mistranslations. That boundary and the conservative offline reference audit
 remain visible. The observed reversal from the earlier weak-duality result
 motivates broader evaluation; it does not prove universal superiority.
+
+
+## Seed-matched feedback diagnostic
+
+The [follow-up](KONIG_SEED_CONTROL_RESULTS.md) keeps the same model-required
+translation/search/Lean route and matches repair's retry seeds to the retained
+fresh policy. It changes only the repair schedule; it does not expand the guard
+or feed mathematical reference errors.
+
+The 13 new calls consume 39,565 tokens and add no faithful translation. Matched
+repair remains 3/18 at 90,340 cumulative tokens; all accepted outcomes are
+reused initials, and no new search or Lean run occurs. Structure validity reaches
+17/18. Fresh remains 5/18 at 96,248 pooled, and is cheaper as well as more
+accurate within thinking mode. This strengthens the observed distinction between
+format compliance and theorem preservation on these known tasks, without
+establishing general superiority or isolating error wording from context.

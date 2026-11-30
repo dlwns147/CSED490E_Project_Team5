@@ -318,3 +318,22 @@ did not prevent altered mathematics. Such changes need separate registration,
 and this observed suite becomes development data if used to design them.
 No new settings were tried after inspecting this run. Alternating paths,
 augmentation and optimality construction remain outside the frozen language.
+
+
+## Seed-matched feedback diagnostic completed
+
+The [registered follow-up](../experiments/konig_seed_control_v1/PROTOCOL.md)
+controls the repair/fresh seed-schedule difference using the exact eighteen
+retained initial responses. Only the nine structural failures receive new
+seed-matched repair calls. The [results](KONIG_SEED_CONTROL_RESULTS.md) show
+zero additional successes: 3/18 at 90,340 cumulative tokens, versus retained
+fresh 5/18 at 96,248. In thinking mode fresh is both more successful and cheaper.
+New spending was 13 calls and 39,565 tokens. Structure improved to 17/18 without
+a new faithful translation. All three accepted outcomes are initial reuses.
+
+The seed-control question is now tested on this development cohort. The next
+candidate intervention targets preservation of assumptions, object roles and
+the conclusion, with separately registered common guidance and matched seeds.
+Keep fresh sampling as a comparison; do not send reference-semantic judgments
+as if they were a freely available online guard. Any design informed by these
+outputs needs independently selected tasks for later generalization claims.

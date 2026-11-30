@@ -86,6 +86,16 @@ spending was 55 calls and 147,633 tokens, counting shared initials once.
 This is capability-selected transfer over three related tasks, not a broad
 benchmark or a completed general Kőnig proof.
 
+The [seed-matched feedback control](docs/KONIG_SEED_CONTROL_RESULTS.md) then
+reused those exact initials and matched repair seeds to the retained fresh arm.
+It made 13 new calls for 39,565 tokens. Final success stayed 3/18, while structure
+validity rose to 17/18 and cumulative policy cost fell to 90,340 from fixed
+repair's 102,160. No new output passed faithfulness or reached search/Lean.
+Fresh retained 5/18 at 96,248; in thinking mode it was both more accurate and
+cheaper (5/9 at 58,202 versus matched repair's 3/9 at 67,232). This known-task
+diagnostic controls the seed schedule, not previous-answer context or input
+length in the feedback package.
+
 ## Start here
 
 The environment is already installed on this machine. In a WSL terminal:
@@ -355,6 +365,7 @@ does not expose an independently authenticated digest. See
 | `scripts/statement_model.py` | Real local translation, constrained reformatting, and bounded structural repair |
 | `scripts/statement_repair.py`, `scripts/run_statement_repair_comparison.py` | Frozen initial-response continuation with at most three structural repairs and cumulative/new cost comparison |
 | `scripts/statement_resample.py`, `scripts/run_statement_resample_comparison.py` | Feedback-free fresh seeds with matched maximum budgets and historical call-prefix analysis |
+| `scripts/run_konig_seed_control.py`, `experiments/konig_seed_control_v1/` | Retained-cohort seed-matched feedback control with separate new spending |
 | `scripts/run_konig_transfer.py`, `experiments/konig_transfer_v1/` | Preregistered three-task transfer with paired policies and unique-cost accounting |
 | `scripts/statement_pipeline.py` | Actual-response lineage, statement compilation, search and unchanged Lean audit |
 | `proofs/plans/` | Human-authored left-first and right-first weak-duality controls |
