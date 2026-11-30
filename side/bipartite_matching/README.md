@@ -73,6 +73,19 @@ No fresh candidate passed faithfulness, so none reached proof search or Lean.
 These complete-policy results favor the observed feedback arm; they do not
 isolate feedback text from the seed policy or establish broad superiority.
 
+The [frozen-policy transfer study](docs/KONIG_TRANSFER_RESULTS.md) then tested
+three new related lemmas, preserving the v2 guide, inference rules and budgets.
+One shot accepted 3/18 at 50,775 total tokens; structural repair accepted the
+same 3/18 at 102,160; fresh resampling accepted 5/18 at 96,248. All successes
+were thinking outputs (3/9, 3/9, 5/9); every cheap trajectory failed. Repair
+improved format validity but added no faithful translation. Fresh added two
+successes on the submatching cover bound, reversing the earlier weak-duality
+ordering. Five actual model outputs passed search and the full Lean gate;
+six additional accepted policy rows reuse initial successes. Actual combined
+spending was 55 calls and 147,633 tokens, counting shared initials once.
+This is capability-selected transfer over three related tasks, not a broad
+benchmark or a completed general Kőnig proof.
+
 ## Start here
 
 The environment is already installed on this machine. In a WSL terminal:
@@ -342,6 +355,7 @@ does not expose an independently authenticated digest. See
 | `scripts/statement_model.py` | Real local translation, constrained reformatting, and bounded structural repair |
 | `scripts/statement_repair.py`, `scripts/run_statement_repair_comparison.py` | Frozen initial-response continuation with at most three structural repairs and cumulative/new cost comparison |
 | `scripts/statement_resample.py`, `scripts/run_statement_resample_comparison.py` | Feedback-free fresh seeds with matched maximum budgets and historical call-prefix analysis |
+| `scripts/run_konig_transfer.py`, `experiments/konig_transfer_v1/` | Preregistered three-task transfer with paired policies and unique-cost accounting |
 | `scripts/statement_pipeline.py` | Actual-response lineage, statement compilation, search and unchanged Lean audit |
 | `proofs/plans/` | Human-authored left-first and right-first weak-duality controls |
 | `docs/STRUCTURED_PROOF_PLANS.md` | Plan language, walkthrough, reproduction, and observed results |

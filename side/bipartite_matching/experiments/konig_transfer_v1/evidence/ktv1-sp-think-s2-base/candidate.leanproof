@@ -1,0 +1,18 @@
+by
+  have p0 : Set.InjOn Prod.fst (↑M : Set (L × R)) := by
+    exact hM.2.1
+  have p1 : Set.InjOn Prod.snd (↑M : Set (L × R)) := by
+    exact hM.2.2
+  have p2 : Set.InjOn Prod.fst (↑N : Set (L × R)) := by
+    intro e he f hf hef
+    exact p0 (hNM he) (hNM hf) hef
+  have p3 : Set.InjOn Prod.snd (↑N : Set (L × R)) := by
+    intro e he f hf hef
+    exact p1 (hNM he) (hNM hf) hef
+  have p4 : ((N.image Prod.fst)).card = (N).card := by
+    exact Finset.card_image_of_injOn p2
+  have p5 : ((N.image Prod.snd)).card = (N).card := by
+    exact Finset.card_image_of_injOn p3
+  have p6 : (((N.image Prod.fst)).card = (N).card) ∧ (((N.image Prod.snd)).card = (N).card) := by
+    exact And.intro p4 p5
+  exact p6

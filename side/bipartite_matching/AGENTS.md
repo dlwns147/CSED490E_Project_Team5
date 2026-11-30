@@ -37,7 +37,7 @@ docs/WEAK_DUALITY_STATEMENT_EXPERIMENT.md before the next trial. Pilot v1 used
 six real model calls; two of four trajectories passed faithful translation,
 bounded search and the unchanged Lean audit. No structural repair was triggered.
 The frontend supports conservative canonical equivalence classes for
-weak_duality (v1/v2) and matching_projections (v2). Do not present this as general translation equivalence, general Kőnig,
+weak_duality (v1/v2), matching_projections (v2), and the three registered transfer tasks (v2). Do not present this as general translation equivalence, general Kőnig,
 model discovery of the derivation, or a broad positive benchmark claim.
 
 
@@ -147,3 +147,31 @@ still produced repeated identical invalid answers. Future causal feedback
 comparison needs the same per-round seed schedule; broader evaluation needs a
 frozen frontend and independently selected theorem families. Preserve all
 negative results, shared-initial accounting and unchanged acceptance gates.
+
+
+Frozen-policy three-lemma transfer is complete; read docs/KONIG_TRANSFER_RESULTS.md,
+docs/KONIG_TRANSFER_FAILURE_ANALYSIS.md and experiments/konig_transfer_v1/results.json.
+Tasks: submatching_projections, submatching_cover_bound, expanded_left_cover_bound.
+Task-only registrations/audits/adapters were added before model calls; the v2
+guide, schema, core inference rules, search, exporter, checker and budgets stayed
+unchanged. All 63 preregistered hashes still match. Human-input controls passed
+for all three; they are not model successes. The both-sides expanded-cover
+candidate was excluded before inference for exhausting the 128-fact budget.
+
+There are 18 paired initial cohorts and 54 dependent policy rows. One shot:
+3/18 at 50,775 cumulative tokens. Structural repair: same 3/18 at 102,160.
+Fresh resampling: 5/18 at 96,248. Thinking counts are 3/9, 3/9 and 5/9; cheap
+is 0/9 in every policy. Five separate model-generation runs passed actual Lean
+checks; six accepted rows reuse initial results. All accepted raw translations
+pass strict faithfulness with no removed symbols. General Konig remains pending.
+
+Unique actual usage is 55 calls, 67,682 input + 79,951 output = 147,633 tokens.
+Never sum policy costs without removing the two duplicate initial totals.
+Repair adds zero successful cohorts; fresh adds two on submatching_cover_bound.
+The prior weak-duality ordering does not transfer. Structurally valid missing
+premises terminate before continuations under this frozen policy; do not silently
+retry them or feed reference/semantic errors. Repair and fresh retain distinct
+seed schedules, so the comparison does not isolate feedback text causally.
+These three related capability-selected tasks are not a broad hard benchmark.
+If their failures guide new prompts/adapters, treat them as development data
+and preregister fresh tasks for subsequent evaluation. Preserve original evidence.

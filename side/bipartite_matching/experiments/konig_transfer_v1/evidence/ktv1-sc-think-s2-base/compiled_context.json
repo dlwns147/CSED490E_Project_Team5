@@ -1,0 +1,22 @@
+{
+  "source_statement_sha256": "3df8a8c541413f7af6e24f16bc6e76e73fdb3c95c3fc7a12526149b806246133",
+  "normalized_statement_sha256": "e3c4bfea3e93be9e1bc92d4301c42248300bfd4e0b424270be7baf45c0f1991d",
+  "roots": {
+    "E": "Term(op='symbol', sort='edges', args=('E',))",
+    "N": "Term(op='symbol', sort='edges', args=('N',))",
+    "M": "Term(op='symbol', sort='edges', args=('M',))",
+    "CL": "Term(op='symbol', sort='left', args=('CL',))",
+    "CR": "Term(op='symbol', sort='right', args=('CR',))",
+    "hN": "Fact(kind='matching', args=(Term(op='symbol', sort='edges', args=('E',)), Term(op='symbol', sort='edges', args=('N',))))",
+    "hMN": "Fact(kind='subset', args=(Term(op='symbol', sort='edges', args=('M',)), Term(op='symbol', sort='edges', args=('N',))))",
+    "hC": "Fact(kind='cover', args=(Term(op='symbol', sort='edges', args=('E',)), Term(op='symbol', sort='left', args=('CL',)), Term(op='symbol', sort='right', args=('CR',))))"
+  },
+  "goal": "Fact(kind='le', args=(Term(op='card', sort='nat', args=(Term(op='symbol', sort='edges', args=('M',)),)), Term(op='add', sort='nat', args=(Term(op='card', sort='nat', args=(Term(op='symbol', sort='left', args=('CL',)),)), Term(op='card', sort='nat', args=(Term(op='symbol', sort='right', args=('CR',)),))))))",
+  "renaming": {
+    "E": "E",
+    "N": "N",
+    "M": "M",
+    "CL": "CL",
+    "CR": "CR"
+  }
+}

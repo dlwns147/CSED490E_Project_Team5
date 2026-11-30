@@ -31,7 +31,7 @@ verification, and failed model output must never be replaced silently.
 
 | Existing geometry workflow | General combinatorial proof counterpart | Current state |
 | --- | --- | --- |
-| Natural-language statement and model-generated formal DSL | Local model translates English into typed objects, hypotheses and goal | Model-statement frontend, structural guard and offline faithfulness audits implemented for weak_duality and matching_projections |
+| Natural-language statement and model-generated formal DSL | Local model translates English into typed objects, hypotheses and goal | Model-statement frontend, structural guard and offline faithfulness audits implemented for weak_duality, matching_projections and three registered transfer lemmas |
 | Geometric objects and construction constraints | Distinct left/right endpoints, finite edge sets, matchings, covers | Defined in Basic |
 | Numerical figure construction | Small graph illustrations and witness construction | Existing graph tools; not a universal proof |
 | Symbolic proof search and auxiliary points | Structured rule search over partitions, maps, paths, matchings and covers | Bounded deterministic search implemented; first found plan passed Lean |
@@ -45,7 +45,7 @@ There is no need to create Euclidean coordinates or geometric diagrams for a
 combinatorial theorem. The corresponding constructive objects are finite graph
 structures, paths, subsets, and witnesses.
 
-## Next development priority
+## Development sequence and current priority
 
 The direct-Lean, partition-hint, and three-repair weak-duality conditions are
 completed development baselines, with no accepted model proof. The first
@@ -67,9 +67,9 @@ The [registered development pilot](../experiments/weak_duality_statement_v1/PROT
 compared cheap/thinking, real constrained output, and bounded structural-feedback
 repair. Two thinking trajectories passed the complete route; the two cheap
 trajectories failed structure or faithfulness. No repair was triggered. See
-[the results](WEAK_DUALITY_STATEMENT_EXPERIMENT.md). Next, preregister at least
-three seeds and extend the audited language/backend to additional matching
-lemmas before making a positive method claim.
+[the results](WEAK_DUALITY_STATEMENT_EXPERIMENT.md). The subsequent three-seed
+comparisons and [three-lemma transfer](KONIG_TRANSFER_RESULTS.md) are now complete.
+They remain small development/transfer studies, not a broad positive method claim.
 Rule ranking and auxiliary constructions are secondary experiments under explicit
 hypotheses. Preserve the audited target and final acceptance policy.
 
@@ -80,8 +80,9 @@ The authoritative suite is `proofs/tasks.json`; the mathematical guide is
 generic dependency is `Mathlib.Data.Finset.Card`. The completed reference module
 is neither provided to the model nor mounted for candidate checking.
 
-The eight reference-checked lemmas range from empty matchings to weak duality and
-disjoint matching unions. The general Kőnig goal is statement-checked only.
+The eleven reference-checked lemmas include the original eight (empty matchings
+through weak duality and disjoint matching unions) plus three transfer
+compositions. The general Kőnig goal is statement-checked only.
 The equality-certificate task explicitly assumes weak duality; do not count it as
 an independent proof of that premise.
 
@@ -294,3 +295,26 @@ as well as feedback. A causal feedback-text comparison would align per-round
 seeds. Broader claims now require a frozen frontend and independently chosen
 theorem families, not further unbounded tuning of weak_duality. Keep existing
 reference-based faithfulness and human-engineered search assistance explicit.
+
+## Frozen-policy three-lemma transfer completed
+
+The [registered study](../experiments/konig_transfer_v1/PROTOCOL.md) selected
+submatching_projections, submatching_cover_bound and expanded_left_cover_bound
+before generation. Task-only adapters preserved the existing v2 syntax and
+mathematical inference rules. A both-side enlargement candidate failed its
+human-input budget control and was prospectively excluded.
+
+[Results](KONIG_TRANSFER_RESULTS.md): one shot 3/18 at 50,775 total tokens;
+structural repair 3/18 at 102,160; fresh resampling 5/18 at 96,248.
+Five actual faithful model outputs passed search and Lean; the policies share
+initial successes. Actual unique spending is 55 calls and 147,633 tokens.
+Cheap mode failed throughout. Fresh's two additional successes reverse the
+weak-duality repair advantage, while all policies reach the same two of three tasks.
+
+The next priority is to test whether the observed complete-policy ordering
+survives a matched per-round seed schedule and new problems. Assumption/goal
+preservation is a separate candidate intervention: structural validity alone
+did not prevent altered mathematics. Such changes need separate registration,
+and this observed suite becomes development data if used to design them.
+No new settings were tried after inspecting this run. Alternating paths,
+augmentation and optimality construction remain outside the frozen language.

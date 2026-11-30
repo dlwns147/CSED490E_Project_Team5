@@ -44,7 +44,7 @@ hypothesis and comparison.
 | Existing geometry stage | Matching counterpart | Status |
 | --- | --- | --- |
 | Natural-language geometry statement | English matching theorem | Available for the development task |
-| Model translates objects, hypotheses and goal | Model produces a typed declarative matching statement | Implemented for weak_duality |
+| Model translates objects, hypotheses and goal | Model produces a typed declarative matching statement | Implemented for weak_duality, matching_projections and three registered transfer lemmas |
 | Grammar-constrained final output | Real constrained statement decoding | Implemented using a second real JSON-schema-constrained call; earlier whole-plan JSON used prompt instructions only |
 | Guard feedback and bounded translator repair | Syntax/type/consistency feedback on the proposed statement | Original generator supports two; frozen continuation supports up to three new structural repairs with separate cumulative/new costs |
 | Figure/auxiliary-object construction and CPU closure | Auxiliary sets/maps and matching-rule search | Bounded search accepts the compiled audited model context |
@@ -201,3 +201,25 @@ independent faithfulness audit, so no fresh search or Lean call occurred.
 Fresh input was shorter but output/attempt costs outweighed that saving.
 The evidence concerns these complete policies on a development theorem; seed
 schedules differ, and neither generality nor a pure feedback-text effect follows.
+
+## Frozen-policy transfer across three lemmas
+
+The [prospective transfer](KONIG_TRANSFER_RESULTS.md) uses actual model translations
+of submatching_projections, submatching_cover_bound and expanded_left_cover_bound.
+Only new task contracts, registrations and actual-statement adapters were needed;
+the grammar/guide, mathematical rules, search algorithm and final checker stayed
+fixed. Human controls establish backend feasibility, not model success.
+
+Across eighteen paired task-mode-seed cohorts, one shot and structural repair
+each accept 3/18; fresh resampling accepts 5/18. Cumulative costs are 50,775,
+102,160 and 96,248 tokens respectively. All five separately generated successful
+outputs pass actual search and Lean. Six further accepted policy rows reuse
+initial results; unique inference spending is 147,633 tokens over 55 real calls.
+
+Repair improves data-format validity but adds no faithful translation. Fresh
+adds two valid translations of submatching_cover_bound; the expanded-left-cover
+task remains unsolved by the model despite a successful human backend control.
+The structural-only stopping rule does not continue after structurally valid
+mistranslations. That boundary and the conservative offline reference audit
+remain visible. The observed reversal from the earlier weak-duality result
+motivates broader evaluation; it does not prove universal superiority.

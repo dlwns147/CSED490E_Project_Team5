@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-11-30T07:55:10.780646+00:00",
+  "task": {
+    "id": "submatching_projections",
+    "title": "Endpoint counts of a subset of a matching",
+    "statement_en": "Every subset of a matching has as many distinct left endpoints as edges and as many distinct right endpoints as edges.",
+    "imports": [
+      "MatchingProofs.Basic"
+    ],
+    "declaration": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E M N : Finset (L \u00d7 R)} (hM : MatchingProofs.IsMatching E M) (hNM : N \u2286 M) : (N.image Prod.fst).card = N.card \u2227 (N.image Prod.snd).card = N.card",
+    "status": "reference_checked",
+    "reference_file": "proofs/references/submatching_projections.leanproof",
+    "split": "prospective_transfer",
+    "allowed_local_lemmas": []
+  },
+  "run_id": "ktv1-sp-think-s2-base-proof-check",
+  "status": "ACCEPTED",
+  "limits_per_stage": {
+    "cpu_seconds": 30,
+    "wall_seconds": 45,
+    "memory_mib": 3072,
+    "file_mib": 64
+  },
+  "reference_module_available": false,
+  "steps": {
+    "parse": {
+      "returncode": 0,
+      "wall_seconds": 2.018887860999939,
+      "timed_out": false,
+      "stdout": "PROOF_PARSE_OK\n",
+      "stderr": ""
+    },
+    "compile": {
+      "returncode": 0,
+      "wall_seconds": 0.715982748999977,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    "audit": {
+      "returncode": 0,
+      "wall_seconds": 1.7678702829998656,
+      "timed_out": false,
+      "stdout": "PROOF_AUDIT_OK {\"type_matches\":true,\"status\":\"accepted\",\"kernel_replayed\":true,\"declarations_replayed\":1,\"candidate\":\"candidate\",\"axioms\":[\"propext\",\"Quot.sound\",\"Classical.choice\"]}\n",
+      "stderr": ""
+    }
+  },
+  "proof_sha256": "16c25020cd8cb0a759712f64d6b24aee6aa4e518ccae4bf930257486617dba0e",
+  "manifest_sha256": "b4d000b1721ba9601ba12dbe52b98f3390be4ddba3112c02fbc059a5a97127a1",
+  "basic_source_sha256": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+  "basic_olean_sha256": "fb7c73038be6002a34be647efe4824656d1f81711c1b91fd6c084a6b72b6af88",
+  "audit_source_sha256": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+  "lake_manifest_sha256": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+  "lean_binary_sha256": "eacf754d25ae86ea076882a34b9444f2485659d9df4266b821443b28ca95a215",
+  "bubblewrap_sha256": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+  "checker_source_sha256": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+  "candidate_olean_sha256": "9ddfcf41e89cf6c51f556b7772f99196d318aa718e7d2f2589b89f6bf585dc0c",
+  "wall_seconds": 4.506168768999942
+}

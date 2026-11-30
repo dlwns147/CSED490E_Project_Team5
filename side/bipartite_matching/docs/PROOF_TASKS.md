@@ -40,11 +40,14 @@ The authoritative statements are in `proofs/tasks.json`. Each `declaration` ends
 | `equality_certificate` | development | Deduce optimality from equality and explicit weak duality. |
 | `disjoint_matching_union` | development | Unite matchings whose endpoint sets are disjoint. |
 | `konig_single_edge` | development | Construct the equal-size witness for a one-edge graph. |
+| `submatching_projections` | prospective_transfer | Preserve endpoint counts after restricting a matching. |
+| `submatching_cover_bound` | prospective_transfer | Bound a selected subset of a matching using a cover. |
+| `expanded_left_cover_bound` | prospective_transfer | Transport the left-side bound through an enlarged cover set. |
 | `konig_general` | challenge | Prove the witness theorem for every finite edge set. |
 
-Eight tasks have checked reference proofs. The general theorem is **statement-checked only** and has no reference proof in this setup. These statuses describe artifacts, not model performance.
+Eleven tasks have checked reference proof bodies, including three prospective-transfer backend controls. The general theorem is **statement-checked only** and has no reference proof in this setup. These statuses describe artifacts, not model performance.
 
-The split labels are an initial work allocation, not an independent train/test partition. These tasks are closely related. Do not describe them as nine independent hard benchmark problems.
+The split labels are an initial work allocation, not an independent train/test partition. These tasks are closely related. Do not describe them as independent hard benchmark problems.
 
 ## Dependencies and reference policy
 
@@ -102,3 +105,33 @@ Neither route is silently available as a shortcut in the initial strict imports.
 - Attempt `konig_general` after its required definitions and dependencies are explicit.
 
 The final milestone is a kernel-checked general theorem with no unfinished proof dependencies. Report that theorem as pending until then, even if graph-instance experiments and helper proofs succeed.
+
+
+## Prospective transfer suite
+
+Three new-to-experiment composition lemmas use the unchanged v2 cardinality
+statement language and existing inference rules. Their precise mathematical
+selection, capability boundary and pre-model excluded candidate are documented
+in [KONIG_TRANSFER_TASK_SELECTION.md](KONIG_TRANSFER_TASK_SELECTION.md).
+
+The first has hypotheses IsMatching E M and N subset M, and proves both endpoint
+image cardinalities of N equal |N|. The second has IsMatching E N, M subset N,
+and IsCover E CL CR, and bounds |M| by |CL| + |CR|. The third has IsMatching E M,
+IsCover E CL CR and CL subset DL, and bounds |M| by |DL| + |CR|.
+
+Human-input search and the full Lean gate passed for all three before model
+inference. Their accepted proof bodies are under proofs/references; the eight
+original module-based references remain unchanged. These controls are not model
+successes and are excluded from candidate prompts. The three new tasks are
+related, capability-selected compositions, not independent hard problem families
+or a completed proof of general Konig.
+
+The prospective protocol is
+[experiments/konig_transfer_v1/PROTOCOL.md](../experiments/konig_transfer_v1/PROTOCOL.md).
+It freezes one-shot, structural-feedback and fresh-sampling policies before
+seeing model output, with shared initial generations and explicit unique costs.
+
+The [completed model results](KONIG_TRANSFER_RESULTS.md) solve the first two
+tasks in some thinking trajectories. No model output for the enlarged-left-cover
+task passes faithfulness. Reference-checked status denotes the separate human
+control, not successful model proof generation.
