@@ -6,7 +6,8 @@ Arms (same harness: tir_submit_fmt.solve = OWN-EF, the benchmark's format parser
 Population (frozen from stored rows before any MCOP row): HARD = every instance of the 14 families whose instances are each right in < 50% of the 12
 stored OWN-EF seeds (tirsubf_OWN_mcong_medium_s1..12); CONTROL = every instance of 10 other families drawn with random.Random(109).
 Registered rule (fixed before running): on HARD, OPER − OWN net right instances >= +3 AND paired accuracy and utility 95% lower bounds > 0
-(bootstrap by family) -> the construction-rule interface helps; on CONTROL, OPER − OWN accuracy must be >= −3 points; otherwise not shown.
+(bootstrap by family) -> the construction-rule interface helps; on CONTROL, OPER − OWN >= −1 net instance; otherwise not shown.
+Hard stop: no new session starts after 75 min per lane (MCOP_DEADLINE_S); an incomplete panel or unknown token use -> INCONCLUSIVE.
 Reported: per-arm accuracy, mean tokens, calls, utility; compliance (OPER sessions whose code defines base / extend / valid and runs a chain);
 the 12-seed stored OWN-EF rate as context; failure types (format, wrong object, no submit).
 usage (gs15, TIR_ENV=1): python mcop.py ids | run <OWN|OPER> | score       Rows: results/x44/agg/mcop_<arm>_s21.jsonl
@@ -56,39 +57,63 @@ def run(arm):
     T.Tool.run = _rec_run
     import tir_submit_fmt as SF, run_compute as RC
     P, prompt, grade = T.task("mcong"); X = json.load(open(IDS)); want = set(X["hard"]) | set(X["control"])
+    import time
+    t0 = time.monotonic(); DEADLINE = float(os.environ.get("MCOP_DEADLINE_S", 4500))   # hard stop per lane (registered): no new session starts after 75 min
     path = f"{R}/agg/mcop_{arm}_s{SEED}.jsonl"; done = {json.loads(l)["id"] for l in open(path)} if os.path.exists(path) else set()
 
     def one(p):
+        if time.monotonic() - t0 > DEADLINE:
+            return None                       # past the hard stop: not run, the panel stays incomplete (inconclusive)
         _TL.log = []
         try:
             z = SF.solve(prompt(p), "medium", SEED * 1000 + zlib.crc32(p["id"].encode()) % 997, RC._MC[p["id"]])
         except Exception as e:
-            z = {"final": "", "out_tokens": 0, "calls": 0, "finish": "error " + repr(e)[:200], "fmt": []}
-        z.update(id=p["id"], arm=arm, **grade(p, z["final"])); z["final"] = z["final"][-3000:]
+            z = {"final": "", "out_tokens": None, "calls": None, "finish": "error " + repr(e)[:200], "fmt": [], "tokens_unknown": True}
+        z.update(id=p["id"], arm=arm, wall_s=round(time.monotonic() - t0, 1), **grade(p, z["final"])); z["final"] = z["final"][-3000:]
         z["codes"] = [c for c, _ in _TL.log]; z["outs"] = [o for _, o in _TL.log]
         return z
     with ThreadPoolExecutor(int(os.environ.get("TIR_WORKERS", 36))) as ex, open(path, "a") as f:
         for fu in as_completed([ex.submit(one, p) for p in P if p["id"] in want and p["id"] not in done]):
-            f.write(json.dumps(fu.result()) + "\n"); f.flush()
-    print("MCOP", arm, "rows", sum(1 for _ in open(path)), flush=True)
+            if fu.result() is not None:
+                f.write(json.dumps(fu.result()) + "\n"); f.flush()
+    print("MCOP", arm, "elapsed", round(time.monotonic() - t0), "s; rows", sum(1 for _ in open(path)), flush=True)
 
 
 def score():
-    import re, tir_score as S
-    X = json.load(open(IDS)); L = {a: {z["id"]: z for z in map(json.loads, open(f"{R}/agg/mcop_{a}_s{SEED}.jsonl"))} for a in ("OWN", "OPER")}
-    for grp in ("hard", "control"):
-        ks = [k for k in X[grp] if k in L["OWN"] and k in L["OPER"]]; key = [fam_of(k) for k in ks]
-        print(f"MCOP {grp}: {len(ks)} / {len(X[grp])} instances with both arms; stored 12-seed OWN-EF rate {100*sum(X['rate12'][k] for k in ks)/max(1,len(ks)):.1f}%")
+    import re, random, tir_score as S
+    X = json.load(open(IDS)); H, C = X["hard"], X["control"]
+    assert len(H) == 38 and len(C) == 29 and not set(H) & set(C) and len({fam_of(i) for i in H}) == 14 and len({fam_of(i) for i in C}) == 10, "frozen population changed"
+    L = {}
+    for a in ("OWN", "OPER"):
+        rows = [json.loads(l) for l in open(f"{R}/agg/mcop_{a}_s{SEED}.jsonl")]; c = collections.Counter(z["id"] for z in rows)
+        assert all(v == 1 for v in c.values()), ("duplicate rows", a); L[a] = {z["id"]: z for z in rows}
+    complete = all(k in L[a] for a in L for k in H + C); unknown = any(L[a][k].get("tokens_unknown") for a in L for k in L[a])
+    print(f"MCOP: complete panel {complete}; sessions with unknown token use {sum(bool(L[a][k].get('tokens_unknown')) for a in L for k in L[a])}")
+    def fam_boot(ks, f, n=4000):
+        rng = random.Random(1); F = collections.defaultdict(list)
+        for k in ks:
+            F[fam_of(k)].append(f(k))
+        fs = sorted(F); m = []
+        for _ in range(n):
+            v = [x for g in (rng.choice(fs) for _ in fs) for x in F[g]]; m.append(sum(v) / len(v))
+        m.sort(); return sum(f(k) for k in ks) / len(ks), m[int(0.025 * n)], m[int(0.975 * n) - 1]
+    res = {}
+    for grp, ids_ in (("hard", H), ("control", C)):
+        ks = [k for k in ids_ if k in L["OWN"] and k in L["OPER"]]
+        print(f"MCOP {grp}: {len(ks)} / {len(ids_)} instances with both arms; stored 12-seed OWN-EF rate {100*sum(X['rate12'][k] for k in ks)/max(1,len(ks)):.1f}%")
         for a in ("OWN", "OPER"):
-            r = [L[a][k] for k in ks]
-            print(f"  {a:4s} acc {100*sum(z['correct'] for z in r)/len(r):.1f}%  tokens {sum(z['out_tokens'] for z in r)/len(r)/1000:.2f}k  calls {sum(z.get('calls', 0) for z in r)/len(r):.1f}  U {sum(S.U(float(z['correct']), z['out_tokens']) for z in r)/len(r):.2f}  finish {dict(collections.Counter(z['finish'] for z in r))}")
+            r = [L[a][k] for k in ks]; tk = [z["out_tokens"] or 0 for z in r]
+            print(f"  {a:4s} acc {100*sum(z['correct'] for z in r)/len(r):.1f}%  tokens {sum(tk)/len(r)/1000:.2f}k  calls {sum(z.get('calls') or 0 for z in r)/len(r):.1f}  U {sum(S.U(float(z['correct']), t) for z, t in zip(r, tk))/len(r):.2f}  finish {dict(collections.Counter(z['finish'] for z in r))}  max wall {max(z.get('wall_s', 0) for z in r)} s")
         net = sum(L["OPER"][k]["correct"] for k in ks) - sum(L["OWN"][k]["correct"] for k in ks)
-        da = S.ci([100 * (float(L["OPER"][k]["correct"]) - float(L["OWN"][k]["correct"])) for k in ks], key)
-        du = S.ci([S.U(float(L["OPER"][k]["correct"]), L["OPER"][k]["out_tokens"]) - S.U(float(L["OWN"][k]["correct"]), L["OWN"][k]["out_tokens"]) for k in ks], key)
-        print(f"  OPER − OWN: net {net:+d} instances; accuracy {da}; utility {du}")
+        da = fam_boot(ks, lambda k: 100 * (float(L["OPER"][k]["correct"]) - float(L["OWN"][k]["correct"])))
+        du = fam_boot(ks, lambda k: S.U(float(L["OPER"][k]["correct"]), L["OPER"][k]["out_tokens"] or 0) - S.U(float(L["OWN"][k]["correct"]), L["OWN"][k]["out_tokens"] or 0))
+        print(f"  OPER − OWN: net {net:+d}; accuracy {da[0]:+.2f} [{da[1]:+.2f}, {da[2]:+.2f}]; utility {du[0]:+.2f} [{du[1]:+.2f}, {du[2]:+.2f}] (bootstrap by family)")
         comp = sum(all(re.search(rf"def\s+{n}\s*\(", " ".join(L['OPER'][k].get('codes') or [])) for n in ("base", "extend", "valid")) for k in ks)
-        print(f"  OPER compliance (defines base / extend / valid): {comp} / {len(ks)}")
-    print("  (registered rule read from the HARD lines: net >= +3 and both lower bounds > 0; CONTROL accuracy difference >= −3)")
+        print(f"  OPER compliance (defines base / extend / valid): {comp} / {len(ks)}"); res[grp] = (net, da, du)
+    if not complete or unknown:
+        print("  REGISTERED: INCONCLUSIVE (incomplete panel or unknown token use)"); return
+    ok = res["hard"][0] >= 3 and res["hard"][1][1] > 0 and res["hard"][2][1] > 0 and res["control"][0] >= -1
+    print("  REGISTERED:", "SHOWN" if ok else "NOT SHOWN", "(HARD net >= +3, accuracy and utility lower bounds > 0; CONTROL net >= -1 instance)")
 
 
 if __name__ == "__main__":
