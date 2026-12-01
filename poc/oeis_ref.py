@@ -36,18 +36,28 @@ def run(arm):
 
 
 def score():
-    import tir_score as S
-    L = {a: {z["id"]: z for z in map(json.loads, open(f"{R}/agg/oeisref_{a}_s{SEED}.jsonl"))} for a in ("BASE", "REF")}
-    ks = sorted(set(L["BASE"]) & set(L["REF"])); unk = sum(L[a][k].get("out_tokens") is None for a in L for k in ks)
-    print(f"OEIS-REF: {len(ks)} / 55 sequences with both arms; unknown-token sessions {unk}")
+    import math, tir_score as S
+    P, prompt, grade = T.task("oeisf"); want = sorted(p["id"] for p in P if cites(p)); assert len(want) == 55
+    L = {}
+    for a in ("BASE", "REF"):
+        f = f"{R}/agg/oeisref_{a}_s{SEED}.jsonl"; rows = [json.loads(l) for l in open(f)] if os.path.exists(f) else []
+        c = collections.Counter(z["id"] for z in rows); L[a] = {z["id"]: z for z in rows}
+        if sorted(c) != want or any(v != 1 for v in c.values()):
+            print(f"OEIS-REF: INCONCLUSIVE — arm {a} rows do not cover the 55 exactly once"); return
+    bad = [k for a in L for k, z in L[a].items() if not isinstance(z.get("out_tokens"), (int, float)) or not math.isfinite(z["out_tokens"])]
+    if bad:
+        print(f"OEIS-REF: INCONCLUSIVE — unknown token use in {len(bad)} sessions"); return
+    ks = want
+    print("OEIS-REF: 55 sequences, both arms complete ('fully right' = all available terms up to 20, the stored harness's endpoint)")
     for a in ("BASE", "REF"):
         r = [L[a][k] for k in ks]
-        print(f"  {a}: {100*sum(bool(z['correct']) for z in r)/len(r):.1f}% fully right, mean right terms {sum(int(z.get('right') or 0) for z in r)/len(r):.1f}, tokens {sum(z['out_tokens'] or 0 for z in r)/len(r)/1000:.2f}k, U {sum(S.U(float(bool(z['correct'])), z['out_tokens'] or 0) for z in r)/len(r):.2f}")
-    net = sum(bool(L["REF"][k]["correct"]) for k in ks) - sum(bool(L["BASE"][k]["correct"]) for k in ks)
-    print("  REF − BASE: net", net, "; accuracy", S.ci([100 * (float(bool(L["REF"][k]["correct"])) - float(bool(L["BASE"][k]["correct"]))) for k in ks]),
-          "; utility", S.ci([S.U(float(bool(L["REF"][k]["correct"])), L["REF"][k]["out_tokens"] or 0) - S.U(float(bool(L["BASE"][k]["correct"])), L["BASE"][k]["out_tokens"] or 0) for k in ks]))
+        print(f"  {a}: {100*sum(bool(z['correct']) for z in r)/len(r):.1f}% fully right, mean right terms {sum(int(z.get('right') or 0) for z in r)/len(r):.1f}, tokens {sum(z['out_tokens'] for z in r)/len(r)/1000:.2f}k, U {sum(S.U(float(bool(z['correct'])), z['out_tokens']) for z in r)/len(r):.2f}")
+    d = [100 * (float(bool(L["REF"][k]["correct"])) - float(bool(L["BASE"][k]["correct"]))) for k in ks]
+    net = round(sum(d) / 100); ci = S.ci(d)
+    print("  REF − BASE: net", net, "; accuracy", ci, "; utility", S.ci([S.U(float(bool(L["REF"][k]["correct"])), L["REF"][k]["out_tokens"]) - S.U(float(bool(L["BASE"][k]["correct"])), L["BASE"][k]["out_tokens"]) for k in ks]))
     print("  flips:", [(k, "REF" if L["REF"][k]["correct"] else "BASE") for k in ks if bool(L["REF"][k]["correct"]) != bool(L["BASE"][k]["correct"])])
-    print("  (registered rule: complete 55, no unknown tokens, net >= +5 and accuracy lower bound > 0)")
+    lo = float(re.findall(r"\[([-+]?\d+\.?\d*)", ci)[0]) if "[" in ci else float("nan")
+    print("  REGISTERED:", "SHOWN (prompt-information intervention)" if net >= 5 and lo > 0 else "NOT SHOWN", "(net >= +5 and accuracy lower bound > 0)")
 
 
 if __name__ == "__main__":
