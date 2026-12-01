@@ -8,8 +8,8 @@ CANDIDATE (graded rows) is used only for scoring.
 Registered premise (fixed before running; revised after Codex's c05 review, before any run): HIGH = kill rate >= 0.75 with >= 4 bool results
 (exceptions / time-outs are no result, never a kill).  PASS needs ALL of
   P1  precision(HIGH) − precision(all self-accepted) >= +20 points, instance-bootstrap 95% lower bound > 0 (official grading);
-  P2  within-instance discrimination: over instances with >= 1 right and >= 1 wrong self-accepted candidate (seeds 1-6), the probability that a
-      right candidate's kill rate exceeds a wrong one's (ties 1/2) >= 0.65 with instance-bootstrap lower bound > 0.5;
+  P2  within-instance discrimination: over (right, wrong) pairs of self-accepted candidates of the same instance (seeds 1-6) that both have >= 1
+      bool mutant result (others abstain, counted), P(kill right > kill wrong) (ties 1/2) >= 0.65 with instance-bootstrap lower bound > 0.5;
   P3  coverage: instances with a HIGH candidate >= 40% of ALL instances that have an OWN-EF row (the full population, not only self-accepted).
 Reported but not in the rule: the same under corrected grading (correct_fix), extraction failures (no verifier / own result None / False),
 AUROC of kill rate across candidates, per-mutant-type kill rates.
@@ -24,7 +24,7 @@ import json, os, sys, copy, collections
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import xexec_mcst as X
-R = X.R; OUT = f"{R}/agg/mutver_mcst.jsonl"; SEEDS = range(1, 7)
+R = X.R; OUT = f"{R}/agg/mutver_mcst.jsonl"; MANF = f"{R}/agg/mutver_mcst_manifest.json"; SEEDS = range(1, 7)
 
 
 def _num_paths(o, p=()):
@@ -88,7 +88,8 @@ def MUTANTS(a):
     return res[:8]
 
 
-RUNR = X.RUN.replace('print("XRES"', 'print("XTYPE", type(r).__name__); print("XRES"')
+RUNR = X.RUN.replace('print("XRES"', 'print("XTYPE", type(r).__name__); print("XRES"').replace("except TypeError:\n    r = None", "except TypeError as _e:\n    print('XTYPEERR'); r = None")
+assert "XTYPEERR" in RUNR
 
 
 def call(src, fn, ans):
@@ -105,6 +106,8 @@ def call(src, fn, ans):
         e = (o.stderr.strip().splitlines() or ["no output"])[-1]
         return None, "exception: " + e.split(":")[0][:40]
     v = json.loads(m[-1])
+    if "XTYPEERR" in o.stdout:
+        return None, "TypeError (signature / dependency)"
     return (v, "ok") if isinstance(v, bool) else (None, "non-bool " + (re.findall(r"XTYPE (\w+)", o.stdout) or ["?"])[-1])
 
 
@@ -123,6 +126,7 @@ def run():
             a = X.parse(z.get("final"))
             src, fn = X.checker(z) if isinstance(a, (list, dict)) else (None, None)
             jobs.append((s, z["id"], src, fn, a))
+    json.dump([[j[0], j[1]] for j in jobs], open(MANF, "w"))   # frozen manifest of raw OWN-EF rows
 
     def one(j):
         s, k, src, fn, a = j
@@ -139,73 +143,82 @@ def run():
     print("MUTVER rows", len(jobs))
 
 
-def score():
+def kill(r):
+    b = [m["res"] for m in r["mut"] if m["res"] is not None]
+    return (sum(v is False for v in b) / len(b) if b else None), len(b)
+
+
+def evaluate(acc, ALL, y, tag, rule):
+    """P1-P3 on a set of self-accepted candidates; y(r) -> label.  P2 estimand: pairs (right, wrong) of candidates of one instance that both
+    have >= 1 bool mutant result; candidates without one abstain (counted)."""
     import random
-    GR = {s: {g["id"]: g for g in map(json.loads, open(f"{R}/mcst_OWNEF_s{s}.graded.jsonl"))} for s in SEEDS}
-    MAN = [(s, z["id"]) for s in SEEDS for z in map(json.loads, open(f"{R}/mcst_OWNEF_s{s}.jsonl"))]   # frozen manifest: raw OWN-EF rows
-    assert len(MAN) == len(set(MAN)), "duplicate raw OWN-EF rows"
+    rng = random.Random(1); I = sorted(ALL)
+    hi = [r for r in acc if kill(r)[0] is not None and kill(r)[1] >= 4 and kill(r)[0] >= 0.75]
+    if not hi or not acc:
+        print(f"[{tag}] self-accepted {len(acc)}, HIGH {len(hi)}: precision undefined" + (" -> REGISTERED: FAIL" if rule else "")); return
+    pa, ph = sum(map(y, acc)) / len(acc), sum(map(y, hi)) / len(hi)
+    A = collections.defaultdict(list); H = collections.defaultdict(list)
+    for r in acc:
+        A[r["id"]].append(y(r))
+    for r in hi:
+        H[r["id"]].append(y(r))
+    bs = []
+    for _ in range(4000):
+        smp = [rng.choice(I) for _ in I]; a = [v for i in smp for v in A[i]]; h = [v for i in smp for v in H[i]]
+        if h and a:
+            bs.append(100 * (sum(h) / len(h) - sum(a) / len(a)))
+    bs.sort(); lo, up = bs[int(0.025 * len(bs))], bs[int(0.975 * len(bs)) - 1]
+    W = collections.defaultdict(list); abst = 0
+    for r in acc:
+        k_ = kill(r)[0]
+        if k_ is None:
+            abst += 1
+        else:
+            W[r["id"]].append((k_, y(r)))
+    mixed = {i: v for i, v in W.items() if any(t for _, t in v) and not all(t for _, t in v)}
+    mixed_all = {i for i in A if len(set(A[i])) == 2}
+    def pw(ids):
+        num = den = 0.0
+        for i in ids:
+            for kr, tr in mixed[i]:
+                for kw, tw in mixed[i]:
+                    if tr and not tw:
+                        num += 1.0 if kr > kw else 0.5 if kr == kw else 0.0; den += 1
+        return num / den if den else float("nan")
+    mi = sorted(mixed); p2 = pw(mi) if mi else float("nan")
+    b2 = sorted(pw([rng.choice(mi) for _ in mi]) for _ in range(2000)) if mi else [float("nan")]; l2 = b2[int(0.025 * len(b2))]
+    cov = len({r["id"] for r in hi}) / max(1, len(ALL))
+    ks = [(kill(r)[0], y(r)) for r in acc if kill(r)[0] is not None]
+    pos = [k_ for k_, v in ks if v]; neg = [k_ for k_, v in ks if not v]
+    au = sum(1.0 if q > n else 0.5 if q == n else 0.0 for q in pos for n in neg) / max(1, len(pos) * len(neg))
+    print(f"[{tag}] self-accepted {len(acc)} (precision {100*pa:.1f}%); HIGH {len(hi)} (precision {100*ph:.1f}%)")
+    print(f"  P1 precision(HIGH) − precision(all) {100*(ph-pa):+.1f} [{lo:+.1f}, {up:+.1f}]")
+    print(f"  P2 P(kill right > kill wrong) {p2:.3f} (lower {l2:.3f}) over {len(mi)} instances; {len(mixed_all)} instances have right and wrong self-accepted candidates; {abst} candidates abstain (no bool mutant result)")
+    print(f"  P3 coverage {100*cov:.1f}% of {len(ALL)} instances;  AUROC across candidates {au:.3f} (right {len(pos)}, wrong {len(neg)}; mean kill {sum(pos)/max(1,len(pos)):.2f} vs {sum(neg)/max(1,len(neg)):.2f})")
+    if rule:
+        print("  REGISTERED (official grading):", "PASS" if (100 * (ph - pa) >= 20 and lo > 0 and p2 >= 0.65 and l2 > 0.5 and cov >= 0.40) else "FAIL")
+
+
+def score():
+    GL = {s: [json.loads(l) for l in open(f"{R}/mcst_OWNEF_s{s}.graded.jsonl")] for s in SEEDS}
+    assert all(len({g["id"] for g in GL[s]}) == len(GL[s]) for s in SEEDS), "duplicate graded rows"
+    GR = {s: {g["id"]: g for g in GL[s]} for s in SEEDS}
+    MAN = [tuple(x) for x in json.load(open(MANF))]   # manifest persisted at run time
+    assert len(MAN) == len(set(MAN)), "duplicate manifest rows"
     raw = [json.loads(l) for l in open(OUT)]; keys = [(r["seed"], r["id"]) for r in raw]
     assert len(keys) == len(set(keys)) and set(keys) == set(MAN), "result rows do not match the manifest (incomplete or duplicated run)"
     assert all(k in GR[s] and "correct" in GR[s][k] and "correct_fix" in GR[s][k] for s, k in MAN), "grade join incomplete"
     rows = raw; ALL = {k for _, k in MAN}
-    c = collections.Counter(r["status"] for r in rows)
-    print(f"MUTVER rows {len(rows)} (manifest-complete); instances {len(ALL)};", dict(c.most_common()))
+    print(f"MUTVER rows {len(rows)} (manifest-complete); instances {len(ALL)};", dict(collections.Counter(r["status"] for r in rows).most_common()))
     acc = [r for r in rows if r["own"] is True]
-    def kill(r):
-        b = [m["res"] for m in r["mut"] if m["res"] is not None]
-        return (sum(v is False for v in b) / len(b) if b else None), len(b)
-    hi = [r for r in acc if kill(r)[0] is not None and kill(r)[1] >= 4 and kill(r)[0] >= 0.75]
-    rng = random.Random(1); I = sorted(ALL)
-    for gk in ("correct", "correct_fix"):
-        y = lambda r: bool(GR[r["seed"]][r["id"]].get(gk))
-        pa, ph = sum(map(y, acc)) / max(1, len(acc)), sum(map(y, hi)) / max(1, len(hi))
-        A = collections.defaultdict(list); H = collections.defaultdict(list)
-        for r in acc:
-            A[r["id"]].append(y(r))
-        for r in hi:
-            H[r["id"]].append(y(r))
-        bs = []
-        for _ in range(4000):
-            smp = [rng.choice(I) for _ in I]; a = [v for i in smp for v in A[i]]; h = [v for i in smp for v in H[i]]
-            if h and a:
-                bs.append(100 * (sum(h) / len(h) - sum(a) / len(a)))
-        bs.sort(); lo, up = (bs[int(0.025 * len(bs))], bs[int(0.975 * len(bs)) - 1]) if bs else (float("nan"), float("nan"))
-        if not hi or not acc:
-            print(f"[{gk}] self-accepted {len(acc)}, HIGH {len(hi)}: precision undefined -> FAIL" if gk == "correct" else f"[{gk}] HIGH empty"); continue
-        # P2 within-instance
-        W = {}
-        for r in acc:
-            k_ = kill(r)[0]
-            if k_ is not None:
-                W.setdefault(r["id"], []).append((k_, y(r)))
-        mixed = {i: v for i, v in W.items() if any(t for _, t in v) and not all(t for _, t in v)}
-        def pw(ids):
-            num = den = 0.0
-            for i in ids:
-                for kr, tr in mixed[i]:
-                    for kw, tw in mixed[i]:
-                        if tr and not tw:
-                            num += 1.0 if kr > kw else 0.5 if kr == kw else 0.0; den += 1
-            return num / den if den else float("nan")
-        mi = sorted(mixed); p2 = pw(mi) if mi else float("nan"); b2 = sorted(pw([rng.choice(mi) for _ in mi]) for _ in range(2000)) if mi else [float("nan")]
-        elig = {r["id"] for r in acc}; mixed_all = {i for i in elig if len({y(r) for r in acc if r["id"] == i}) == 2}
-        print(f"  P2 eligibility: {len(mixed_all)} instances have right and wrong self-accepted candidates; {len(mixed_all) - len(mi)} lose eligibility because a candidate has no bool mutant result (abstention)")
-        l2 = b2[int(0.025 * len(b2))]
-        cov = len({r["id"] for r in hi}) / max(1, len(ALL))
-        ks = [(kill(r)[0], y(r)) for r in acc if kill(r)[0] is not None]
-        pos = [k_ for k_, v in ks if v]; neg = [k_ for k_, v in ks if not v]
-        au = sum(1.0 if p > n else 0.5 if p == n else 0.0 for p in pos for n in neg) / max(1, len(pos) * len(neg))
-        print(f"[{gk}] self-accepted {len(acc)} (precision {100*pa:.1f}%); HIGH {len(hi)} (precision {100*ph:.1f}%)")
-        print(f"  P1 precision(HIGH) − precision(all) {100*(ph-pa):+.1f} [{lo:+.1f}, {up:+.1f}]")
-        print(f"  P2 within-instance P(kill right > kill wrong) {p2:.3f} (lower {l2:.3f}) over {len(mi)} mixed instances")
-        print(f"  P3 coverage {100*cov:.1f}% of {len(ALL)} instances;  AUROC across candidates {au:.3f} (right {len(pos)}, wrong {len(neg)}; mean kill {sum(pos)/max(1,len(pos)):.2f} vs {sum(neg)/max(1,len(neg)):.2f})")
-        if gk == "correct":
-            ok = 100 * (ph - pa) >= 20 and lo > 0 and p2 >= 0.65 and l2 > 0.5 and cov >= 0.40
-            print("  REGISTERED (official grading):", "PASS" if ok else "FAIL")
+    yo = lambda r: bool(GR[r["seed"]][r["id"]]["correct"]); yf = lambda r: bool(GR[r["seed"]][r["id"]]["correct_fix"])
+    evaluate(acc, ALL, yo, "official", True)
+    evaluate(acc, ALL, yf, "corrected grading", False)
     full = [r for r in acc if r["mut"] and all(m["res"] is not None for m in r["mut"])]
-    print(f"  sensitivity (not in the rule): candidates whose every mutant returned a bool {len(full)} / {len(acc)}; HIGH among them {sum(1 for r in full if kill(r)[1] >= 4 and kill(r)[0] >= 0.75)}")
+    evaluate(full, ALL, yo, "sensitivity: candidates whose every mutant returned a bool, official", False)
+    print("  grading discordance among self-accepted (official != corrected):", sum(yo(r) != yf(r) for r in acc))
     cc = collections.Counter((m["type"], m["res"]) for r in acc for m in r.get("ctl", []))
-    print("  valid-preserving controls (type, result): ", dict(cc), "— a verifier rejecting 'same' is non-deterministic or stateful")
+    print("  valid-preserving controls (type, result):", dict(cc), "— rejecting 'same' = non-deterministic / stateful verifier")
     print("  failure reasons (own verifier):", dict(collections.Counter(r["status"] for r in rows if "failed" in r["status"]).most_common(8)))
     print("  failure reasons (mutants):", dict(collections.Counter(m["why"] for r in acc for m in r["mut"] if m["res"] is None).most_common(8)))
     by = collections.defaultdict(lambda: [0, 0, 0])
