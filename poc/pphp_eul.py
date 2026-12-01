@@ -107,29 +107,40 @@ def score():
 
 
 def score_pool():
-    """P-PHP-R: pooled over seeds 90 and 91 (registered before seed 91 ran); paired by (seed, problem)"""
+    """P-PHP-R: the confirmatory verdict is seed 91 ALONE (prospective); seeds 90 + 91 pooled are reported as exploratory (seed 90 chose the replication)"""
     import math, random, tir_score as S
-    rows = []
+    want = set()
+    for st in ("euler", "eulert"):
+        P, _, _ = T.task(st); base = {z["id"] for z in map(json.loads, open(f"{T.R}/tirsub3_S0_{st}_medium_s5.jsonl"))}
+        want |= {(st, p["id"]) for p in P if p["id"] in base}
+    R = {}
     for sd in (90, 91):
         Z = [json.loads(l) for f in sorted(glob.glob(f"{T.R}/agg/pphp_eul_s{sd}_*.jsonl")) for l in open(f)]
-        ok = {(z["set"], z["id"]): z for z in Z if "error" not in z}
-        if len(ok) != 170:
-            print(f"P-PHP-R: INCONCLUSIVE — seed {sd} has {len(ok)} / 170"); return
-        rows += [(sd, k, z) for k, z in ok.items()]
-    d = [100 * (float(z["pphp_correct"]) - float(z["php_correct"])) for _, _, z in rows]
-    u = [S.U(float(z["pphp_correct"]), z["pphp_tokens"]) - S.U(float(z["php_correct"]), z["php_tokens"]) for _, _, z in rows]
-    key = [k[1] for _, k, _ in rows]
-    tr = [z for _, _, z in rows if z["triggered"]]
-    for nm, pfx in (("PHP", "php"), ("P-PHP", "pphp")):
-        print(f"  {nm}: acc {100*sum(z[pfx+'_correct'] for _,_,z in rows)/len(rows):.2f}%  tokens {sum(z[pfx+'_tokens'] for _,_,z in rows)/len(rows)/1000:.2f}k")
-    print(f"  pooled n = {len(rows)}; triggered {len(tr)}; flips +{sum(z['pphp_correct'] and not z['php_correct'] for z in tr)} / −{sum(z['php_correct'] and not z['pphp_correct'] for z in tr)}")
-    print(f"  P-PHP − PHP pooled: accuracy {S.ci(d, key)}; utility {S.ci(u, key)}")
-    g = collections.defaultdict(list)
-    for x, kk in zip(u, key):
-        g[kk].append(x)
-    gs = list(g.values()); rng = random.Random(1); bs = sorted(sum(sum(v) for v in s_) / sum(len(v) for v in s_) for s_ in ([rng.choice(gs) for _ in gs] for _ in range(4000)))
-    ulo = bs[100]; acc = sum(d) / len(d)
-    print("  REGISTERED (P-PHP-R):", "SHOWN" if ulo > 0 and acc >= -1 else "NOT SHOWN", f"(utility lower bound {ulo:+.2f}, problem-clustered)")
+        ok = [z for z in Z if "error" not in z]; c = collections.Counter((z["set"], z["id"]) for z in ok)
+        bad = [z for z in ok if not all(isinstance(z[t], (int, float)) and math.isfinite(z[t]) and z[t] >= 0 for t in ("php_tokens", "pphp_tokens"))]
+        if set(c) != want or any(v != 1 for v in c.values()) or bad:
+            print(f"P-PHP-R: INCONCLUSIVE — seed {sd}: {len(c)} / {len(want)} problems, dups {sum(v > 1 for v in c.values())}, bad tokens {len(bad)}"); return
+        R[sd] = {(z["set"], z["id"]): z for z in ok}
+    def boot_lo(u, key):
+        g = collections.defaultdict(list)
+        for x, kk in zip(u, key):
+            g[kk].append(x)
+        gs = list(g.values()); rng = random.Random(1)
+        bs = sorted(sum(sum(v) for v in s_) / sum(len(v) for v in s_) for s_ in ([rng.choice(gs) for _ in gs] for _ in range(4000))); return bs[100]
+    for label, seeds in (("seed 91 (CONFIRMATORY)", (91,)), ("seeds 90 + 91 pooled (exploratory)", (90, 91))):
+        rows = [(sd, k, R[sd][k]) for sd in seeds for k in sorted(want)]
+        d = [100 * (float(z["pphp_correct"]) - float(z["php_correct"])) for _, _, z in rows]
+        u = [S.U(float(z["pphp_correct"]), z["pphp_tokens"]) - S.U(float(z["php_correct"]), z["php_tokens"]) for _, _, z in rows]
+        key = [k for _, k, _ in rows]; tr = [z for _, _, z in rows if z["triggered"]]
+        agr = [z for _, _, z in rows if len(z["rounds"]) == 1 and z["rounds"][0]["pred"] and z["rounds"][0]["pred"] == z["base_pred"]]
+        cp = [z for z in agr if z["rounds"][0]["computed"]]; nc = [z for z in agr if not z["rounds"][0]["computed"]]
+        print(f"[{label}] n = {len(rows)}: PHP {100*sum(z['php_correct'] for _,_,z in rows)/len(rows):.2f}% @ {sum(z['php_tokens'] for _,_,z in rows)/len(rows)/1000:.2f}k; "
+              f"P-PHP {100*sum(z['pphp_correct'] for _,_,z in rows)/len(rows):.2f}% @ {sum(z['pphp_tokens'] for _,_,z in rows)/len(rows)/1000:.2f}k; triggered {len(tr)}, flips +{sum(z['pphp_correct'] and not z['php_correct'] for z in tr)} / −{sum(z['php_correct'] and not z['pphp_correct'] for z in tr)}; "
+              f"agreement precision computed {100*sum(z['base_correct'] for z in cp)/max(1,len(cp)):.1f}% ({len(cp)}), uncomputed {100*sum(z['base_correct'] for z in nc)/max(1,len(nc)):.1f}% ({len(nc)})")
+        print(f"   P-PHP − PHP: accuracy {S.ci(d, key)}; utility {S.ci(u, key)}")
+        if seeds == (91,):
+            ulo = boot_lo(u, key); acc = sum(d) / len(d)
+            print("   REGISTERED (P-PHP-R, seed 91 alone):", "SHOWN" if ulo > 0 and acc >= -1 else "NOT SHOWN", f"(utility lower bound {ulo:+.2f})")
 
 
 if __name__ == "__main__":
