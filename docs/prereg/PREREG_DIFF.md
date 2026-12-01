@@ -2471,3 +2471,17 @@ Two script bugs fixed (poc/asc2_offline.py, now in the repo): the "last" rule us
 | OR | −1.04 to −1.16, every 95% interval includes 0 | −1.09 to −1.21, every interval includes 0 |
 | Euler | −4.12 to −5.29, upper ends +0.59 / 0.00 / −0.59 | **−5.79 to −6.98, every interval below 0** |
 **Corrected reading.** PHP's accuracy gain over independent stop-at-agreement is not shown on either family; its utility advantage is shown on Euler only (fewer tokens than a third independent attempt — PHP's hinted re-solve stops earlier or is shorter, which can be a stopping/length effect, not hint content). The earlier sentence "the hint content contributes about a point on OR and about four on Euler" is **withdrawn**. Not running the yoked-stopping test is a priority call, not a resolution of the mechanism.
+
+## HINT-PROBE — Euler half and full result (written 2026-12-01 09:22 UTC)
+Registered scorer (poc/hint_probe.py score), 127 Euler problems with all three arms (43 planned skips: no perturbable base answer), 255 OR (from the OR-half entry):
+| family | NONE | BASE (own base answer as hint) | PERT (perturbed hint) | BASE − NONE | PERT − NONE | PERT copies the hint | label |
+|---|---|---|---|---|---|---|---|
+| Euler | 60.6% · 8.89k · U 56.19 | **70.9% · 8.25k · U 66.74** | 66.9% · 9.24k · U 62.31 | **+10.24 [+3.15, +17.32]**, U +10.56 [+3.59, +17.74] | +6.30 [−0.79, +13.39], U +6.12 [−1.12, +13.79] | 15.7% | **INCONCLUSIVE** (registered) |
+| OR | 85.5% · 1.08k · U 84.95 | 85.5% · 1.11k · U 84.94 | 84.7% · 1.35k · U 84.03 | +0.00 [−2.35, +1.96] | −0.78 [−3.53, +1.96] | 1.6% | IGNORE |
+Tokens are means of the re-solve only (the base attempt is the same in every arm). No session in any arm tests the hinted value in code (Euler: hint constant in code 0 / 0 / 0 rows).
+
+**Descriptive read (poc/hint_probe_read.py; not registered).** On Euler the hint is *adopted, not checked*:
+- When the base is wrong (39): NONE agrees with the wrong base answer on 3, BASE copies it on 23 (59%), and PERT copies the perturbed value on 14 (36%). When the base is right (88): agreement with it rises from 70 (NONE) to 80 (BASE), and PERT returns the *unperturbed* base value on 74 (it recomputes and ignores a nearby wrong value when its own computation finishes).
+- About half the BASE − NONE gap is a fallback effect: NONE ends with no answer on 17 / 127, BASE on 5, PERT on 7. NONE with "return the base answer when the re-solve has none" reaches 65.35%; BASE − that is +5.51 [−1.57, +13.39]. Where NONE did answer (110), BASE − NONE is +8.18 [+0.91, +15.45] — mostly convergence to the base answer.
+- Against simply keeping the base answer (no re-solve, 0 extra tokens; this population is selected on the base having an answer, which favours keeping it): BASE − KEEP accuracy +1.57 [−4.72, +7.87], **utility −2.55 [−9.16, +4.03]**; NONE − KEEP −8.66 [−16.54, −1.57]. OR: BASE − KEEP +1.18 [−0.39, +3.14], U +0.62.
+**Reading.** In one round, a hinted re-solve on Euler is close to *returning the hint*: it beats a fresh re-solve by ten points because it finishes more often and adopts the earlier answer, but it does not beat keeping that answer, and at 8.3k tokens it cannot pay for itself at 0.5 utility points per thousand tokens (needs +4.1 points). Whatever PHP gains on Euler over one attempt must come from its second round (disagreement → another hinted round), not from the hint making the re-solve verify. Confirms the earlier HINT-PROBE OR result that no session checks the hint.
