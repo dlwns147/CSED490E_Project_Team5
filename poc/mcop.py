@@ -136,17 +136,24 @@ def score():
 
 
 def score_pool():
-    """SWI-R: SWI vs OWN pooled over seeds MCOP_SEEDS (default 22,23), both arms fresh at each seed"""
-    import random, tir_score as S
+    """SWI-R: SWI vs OWN pooled over the two registered fresh seeds 22 and 23, both arms fresh at each seed"""
+    import re, random, math, tir_score as S
     seeds = [int(x) for x in os.environ.get("MCOP_SEEDS", "22,23").split(",")]
+    assert sorted(seeds) == [22, 23], "SWI-R is registered for seeds 22 and 23 exactly once each"
     X = json.load(open(IDS)); H, C = X["hard"], X["control"]
+    assert len(H) == 38 and len(C) == 29 and len(set(H)) == 38 and len(set(C)) == 29 and not set(H) & set(C) and len({fam_of(i) for i in H}) == 14 and len({fam_of(i) for i in C}) == 10, "frozen population changed"
     L = {}
     for sd in seeds:
         for a in ("OWN", "SWI"):
-            rows = [json.loads(l) for l in open(f"{R}/agg/mcop_{a}_s{sd}.jsonl")]; c = collections.Counter(z["id"] for z in rows)
-            assert all(v == 1 for v in c.values()), ("duplicate rows", a, sd); L[(a, sd)] = {z["id"]: z for z in rows}
-    complete = all(k in L[x] for x in L for k in H + C); unknown = sum(bool(z.get("tokens_unknown")) for x in L for z in L[x].values())
-    print(f"SWI-R seeds {seeds}: complete {complete}; unknown-token sessions {unknown}")
+            f = f"{R}/agg/mcop_{a}_s{sd}.jsonl"
+            rows = [json.loads(l) for l in open(f)] if os.path.exists(f) else []
+            c = collections.Counter(z["id"] for z in rows); assert all(v == 1 for v in c.values()), ("duplicate rows", a, sd)
+            L[(a, sd)] = {z["id"]: z for z in rows}
+    bad_tok = lambda z: z.get("tokens_unknown") or not isinstance(z.get("out_tokens"), (int, float)) or not math.isfinite(z["out_tokens"])
+    complete = all(k in L[x] for x in L for k in H + C); unknown = sum(bool(bad_tok(z)) for x in L for z in L[x].values())
+    print(f"SWI-R seeds {seeds}: complete {complete}; sessions with missing / unknown token counts {unknown}")
+    if not complete or unknown:
+        print("  REGISTERED: INCONCLUSIVE (incomplete panel or unknown token use)"); return
     def fam_boot(pairs, f, n=4000):
         rng = random.Random(1); F = collections.defaultdict(list)
         for p in pairs:
@@ -157,21 +164,21 @@ def score_pool():
         m.sort(); return sum(f(p) for p in pairs) / len(pairs), m[int(0.025 * n)], m[int(0.975 * n) - 1]
     res = {}
     for grp, ids_ in (("hard", H), ("control", C)):
-        pairs = [(sd, k) for sd in seeds for k in ids_ if k in L[("OWN", sd)] and k in L[("SWI", sd)]]
+        pairs = [(sd, k) for sd in seeds for k in ids_]
         for sd in seeds + ["pooled"]:
-            pp = [p for p in pairs if sd == "pooled" or p[0] == sd]
-            line = []
+            pp = [p for p in pairs if sd == "pooled" or p[0] == sd]; line = []
             for a in ("OWN", "SWI"):
-                r = [L[(a, s_)][k] for s_, k in pp]; tk = [z["out_tokens"] or 0 for z in r]
-                line.append(f"{a} {100*sum(z['correct'] for z in r)/len(r):.1f}% @ {sum(tk)/len(r)/1000:.2f}k U {sum(S.U(float(z['correct']), t) for z, t in zip(r, tk))/len(r):.2f}")
-            print(f"  {grp} seed {sd}: " + " | ".join(line))
+                r = [L[(a, s_)][k] for s_, k in pp]
+                kw = sum(bool(re.search(r"(?i)small", " ".join(z.get("codes") or []))) for z in r)
+                line.append(f"{a} {100*sum(z['correct'] for z in r)/len(r):.1f}% @ {sum(z['out_tokens'] for z in r)/len(r)/1000:.2f}k, calls {sum(z.get('calls') or 0 for z in r)/len(r):.1f}, U {sum(S.U(float(z['correct']), z['out_tokens']) for z in r)/len(r):.2f}, finish {dict(collections.Counter(z['finish'][:9] for z in r))}, 'small' keyword {kw}")
+            print(f"  {grp} seed {sd}:\n    " + "\n    ".join(line))
+        flips = [(s_, k, X["rate12"][k], "SWI" if L[("SWI", s_)][k]["correct"] else "OWN") for s_, k in pairs if L[("SWI", s_)][k]["correct"] != L[("OWN", s_)][k]["correct"]]
+        print(f"  {grp} flips (seed, id, stored 12-seed OWN-EF rate, winner): {flips}")
         net = sum(L[("SWI", s_)][k]["correct"] for s_, k in pairs) - sum(L[("OWN", s_)][k]["correct"] for s_, k in pairs)
         da = fam_boot(pairs, lambda p: 100 * (float(L[("SWI", p[0])][p[1]]["correct"]) - float(L[("OWN", p[0])][p[1]]["correct"])))
-        du = fam_boot(pairs, lambda p: S.U(float(L[("SWI", p[0])][p[1]]["correct"]), L[("SWI", p[0])][p[1]]["out_tokens"] or 0) - S.U(float(L[("OWN", p[0])][p[1]]["correct"]), L[("OWN", p[0])][p[1]]["out_tokens"] or 0))
+        du = fam_boot(pairs, lambda p: S.U(float(L[("SWI", p[0])][p[1]]["correct"]), L[("SWI", p[0])][p[1]]["out_tokens"]) - S.U(float(L[("OWN", p[0])][p[1]]["correct"]), L[("OWN", p[0])][p[1]]["out_tokens"]))
         print(f"  {grp} pooled SWI − OWN: net {net:+d}; accuracy {da[0]:+.2f} [{da[1]:+.2f}, {da[2]:+.2f}]; utility {du[0]:+.2f} [{du[1]:+.2f}, {du[2]:+.2f}]")
         res[grp] = (net, da, du)
-    if not complete or unknown:
-        print("  REGISTERED: INCONCLUSIVE (incomplete panel or unknown token use)"); return
     ok = res["hard"][0] >= 6 and res["hard"][1][1] > 0 and res["hard"][2][1] > 0 and res["control"][0] >= -2
     print("  REGISTERED (SWI-R):", "SHOWN" if ok else "NOT SHOWN", "(HARD pooled net >= +6, accuracy and utility lower bounds > 0, CONTROL >= -2)")
 
