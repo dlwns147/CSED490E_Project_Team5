@@ -15,7 +15,7 @@ import json, os, sys, zlib, glob, collections, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tir_native as T, run_compute as RC, ma_effort as M, hint_probe as HP
-SEED, MAXR = 90, 2
+SEED, MAXR = int(os.environ.get('PP_SEED', 90)), 2
 HINT = "\n\n(Hint: The answer is near to {h}.)"
 ans = lambda f: (lambda a: RC.norm(a) if a else "")(M.ans(f or "") or "")
 
@@ -106,5 +106,31 @@ def score():
     print("  REGISTERED:", "SHOWN" if ulo > 0 and acc >= -1 else "NOT SHOWN", "(utility lower bound > 0 and accuracy >= −1)")
 
 
+def score_pool():
+    """P-PHP-R: pooled over seeds 90 and 91 (registered before seed 91 ran); paired by (seed, problem)"""
+    import math, random, tir_score as S
+    rows = []
+    for sd in (90, 91):
+        Z = [json.loads(l) for f in sorted(glob.glob(f"{T.R}/agg/pphp_eul_s{sd}_*.jsonl")) for l in open(f)]
+        ok = {(z["set"], z["id"]): z for z in Z if "error" not in z}
+        if len(ok) != 170:
+            print(f"P-PHP-R: INCONCLUSIVE — seed {sd} has {len(ok)} / 170"); return
+        rows += [(sd, k, z) for k, z in ok.items()]
+    d = [100 * (float(z["pphp_correct"]) - float(z["php_correct"])) for _, _, z in rows]
+    u = [S.U(float(z["pphp_correct"]), z["pphp_tokens"]) - S.U(float(z["php_correct"]), z["php_tokens"]) for _, _, z in rows]
+    key = [k[1] for _, k, _ in rows]
+    tr = [z for _, _, z in rows if z["triggered"]]
+    for nm, pfx in (("PHP", "php"), ("P-PHP", "pphp")):
+        print(f"  {nm}: acc {100*sum(z[pfx+'_correct'] for _,_,z in rows)/len(rows):.2f}%  tokens {sum(z[pfx+'_tokens'] for _,_,z in rows)/len(rows)/1000:.2f}k")
+    print(f"  pooled n = {len(rows)}; triggered {len(tr)}; flips +{sum(z['pphp_correct'] and not z['php_correct'] for z in tr)} / −{sum(z['php_correct'] and not z['pphp_correct'] for z in tr)}")
+    print(f"  P-PHP − PHP pooled: accuracy {S.ci(d, key)}; utility {S.ci(u, key)}")
+    g = collections.defaultdict(list)
+    for x, kk in zip(u, key):
+        g[kk].append(x)
+    gs = list(g.values()); rng = random.Random(1); bs = sorted(sum(sum(v) for v in s_) / sum(len(v) for v in s_) for s_ in ([rng.choice(gs) for _ in gs] for _ in range(4000)))
+    ulo = bs[100]; acc = sum(d) / len(d)
+    print("  REGISTERED (P-PHP-R):", "SHOWN" if ulo > 0 and acc >= -1 else "NOT SHOWN", f"(utility lower bound {ulo:+.2f}, problem-clustered)")
+
+
 if __name__ == "__main__":
-    run(int(sys.argv[2]), int(sys.argv[3])) if sys.argv[1] == "run" else score()
+    run(int(sys.argv[2]), int(sys.argv[3])) if sys.argv[1] == "run" else (score_pool() if sys.argv[1] == "score_pool" else score())
