@@ -7787,3 +7787,6 @@ The OR grader takes the last number in \boxed{}: \boxed{158/27} is read as 27. A
 
 ## MENU-PROBE: a reduction-family menu does not unlock never-solved Euler problems (2026-12-01 09:48 UTC)
 0 / 57 with and without an 8-family menu (controls 4 / 19 each); the menu costs +1.6k tokens (utility −0.81 [−1.54, −0.11]). The model rarely states its reduction (artifact on 12% of sessions), so which family it tried is unobservable. With EUL-LIB, this closes the "the model knows the method but does not pick it" explanation for the residue at this budget.
+
+## Fresh-OEIS prompt was under-specified: giving cited definitions adds +20 points on the affected 55 (2026-12-01 16:25 UTC; PREREG_DIFF "OEIS-REF")
+55 of 309 fresh OEIS names cite another A-number whose definition our prompt did not show. Adding one line per cited sequence (its OEIS name) raises fully-right from 50.9% to 70.9% on those 55 (+20.00 [+10.91, +30.91], utility +19.81; 11 flips, none the other way) at +0.4k tokens. A harness correction, not a method: earlier fresh-OEIS absolute levels are understated by ≈ 3.6 points over the set; paired method comparisons are unaffected.
