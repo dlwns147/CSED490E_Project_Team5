@@ -93,7 +93,12 @@ def score():
     for a in ("OWN", A):
         rows = [json.loads(l) for l in open(f"{R}/agg/mcop_{a}_s{SEED}.jsonl")]; c = collections.Counter(z["id"] for z in rows)
         assert all(v == 1 for v in c.values()), ("duplicate rows", a); L[a] = {z["id"]: z for z in rows}
-    complete = all(k in L[a] for a in L for k in H + C); unknown = any(L[a][k].get("tokens_unknown") for a in L for k in L[a])
+    complete = all(k in L[a] for a in L for k in H + C)
+    if A == "SWI":       # registered amendment: the one OWN session that crashed in the harness counts as wrong with 0 tokens (conservative against SWI)
+        for k, z in L["OWN"].items():
+            if z.get("tokens_unknown"):
+                z["out_tokens"] = 0; z["tokens_unknown"] = False; z["correct"] = False
+    unknown = any(L[a][k].get("tokens_unknown") for a in L for k in L[a])
     print(f"MCOP: complete panel {complete}; sessions with unknown token use {sum(bool(L[a][k].get('tokens_unknown')) for a in L for k in L[a])}")
     def fam_boot(ks, f, n=4000):
         rng = random.Random(1); F = collections.defaultdict(list)
@@ -104,7 +109,9 @@ def score():
             v = [x for g in (rng.choice(fs) for _ in fs) for x in F[g]]; m.append(sum(v) / len(v))
         m.sort(); return sum(f(k) for k in ks) / len(ks), m[int(0.025 * n)], m[int(0.975 * n) - 1]
     res = {}
-    for grp, ids_ in (("hard", H), ("control", C)):
+    DEFECT = ("dutch-2018-2", "bulgarian-ifym-2022-d1-p6-8th", "croatian-2023-5")   # statement and checker disagree (cycle-08 premise measurement)
+    groups = [("hard", H), ("control", C)] + ([("hard without the 3 statement/checker-defect families (sensitivity)", [k for k in H if fam_of(k) not in DEFECT])] if A == "SWI" else [])
+    for grp, ids_ in groups:
         ks = [k for k in ids_ if k in L["OWN"] and k in L[A]]
         print(f"MCOP {grp}: {len(ks)} / {len(ids_)} instances with both arms; stored 12-seed OWN-EF rate {100*sum(X['rate12'][k] for k in ks)/max(1,len(ks)):.1f}%")
         for a in ("OWN", A):
@@ -119,12 +126,13 @@ def score():
             print(f"  OPER compliance (defines base / extend / valid): {comp} / {len(ks)}")
         else:
             comp = sum(bool(re.search(r"(?i)small", " ".join(L[A][k].get('codes') or []))) for k in ks)
-            print(f"  SWI compliance proxy (code mentions small instances): {comp} / {len(ks)}")
+            print(f"  SWI keyword proxy only (some code cell contains 'small'; not evidence of searched, checked witnesses): {comp} / {len(ks)}")
         res[grp] = (net, da, du)
     if not complete or unknown:
         print("  REGISTERED: INCONCLUSIVE (incomplete panel or unknown token use)"); return
-    ok = res["hard"][0] >= 3 and res["hard"][1][1] > 0 and res["hard"][2][1] > 0 and res["control"][0] >= -1
-    print("  REGISTERED:", "SHOWN" if ok else "NOT SHOWN", "(HARD net >= +3, accuracy and utility lower bounds > 0; CONTROL net >= -1 instance)")
+    need = 4 if A == "SWI" else 3
+    ok = res["hard"][0] >= need and res["hard"][1][1] > 0 and res["hard"][2][1] > 0 and res["control"][0] >= -1
+    print("  REGISTERED:", "SHOWN" if ok else "NOT SHOWN", f"(HARD net >= +{need}, accuracy and utility lower bounds > 0; CONTROL net >= -1 instance; exploratory: {A} was designed after seeing the OWN rows)")
 
 
 if __name__ == "__main__":
