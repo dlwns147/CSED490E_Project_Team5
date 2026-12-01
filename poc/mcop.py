@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 os.environ.setdefault("TIR_ENV", "1")
 import tir_native as T
-R = T.R; SEED = 21; IDS = f"{R}/agg/mcop_ids.json"
+R = T.R; SEED = int(os.environ.get("MCOP_SEED", 21)); IDS = f"{R}/agg/mcop_ids.json"
 OPER_TEXT = (" Build the object by a construction rule that grows with the size parameter: in the session define base() returning a valid object for "
              "the smallest size you can handle, extend(n, x) that turns a valid object x for size n into a valid object for a larger size, and valid(n, x) "
              "that tests every condition the problem states; then run the chain from base() up to the requested size, checking valid at every step, and "
@@ -135,5 +135,46 @@ def score():
     print("  REGISTERED:", "SHOWN" if ok else "NOT SHOWN", f"(HARD net >= +{need}, accuracy and utility lower bounds > 0; CONTROL net >= -1 instance; exploratory: {A} was designed after seeing the OWN rows)")
 
 
+def score_pool():
+    """SWI-R: SWI vs OWN pooled over seeds MCOP_SEEDS (default 22,23), both arms fresh at each seed"""
+    import random, tir_score as S
+    seeds = [int(x) for x in os.environ.get("MCOP_SEEDS", "22,23").split(",")]
+    X = json.load(open(IDS)); H, C = X["hard"], X["control"]
+    L = {}
+    for sd in seeds:
+        for a in ("OWN", "SWI"):
+            rows = [json.loads(l) for l in open(f"{R}/agg/mcop_{a}_s{sd}.jsonl")]; c = collections.Counter(z["id"] for z in rows)
+            assert all(v == 1 for v in c.values()), ("duplicate rows", a, sd); L[(a, sd)] = {z["id"]: z for z in rows}
+    complete = all(k in L[x] for x in L for k in H + C); unknown = sum(bool(z.get("tokens_unknown")) for x in L for z in L[x].values())
+    print(f"SWI-R seeds {seeds}: complete {complete}; unknown-token sessions {unknown}")
+    def fam_boot(pairs, f, n=4000):
+        rng = random.Random(1); F = collections.defaultdict(list)
+        for p in pairs:
+            F[fam_of(p[1])].append(f(p))
+        fs = sorted(F); m = []
+        for _ in range(n):
+            v = [x for g in (rng.choice(fs) for _ in fs) for x in F[g]]; m.append(sum(v) / len(v))
+        m.sort(); return sum(f(p) for p in pairs) / len(pairs), m[int(0.025 * n)], m[int(0.975 * n) - 1]
+    res = {}
+    for grp, ids_ in (("hard", H), ("control", C)):
+        pairs = [(sd, k) for sd in seeds for k in ids_ if k in L[("OWN", sd)] and k in L[("SWI", sd)]]
+        for sd in seeds + ["pooled"]:
+            pp = [p for p in pairs if sd == "pooled" or p[0] == sd]
+            line = []
+            for a in ("OWN", "SWI"):
+                r = [L[(a, s_)][k] for s_, k in pp]; tk = [z["out_tokens"] or 0 for z in r]
+                line.append(f"{a} {100*sum(z['correct'] for z in r)/len(r):.1f}% @ {sum(tk)/len(r)/1000:.2f}k U {sum(S.U(float(z['correct']), t) for z, t in zip(r, tk))/len(r):.2f}")
+            print(f"  {grp} seed {sd}: " + " | ".join(line))
+        net = sum(L[("SWI", s_)][k]["correct"] for s_, k in pairs) - sum(L[("OWN", s_)][k]["correct"] for s_, k in pairs)
+        da = fam_boot(pairs, lambda p: 100 * (float(L[("SWI", p[0])][p[1]]["correct"]) - float(L[("OWN", p[0])][p[1]]["correct"])))
+        du = fam_boot(pairs, lambda p: S.U(float(L[("SWI", p[0])][p[1]]["correct"]), L[("SWI", p[0])][p[1]]["out_tokens"] or 0) - S.U(float(L[("OWN", p[0])][p[1]]["correct"]), L[("OWN", p[0])][p[1]]["out_tokens"] or 0))
+        print(f"  {grp} pooled SWI − OWN: net {net:+d}; accuracy {da[0]:+.2f} [{da[1]:+.2f}, {da[2]:+.2f}]; utility {du[0]:+.2f} [{du[1]:+.2f}, {du[2]:+.2f}]")
+        res[grp] = (net, da, du)
+    if not complete or unknown:
+        print("  REGISTERED: INCONCLUSIVE (incomplete panel or unknown token use)"); return
+    ok = res["hard"][0] >= 6 and res["hard"][1][1] > 0 and res["hard"][2][1] > 0 and res["control"][0] >= -2
+    print("  REGISTERED (SWI-R):", "SHOWN" if ok else "NOT SHOWN", "(HARD pooled net >= +6, accuracy and utility lower bounds > 0, CONTROL >= -2)")
+
+
 if __name__ == "__main__":
-    {"ids": ids, "score": score}.get(sys.argv[1], lambda: run(sys.argv[2]))()
+    {"ids": ids, "score": score, "score_pool": score_pool}.get(sys.argv[1], lambda: run(sys.argv[2]))()
