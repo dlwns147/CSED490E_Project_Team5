@@ -2501,3 +2501,12 @@ Found while preparing Codex's c05 OR-ambiguity audit: the OR grader reads the **
 | ASC-2 (last non-empty), old / corrected | 83.02% / 83.79% | 2.55k | 81.74 / 82.52 |
 | PHP-OR old / **upper bound** corrected (PHP rows keep no finals; counted right if graded right or its base was symbolic-and-equal) | 83.44% / ≤ 83.60% | 2.44k | 82.22 / ≤ 82.38 |
 PHP − one attempt: old +1.66 [+0.68, +2.73], U +1.03 [+0.12, +2.02] → corrected **≤ +0.77 [+0.30, +1.69], U ≤ +0.14 [−0.28, +0.92]**. ASC-2 − PHP: old (NBS bug fixed) −0.42 [−1.57, +0.66] → corrected +0.19 [−0.49, +0.90], U +0.14. **Corrections to earlier entries:** (i) the ASC-2 OR row (−1.04 to −1.16) was partly the NBS bug; under correct grading independent stop-at-agreement **ties** PHP on OR; (ii) PHP's OR utility gain over one attempt is not shown once the grader is fixed; (iii) every OR comparison where an arm re-solves with a hint or aggregates values (PHP-OR, OR-AGG, ORPOOL3, ORM20, RECIPE3, HINT-PROBE OR) can carry this artifact — they must be re-scored with the corrected grader before any OR claim is reused. Euler, MathConstraint and OEIS graders are unaffected (string / checker grading).
+
+## MENU-PROBE — result (written 2026-12-01 09:48 UTC; registered scorer poc/menu_probe.py score)
+| group | arm | accuracy | mean tokens | calls | U | submitted / no answer | REDUCTION artifact written |
+|---|---|---|---|---|---|---|---|
+| never-solved (57) | P (plain) | 0 / 57 | 11.53k | 18.5 | −5.77 | 39 / 18 | 8 |
+| never-solved (57) | M (8-family menu) | 0 / 57 | 13.16k | 20.4 | −6.58 | 44 / 13 | 3 |
+| controls (19) | P | 4 / 19 | 15.04k | 23.8 | 13.54 | 16 / 3 | 4 |
+| controls (19) | M | 4 / 19 | 16.35k | 27.4 | 12.88 | 12 / 7 | 3 |
+Never-solved: discordant 0 / 0, one-sided exact McNemar p = 1.000 → **benefit not demonstrated** (registered); M − P tokens +1.62k [+0.21, +3.09], **utility −0.81 [−1.54, −0.11]**. Controls: 2 / 2 discordant. The registered blind family audit is **not feasible**: the REDUCTION artifact was written on 18 / 152 sessions (12%), and the families named are mostly "none". **Reading.** Offering a menu of reduction families does not unlock any of the 57 never-solved Euler problems and costs tokens; together with EUL-LIB (routines not called) and the audit (missing reductions dominate), the residue is not a *recognition* problem that a menu or library fixes. Caveat (Codex post-hoc c04): missing artifacts are unobserved reductions, not absent mathematics; non-submissions are counted wrong.

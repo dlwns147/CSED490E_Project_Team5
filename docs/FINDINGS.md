@@ -7784,3 +7784,6 @@ Claims stated as: DIFF — an information-maximising, one-question-per-round que
 
 ## OR grading artifact: exact symbolic answers were marked wrong (2026-12-01 09:47 UTC; PREREG_DIFF "OR-REGRADE")
 The OR grader takes the last number in \boxed{}: \boxed{158/27} is read as 27. About 1% of S0 attempts are right answers in symbolic form. PHP-OR's hint carried the mis-parsed number and its re-solve answered in decimals, so 20 of its 56 base repairs were grading repairs. Corrected: PHP − one attempt ≤ +0.77 accuracy (was +1.66) and ≤ +0.14 utility (n.s.; was +1.03); independent stop-at-agreement ties PHP on OR (+0.19). All earlier OR method comparisons are to be re-scored with poc/or_regrade.py's grader before reuse.
+
+## MENU-PROBE: a reduction-family menu does not unlock never-solved Euler problems (2026-12-01 09:48 UTC)
+0 / 57 with and without an 8-family menu (controls 4 / 19 each); the menu costs +1.6k tokens (utility −0.81 [−1.54, −0.11]). The model rarely states its reduction (artifact on 12% of sessions), so which family it tried is unobservable. With EUL-LIB, this closes the "the model knows the method but does not pick it" explanation for the residue at this budget.
