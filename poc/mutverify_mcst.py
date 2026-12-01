@@ -17,7 +17,7 @@ Pre-flight amendments (Codex, before any run): failure reasons recorded (timeout
 and P2 abstentions reported; valid-preserving controls ('same' object, dict key order) reported; manifest and grade joins asserted.
 Scope: a PASS supports only a predictive association of mutant-killing with correctness among RECOVERABLE verifiers (XEXEC extraction: top-level
 defs/imports, last verify/check/valid function); a FAIL does not falsify mutation-qualified verification in general.  Neither estimates the
-method's accuracy or utility (a selection policy would add no tokens beyond its attempts; the PHP comparison needs >= +2 points and < 4k extra tokens).
+method's accuracy or utility (a selection policy would add no tokens beyond its attempts; vs PHP at exactly +2 accuracy points it must spend < 4k extra tokens).
 usage (gs15 container): /root/venvs/mcsbx/bin/python mutverify_mcst.py run | score      Rows: results/x44/agg/mutver_mcst.jsonl
 Temporary files: every verifier call uses xexec_mcst.call (TemporaryDirectory removed when the call returns); nothing else is written."""
 import json, os, sys, copy, collections
@@ -154,9 +154,9 @@ def evaluate(acc, ALL, y, tag, rule):
     import random
     rng = random.Random(1); I = sorted(ALL)
     hi = [r for r in acc if kill(r)[0] is not None and kill(r)[1] >= 4 and kill(r)[0] >= 0.75]
-    if not hi or not acc:
-        print(f"[{tag}] self-accepted {len(acc)}, HIGH {len(hi)}: precision undefined" + (" -> REGISTERED: FAIL" if rule else "")); return
-    pa, ph = sum(map(y, acc)) / len(acc), sum(map(y, hi)) / len(hi)
+    if not acc:
+        print(f"[{tag}] no self-accepted candidates -> {'REGISTERED' if rule else 'verdict'}: FAIL"); return
+    pa = sum(map(y, acc)) / len(acc); ph = sum(map(y, hi)) / len(hi) if hi else float("nan")
     A = collections.defaultdict(list); H = collections.defaultdict(list)
     for r in acc:
         A[r["id"]].append(y(r))
@@ -167,7 +167,7 @@ def evaluate(acc, ALL, y, tag, rule):
         smp = [rng.choice(I) for _ in I]; a = [v for i in smp for v in A[i]]; h = [v for i in smp for v in H[i]]
         if h and a:
             bs.append(100 * (sum(h) / len(h) - sum(a) / len(a)))
-    bs.sort(); lo, up = bs[int(0.025 * len(bs))], bs[int(0.975 * len(bs)) - 1]
+    bs.sort(); lo, up = (bs[int(0.025 * len(bs))], bs[int(0.975 * len(bs)) - 1]) if bs else (float("nan"), float("nan"))
     W = collections.defaultdict(list); abst = 0
     for r in acc:
         k_ = kill(r)[0]
@@ -185,6 +185,9 @@ def evaluate(acc, ALL, y, tag, rule):
                     if tr and not tw:
                         num += 1.0 if kr > kw else 0.5 if kr == kw else 0.0; den += 1
         return num / den if den else float("nan")
+    def pairs(cands):
+        return sum(1 for a_ in cands for b_ in cands if a_[1] and not b_[1])
+    allp = sum(pairs([(None, y(r)) for r in acc if r["id"] == i]) for i in mixed_all); elp = sum(pairs(mixed[i]) for i in mixed)
     mi = sorted(mixed); p2 = pw(mi) if mi else float("nan")
     b2 = sorted(pw([rng.choice(mi) for _ in mi]) for _ in range(2000)) if mi else [float("nan")]; l2 = b2[int(0.025 * len(b2))]
     cov = len({r["id"] for r in hi}) / max(1, len(ALL))
@@ -193,10 +196,10 @@ def evaluate(acc, ALL, y, tag, rule):
     au = sum(1.0 if q > n else 0.5 if q == n else 0.0 for q in pos for n in neg) / max(1, len(pos) * len(neg))
     print(f"[{tag}] self-accepted {len(acc)} (precision {100*pa:.1f}%); HIGH {len(hi)} (precision {100*ph:.1f}%)")
     print(f"  P1 precision(HIGH) − precision(all) {100*(ph-pa):+.1f} [{lo:+.1f}, {up:+.1f}]")
-    print(f"  P2 P(kill right > kill wrong) {p2:.3f} (lower {l2:.3f}) over {len(mi)} instances; {len(mixed_all)} instances have right and wrong self-accepted candidates; {abst} candidates abstain (no bool mutant result)")
+    print(f"  P2 P(kill right > kill wrong) {p2:.3f} (lower {l2:.3f}) over {len(mi)} instances; {len(mixed_all)} instances have right and wrong self-accepted candidates; {abst} candidates abstain (no bool mutant result); pairs eligible {elp} of {allp}, excluded {allp - elp}")
     print(f"  P3 coverage {100*cov:.1f}% of {len(ALL)} instances;  AUROC across candidates {au:.3f} (right {len(pos)}, wrong {len(neg)}; mean kill {sum(pos)/max(1,len(pos)):.2f} vs {sum(neg)/max(1,len(neg)):.2f})")
-    if rule:
-        print("  REGISTERED (official grading):", "PASS" if (100 * (ph - pa) >= 20 and lo > 0 and p2 >= 0.65 and l2 > 0.5 and cov >= 0.40) else "FAIL")
+    ok = bool(hi) and 100 * (ph - pa) >= 20 and lo > 0 and p2 >= 0.65 and l2 > 0.5 and cov >= 0.40
+    print(f"  {'REGISTERED (official grading)' if rule else 'verdict under the same rule (not registered)'}:", "PASS" if ok else "FAIL")
 
 
 def score():
