@@ -10,7 +10,7 @@ price of removing adoption.  Reported: correctness by base right / wrong, constr
 no-answer rate, tokens, U.
 usage (gs15, TIR_ENV=1): python lossy_hint.py run <LOSSY|LCTRL> | score      Rows: results/x44/agg/hintprobe_euler_<arm>.jsonl
 Temporary files: tir_submit.solve closes its Tool (sbx_tir_* removed)."""
-import json, os, sys, zlib, random, collections, time
+import json, os, re, sys, zlib, random, collections, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hint_probe as HP
@@ -19,15 +19,22 @@ TXT = "\n\n(Hint: The answer has {d} digits and leaves remainder {r} when divide
 
 
 def _int(v):
-    x = HP._num(v)
-    return int(round(x)) if x is not None and abs(x - round(x)) < 1e-9 and abs(round(x)) >= 10 else None
+    """exact integer parse of a stored answer string (no float round-trip); only positive integers >= 10 are eligible"""
+    t = str(v).strip().replace(",", "") if v is not None else ""
+    return int(t) if re.fullmatch(r"\d+", t) and int(t) >= 10 else None
 
 
 def population():
     J = HP.jobs("euler"); assert len(J) == 170
     stored = {(z["set"], z["id"]) for z in map(json.loads, open(f"{T.R}/agg/hintprobe_euler_BASE.jsonl")) if "correct" in z}
     P = [j for j in J if _int(j[4]) is not None and (j[0], j[1]["id"]) in stored]
-    keys = [(j[0], j[1]["id"]) for j in P]; perm = keys[:]; rng = random.Random(15)
+    keys = [(j[0], j[1]["id"]) for j in P]
+    kf = f"{T.R}/agg/lossyhint_ids.json"
+    if os.path.exists(kf):
+        assert json.load(open(kf)) == [list(k) for k in keys], "LOSSY-HINT population changed since registration"
+    else:
+        json.dump([list(k) for k in keys], open(kf, "w"))
+    perm = keys[:]; rng = random.Random(15)
     while True:
         rng.shuffle(perm)
         if all(a != b for a, b in zip(keys, perm)):
@@ -90,8 +97,12 @@ def score():
     u = lambda a, b: [S.U(float(L[a][k]["correct"]), L[a][k]["tokens"]) - S.U(float(L[b][k]["correct"]), L[b][k]["tokens"]) for k in ks]
     lc = S.ci(d("LOSSY", "LCTRL"))
     print(f"  LOSSY − LCTRL {lc}; LOSSY − NONE {S.ci(d('LOSSY', 'NONE'))}; LOSSY − BASE {S.ci(d('LOSSY', 'BASE'))}, utility {S.ci(u('LOSSY', 'BASE'))}")
-    m = sum(d("LOSSY", "LCTRL")) / len(ks); lo = float(lc.split("[")[1].split(",")[0])
-    print("  REGISTERED:", "CHANNEL CARRIES USABLE INFORMATION WITHOUT COPYING" if m >= 5 and lo > 0 else "NOT SHOWN")
+    m, lo = _boot(d("LOSSY", "LCTRL"))
+    print("  REGISTERED:", "LOSSY beats the matched control (usable information without copying, or avoided misinformation from the control: read with LOSSY − NONE)" if m >= 5 and lo > 0 else "NOT SHOWN")
+
+
+def _boot(d, n=4000):
+    rng = random.Random(1); b = sorted(sum(rng.choice(d) for _ in d) / len(d) for _ in range(n)); return sum(d) / len(d), b[int(.025 * n)]
 
 
 if __name__ == "__main__":

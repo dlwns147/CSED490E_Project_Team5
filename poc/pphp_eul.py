@@ -21,7 +21,9 @@ ans = lambda f: (lambda a: RC.norm(a) if a else "")(M.ans(f or "") or "")
 
 
 def computed(a, outs):
-    return bool(a) and any(RC.norm(t) == a for t in HP.WNUM.findall(" ".join(outs or [])))
+    """the same predicate as HINT-PROBE's pred_in_outputs (exact string equality with whole numeric tokens of the executed outputs), so the fitted
+    likelihood ratios and this run use one definition"""
+    return bool(a) and any(t == a for t in HP.WNUM.findall(" ".join(outs or [])))
 
 
 def run(shard, nsh):
@@ -41,7 +43,7 @@ def run(shard, nsh):
         if time.monotonic() - t0 > DEADLINE:
             return None
         try:
-            hist = [ans(b.get("final"))]; rounds = []
+            hist = [ans(b.get("final")) if b.get("finish") == "submitted" else ""]; rounds = []      # submitted-only base, as every fresh answer
             for r in range(MAXR):
                 hs = ", ".join(x for x in hist if x) or "unknown"
                 f = TS.solve(prompt(p) + HINT.format(h=hs), "medium", SEED * 1000 + zlib.crc32(p["id"].encode()) % 997 + 300 * r, "S0", None)
@@ -52,7 +54,8 @@ def run(shard, nsh):
                     break
             last = next((x for x in reversed(rounds) if x["pred"]), None)
             php_ok = last["correct"] if last else (bool(hist[0]) and hist[0] == gold)
-            btok = int(b.get("out_tokens") or 0); php_tok = btok + sum(x["tokens"] for x in rounds)
+            assert isinstance(b.get("out_tokens"), int) and b["out_tokens"] >= 0, "base token count missing"
+            btok = b["out_tokens"]; php_tok = btok + sum(x["tokens"] for x in rounds)
             trig = len(rounds) == 1 and rounds[0]["pred"] and rounds[0]["pred"] == hist[0] and not rounds[0]["computed"]
             ind = None; pp_ok, pp_tok = php_ok, php_tok
             if trig:
@@ -76,8 +79,14 @@ def run(shard, nsh):
 def score():
     import math, tir_score as S
     Z = [json.loads(l) for f in sorted(glob.glob(f"{T.R}/agg/pphp_eul_s{SEED}_*.jsonl")) for l in open(f)]
+    import random
+    want = set()
+    for st in ("euler", "eulert"):
+        P, _, _ = T.task(st); base = {z["id"] for z in map(json.loads, open(f"{T.R}/tirsub3_S0_{st}_medium_s5.jsonl"))}
+        want |= {(st, p["id"]) for p in P if p["id"] in base}
     ok = [z for z in Z if "error" not in z]; c = collections.Counter((z["set"], z["id"]) for z in ok)
-    if len(c) != 170 or any(v != 1 for v in c.values()):
+    tokbad = [z for z in ok if not all(isinstance(z[t], (int, float)) and math.isfinite(z[t]) and z[t] >= 0 for t in ("php_tokens", "pphp_tokens"))]
+    if set(c) != want or any(v != 1 for v in c.values()) or tokbad:
         print(f"P-PHP: INCONCLUSIVE — {len(c)} / 170 problems complete (dups {sum(v > 1 for v in c.values())}, error rows {len(Z) - len(ok)})"); return
     R = {(z["set"], z["id"]): z for z in ok}; ks = sorted(R); key = [k[1] for k in ks]
     for a in ("php", "pphp"):
@@ -91,7 +100,9 @@ def score():
     da = S.ci([100 * (float(R[k]["pphp_correct"]) - float(R[k]["php_correct"])) for k in ks], key)
     du = S.ci([S.U(float(R[k]["pphp_correct"]), R[k]["pphp_tokens"]) - S.U(float(R[k]["php_correct"]), R[k]["php_tokens"]) for k in ks], key)
     print(f"  P-PHP − PHP: accuracy {da}; utility {du}")
-    acc = sum(float(R[k]["pphp_correct"]) - float(R[k]["php_correct"]) for k in ks) / 170 * 100; ulo = float(du.split("[")[1].split(",")[0])
+    acc = sum(float(R[k]["pphp_correct"]) - float(R[k]["php_correct"]) for k in ks) / 170 * 100
+    ud = [S.U(float(R[k]["pphp_correct"]), R[k]["pphp_tokens"]) - S.U(float(R[k]["php_correct"]), R[k]["php_tokens"]) for k in ks]
+    rng = random.Random(1); bs = sorted(sum(rng.choice(ud) for _ in ud) / len(ud) for _ in range(4000)); ulo = bs[100]
     print("  REGISTERED:", "SHOWN" if ulo > 0 and acc >= -1 else "NOT SHOWN", "(utility lower bound > 0 and accuracy >= −1)")
 
 
