@@ -10,7 +10,9 @@ Registered rule (fixed before running): on HARD, OPER − OWN net right instance
 Hard stop: no new session starts after 75 min per lane (MCOP_DEADLINE_S); an incomplete panel or unknown token use -> INCONCLUSIVE.
 Reported: per-arm accuracy, mean tokens, calls, utility; compliance (OPER sessions whose code defines base / extend / valid and runs a chain);
 the 12-seed stored OWN-EF rate as context; failure types (format, wrong object, no submit).
-usage (gs15, TIR_ENV=1): python mcop.py ids | run <OWN|OPER> | score       Rows: results/x44/agg/mcop_<arm>_s21.jsonl
+Cycle 08 adds arm SWI (small-witness induction: OWN-EF + SWI_TEXT), same seed / harness / population, compared with the stored OWN rows; its rule
+(registered separately in PREREG_DIFF "Registration SWI"): HARD net >= +4 with accuracy and utility lower bounds > 0, CONTROL >= -1 net.
+usage (gs15, TIR_ENV=1): python mcop.py ids | run <OWN|OPER|SWI> | score  (MCOP_ARM=SWI to score SWI vs OWN)       Rows: results/x44/agg/mcop_<arm>_s21.jsonl
 Temporary files: tir_submit_fmt.solve closes its Tool (sbx_tir_* removed) in a finally block; nothing else is written."""
 import json, os, sys, zlib, random, collections
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -22,6 +24,9 @@ OPER_TEXT = (" Build the object by a construction rule that grows with the size 
              "the smallest size you can handle, extend(n, x) that turns a valid object x for size n into a valid object for a larger size, and valid(n, x) "
              "that tests every condition the problem states; then run the chain from base() up to the requested size, checking valid at every step, and "
              "submit the object for the requested size.")
+SWI_TEXT = (" Before constructing the requested object, make smaller instances of this same problem (the same rules with a smaller value of its size "
+            "parameter), find valid objects for at least two small sizes by exhaustive search checked with your own function that tests every stated "
+            "condition, print the valid objects you found, look for the pattern they share, and then build the requested object from that pattern.")
 fam_of = lambda i: i.rsplit("__", 1)[0]
 
 
@@ -53,7 +58,7 @@ def _rec_run(self, code):
 
 
 def run(arm):
-    os.environ["SF_EXTRA"] = OPER_TEXT if arm == "OPER" else ""
+    os.environ["SF_EXTRA"] = {"OPER": OPER_TEXT, "SWI": SWI_TEXT}.get(arm, "")
     T.Tool.run = _rec_run
     import tir_submit_fmt as SF, run_compute as RC
     P, prompt, grade = T.task("mcong"); X = json.load(open(IDS)); want = set(X["hard"]) | set(X["control"])
@@ -81,10 +86,11 @@ def run(arm):
 
 def score():
     import re, random, tir_score as S
+    A = os.environ.get("MCOP_ARM", "OPER")       # the arm compared with OWN: OPER (MCOP) or SWI (cycle 08)
     X = json.load(open(IDS)); H, C = X["hard"], X["control"]
     assert len(H) == 38 and len(C) == 29 and not set(H) & set(C) and len({fam_of(i) for i in H}) == 14 and len({fam_of(i) for i in C}) == 10, "frozen population changed"
     L = {}
-    for a in ("OWN", "OPER"):
+    for a in ("OWN", A):
         rows = [json.loads(l) for l in open(f"{R}/agg/mcop_{a}_s{SEED}.jsonl")]; c = collections.Counter(z["id"] for z in rows)
         assert all(v == 1 for v in c.values()), ("duplicate rows", a); L[a] = {z["id"]: z for z in rows}
     complete = all(k in L[a] for a in L for k in H + C); unknown = any(L[a][k].get("tokens_unknown") for a in L for k in L[a])
@@ -99,17 +105,22 @@ def score():
         m.sort(); return sum(f(k) for k in ks) / len(ks), m[int(0.025 * n)], m[int(0.975 * n) - 1]
     res = {}
     for grp, ids_ in (("hard", H), ("control", C)):
-        ks = [k for k in ids_ if k in L["OWN"] and k in L["OPER"]]
+        ks = [k for k in ids_ if k in L["OWN"] and k in L[A]]
         print(f"MCOP {grp}: {len(ks)} / {len(ids_)} instances with both arms; stored 12-seed OWN-EF rate {100*sum(X['rate12'][k] for k in ks)/max(1,len(ks)):.1f}%")
-        for a in ("OWN", "OPER"):
+        for a in ("OWN", A):
             r = [L[a][k] for k in ks]; tk = [z["out_tokens"] or 0 for z in r]
             print(f"  {a:4s} acc {100*sum(z['correct'] for z in r)/len(r):.1f}%  tokens {sum(tk)/len(r)/1000:.2f}k  calls {sum(z.get('calls') or 0 for z in r)/len(r):.1f}  U {sum(S.U(float(z['correct']), t) for z, t in zip(r, tk))/len(r):.2f}  finish {dict(collections.Counter(z['finish'] for z in r))}  max wall {max(z.get('wall_s', 0) for z in r)} s")
-        net = sum(L["OPER"][k]["correct"] for k in ks) - sum(L["OWN"][k]["correct"] for k in ks)
-        da = fam_boot(ks, lambda k: 100 * (float(L["OPER"][k]["correct"]) - float(L["OWN"][k]["correct"])))
-        du = fam_boot(ks, lambda k: S.U(float(L["OPER"][k]["correct"]), L["OPER"][k]["out_tokens"] or 0) - S.U(float(L["OWN"][k]["correct"]), L["OWN"][k]["out_tokens"] or 0))
-        print(f"  OPER − OWN: net {net:+d}; accuracy {da[0]:+.2f} [{da[1]:+.2f}, {da[2]:+.2f}]; utility {du[0]:+.2f} [{du[1]:+.2f}, {du[2]:+.2f}] (bootstrap by family)")
-        comp = sum(all(re.search(rf"def\s+{n}\s*\(", " ".join(L['OPER'][k].get('codes') or [])) for n in ("base", "extend", "valid")) for k in ks)
-        print(f"  OPER compliance (defines base / extend / valid): {comp} / {len(ks)}"); res[grp] = (net, da, du)
+        net = sum(L[A][k]["correct"] for k in ks) - sum(L["OWN"][k]["correct"] for k in ks)
+        da = fam_boot(ks, lambda k: 100 * (float(L[A][k]["correct"]) - float(L["OWN"][k]["correct"])))
+        du = fam_boot(ks, lambda k: S.U(float(L[A][k]["correct"]), L[A][k]["out_tokens"] or 0) - S.U(float(L["OWN"][k]["correct"]), L["OWN"][k]["out_tokens"] or 0))
+        print(f"  {A} − OWN: net {net:+d}; accuracy {da[0]:+.2f} [{da[1]:+.2f}, {da[2]:+.2f}]; utility {du[0]:+.2f} [{du[1]:+.2f}, {du[2]:+.2f}] (bootstrap by family)")
+        if A == "OPER":
+            comp = sum(all(re.search(rf"def\s+{n}\s*\(", " ".join(L[A][k].get('codes') or [])) for n in ("base", "extend", "valid")) for k in ks)
+            print(f"  OPER compliance (defines base / extend / valid): {comp} / {len(ks)}")
+        else:
+            comp = sum(bool(re.search(r"(?i)small", " ".join(L[A][k].get('codes') or []))) for k in ks)
+            print(f"  SWI compliance proxy (code mentions small instances): {comp} / {len(ks)}")
+        res[grp] = (net, da, du)
     if not complete or unknown:
         print("  REGISTERED: INCONCLUSIVE (incomplete panel or unknown token use)"); return
     ok = res["hard"][0] >= 3 and res["hard"][1][1] > 0 and res["hard"][2][1] > 0 and res["control"][0] >= -1
