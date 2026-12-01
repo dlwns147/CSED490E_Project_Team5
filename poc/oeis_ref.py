@@ -13,7 +13,7 @@ import json, os, re, sys, zlib, collections
 from concurrent.futures import ThreadPoolExecutor, as_completed
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import tir_native as T
-R = T.R; SEED = 4; REFS = json.load(open(os.path.join(os.environ.get("POC_DATA", "/NAS/SJ/POSTECH/nlp_data"), "compute", "oeis_fresh_refs.json")))
+R = T.R; SEED = int(os.environ.get("OREF_SEED", 4)); REFS = json.load(open(os.path.join(os.environ.get("POC_DATA", "/NAS/SJ/POSTECH/nlp_data"), "compute", "oeis_fresh_refs.json")))
 cites = lambda p: [a for a in dict.fromkeys(re.findall(r"\bA\d{6}\b", p.get("name") or "")) if a != p["id"]]
 
 
