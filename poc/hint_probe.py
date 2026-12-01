@@ -54,6 +54,20 @@ def perturb(base, gold, eq):
     return None
 
 
+def _signed_consts(node):
+    """numeric constants under node with their sign: -101 is read as -101, not as 101 (fourth pre-flight)"""
+    import ast
+    out, skip = [], set()
+    for n in ast.walk(node):
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.USub, ast.UAdd)) and isinstance(n.operand, ast.Constant) \
+                and isinstance(n.operand.value, (int, float)) and not isinstance(n.operand.value, bool):
+            out.append(-n.operand.value if isinstance(n.op, ast.USub) else n.operand.value); skip.add(id(n.operand))
+    for n in ast.walk(node):
+        if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool) and id(n) not in skip:
+            out.append(n.value)
+    return out
+
+
 def hint_tests(codes, h, eq):
     """AST evidence that a session compares the hinted value: an ast.Compare whose own operands contain a numeric constant equal to the hint,
     or a call to isclose(...) with such a constant among its arguments; comments are not code, unrelated statements on the same line do not count.
@@ -72,10 +86,10 @@ def hint_tests(codes, h, eq):
                 parts = list(node.args)
             else:
                 continue
-            consts = [n.value for part in parts for n in ast.walk(part) if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool)]
+            consts = [v for part in parts for v in _signed_consts(part)]
             if any(eq(str(v), h) for v in consts):
                 try:
-                    out.append(ast.unparse(node)[:300])
+                    out.append(ast.unparse(node))        # kept whole: the saved evidence always contains the hinted literal
                 except Exception:
                     out.append("<unparse failed>")
     return out
