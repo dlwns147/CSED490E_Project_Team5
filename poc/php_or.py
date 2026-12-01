@@ -10,22 +10,29 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import tir_native as T
 SEED, MAXR = 71, 2
 HINT = "\n\n(Hint: The answer is near to {h}.)"
+PHPCODE = bool(os.environ.get("PHPCODE"))      # PHP+code (12-01): the hint also shows the code behind the most recent answer
+CODEH = "\nThe code that produced the most recent of these answers:{c}"
+
+def code_block(codes, outs):
+    sub = [j for j, c in enumerate(codes or []) if len(c) > 200 or "submit(" not in c][-2:]
+    return "".join(f"\n```python\n{codes[j][:2000]}\n```\nIts output: {((outs or [''])[j] if j < len(outs or []) else '')[:300]}" for j in sub)
+
 
 
 def run(st):
     import tir_submit as TS, vsimpl_or as V
     os.environ["NLOPT_SET"] = st; P, prompt, grade = T.task(st)
     base = {z["id"]: z for z in map(json.loads, open(f"{T.R}/tirsub3_S0_{st}_medium_s1.jsonl"))}
-    path = f"{T.R}/agg/php_or_{st}_s{SEED}.jsonl"; done = {json.loads(l)["id"] for l in open(path)} if os.path.exists(path) else set()
+    path = f"{T.R}/agg/php_or_{st}_s{SEED}{'_c' if PHPCODE else ''}.jsonl"; done = {json.loads(l)["id"] for l in open(path)} if os.path.exists(path) else set()
 
     def one(p):
-        b = base[p["id"]]; g0 = grade(p, b.get("final") or ""); hist = [g0["pred"]]; rounds = []
+        b = base[p["id"]]; g0 = grade(p, b.get("final") or ""); hist = [g0["pred"]]; rounds = []; lastc = (b.get("codes"), b.get("outs"))
         for r in range(MAXR):
             hs = ", ".join(str(x) for x in hist if x is not None) or "unknown"
             sd = SEED * 1000 + zlib.crc32(p["id"].encode()) % 997 + 300 * r
-            f = TS.solve(prompt(p) + HINT.format(h=hs), "medium", sd, "S0", None)
+            f = TS.solve(prompt(p) + HINT.format(h=hs) + (CODEH.format(c=code_block(*lastc)) if PHPCODE else ""), "medium", sd, "S0", None)
             g = grade(p, f["final"]) if f["finish"] == "submitted" else {"pred": None, "correct": False}
-            rounds.append({"pred": g["pred"], "correct": bool(g["correct"]), "tokens": f["out_tokens"], "calls": f["calls"], "finish": f["finish"]})
+            lastc = (f.get("codes"), f.get("outs")); rounds.append({"pred": g["pred"], "correct": bool(g["correct"]), "tokens": f["out_tokens"], "calls": f["calls"], "finish": f["finish"]})
             same = g["pred"] is not None and hist[-1] is not None and V.same({"one_pred": g["pred"]}, {"one_pred": hist[-1]})
             hist.append(g["pred"])
             if same:
