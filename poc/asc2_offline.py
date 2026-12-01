@@ -1,4 +1,5 @@
 # ASC-2 offline read (cycle 04): independent-attempt stop-at-agreement vs PHP, accuracy and utility, stored rows only. ORO / EUO env = seed order (first = attempt 1). Run in poc/ on gs15 (stored rows there). No temporary files.
+# SUPERSEDED for OR by poc/or_regrade.py: the OR branch re-grades "\\boxed{" + str(last) + "}", which turns a stored "NBS" (no best solution) prediction into a wrong answer; or_regrade.py uses each attempt's own grade.
 import json, os, sys, glob, collections
 sys.path.insert(0, "/NAS/SJ/POSTECH/nlp/poc")
 import tir_score as S, tir_native as T, run_compute as RC, ma_effort as M, vsimpl_or as V
