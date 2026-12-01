@@ -95,9 +95,9 @@ def score():
         assert all(v == 1 for v in c.values()), ("duplicate rows", a); L[a] = {z["id"]: z for z in rows}
     complete = all(k in L[a] for a in L for k in H + C)
     if A == "SWI":       # registered amendment: the one OWN session that crashed in the harness counts as wrong with 0 tokens (conservative against SWI)
-        for k, z in L["OWN"].items():
-            if z.get("tokens_unknown"):
-                z["out_tokens"] = 0; z["tokens_unknown"] = False; z["correct"] = False
+        z = L["OWN"]["imo-shortlist-2023-a5__g6"]
+        assert z.get("tokens_unknown") and z["finish"].startswith("error JSONDecodeError") and not z["correct"], "registered crash row changed"
+        z["out_tokens"] = 0; z["tokens_unknown"] = False      # only this registered row; any other unknown keeps the panel INCONCLUSIVE
     unknown = any(L[a][k].get("tokens_unknown") for a in L for k in L[a])
     print(f"MCOP: complete panel {complete}; sessions with unknown token use {sum(bool(L[a][k].get('tokens_unknown')) for a in L for k in L[a])}")
     def fam_boot(ks, f, n=4000):
