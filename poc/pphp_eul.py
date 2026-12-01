@@ -1,0 +1,99 @@
+"""P-PHP (PREREG_DIFF registration, cycle 15, Claude): provenance-weighted stopping inside Progressive-Hint Prompting on Project Euler.
+Theory (ADOPT-FIT, HINT-DIST): a hinted re-solve copies the shown answer mostly where it cannot compute; on stored HINT-PROBE rows an agreement whose
+final value appears among the numbers printed by the session's own executed code ("computed") had precision 81.4% (86), an agreement without it 24.4%
+(41) — likelihood ratios ≈ 1.9 and ≈ 0.14.  PHP stops on any agreement.
+One run (fresh seed 90, base = the stored S0 seed-5 attempt, PHP-EUL's hint sentence and round rule, 170 Euler problems) yields both policies:
+  PHP    the paper's rule (stop at two consecutive equal answers, at most two hinted rounds)
+  P-PHP  identical, except that an UNCOMPUTED agreement in round 1 triggers one independent (unhinted) attempt; its answer replaces the agreed one
+         only if it was submitted AND computed; otherwise the agreed answer stands.
+Every generated token is charged (base included, as in PHP-EUL).  Registered rule (fixed before running): P-PHP − PHP utility paired 95% lower bound
+> 0 AND accuracy difference >= −1 point -> shown; else not shown.  Reported: trigger count, provenance precision on the new seed (out-of-sample check
+of the 81% / 24% split), flips, tokens.
+usage (gs15, TIR_ENV=1): python pphp_eul.py run <shard> <nshards> | score      Rows: results/x44/agg/pphp_eul_s90_<shard>.jsonl
+Temporary files: tir_submit.solve closes its Tool (sbx_tir_* removed)."""
+import json, os, sys, zlib, glob, collections, time
+from concurrent.futures import ThreadPoolExecutor, as_completed
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tir_native as T, run_compute as RC, ma_effort as M, hint_probe as HP
+SEED, MAXR = 90, 2
+HINT = "\n\n(Hint: The answer is near to {h}.)"
+ans = lambda f: (lambda a: RC.norm(a) if a else "")(M.ans(f or "") or "")
+
+
+def computed(a, outs):
+    return bool(a) and any(RC.norm(t) == a for t in HP.WNUM.findall(" ".join(outs or [])))
+
+
+def run(shard, nsh):
+    import tir_submit as TS
+    assert os.environ.get("TIR_ENV") == "1"
+    jobs = []
+    for st in ("euler", "eulert"):
+        P, prompt, _ = T.task(st); base = {z["id"]: z for z in map(json.loads, open(f"{T.R}/tirsub3_S0_{st}_medium_s5.jsonl"))}
+        jobs += [(st, p, prompt, base[p["id"]]) for p in P if p["id"] in base]
+    assert len(jobs) == 170
+    jobs = jobs[shard::nsh]; path = f"{T.R}/agg/pphp_eul_s{SEED}_{shard}.jsonl"
+    done = {(json.loads(l)["set"], json.loads(l)["id"]) for l in open(path) if "error" not in json.loads(l)} if os.path.exists(path) else set()
+    t0 = time.monotonic(); DEADLINE = float(os.environ.get("PP_DEADLINE_S", 4500))
+
+    def one(j):
+        st, p, prompt, b = j; gold = RC.norm(p["answer"])
+        if time.monotonic() - t0 > DEADLINE:
+            return None
+        try:
+            hist = [ans(b.get("final"))]; rounds = []
+            for r in range(MAXR):
+                hs = ", ".join(x for x in hist if x) or "unknown"
+                f = TS.solve(prompt(p) + HINT.format(h=hs), "medium", SEED * 1000 + zlib.crc32(p["id"].encode()) % 997 + 300 * r, "S0", None)
+                a = ans(f["final"]) if f["finish"] == "submitted" else ""
+                rounds.append({"pred": a, "correct": bool(a) and a == gold, "tokens": f["out_tokens"], "finish": f["finish"], "computed": computed(a, f.get("outs"))})
+                same = bool(a) and a == hist[-1]; hist.append(a)
+                if same:
+                    break
+            last = next((x for x in reversed(rounds) if x["pred"]), None)
+            php_ok = last["correct"] if last else (bool(hist[0]) and hist[0] == gold)
+            btok = int(b.get("out_tokens") or 0); php_tok = btok + sum(x["tokens"] for x in rounds)
+            trig = len(rounds) == 1 and rounds[0]["pred"] and rounds[0]["pred"] == hist[0] and not rounds[0]["computed"]
+            ind = None; pp_ok, pp_tok = php_ok, php_tok
+            if trig:
+                g = TS.solve(prompt(p), "medium", SEED * 1000 + zlib.crc32(p["id"].encode()) % 997 + 700, "S0", None)
+                ia = ans(g["final"]) if g["finish"] == "submitted" else ""; ic = computed(ia, g.get("outs"))
+                ind = {"pred": ia, "correct": bool(ia) and ia == gold, "computed": ic, "tokens": g["out_tokens"], "finish": g["finish"]}
+                pp_tok = php_tok + g["out_tokens"]
+                if ia and ic:
+                    pp_ok = ind["correct"]
+            return {"set": st, "id": p["id"], "base_pred": hist[0], "base_correct": bool(hist[0]) and hist[0] == gold, "rounds": rounds, "triggered": bool(trig),
+                    "independent": ind, "php_correct": php_ok, "php_tokens": php_tok, "pphp_correct": pp_ok, "pphp_tokens": pp_tok}
+        except Exception as e:
+            return {"set": st, "id": p["id"], "error": repr(e)[:200]}
+    with ThreadPoolExecutor(int(os.environ.get("TIR_WORKERS", 24))) as ex, open(path, "a") as fo:
+        for fu in as_completed([ex.submit(one, j) for j in jobs if (j[0], j[1]["id"]) not in done]):
+            if fu.result() is not None:
+                fo.write(json.dumps(fu.result()) + "\n"); fo.flush()
+    print("P-PHP shard", shard, "rows", sum(1 for _ in open(path)), flush=True)
+
+
+def score():
+    import math, tir_score as S
+    Z = [json.loads(l) for f in sorted(glob.glob(f"{T.R}/agg/pphp_eul_s{SEED}_*.jsonl")) for l in open(f)]
+    ok = [z for z in Z if "error" not in z]; c = collections.Counter((z["set"], z["id"]) for z in ok)
+    if len(c) != 170 or any(v != 1 for v in c.values()):
+        print(f"P-PHP: INCONCLUSIVE — {len(c)} / 170 problems complete (dups {sum(v > 1 for v in c.values())}, error rows {len(Z) - len(ok)})"); return
+    R = {(z["set"], z["id"]): z for z in ok}; ks = sorted(R); key = [k[1] for k in ks]
+    for a in ("php", "pphp"):
+        print(f"  {a.upper():5s} acc {100*sum(R[k][a+'_correct'] for k in ks)/170:.2f}%  tokens {sum(R[k][a+'_tokens'] for k in ks)/170/1000:.2f}k  U {sum(S.U(float(R[k][a+'_correct']), R[k][a+'_tokens']) for k in ks)/170:.2f}")
+    agr = [R[k] for k in ks if len(R[k]["rounds"]) == 1 and R[k]["rounds"][0]["pred"] and R[k]["rounds"][0]["pred"] == R[k]["base_pred"]]
+    for comp in (True, False):
+        s = [z for z in agr if z["rounds"][0]["computed"] == comp]
+        print(f"  round-1 agreements {'computed' if comp else 'NOT computed'}: {len(s)}, base right {sum(z['base_correct'] for z in s)} ({100*sum(z['base_correct'] for z in s)/max(1,len(s)):.1f}%)")
+    tr = [R[k] for k in ks if R[k]["triggered"]]
+    print(f"  triggered {len(tr)}: independent attempt submitted+computed {sum(bool(z['independent'] and z['independent']['pred'] and z['independent']['computed']) for z in tr)}, right {sum(bool(z['independent'] and z['independent']['correct']) for z in tr)}; flips P-PHP vs PHP: +{sum(z['pphp_correct'] and not z['php_correct'] for z in tr)} / −{sum(z['php_correct'] and not z['pphp_correct'] for z in tr)}")
+    da = S.ci([100 * (float(R[k]["pphp_correct"]) - float(R[k]["php_correct"])) for k in ks], key)
+    du = S.ci([S.U(float(R[k]["pphp_correct"]), R[k]["pphp_tokens"]) - S.U(float(R[k]["php_correct"]), R[k]["php_tokens"]) for k in ks], key)
+    print(f"  P-PHP − PHP: accuracy {da}; utility {du}")
+    acc = sum(float(R[k]["pphp_correct"]) - float(R[k]["php_correct"]) for k in ks) / 170 * 100; ulo = float(du.split("[")[1].split(",")[0])
+    print("  REGISTERED:", "SHOWN" if ulo > 0 and acc >= -1 else "NOT SHOWN", "(utility lower bound > 0 and accuracy >= −1)")
+
+
+if __name__ == "__main__":
+    run(int(sys.argv[2]), int(sys.argv[3])) if sys.argv[1] == "run" else score()
