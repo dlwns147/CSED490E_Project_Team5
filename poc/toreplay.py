@@ -51,6 +51,7 @@ def jobs():
                     J.append({"set": st, "id": z["id"], "seed": s, "status": "truncated", "gold": gold[k]}); continue
                 J.append({"set": st, "id": z["id"], "seed": s, "chain": chain, "t": t, "r": r, "gold": gold[k], "final": RC.norm(M.ans(z.get("final") or "") or "")})
     assert len(seen) == 57 * 6, ("expected 342 sessions of the frozen 57", len(seen))
+    assert (len(J), skipped["no time-out"], skipped["truncated"]) == (175, 167, 16), ("eligibility counts changed since registration", len(J), dict(skipped))
     return J, skipped
 
 
@@ -64,9 +65,10 @@ def replay(chain, limit):
             tool.start(); tool.call("0", 120); tool.call(pre, 60)
         except (TimeoutError, BrokenPipeError, EOFError, OSError) as e:
             return "startup failed " + type(e).__name__, "", 0.0, None
+        ctx_tb = 0
         for c in chain[:-1]:
             try:
-                o = tool.call(c, T.TOOL_S)
+                o = tool.call(c, T.TOOL_S); ctx_tb += "Traceback (most recent call last)" in o
             except TimeoutError:
                 return "context call timed out", "", 0.0, None
             except (BrokenPipeError, EOFError, OSError):
@@ -79,24 +81,35 @@ def replay(chain, limit):
         except (BrokenPipeError, EOFError, OSError):
             o, st = "", "crashed (memory / kill)"
         sec = time.monotonic() - t0
-        subs = [json.loads(l) for l in open(subf)] if os.path.exists(subf) else []
+        try:
+            subs = [json.loads(l) for l in open(subf)] if os.path.exists(subf) else []
+        except (OSError, ValueError):
+            subs = []
         sv = next((x["s"] for x in subs if x.get("final")), None)
-        return st, o, sec, sv
+        return (st + (f" ({ctx_tb} context calls raised)" if ctx_tb else "")), o, sec, sv
     finally:
         tool.close()      # removes the sbx_tir_* TemporaryDirectory
 
 
 def one(j):
+    try:
+        return _one(j)
+    except Exception as e:      # a harness error is recorded, never silently dropped
+        return {**{k: v for k, v in j.items() if k != "chain"}, "status": "harness error " + type(e).__name__ + ": " + str(e)[:200], "hit": False}
+
+
+def _one(j):
     if j.get("status") == "truncated":
         return {k: v for k, v in j.items() if k != "chain"}
     res = {k: v for k, v in j.items() if k != "chain"}
     s60, o60, t60, v60 = replay(j["chain"], T.TOOL_S)       # paired control: the original limit must reproduce the time-out
-    res.update(control_status=s60, control_seconds=round(t60, 2))
+    res.update(control_status=s60, control_seconds=t60)
     st, o, sec, sv = replay(j["chain"], LONG)
     toks = nums(o)
     ans = RC.norm(str(sv)) if sv is not None else (toks[-1] if toks else "")   # frozen target extraction: submitted value, else last number printed
-    res.update(status=st, seconds=round(sec, 2), out_head=o[:1500], out_tail=o[-1500:], submitted=sv, answer=ans,
-               hit=bool(j["gold"]) and st == "finished" and ans == j["gold"], own_final=bool(j.get("final")) and ans == j["final"])
+    hard = bool(j["gold"]) and any(j["gold"] in nums(c) for c in j["chain"])    # the gold is a literal in the replayed code: a guess, not a computation
+    res.update(status=st, seconds=sec, out_head=o[:1500], out_tail=o[-1500:], submitted=sv, answer=ans, gold_literal_in_code=hard,
+               hit=bool(j["gold"]) and st.startswith("finished") and "exception" not in st and not hard and ans == j["gold"], own_final=bool(j.get("final")) and ans == j["final"])
     return res
 
 
@@ -113,13 +126,14 @@ def score():
     print(f"TOREPLAY: {len(R)} sessions on {len({(r['set'], r['id']) for r in R})} problems")
     print("  long-replay status:", dict(collections.Counter(r["status"] for r in R)))
     print("  60-s control status:", dict(collections.Counter(r.get("control_status") for r in R if r["status"] != "truncated")))
-    ok = [r for r in R if r["status"] == "finished" and r.get("control_status") == "timed out" and r["seconds"] > 60]
-    nr = [r for r in R if r["status"] != "truncated" and r.get("control_status") != "timed out"]
+    ok = [r for r in R if r["status"].startswith("finished") and "exception" not in r["status"] and r.get("control_status", "").startswith("timed out") and r["seconds"] > 60]
+    nr = [r for r in R if r["status"] != "truncated" and not r.get("control_status", "").startswith("timed out")]
+    print(f"  gold appears as a literal in the replayed code (excluded from HIT): {sum(bool(r.get('gold_literal_in_code')) for r in R)}")
     print(f"  eligible (control timed out at 60 s, long replay finished after > 60 s): {len(ok)}; original time-out not reproduced: {len(nr)}")
     hits = [r for r in ok if r["hit"]]; hp = {(r["set"], r["id"]) for r in hits}
     print(f"  HIT sessions {len(hits)} on {len(hp)} problems; within 600 s: {sum(r['seconds'] <= 600 for r in hits)}; long replay reproduces the session's own wrong final: {sum(r['own_final'] for r in ok)}")
     for r in hits:
-        print(f"    {r['set']}/{r['id']} s{r['seed']}: {r['seconds']} s, submitted {r['submitted']!r}, tail {r['out_tail'][-120:]!r}")
+        print(f"    {r['set']}/{r['id']} s{r['seed']}: {r['seconds']:.1f} s, submitted {r['submitted']!r}, tail {r['out_tail'][-120:]!r}")
     fin = sorted(r["seconds"] for r in ok)
     if fin:
         print(f"  eligible runtimes: median {fin[len(fin)//2]} s, max {fin[-1]} s")
