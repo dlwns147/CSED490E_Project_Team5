@@ -6,7 +6,10 @@ sandbox the harness used (tir_native.Tool: python -I, 8 GB, no network / subproc
 3,000 characters are reported as 'truncated' and not replayed.
 Registered readout (fixed before running): HIT = the normalised gold answer equals a number token of the replayed call's output (thousands separators removed).  >= 8 sessions with a
 HIT on >= 4 distinct problems -> the residue has a compute-budget component (next: register a budget-allocation method); <= 2 HIT problems ->
-drop the compute-budget explanation; otherwise inconclusive.  Also reported: replay status (finished / timed out at 30 min / crashed),
+drop the compute-budget explanation; 3-7 HIT sessions or HITs on < 4 problems -> inconclusive.  Only HITs whose replay
+needed > 60 s count (a replay finishing within 60 s did not reproduce the original time-out and is reported separately).  Prior work in this
+project: EUL-T600 (60 -> 600 s tool limit, new trajectories) showed no accuracy / utility gain as a policy; this replay asks the narrower
+counterfactual of the identical frozen code and state.  Also reported: replay status (finished / timed out at 30 min / crashed),
 runtime, whether the replayed output contains a number equal to the session's own wrong final, per problem.
 usage (gs15 container): nice -n 10 python toreplay.py run | score      Rows: results/x44/agg/toreplay.jsonl
 Temporary files: each replay uses tir_native.Tool, whose TemporaryDirectory (sbx_tir_*) is removed by Tool.close() in a finally block."""
@@ -89,9 +92,18 @@ def score():
     print(f"TOREPLAY: {len(R)} sessions on {len({(r['set'], r['id']) for r in R})} problems; status {dict(st)}")
     print(f"  HIT sessions {len(hits)} on {len(hp)} problems: {sorted(hp)}")
     print(f"  replay output contains the session's own wrong final: {sum(bool(r.get('own_final_in_out')) for r in R)}")
+    for r in R:
+        if r["status"] == "finished" and r.get("seconds", 0) < 60:
+            r["status"] = "finished < 60 s (original time-out not reproduced)"
+    print("  status after the 60-s check:", dict(collections.Counter(r["status"] for r in R)))
+    hits = [r for r in R if r.get("hit") and r["status"] == "finished"]; hp = {(r["set"], r["id"]) for r in hits}
+    print(f"  HIT sessions that needed > 60 s: {len(hits)} on {len(hp)} problems; within 600 s: {sum(r['seconds'] <= 600 for r in hits)}")
+    for r in hits:
+        print(f"    {r['set']}/{r['id']} s{r['seed']}: {r['seconds']} s, output tail {r.get('out', '')[-120:]!r}")
     fin = [r["seconds"] for r in R if r["status"] == "finished"]
     if fin:
         fin.sort(); print(f"  finished replays: runtime median {fin[len(fin)//2]} s, max {fin[-1]} s")
+    hits = [r for r in R if r.get("hit") and r["status"] == "finished"]; hp = {(r["set"], r["id"]) for r in hits}
     v = "COMPUTE-BUDGET COMPONENT" if len(hits) >= 8 and len(hp) >= 4 else ("DROP compute-budget explanation" if len(hp) <= 2 else "INCONCLUSIVE")
     print("  REGISTERED:", v)
 
