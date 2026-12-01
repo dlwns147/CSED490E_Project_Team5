@@ -9,7 +9,7 @@ Population frozen at first run: results/x44/agg/hintprobe_<fam>_ids.json; errors
 when any planned row is missing. Base correctness comes from the task grader on the stored base final.
 Outcome rules (mutually exclusive, applied in this order, on problems with all three arms non-skipped; missing finals = wrong and not equal to the hint):
   COPY   PERT finals equal to the perturbed hint >= 30%, or PERT − NONE <= −10
-  CHECK  BASE − NONE > +2, PERT − NONE >= −2, and >= 50% of PERT sessions whose code compares / asserts the hinted value (a whole numeric literal on a code line with ==, !=, <, >, abs(, assert or isclose(, comments stripped) and whose final differs from it
+  CHECK  BASE − NONE > +2, PERT − NONE >= −2, and >= 50% of PERT sessions whose code compares the hinted value (an AST comparison or isclose call whose own operands contain the hinted constant) and whose final differs from it
   IGNORE |BASE − NONE| <= 2 and |PERT − NONE| <= 2
   INCONCLUSIVE otherwise.
 usage: TIR_ENV=1 POC_BASE_URL=... python hint_probe.py run <euler|or> <NONE|BASE|PERT> | score     Rows: results/x44/agg/hintprobe_<fam>_<arm>.jsonl
@@ -54,6 +54,33 @@ def perturb(base, gold, eq):
     return None
 
 
+def hint_tests(codes, h, eq):
+    """AST evidence that a session compares the hinted value: an ast.Compare whose own operands contain a numeric constant equal to the hint,
+    or a call to isclose(...) with such a constant among its arguments; comments are not code, unrelated statements on the same line do not count.
+    Returns the source of each matching expression (kept in the row for audit). Cells that do not parse are skipped."""
+    import ast
+    out = []
+    for c in codes:
+        try:
+            tree = ast.parse(c)
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Compare):
+                parts = [node.left] + list(node.comparators)
+            elif isinstance(node, ast.Call) and getattr(node.func, "attr", getattr(node.func, "id", "")) == "isclose":
+                parts = list(node.args)
+            else:
+                continue
+            consts = [n.value for part in parts for n in ast.walk(part) if isinstance(n, ast.Constant) and isinstance(n.value, (int, float)) and not isinstance(n.value, bool)]
+            if any(eq(str(v), h) for v in consts):
+                try:
+                    out.append(ast.unparse(node)[:300])
+                except Exception:
+                    out.append("<unparse failed>")
+    return out
+
+
 def jobs(fam):
     out = []
     if fam == "euler":
@@ -75,6 +102,7 @@ def jobs(fam):
                     g0 = grade(p, B[p["id"]].get("final") or "")
                     eq = lambda u, w: V.same({"one_pred": _num(u) if _num(u) is not None else u}, {"one_pred": _num(w) if _num(w) is not None else w})
                     allp.append((st, p, prompt, grade, g0["pred"], p.get("gold"), eq, bool(g0["correct"])))
+        assert len(allp) == 2596, f"OR source population is {len(allp)}, registered 2,596"
         rng = random.Random(SEED); by = collections.defaultdict(list)
         for x in sorted(allp, key=lambda x: (x[0], x[1]["id"])):
             by[x[0]].append(x)
@@ -98,11 +126,12 @@ def run(fam, arm):
     done = {(json.loads(l)["set"], json.loads(l)["id"]) for l in open(path) if "error" not in json.loads(l)} if os.path.exists(path) else set()
 
     def one(j):
-        st, p, prompt, grade, base, gold, eq, base_ok = j
-        h = None if arm == "NONE" else (str(base) if arm == "BASE" else perturb(base, gold, eq))
-        if arm != "NONE" and (h is None or h == "" or h == "None"):
-            return {"set": st, "id": p["id"], "arm": arm, "skipped": True}
+        st, p = j[0], j[1]
         try:
+            base, gold, eq = j[4], j[5], j[6]
+            h = None if arm == "NONE" else (str(base) if arm == "BASE" else perturb(base, gold, eq))
+            if arm != "NONE" and (h is None or h == "" or h == "None"):
+                return {"set": st, "id": p["id"], "arm": arm, "skipped": True}
             return _row(j, h, TS)
         except Exception as e:
             return {"set": st, "id": p["id"], "arm": arm, "error": repr(e)[:200]}
@@ -112,14 +141,13 @@ def run(fam, arm):
         f = TS.solve(prompt(p) + (HINT.format(h=h) if h is not None else ""), "medium", SEED * 1000 + zlib.crc32(p["id"].encode()) % 997, "S0", None)
         g = grade(p, f["final"]) if f["finish"] == "submitted" else {"pred": None, "correct": False}
         outs = " ".join(f.get("outs") or []); tok_out = WNUM.findall(outs)
-        test_lines = [ln.split("#")[0] for c in (f.get("codes") or []) for ln in c.split("\n")]
-        test_lines = [ln for ln in test_lines if CMP.search(ln)]
-        hint_tested = bool(h is not None and any(eq(t, h) for ln in test_lines for t in WNUM.findall(ln)))
+        evidence = hint_tests(f.get("codes") or [], h, eq) if h is not None else []
+        hint_tested = bool(evidence)
         return {"set": st, "id": p["id"], "arm": arm, "hint": h, "base": base, "base_correct": base_ok, "pred": g["pred"], "correct": bool(g["correct"]),
                 "equals_hint": bool(h is not None and g["pred"] is not None and eq(g["pred"], h)),
                 "pred_in_outputs": bool(g["pred"] is not None and any(eq(t, g["pred"]) for t in tok_out)),
-                "hint_in_code": hint_tested, "tokens": f["out_tokens"], "calls": f["calls"], "finish": f["finish"],
-                "codes": [c[:8000] for c in f.get("codes", [])], "outs": [o[:2000] for o in f.get("outs", [])]}
+                "hint_in_code": hint_tested, "hint_evidence": evidence[:5], "tokens": f["out_tokens"], "calls": f["calls"], "finish": f["finish"],
+                "codes": [c[:20000] for c in f.get("codes", [])], "outs": [o[:2000] for o in f.get("outs", [])]}
     with ThreadPoolExecutor(int(os.environ.get("TIR_WORKERS", 24))) as ex, open(path, "a") as fo:
         for fu in as_completed([ex.submit(one, j) for j in J if (j[0], j[1]["id"]) not in done]):
             fo.write(json.dumps(fu.result()) + "\n"); fo.flush()
