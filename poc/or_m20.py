@@ -8,6 +8,18 @@ os.environ["CONTENT"] = "values"     # or_agg reads it at import: the values-onl
 import tir_native as T
 T.R = os.path.join(T.R, "oss20"); os.makedirs(T.R, exist_ok=True)
 import tir_submit as TS          # R = T.R at import -> oss20
+_call = T.Tool.call
+
+
+def _guarded(self, code, t):
+    """amendment 2026-12-01 01:2x (as MCST-AGG20): a sandbox line that is not JSON is treated like a crashed session (restart, model told)"""
+    try:
+        return _call(self, code, t)
+    except ValueError:
+        self.kill(); return "The session produced unreadable output and was restarted; variables are lost."
+
+
+T.Tool.call = _guarded
 import or_agg as O               # OUT = T.R/agg at import -> oss20/agg
 import recipe3
 SETS = "optibench bwor easyc indc logior mamoc nl4c omtf optc optmath optnew".split()
