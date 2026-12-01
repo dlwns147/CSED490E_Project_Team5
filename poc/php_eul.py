@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import tir_native as T
 import run_compute as RC
 import ma_effort as M
-SEED, MAXR = 73, 2
+SEED, MAXR = int(os.environ.get("PHPSEED", 73)), 2      # PHP-CODE2 (12-01): seed 74
 HINT = "\n\n(Hint: The answer is near to {h}.)"
 PHPCODE = bool(os.environ.get("PHPCODE"))      # PHP+code (12-01): the hint also shows the code behind the most recent answer
 CODEH = "\nThe code that produced the most recent of these answers:{c}"
