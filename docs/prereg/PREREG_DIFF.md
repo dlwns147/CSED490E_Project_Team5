@@ -2613,3 +2613,12 @@ Both arms (OWN, SWI) fresh at seeds 22 and 23 on the same frozen 38 HARD + 29 CO
 *SWI-R amendment (2026-12-01 13:36 UTC, Codex pre-flight STOP → fixed, before any row):* score_pool asserts seeds exactly {22, 23} and the frozen 38 / 29 panels (14 / 10 families); missing files or missing / non-finite token counts → INCONCLUSIVE before any arithmetic; per-seed and pooled calls, finish types, flips against the 12-seed base rates and the keyword proxy are printed. Budget: admission window 45 min per arm run (MCOP_DEADLINE_S=2700), 4 runs → ≤ 3 GPU-h of admission plus overrun of sessions already running.
 
 *SWI-R amendment 2 (2026-12-01 14:22 UTC, after the run, BEFORE any pooled numbers were looked at):* the guard fired on one session — OWN seed 22, imo-shortlist-2023-a5__g4, harness JSONDecodeError (the same family crashed at seed 21). Repair: that one session is re-run once at the same seed (row moved to mcop_OWN_s22.crashed.jsonl); if it crashes again it counts as wrong with 0 tokens (conservative against SWI, as in SWI). No other change.
+
+### SWI-R — result (written 2026-12-01 14:27 UTC; registered score_pool; the re-run of the crashed session completed normally)
+| group | seed | OWN acc / tokens / U | SWI acc / tokens / U |
+|---|---|---|---|
+| HARD (38) | 22 | 13.2% / 10.21k / 8.05 | 13.2% / 10.09k / 8.11 |
+| HARD | 23 | 5.3% / 9.83k / 0.35 | 13.2% / 9.94k / 8.19 |
+| HARD | pooled | 9.2% / 10.02k / 4.20 | 13.2% / 10.01k / 8.15 |
+| CONTROL (29) | pooled | 98.3% / 4.23k / 96.16 | 91.4% / 4.22k / 89.27 (3 sessions ended without submitting) |
+HARD pooled SWI − OWN: net **+3**, accuracy +3.95 [−4.17, +11.84], utility +3.95 [−4.86, +12.02]; CONTROL net **−4**, accuracy −6.90 [−15.00, 0.00], **utility −6.89 [−14.53, −0.02]**. **REGISTERED: NOT SHOWN** (HARD +3 < +6; CONTROL −4 < −2). Clues: all HARD flips are on instances with stored 12-seed rates 0.08–0.42 and go both ways (7 SWI, 4 OWN); the "small"-instance keyword appears about as often in OWN sessions as in SWI ones on HARD (30 vs 28), so the instruction barely changes what the sessions do on the hard families, while on easy families it costs submissions. **Reading:** seed 21's +3 / +3 does not replicate; small-witness induction as a prompt instruction is not a method. The every-size-failing MathConstruct families remain unsolved by every interface tried (OWN, OPER, SWI; 9–16% around the 14% base rate). GS15: GPUs 6–7 empty, no sandboxes left.
