@@ -20,12 +20,19 @@ ans = lambda f: (lambda a: RC.norm(a) if a else "")(M_.ans(f or "") or "")
 FAMILIES = ["Divisor decomposition / Dirichlet convolution", "Generating functions / coefficient extraction", "Finite-state compression / transfer matrices",
             "Structural recurrence / recursive block decomposition", "Bijection / arithmetic or geometric parametrization", "Inclusion-exclusion / subset transforms",
             "Game-state quotient / exact minimax decomposition", "Linear or spectral equations for stochastic or numerical quantities"]
-ARTIFACT = ("\n\nBefore you submit, write in your final message a block exactly in this form:\nREDUCTION\nFAMILY: <the reduction family you used, or none>\n"
-            "REDUCTION: <the identity, characterization or decomposition that makes the asked size computable>\nJUSTIFICATION: <why it holds on the whole asked domain>\n"
-            "COMPLEXITY: <time and memory at the asked size>\nEND")
+ARTIFACT = ("\n\nBefore you call submit, run one python cell that assigns your reduction to a variable, exactly in this form:\n"
+            'REDUCTION = """FAMILY: <the reduction family you used, or none>\nREDUCTION: <the identity, characterization or decomposition that makes the asked size computable>\n'
+            'JUSTIFICATION: <why it holds on the whole asked domain>\nCOMPLEXITY: <time and memory at the asked size>"""')
+ART_RE = re.compile(r'REDUCTION\s*=\s*(?:r|R)?("""|\'\'\')(.*?)\1', re.S)
 MENU = ("\n\nProblems like this are usually solved by reducing them to one of these generic families (none may apply):\n" + "\n".join(f"- {f}" for f in FAMILIES) +
         "\nDecide which family applies before computing, and name it in FAMILY.")
-BAND = lambda txt: (lambda m: 0 if m <= 10**6 else 1 if m <= 10**9 else 2)(max([int(x.replace(",", "")) for x in re.findall(r"\d[\d,]{3,}", txt) if x.replace(",", "").isdigit()] or [0]))
+def BAND(txt):
+    """size band of the largest number stated: plain integers (with thousands separators) and powers 10^k / 10^{k} / a\\times 10^{k}"""
+    txt = re.sub(r"(?<=\d)(?:\\,|\\ |\s|,)(?=\d{3}(?!\d))", "", txt)          # thousands separators: \\, , "\\ ", space, comma
+    vals = [int(x) for x in re.findall(r"\d{4,}", txt)]
+    vals += [10 ** int(k) for k in re.findall(r"10\s*\^\s*\{?\s*(\d+)", txt)]
+    m = max(vals or [0])
+    return 0 if m <= 10**6 else 1 if m <= 10**9 else 2
 
 
 def population():
@@ -39,6 +46,7 @@ def population():
                 if s not in hist[k]:
                     hist[k][s] = (ans(z.get("final")), int(z.get("out_tokens") or 0))
     ks = [k for k in sorted(hist) if len(hist[k]) == 6]
+    assert len(ks) == 170 and len(hist) == 170, f"incomplete histories: {len(ks)} of {len(hist)}"
     right = lambda k, s: bool(hist[k][s][0]) and hist[k][s][0] == gold[k]
     never = [k for k in ks if not any(right(k, s) for s in range(1, 7))]
     assert len(never) == 57, f"never-right population is {len(never)}, registered 57"
@@ -52,15 +60,21 @@ def population():
         base[kk] += 1
     for kk in sorted(base):
         cand = [k for k in avail if key(k) == kk][:base[kk]]; controls += cand; avail = [k for k in avail if k not in cand]
-    while len(controls) < 19 and avail:                          # fill unmatched slots with the nearest key (same set first), recorded
-        k = avail.pop(0); controls.append(k)
+    short = 19 - len(controls)
+    for kk in sorted(base):                                      # unfilled slots: the nearest available key by an explicit distance (set 10, band 3, tercile 1), ties by id
+        need = base[kk] - sum(1 for k in controls if key(k) == kk)
+        for _ in range(max(0, need)):
+            if not avail:
+                break
+            k = min(avail, key=lambda k: (10 * (k[0] != kk[0]) + 3 * abs(key(k)[1] - kk[1]) + abs(key(k)[2] - kk[2]), k[1])); controls.append(k); avail.remove(k)
     assert len(controls) == 19, f"controls {len(controls)}"
-    return never, controls, gold, P, hist
+    return never, controls, gold, P, hist, key
 
 
 def run(arm):
     import tir_submit as TS
-    never, controls, gold, P, hist = population(); ids = [list(k) + ["never"] for k in never] + [list(k) + ["control"] for k in controls]
+    never, controls, gold, P, hist, key = population()
+    ids = [list(k) + [g, hist[k][5][0] or "unknown", list(key(k))] for g, L in (("never", never), ("control", controls)) for k in L]   # frozen: hint and matching inputs too
     idf = f"{T.R}/agg/menuprobe_ids.json"
     if os.path.exists(idf):
         assert json.load(open(idf)) == ids, "population changed since the first run"
@@ -71,15 +85,15 @@ def run(arm):
     prompts = {st: T.task(st)[1] for st in ("euler", "eulert")}
 
     def one(row):
-        st, pid, grp = row; k = (st, pid)
+        st, pid, grp, hint, _key = row; k = (st, pid)
         try:
-            q = prompts[st](P[k]) + HINT.format(h=hist[k][5][0] or "unknown") + (MENU if arm == "M" else "") + ARTIFACT
+            q = prompts[st](P[k]) + HINT.format(h=hint) + (MENU if arm == "M" else "") + ARTIFACT
             f = TS.solve(q, "medium", SEED * 1000 + zlib.crc32(pid.encode()) % 997, "S0", None)
             a = ans(f["final"]) if f["finish"] == "submitted" else ""
-            fam = re.findall(r"FAMILY:\s*(.+)", f.get("final") or "")
-            art = re.findall(r"REDUCTION\s*\n(.*?)\nEND", f.get("final") or "", re.S)
+            arts = [m.group(2) for c in (f.get("codes") or []) for m in ART_RE.finditer(c)]
+            art = arts[-1:] ; fam = re.findall(r"FAMILY:\s*(.+)", art[0]) if art else []
             return {"set": st, "id": pid, "group": grp, "arm": arm, "pred": a, "correct": bool(a) and a == gold[k], "family": fam[-1].strip()[:120] if fam else "",
-                    "artifact": art[-1][:4000] if art else "", "tokens": f["out_tokens"], "calls": f["calls"], "finish": f["finish"], "final": (f.get("final") or "")[-6000:]}
+                    "artifact": art[0] if art else "", "tokens": f["out_tokens"], "calls": f["calls"], "finish": f["finish"], "final": (f.get("final") or "")[-6000:]}
         except Exception as e:
             return {"set": st, "id": pid, "group": grp, "arm": arm, "error": repr(e)[:200]}
     with ThreadPoolExecutor(int(os.environ.get("TIR_WORKERS", 24))) as ex, open(path, "a") as fo:
@@ -91,7 +105,7 @@ def run(arm):
 
 def score():
     from math import comb
-    ids = [tuple(x) for x in json.load(open(f"{T.R}/agg/menuprobe_ids.json"))]
+    ids = [tuple(x[:3]) for x in json.load(open(f"{T.R}/agg/menuprobe_ids.json"))]
     L = {a: {(z["set"], z["id"]): z for z in map(json.loads, open(f"{T.R}/agg/menuprobe_{a}.jsonl")) if "error" not in z} for a in ("P", "M")}
     miss = {a: sum(1 for st, pid, _ in ids if (st, pid) not in L[a]) for a in L}
     if any(miss.values()):
@@ -101,7 +115,8 @@ def score():
         p, m = (sum(L[a][k]["correct"] for k in ks) for a in ("P", "M"))
         b = sum(L["M"][k]["correct"] and not L["P"][k]["correct"] for k in ks); c = sum(L["P"][k]["correct"] and not L["M"][k]["correct"] for k in ks)
         pv = sum(comb(b + c, i) for i in range(b, b + c + 1)) / 2 ** (b + c) if b + c else 1.0      # one-sided exact McNemar, M > P
-        print(f"MENU-PROBE {grp} ({len(ks)}): P right {p}, M right {m}; discordant M-only {b}, P-only {c}; one-sided exact McNemar p = {pv:.3f}")
+        verdict = ("SHOWN (M > P)" if (pv <= 0.05 and b - c >= 4) else "benefit not demonstrated under this protocol") if grp == "never" else "(controls, reported)"
+        print(f"MENU-PROBE {grp} ({len(ks)}): P right {p}, M right {m}; discordant M-only {b}, P-only {c}; one-sided exact McNemar p = {pv:.3f} -> {verdict}")
         for a in ("P", "M"):
             fams = collections.Counter(L[a][k]["family"].split("/")[0].strip()[:40] or "(none)" for k in ks)
             print(f"  {a}: median tokens {sorted(L[a][k]['tokens'] for k in ks)[len(ks)//2]/1000:.1f}k, artifacts {sum(bool(L[a][k]['artifact']) for k in ks)}, families {dict(fams.most_common(5))}")
