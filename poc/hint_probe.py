@@ -9,7 +9,7 @@ Population frozen at first run: results/x44/agg/hintprobe_<fam>_ids.json; errors
 when any planned row is missing. Base correctness comes from the task grader on the stored base final.
 Outcome rules (mutually exclusive, applied in this order, on problems with all three arms non-skipped; missing finals = wrong and not equal to the hint):
   COPY   PERT finals equal to the perturbed hint >= 30%, or PERT − NONE <= −10
-  CHECK  BASE − NONE > +2, PERT − NONE >= −2, and >= 50% of PERT sessions whose code contains the hinted value as a numeric literal and whose final differs from it
+  CHECK  BASE − NONE > +2, PERT − NONE >= −2, and >= 50% of PERT sessions whose code compares / asserts the hinted value (a whole numeric literal on a code line with ==, !=, <, >, abs(, assert or isclose(, comments stripped) and whose final differs from it
   IGNORE |BASE − NONE| <= 2 and |PERT − NONE| <= 2
   INCONCLUSIVE otherwise.
 usage: TIR_ENV=1 POC_BASE_URL=... python hint_probe.py run <euler|or> <NONE|BASE|PERT> | score     Rows: results/x44/agg/hintprobe_<fam>_<arm>.jsonl
@@ -22,7 +22,8 @@ import run_compute as RC
 import ma_effort as M
 SEED = 81; HINT = "\n\n(Hint: The answer is near to {h}.)"; ARMS = ("NONE", "BASE", "PERT")
 ans = lambda f: (lambda a: RC.norm(a) if a else "")(M.ans(f or "") or "")
-NUM = re.compile(r"-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+WNUM = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\w.])")      # whole numeric tokens only (not inside identifiers)
+CMP = re.compile(r"==|!=|<=|>=|(?<![<-])<(?![<=])|(?<![-=>])>(?![>=])|\babs\(|\bassert\b|\bisclose\(")   # a comparison / assertion on the line
 
 
 def _num(x):
@@ -88,6 +89,7 @@ def jobs(fam):
 def run(fam, arm):
     import tir_submit as TS
     J = jobs(fam); idf = f"{T.R}/agg/hintprobe_{fam}_ids.json"; ids = [[j[0], j[1]["id"]] for j in J]
+    assert len(J) == {"euler": 170, "or": 300}[fam], f"registered population size not met: {len(J)}"
     if os.path.exists(idf):
         assert json.load(open(idf)) == ids, "population changed since the first run"
     else:
@@ -101,17 +103,23 @@ def run(fam, arm):
         if arm != "NONE" and (h is None or h == "" or h == "None"):
             return {"set": st, "id": p["id"], "arm": arm, "skipped": True}
         try:
-            f = TS.solve(prompt(p) + (HINT.format(h=h) if h is not None else ""), "medium", SEED * 1000 + zlib.crc32(p["id"].encode()) % 997, "S0", None)
+            return _row(j, h, TS)
         except Exception as e:
             return {"set": st, "id": p["id"], "arm": arm, "error": repr(e)[:200]}
+
+    def _row(j, h, TS):
+        st, p, prompt, grade, base, gold, eq, base_ok = j
+        f = TS.solve(prompt(p) + (HINT.format(h=h) if h is not None else ""), "medium", SEED * 1000 + zlib.crc32(p["id"].encode()) % 997, "S0", None)
         g = grade(p, f["final"]) if f["finish"] == "submitted" else {"pred": None, "correct": False}
-        outs = " ".join(f.get("outs") or []); codes = "\n".join(f.get("codes") or [])
-        tok_out = NUM.findall(outs); tok_code = NUM.findall(codes)
+        outs = " ".join(f.get("outs") or []); tok_out = WNUM.findall(outs)
+        test_lines = [ln.split("#")[0] for c in (f.get("codes") or []) for ln in c.split("\n")]
+        test_lines = [ln for ln in test_lines if CMP.search(ln)]
+        hint_tested = bool(h is not None and any(eq(t, h) for ln in test_lines for t in WNUM.findall(ln)))
         return {"set": st, "id": p["id"], "arm": arm, "hint": h, "base": base, "base_correct": base_ok, "pred": g["pred"], "correct": bool(g["correct"]),
                 "equals_hint": bool(h is not None and g["pred"] is not None and eq(g["pred"], h)),
                 "pred_in_outputs": bool(g["pred"] is not None and any(eq(t, g["pred"]) for t in tok_out)),
-                "hint_in_code": bool(h is not None and any(eq(t, h) for t in tok_code)),
-                "tokens": f["out_tokens"], "calls": f["calls"], "finish": f["finish"], "codes": [c[:2000] for c in f.get("codes", [])], "outs": [o[:300] for o in f.get("outs", [])]}
+                "hint_in_code": hint_tested, "tokens": f["out_tokens"], "calls": f["calls"], "finish": f["finish"],
+                "codes": [c[:8000] for c in f.get("codes", [])], "outs": [o[:2000] for o in f.get("outs", [])]}
     with ThreadPoolExecutor(int(os.environ.get("TIR_WORKERS", 24))) as ex, open(path, "a") as fo:
         for fu in as_completed([ex.submit(one, j) for j in J if (j[0], j[1]["id"]) not in done]):
             fo.write(json.dumps(fu.result()) + "\n"); fo.flush()
