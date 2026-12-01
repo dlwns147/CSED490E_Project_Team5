@@ -149,6 +149,9 @@ def score_pool():
             rows = [json.loads(l) for l in open(f)] if os.path.exists(f) else []
             c = collections.Counter(z["id"] for z in rows); assert all(v == 1 for v in c.values()), ("duplicate rows", a, sd)
             L[(a, sd)] = {z["id"]: z for z in rows}
+    z = L[("OWN", 22)].get("imo-shortlist-2023-a5__g4")      # SWI-R amendment 2: the re-run of the one crashed session; if it crashed again: wrong, 0 tokens
+    if z is not None and z.get("tokens_unknown") and z["finish"].startswith("error JSONDecodeError"):
+        z["out_tokens"] = 0; z["tokens_unknown"] = False; z["correct"] = False; print("  (amendment 2 applied: OWN s22 a5 g4 crashed again -> wrong, 0 tokens)")
     bad_tok = lambda z: z.get("tokens_unknown") or not isinstance(z.get("out_tokens"), (int, float)) or not math.isfinite(z["out_tokens"])
     complete = all(k in L[x] for x in L for k in H + C); unknown = sum(bool(bad_tok(z)) for x in L for z in L[x].values())
     print(f"SWI-R seeds {seeds}: complete {complete}; sessions with missing / unknown token counts {unknown}")
