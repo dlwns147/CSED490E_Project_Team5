@@ -68,13 +68,28 @@ def predict_zero_count(a, b, pi0, n, N, B=2000, seed=1):
     return N * q, np.percentile(cnt, 5), np.percentile(cnt, 95)
 
 
+def predict_zero_count_refit(a, b, pi0, zi, n, N, B=400, seed=1):
+    """audit fix (rloop import audit E-0012, 2026-12-02): the REGISTERED 90% parametric-bootstrap interval with refits.
+    Each replicate simulates N problems from the fitted model (p_i, then first-3-seed successes and the all-n outcome
+    with the same p_i), refits the same model family on the simulated first-3 counts, and records the all-n zero count
+    predicted by the refit plus its binomial sampling noise.  Interval = 5th / 95th percentile."""
+    rng = np.random.default_rng(seed); out = []
+    for _ in range(B):
+        p = rng.beta(a, b, N); p[rng.random(N) < pi0] = 0.0
+        s3 = rng.binomial(3, p)
+        a2, b2, q2, _f = fit(s3, 3, zi)
+        out.append(rng.binomial(N, p_zero(a2, b2, q2, n)))
+    return N * p_zero(a, b, pi0, n), np.percentile(out, 5), np.percentile(out, 95)
+
+
 def t1(name, C, n_all):
     keys = sorted(C); N = len(keys)
     s3 = np.array([sum(C[k][s] for s in sorted(C[k])[:3]) for k in keys]); obs0 = sum(1 for k in keys if sum(C[k].values()) == 0)
     print(f"[T1] {name}: {N} problems; first-3-seed success counts {dict(collections.Counter(s3.tolist()))}; observed all-{n_all}-seed zeros {obs0}")
     out = {}
     for zi in (True, False):
-        a, b, pi0, f = fit(s3, 3, zi); m, lo, hi = predict_zero_count(a, b, pi0, n_all, N)
+        a, b, pi0, f = fit(s3, 3, zi)
+        m, lo, hi = (predict_zero_count_refit(a, b, pi0, zi, n_all, N) if os.environ.get("BOOT") == "refit" else predict_zero_count(a, b, pi0, n_all, N))
         inside = lo <= obs0 <= hi; out[zi] = inside
         pk = [(1 - pi0) * (1 - math.exp(betaln(a, b + k) - betaln(a, b))) for k in (1, 2, 3, n_all)]
         print(f"   {'ZIBB ' if zi else 'BB   '} a={a:.3f} b={b:.3f} pi0={pi0:.3f} NLL={f:.2f}; predicted all-{n_all} zeros {m:.1f} [{lo:.0f}, {hi:.0f}] -> {'inside' if inside else 'OUTSIDE'}; pass@1,2,3,{n_all} = {', '.join(f'{100*x:.1f}' for x in pk)}; ceiling 1-pi0 = {100*(1-pi0):.1f}%")

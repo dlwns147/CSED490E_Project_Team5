@@ -2739,3 +2739,36 @@ Held-out log-loss per attempt, difficulty = log(1 + output tokens) + log(1 + too
 
 ### SPEC-AGG — result (written 2026-12-01 23:15 UTC; poc/spec_agg_score.py; exploratory)
 55 fresh-OEIS sequences citing omitted definitions, three attempts per prompt: **original (seeds 1–3)** pass@1 50.9%, pass@3 54.5%, plurality-of-3 53.3% (gain **+2.4**), three-way agreement 56.4%, 2.37k tokens / attempt; **REF (seeds 4–6)** pass@1 68.5%, pass@3 74.5%, plurality 69.7% (gain **+1.2**), agreement 69.1%, 2.85k. REF − original: plurality-gain difference −1.2 [−4.8, +1.8], agreement +12.7 [0.0, +25.5] → by the registered rule (gain smaller AND agreement higher) **H is supported directionally, but neither difference is resolved** (the agreement interval touches 0; the gain interval spans 0). **Against the model's parenthetical prediction, pass@3 − pass@1 grew (3.6 → 6.0)**: completing the definition makes attempts agree more and raises the single-attempt rate, yet leaves more right answers outside the plurality — the remaining disagreements are no longer competing readings a vote can resolve. Reading: an aggregation method's measured value on this benchmark depends on specification completeness (direction consistent, magnitudes unresolved at n = 55); pass@k headroom and plurality gain move in opposite directions, so "coverage headroom" is not a proxy for what a selector can recover.
+
+## Import audit of the record and corrections (written 2026-12-02 03:27 UTC; the project now runs under an adapted ai-research-loop process, ledger in the untracked host/rloop)
+The 23 completed experiments since PHP-OR were cut verbatim from this record and audited independently by Codex (read-only; no measurement). 17 passed with no blocking finding. 6 had a blocking finding. Corrections by Claude:
+
+**E-0005 OR-REGRADE.**
+- (i) The PHP "upper bound" was not a bound: base-answer imputation neither bounds corrected PHP finals nor the trajectory under a corrected hint. Relabelled **imputation**. Corrected PHP on OR is **unidentified** and is measured by E-0025 below.
+- (ii) Reconciliation (poc/or_regrade_reconcile.py, gs15, stored rows) of the 27 seed-1 flips (old wrong → corrected right): PHP recorded right on 23, wrong on 4.
+  - Of PHP's 56 repairs of a wrong base, **23 (not 20)** are this artifact.
+  - The imputation adds exactly those 4 rows (+0.15 points), which matches 83.44 → 83.60.
+  - Also 13 rows where a right base became a wrong PHP final.
+
+**E-0010 CPS-ORACLE.** The BMO encoding assumes one swap per step while the statement allows many, so BMO's 3 solved instances are checker acceptance, not statement validity. Statement-and-checker-valid families: **1 / 11** (imo-shortlist-2016-c4), not 2 / 11. The stop decision stands.
+
+**E-0012 THEORY-ZIBB.** The registered 90% parametric bootstrap with refits (B = 400; BOOT=refit python poc/theory_fit.py) replaces the fixed-parameter interval:
+- Euler: ZIBB 56.4 [41, 73], BB 53.7 [41, 68], observed 57. Both inside.
+- MathConstruct: ZIBB 25.8 [12, 41], BB 13.9 [6, 25], observed 15. **Both inside.**
+- H1 still fails, but for the opposite reason: the 3-seed data **cannot distinguish** a zero-success atom from a plain beta-binomial.
+- The earlier "point mass at p = 0 refuted on MathConstruct" is **withdrawn**. H2 (OEIS π0 0.42 ≥ 0.17) and H3 (AUROC 0.554) are unchanged.
+
+**E-0019 SPEC-AGG.** The registered rule "error vectors are invalid and never agree" was not implemented: the vectors store execution statuses. Fixed in poc/spec_agg_score.py: an entry that is not an integer makes the vector invalid. Re-scored:
+- Original agreement 56.4 → **54.5%**; REF agreement 69.1% (unchanged).
+- Agreement difference **+14.5 [+1.8, +27.3]** (was +12.7 [0, +25.5]).
+- Plurality-gain difference −1.2 [−4.8, +1.8] (unchanged).
+- Exploratory direction unchanged.
+
+**E-0001 PHP baselines.** The Euler and MathConstraint rows pass. The OR row is withdrawn until E-0025.
+
+**E-0023 FALSE-STEPS.** The labels mixed standalone truth with entailment in context (ex falso from earlier false haves). It is being re-labelled with three separately defined fields on all 70 obligations (30 single + 40 multi), blind to the earlier labels; the result follows.
+
+## Registration E-0025 PHP-OR-C (written 2026-12-02 03:27 UTC, before any row; prereg host/rloop/experiments/E-0025/prereg.md, sha256 01f58a49197b…)
+PHP-OR re-run under the corrected OR grader. The grade of the base, the hint values and every round all use poc/or_regrade.grader. Fresh round seeds 72; finals stored. Base = stored S0 seed-1 attempt; PHP's hint sentence and stop rule are unchanged. All 2,596 OR problems with a seed-1 attempt, gpt-oss-120b on gs15 GPUs 6–7.
+
+Read (poc/php_or_c.py score): one attempt and ASC-2 (corrected, stored seeds 1/2/5) vs PHP-OR-C. Accuracy and U, paired bootstrap clustered by set. A calibration measurement with no direction claimed; it replaces E-0001's OR row whatever it is. INCOMPLETE after one resume → infeasible as run.

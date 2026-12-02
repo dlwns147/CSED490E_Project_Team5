@@ -3,7 +3,7 @@ prompt seeds 1-3 (tir_oeisf_medium_s1..3) with REF seeds 4-6 (agg/oeisref_REF_s4
 over all available terms (<= 20, offset as stored); empty / error vectors are invalid and never agree.  pass@1 = mean correctness over 3 attempts;
 pass@3 = any correct; plurality = most frequent valid vector, ties resolved uniformly (expected correctness); gain = plurality − pass@1;
 agreement = all three valid vectors identical.  Paired bootstrap by sequence.  usage (gs15): python spec_agg_score.py      No files written."""
-import json, os, sys, random, collections
+import json, os, sys, random, collections, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tir_native as T, oeis_ref as O
 P, prompt, grade = T.task("oeisf"); want = sorted(p["id"] for p in P if O.cites(p)); assert len(want) == 55
@@ -14,7 +14,12 @@ def load(path):
 ORIG = [load(f"{T.R}/tir_oeisf_medium_s{s}.jsonl") for s in (1, 2, 3)]
 REF = [load(f"{T.R}/agg/oeisref_REF_s{s}.jsonl") for s in (4, 5, 6)]
 def vec(z):
-    p = z.get("pred"); return tuple(str(x) for x in p) if isinstance(p, list) and p else None
+    # audit fix (rloop import audit E-0019, 2026-12-02): run_seq stores execution statuses ("timeout", "error", ...) inside the
+    # vector, so identical error vectors used to count as agreement.  Registered rule: a vector with any non-integer entry is invalid.
+    p = z.get("pred")
+    if not (isinstance(p, list) and p) or not all(re.fullmatch(r"-?\d+", str(x).strip()) for x in p):
+        return None
+    return tuple(str(x).strip() for x in p)
 def stats(A):
     out = {}
     for k in want:
@@ -28,7 +33,7 @@ def stats(A):
         else:
             plur = 0.0
         out[k] = {"p1": sum(ok) / 3, "p3": float(any(ok)), "plur": plur, "agree": float(len(valid) == 3 and len(c) == 1),
-                  "tok": sum(int(z.get("out_tokens") or 0) for z in zs) / 3}
+                  "tok": sum(int(z["out_tokens"]) for z in zs) / 3}   # audit: a missing token count now fails loudly
     return out
 S = {"original (s1-3)": stats(ORIG), "REF (s4-6)": stats(REF)}
 for nm, st in S.items():
