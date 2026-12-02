@@ -2872,3 +2872,31 @@ Read (poc/php_or_c.py score): one attempt and ASC-2 (corrected, stored seeds 1/2
   - r ≤ 0.66 is an observed range, not an upper bound;
   - the inverted-U is the C-0046 model, not an observed mechanism.
 - The utility losses are point estimates.
+
+## E-0042 STRAT-LEDGER — where the hindsight headroom sits: visible vs silent failures (written 2026-12-02 10:11 UTC; locked by the loop's own iteration-7 synthesis; four Codex pre-flight rounds; poc/stratledger.py and stratledger_traces.py; zero GPU, stored rows, recorded labels)
+**Definitions.**
+- "Visible" means attempt 1 did not submit or, on Euler and OR, has no final answer or no provenance. "Silent" means it looks normal.
+- S1 = E[silent attempt 1 wrong × (100·Y₂ − c₂)]: the value of a perfect, free checker that replaces silent wrong attempts with attempt 2.
+- Power gate per family: 2.80·SE ≤ 1 U, frozen before results.
+- Known-answer tests: all passed, with 20,000 resamples. Reproduction check: E-0035's +7.14 / +2.85 / +6.45 U matched.
+
+| family | power gate | S1 (silent-checker value) | H = H_visible + H_silent (K=2 hindsight headroom) | VISIBLE-REPLACE − ONE |
+|---|---|---|---|---|
+| Euler (170) | **underpowered** (MDE 1.62 U) | point +2.83 (no interval) | 7.14 = 3.43 + **3.70** | +0.28 U |
+| OR (2,596) | pass | **+2.18 [+1.73, +2.64] → imprecise** around 2 U | 2.85 = 0.57 + **2.28** | +0.42 U |
+| MathConstruct (276) | **underpowered** (MDE 1.97 U) | point +4.71 (no interval) | 6.45 = 1.26 + **5.19** | +1.07 U |
+
+- **Submitted-status gate A_Z, OR:** 2.29 [1.66, 2.98], imprecise. No A_Z decision on the underpowered families.
+- **Cost sensitivity:** changes nothing.
+- **Traces:**
+  - Generation truncation is rare: 4 / 1,020 rows on Euler, 0 on OR, 10 on MathConstruct.
+  - Stored code was cut at 3,000 characters in 9.5% of Euler rows and 1.5% of OR rows.
+  - The attempts are independent S0 seeds with no lineage fields.
+  - Logits are not stored.
+
+**Reading** (descriptive; registered decisions are only "underpowered" and "imprecise"):
+- Most of the hindsight headroom sits in **silent** failures: wrong answers that look normal. That is about half on Euler, 80% on OR and MathConstruct.
+- Replacing **visibly** failed attempts recovers only +0.3 to +1.1 U.
+- A method worth building therefore has to detect silent errors, i.e. a real checker, not a trace or status flag.
+- On OR even a perfect free silent-checker is borderline at 2 U.
+- The bounded manual audit of the top-30 contributing pairs per family (prereg) has not been done. No substantive claim rests on these numbers yet.
