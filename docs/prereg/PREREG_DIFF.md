@@ -2897,6 +2897,6 @@ Read (poc/php_or_c.py score): one attempt and ASC-2 (corrected, stored seeds 1/2
 **Reading** (descriptive; registered decisions are only "underpowered" and "imprecise"):
 - Most of the hindsight headroom sits in **silent** failures: wrong answers that look normal. That is about half on Euler, 80% on OR and MathConstruct.
 - Replacing **visibly** failed attempts recovers only +0.3 to +1.1 U.
-- A method worth building therefore has to detect silent errors, i.e. a real checker, not a trace or status flag.
+- *(Removed after the E-0042 audit round 0: an earlier sentence said a method must be a real checker rather than a trace or status flag. That necessity is not established by this restricted, inconclusive accounting. Only the visible-failure replacement rule and the perfect silent checker were evaluated.)*
 - On OR even a perfect free silent-checker is borderline at 2 U.
 - The bounded manual audit of the top-30 contributing pairs per family (prereg) has not been done. No substantive claim rests on these numbers yet.
