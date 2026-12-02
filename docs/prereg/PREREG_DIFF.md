@@ -2857,6 +2857,11 @@ Read (poc/php_or_c.py score): one attempt and ASC-2 (corrected, stored seeds 1/2
 
 **Reading** (theory: loop claim C-0046).
 - The value of buying attempt 2 is 100·p(1−p)(2r−1) − c, where p is the chance an attempt is right, r the signal's within-pair accuracy, and c the cost of the extra attempt.
-- With r ≤ 0.66, (2r − 1) ≤ 0.32 and p(1−p) ≤ 0.25, so the gain is at most about 8 U before cost, and only for problems near p = ½. That does not pay for a second attempt (about 4.5 U on Euler).
-- The E-0035 headroom (7–14 U) exists, but these trace signals identify a small part of it.
-- The open question for C-0035 is whether a **checking** signal can push r much higher, toward 1. Candidates: execution against a small instance, or the MathConstruct checker run on its own output. Bounded from below, a gain needs r ≳ 0.5 + c / (200·p(1−p)), i.e. r ≳ 0.59 at p = ½ on Euler.
+- With r ≤ 0.66, (2r − 1) ≤ 0.32 and p(1−p) ≤ 0.25, the gross gain is at most about 8 U, and only for problems near p = ½.
+- A gain needs r > 0.5 + c / (200·p(1−p)). On Euler (c ≈ 4.5 U) that is r > 0.59 at p = ½. "Finished normally" (0.66) clears it only on mid-difficulty problems.
+- Applied to every problem, as above, the second attempt is mostly bought where p ≈ 0 or 1. It cannot rescue anything there, so every signal loses on average. This is the inverted-U of C-0046.
+- (Correction while writing: an earlier draft of this paragraph said these signals "do not pay". That is true only unconditionally.)
+- Two open questions follow:
+  - C-0047: is there a **pre-payment gate** that finds the mid-p problems before the second attempt is bought?
+  - C-0035: can a **checking** signal push r toward 1? Candidates: execution against a small instance, or the MathConstruct checker on its own output.
+- The E-0035 headroom (7–14 U) exists. These trace signals, used ungated, identify little of it.
