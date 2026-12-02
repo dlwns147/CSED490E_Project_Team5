@@ -2970,3 +2970,22 @@ Over the 6 rotations:
 - **Claims narrowed:** "matches ASC-2" (equivalence), "no label-free selector worth paying for on Euler/OR" (selector-wide), the mechanism, and "attainable hindsight room" are not established.
 - **Statistical caveats:** the intervals do not refit τ inside the bootstrap.
 - **Pareto reporting:** to be added in the next comparison chart.
+
+## E-0100 RESTART confirmation — fresh Euler seeds 21–26 (written 2026-12-02 19:29 UTC; confirm tier; registered and hash-locked before the fresh rows existed; poc/restart_confirm.py; gs15 GPUs 0, 3–7, about 6 GPU-h generation)
+**Setting.** Part A, standard no-check. RESTART: cap each attempt at 38,000 tokens; stop at the first attempt that finished 'submitted'; at most 2 attempts. These parameters were frozen from pilot P01.
+
+| arm (170 problems × 6 rotations) | accuracy | mean tokens |
+|---|---|---|
+| ONE | 50.7% | 10.53k |
+| **RESTART** | **53.3%** | 14.28k |
+| ASC-2 (stop at agreement) | 54.1% | 27.09k |
+| ALWAYS-SHORTER | 51.9% | 21.06k |
+
+**Registered verdicts.**
+- **RESTART − ONE:** accuracy **+2.65 [+1.57, +3.82]** for tokens +3.75k [+2.97, +4.58] → **IMPROVES ON ONE.** This replicates pilot P01 (+2.55 on stored seeds).
+- **RESTART − ASC-2:** accuracy −0.78 [−2.16, +0.69], tokens **−12.80k [−14.34, −11.30]** → **not shown.** The registered 1-point non-inferiority margin is not met (lower limit −2.16). RESTART uses 53% fewer tokens than ASC-2, and its accuracy difference is not resolved.
+
+**Traces.**
+- 778 rotations completed at attempt 1, 104 at attempt 2, and 138 never completed.
+- So 10% of first attempts are rescued by a restart.
+- Mechanism (descriptive): the gain comes entirely from replacing unfinished first attempts. No answer checker is used.
