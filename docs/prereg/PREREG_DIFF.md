@@ -2807,3 +2807,26 @@ Read (poc/php_or_c.py score): one attempt and ASC-2 (corrected, stored seeds 1/2
 - Corrected wording: "equals independent stop-at-agreement" overstates equivalence. ASC-2 − PHP is +0.00 [−0.55, +0.48] accuracy; the interval contains 0, which does not establish equivalence.
 - Token accounting excludes work discarded by the 3 failed-then-resumed rows.
 - E-0001 together with E-0026 now serves as the computation calibration baseline (PHP on Euler, MathConstraint and OR). The original OR RECIPE-vs-PHP contrast stays unvalidated.
+
+## E-0035 HEADROOM-3 — priced oracle headroom (written 2026-12-02 06:23 UTC; registration and three pre-flight rounds in the untracked ledger, host/rloop/experiments/E-0030, E-0032, E-0034 → E-0035; poc/headroom.py, zero GPU, stored rows)
+**Question.** Is there ≥ 2.0 U of priced headroom for a perfect verifier with optimal stopping over ≤ K stored independent attempts, compared with a fixed same-class baseline: ONE for K = 2, ASC-2 for K = 3?
+- Labels and tokens are as recorded.
+- Simultaneous 95% intervals, problem-clustered bootstrap.
+- Known-answer test: joint coverage 186 / 200 against an independent simulation truth.
+
+| family | K = 2: O₂ − ONE | K = 3: O₃ − ASC-2 | O₃ − PHP (descriptive) | pass@1 → pass@3 |
+|---|---|---|---|---|
+| Euler (170) | **+7.14 [+5.10, +9.27]** | **+14.30 [+11.23, +17.60]** | +8.43 [+3.51, +13.85] | 51.5 → 62.2 |
+| OR (2,596) | **+2.85 [+2.37, +3.35]** | **+3.89 [+3.02, +4.80]** | +3.79 [+2.84, +4.80] | 83.0 → 87.0 |
+| MathConstruct (276) | **+6.45 [+4.34, +8.79]** | **+12.32 [+8.72, +16.36]** | — | 80.2 → 89.5 |
+
+**Registered verdict.** Every lower limit is above 2.0 U, so the scoped claim C-0041 ("no useful headroom") is **refuted on all six cells**.
+- The zero-token-row cost sensitivity (5 MathConstruct rows) flipped nothing.
+- Caveats:
+  - 43 graded-right MathConstruct rows have empty stored boxed text. ASC-2's agreement counts them as empty, so ASC-2 is understated there.
+  - OR labels carry the known gold defects (E-0006).
+
+**Reading.**
+- The earlier S2 conjecture that "PHP is already at the oracle frontier at this price" (loop iteration 1, C-0025) is wrong. A perfect selector over the same stored attempts would beat PHP by about 3.8 (OR) to 8.4 (Euler) U.
+- On Euler, ASC-2's stopping rule is worse than one attempt: U 41.8 vs 46.2. Agreement on Euler is costly and often wrong.
+- The binding question is therefore **identification**: whether any observable signal can tell, before paying, which attempt is right and when to stop. That question is C-0034 / C-0035 (signal conversion), now unblocked.
