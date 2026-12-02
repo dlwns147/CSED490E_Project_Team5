@@ -2940,3 +2940,28 @@ Over the 6 rotations:
 - The design also had a compliance defect: verdicts were missing. "No verdict → FAIL" turned that defect into many needless re-solves.
 - A fair setting-(ii) test would need a verdict channel the tool arm cannot override. That is left as a secondary extension.
 - The standard no-check setting is the next target.
+
+## E-0047 GATE-NC — token-gated second attempt with a label-free shorter-attempt selector, STANDARD NO-CHECK setting (written 2026-12-02 14:04 UTC; stored rows, zero GPU; τ cross-fitted on 5 problem folds; Codex pre-flight GO after the E-0046 STOP)
+**Trade-off.** Accuracy and mean tokens, all seed rotations; Δ is the paired 95% interval vs ONE.
+
+| | ONE | ALWAYS-2 (shorter) | **GATE-NC** | ASC-2 | hindsight bound |
+|---|---|---|---|---|---|
+| Euler (170) | 51.5% @ 10.50k | 52.0% @ 21.00k | 51.5% @ 10.50k (τ = ∞: never buys) | 54.8% @ 27.20k | 55.5% @ 10.92k |
+| OR (2,596) | 83.0% @ 1.17k | 82.9% @ 2.34k | 83.0% @ 1.17k (τ = ∞) | 83.8% @ 2.52k | 84.4% @ 1.19k |
+| **MathConstruct (276)** | 80.2% @ 5.17k | 82.3% @ 10.33k | **82.1% @ 7.05k** | 82.2% @ 14.71k | 84.6% @ 5.45k |
+
+**Registered verdicts.**
+- **MathConstruct: GATE-NC IMPROVES the trade-off over ONE.**
+  - Accuracy +1.87 [+0.89, +2.94] points for +1.88k tokens [+1.21, +2.62]: 1.00 point per extra ktok, against ALWAYS's 0.40.
+  - Descriptively, it **matches ASC-2's accuracy** (−0.12 [−1.22, +0.96]) **with 7.65k fewer tokens** [−8.53, −6.80].
+- **Euler and OR: not shown.** The cross-fitted gate chose never to buy, so it collapses to ONE.
+- **Euler vs PHP** (paired base seed 5): GATE 51.8% @ 9.99k vs PHP 59.4% @ 23.54k. Accuracy −7.65 [−12.35, −3.53] for −13.56k tokens. **Not shown.** PHP buys accuracy that this no-check gate cannot.
+
+**Context with earlier recipes on MathConstruct.**
+- OWN-EF-GJ (token gate + code-running judge, setting (i)/(ii)): 82.8% @ 8.00k vs ONE 79.1% @ 5.30k, on different seeds.
+- GATE-NC reaches about half of that accuracy gain with **no checker at all**.
+
+**Reading.**
+- In the standard no-check setting, the length gate works only where shorter-is-right carries information (MathConstruct, 0.66 within pairs).
+- On Euler and OR there is no label-free selector worth paying for, and PHP's hinted re-solve remains the accuracy option.
+- The hindsight bound (e.g. Euler 55.5% @ 10.9k) shows the room a better no-check gate could still take.
