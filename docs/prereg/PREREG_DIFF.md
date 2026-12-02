@@ -2989,3 +2989,7 @@ Over the 6 rotations:
 - 778 rotations completed at attempt 1, 104 at attempt 2, and 138 never completed.
 - So 10% of first attempts are rescued by a restart.
 - Mechanism (descriptive): the gain comes entirely from replacing unfinished first attempts. No answer checker is used.
+*Correction (2026-12-02 19:50 UTC, from the project cross-review):*
+- E-0100: RESTART uses **47%** fewer tokens than ASC-2 (12.80k of 27.09k), not 53%.
+- 242 first attempts were unfinished. Restarts produced a finished answer in 104 of them (43%). Finishing is not the same as being correct.
+- Close prior work: short-m@k (arXiv:2505.17813) and online DeepConf. These are not yet measured as baselines, so no novelty claim is made.
