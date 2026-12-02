@@ -2965,3 +2965,8 @@ Over the 6 rotations:
 - In the standard no-check setting, the length gate works only where shorter-is-right carries information (MathConstruct, 0.66 within pairs).
 - On Euler and OR there is no label-free selector worth paying for, and PHP's hinted re-solve remains the accuracy option.
 - The hindsight bound (e.g. Euler 55.5% @ 10.9k) shows the room a better no-check gate could still take.
+*Codex audit (E-0047): pass, no blocking findings.*
+- **Licensed claim:** on the stored 276-instance MathConstruct set, cross-fitted GATE-SHORT meets the registered efficiency criterion vs ONE: +1.87 points for +1.88k tokens, more efficient than ALWAYS-SHORT. Euler and OR select ONE, and no advantage over Euler PHP is established.
+- **Claims narrowed:** "matches ASC-2" (equivalence), "no label-free selector worth paying for on Euler/OR" (selector-wide), the mechanism, and "attainable hindsight room" are not established.
+- **Statistical caveats:** the intervals do not refit τ inside the bootstrap.
+- **Pareto reporting:** to be added in the next comparison chart.
