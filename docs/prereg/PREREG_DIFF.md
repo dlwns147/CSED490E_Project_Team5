@@ -2907,3 +2907,36 @@ Of the 30 largest silent-checker contributions per family (attempt 1 graded wron
 - **OR:** **12 have defective or ill-posed gold.** Examples: the gold is an integer optimum for a stated LP; the question asks for a distance but the gold is a length; an open vs closed box; an unspecified machine assignment.
 
 The recorded-label S1 and silent headroom are therefore partly grading artefacts, most strongly on OR. This audit is targeted, not a defect-rate estimate.
+
+## E-0045 CHK-EUL — self-built execution checker vs baselines on Project Euler (written 2026-12-02 13:38 UTC; first method-vs-baseline head-to-head of the loop; poc/chk_eul.py; 1,020 checks on gs15 GPUs 6–7; Codex pre-flight GO)
+**Setting:** (ii), self-built test. It is a secondary extension; the project's standard setting is no check.
+
+Trade-off on the PHP-paired rotation (base seed 5, re-solve seed 6, 170 problems):
+
+| arm | accuracy | mean tokens |
+|---|---|---|
+| ONE (one attempt) | 51.8% | 9.99k |
+| ASC-2 (stop at agreement) | 55.3% | 26.89k |
+| **PHP** (measured baseline) | **59.4%** | 23.54k |
+| CHK (registered: no verdict counts as FAIL) | 48.8% | 23.84k |
+| CHK, counting explicit verdicts only (descriptive) | 54.1% | 19.25k |
+
+**Registered result.** CHK − PHP utility −10.74 [−17.08, −4.54]; accuracy **−10.59 [−17.06, −4.12]** → **NOT SHOWN**. CHK is **dominated by PHP**: lower accuracy at about the same tokens.
+
+Over the 6 rotations:
+- CHK − ONE −6.72 U [−7.43, −6.02].
+- CHK − ASC-2 −1.71 U [−3.04, −0.40].
+
+**Why (traces).**
+- **58% of checks (590 / 1,020) returned no PASS / FAIL verdict.** The model's checks mostly ended with submitted answers whose boxed content was not a verdict. In the S0 tool arm, the submit path expects an answer.
+- **Among explicit verdicts, FAIL dominates:** 400 FAIL vs 30 PASS.
+  - True-positive rate on wrong bases: 0.99.
+  - **False-positive rate on right bases: 0.95.** The self-test rejects almost everything, so it carries almost no information.
+- Rescues 78 = harms 78.
+- Checker cost: mean 4.0k tokens, 90th percentile 8.6k.
+
+**Reading.**
+- As built, a self-written test does not separate right from wrong Euler answers. The model distrusts its own answers whenever it is asked to test them.
+- The design also had a compliance defect: verdicts were missing. "No verdict → FAIL" turned that defect into many needless re-solves.
+- A fair setting-(ii) test would need a verdict channel the tool arm cannot override. That is left as a secondary extension.
+- The standard no-check setting is the next target.
