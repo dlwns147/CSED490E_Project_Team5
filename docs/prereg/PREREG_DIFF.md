@@ -2782,3 +2782,24 @@ Read (poc/php_or_c.py score): one attempt and ASC-2 (corrected, stored seeds 1/2
 - Round seeds 73. Lanes phr6 / phr7 on gs15.
 - Codex pre-flight 2: GO, with nonblocking reporting notes.
 - Everything else is as registered for E-0025.
+
+### E-0026 PHP-OR-R — result (written 2026-12-02 04:39 UTC; python poc/php_or_r.py score; 2,596 OR problems, round seeds 73; gs15 GPUs 6–7 empty after, no sandbox left)
+**Completion.** 3 of 2,596 rows were missing after the main lanes: 1 optibench, 2 optc. Each failed without a traceback in the run log. They were completed by the registered resume, same code and seeds, as two lanes (phr6b, phr6c): the scorer stops at the first incomplete set, so the optibench resume could not reveal the optc gap. Complete, with no duplicates.
+
+| OR, 2,596 problems (one reader for all arms) | accuracy | tokens | U |
+|---|---|---|---|
+| one attempt (stored seed 1) | 82.82% | 1.17k | 82.23 |
+| ASC-2 (stored seeds 1 / 2 / 5) | 83.78% | 2.54k | 82.51 |
+| PHP-OR-R | 83.78% | 2.37k | 82.60 |
+
+- **PHP − one:** accuracy **+0.96 [+0.40, +2.09]**, utility **+0.36 [−0.13, +1.32]**.
+- **ASC-2 − PHP:** accuracy +0.00 [−0.55, +0.48], utility −0.08 [−0.63, +0.38].
+- **Old-grader run (E-0001):** +1.66 / +1.03 U. With the reader fixed, PHP's OR utility gain over one attempt is no longer shown. Its accuracy gain is about one point and equals independent stop-at-agreement.
+
+**Traces.**
+- 2,489 / 2,596 stop after one round, because the first hinted answer equals the base.
+- In 2,580 / 2,596 the final equals a value PHP was shown. This defined match rate includes the base agreeing with itself; it is not a measure of causal copying.
+- 36 repairs (base wrong → PHP right) and 11 regressions (net +25 = +0.96 points).
+- Finish: 2,702 submitted rounds, 1 stop.
+
+**Reading.** On OR, PHP acts almost entirely as a one-step agreement check on the base answer. It is worth the same as a second independent attempt plus agreement, at slightly fewer tokens. This is the corrected OR row of the calibration baseline.
