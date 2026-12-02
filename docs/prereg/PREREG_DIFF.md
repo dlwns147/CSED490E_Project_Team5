@@ -2865,3 +2865,10 @@ Read (poc/php_or_c.py score): one attempt and ASC-2 (corrected, stored seeds 1/2
   - C-0047: is there a **pre-payment gate** that finds the mid-p problems before the second attempt is bought?
   - C-0035: can a **checking** signal push r toward 1? Candidates: execution against a small instance, or the MathConstruct checker on its own output.
 - The E-0035 headroom (7–14 U) exists. These trace signals, used ungated, identify little of it.
+*Codex audit (E-0040): pass, no blocking findings.*
+- Licensed claim: under recorded labels, shorter attempts discriminate correctness on MathConstruct problems with observed discordance, at 0.661 [0.545, 0.770] (problem-weighted, tie-adjusted). This rejects scoped C-0044 there. C-0044 stays imprecise on Euler and OR, and C-0053 imprecise in all three families.
+- The "Reading" overclaims in three places:
+  - conditional profitability is derived, not measured;
+  - r ≤ 0.66 is an observed range, not an upper bound;
+  - the inverted-U is the C-0046 model, not an observed mechanism.
+- The utility losses are point estimates.
