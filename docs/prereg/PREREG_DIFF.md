@@ -2772,3 +2772,13 @@ The 23 completed experiments since PHP-OR were cut verbatim from this record and
 PHP-OR re-run under the corrected OR grader. The grade of the base, the hint values and every round all use poc/or_regrade.grader. Fresh round seeds 72; finals stored. Base = stored S0 seed-1 attempt; PHP's hint sentence and stop rule are unchanged. All 2,596 OR problems with a seed-1 attempt, gpt-oss-120b on gs15 GPUs 6–7.
 
 Read (poc/php_or_c.py score): one attempt and ASC-2 (corrected, stored seeds 1/2/5) vs PHP-OR-C. Accuracy and U, paired bootstrap clustered by set. A calibration measurement with no direction claimed; it replaces E-0001's OR row whatever it is. INCOMPLETE after one resume → infeasible as run.
+
+### E-0025 withdrawn at pre-flight; Registration E-0026 PHP-OR-R (written 2026-12-02 03:31 UTC, before any row; prereg host/rloop/experiments/E-0026/prereg.md, sha256 9e4deb7dfa48…)
+**Why E-0025 was withdrawn.** Codex's pre-flight stopped it (host/collab/reviews/preflight_e0025_by_codex.md). or_regrade.grader returns the old last-number value whenever that value matches gold, so the same answer text could produce different hint values and agreement depending on gold.
+
+**E-0026.** It replaces the reader with poc/or_reader.read, which never sees gold: a symbolic boxed answer is read as its sympy value, otherwise the old last-number reader is used. Grading is run_nlopt.correct(read(final), gold).
+- The same reader is used for the base, the hint, agreement, each round, one attempt and ASC-2.
+- Known-answer check: 158/27, 15·√15/2, NBS, 1,200, 3/4 and 2^{10} are read correctly. On all 2,596 stored seed-1 rows its grades equal or_regrade's (2,150 right / 446 wrong).
+- Round seeds 73. Lanes phr6 / phr7 on gs15.
+- Codex pre-flight 2: GO, with nonblocking reporting notes.
+- Everything else is as registered for E-0025.
