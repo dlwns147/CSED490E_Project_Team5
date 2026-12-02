@@ -2830,3 +2830,9 @@ Read (poc/php_or_c.py score): one attempt and ASC-2 (corrected, stored seeds 1/2
 - The earlier S2 conjecture that "PHP is already at the oracle frontier at this price" (loop iteration 1, C-0025) is wrong. A perfect selector over the same stored attempts would beat PHP by about 3.8 (OR) to 8.4 (Euler) U.
 - On Euler, ASC-2's stopping rule is worse than one attempt: U 41.8 vs 46.2. Agreement on Euler is costly and often wrong.
 - The binding question is therefore **identification**: whether any observable signal can tell, before paying, which attempt is right and when to stop. That question is C-0034 / C-0035 (signal conversion), now unblocked.
+*Codex audit (E-0035): pass, no blocking findings.*
+- The licensed claim is narrower than my "Reading" paragraph. It refutes scoped C-0041 under recorded-label, recorded-token utility. It establishes no achievable policy gain.
+- The gaps over PHP are descriptive hindsight gaps.
+- The Euler ASC-2 vs ONE utilities do not establish how often agreement is wrong, nor a stopping mechanism.
+- "Identification is the binding constraint" is a hypothesis for C-0034 / C-0035, not a finding.
+- The direction of the empty-text bias on MathConstruct's ASC-2 is not established.
