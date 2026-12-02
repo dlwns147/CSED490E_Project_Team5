@@ -2900,3 +2900,10 @@ Read (poc/php_or_c.py score): one attempt and ASC-2 (corrected, stored seeds 1/2
 - *(Removed after the E-0042 audit round 0: an earlier sentence said a method must be a real checker rather than a trace or status flag. That necessity is not established by this restricted, inconclusive accounting. Only the visible-failure replacement rule and the perfect silent checker were evaluated.)*
 - On OR even a perfect free silent-checker is borderline at 2 U.
 - The bounded manual audit of the top-30 contributing pairs per family (prereg) has not been done. No substantive claim rests on these numbers yet.
+### E-0042 bounded evaluation audit (2026-12-02 10:48 UTC; Claude subagent; host/rloop/experiments/E-0042/results/audit_pairs_claude.jsonl)
+Of the 30 largest silent-checker contributions per family (attempt 1 graded wrong, attempt 2 graded right):
+- **Euler:** 3 are correct answers rejected because the exponent carried a "+" (pe776).
+- **MathConstruct:** 4 are valid constructions rejected for a missing \begin{array} wrapper.
+- **OR:** **12 have defective or ill-posed gold.** Examples: the gold is an integer optimum for a stated LP; the question asks for a distance but the gold is a length; an open vs closed box; an unspecified machine assignment.
+
+The recorded-label S1 and silent headroom are therefore partly grading artefacts, most strongly on OR. This audit is targeted, not a defect-rate estimate.
