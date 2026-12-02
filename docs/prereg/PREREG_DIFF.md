@@ -2803,3 +2803,7 @@ Read (poc/php_or_c.py score): one attempt and ASC-2 (corrected, stored seeds 1/2
 - Finish: 2,702 submitted rounds, 1 stop.
 
 **Reading.** On OR, PHP acts almost entirely as a one-step agreement check on the base answer. It is worth the same as a second independent attempt plus agreement, at slightly fewer tokens. This is the corrected OR row of the calibration baseline.
+*Codex audit of E-0026 and re-audit of E-0001: both pass.*
+- Corrected wording: "equals independent stop-at-agreement" overstates equivalence. ASC-2 − PHP is +0.00 [−0.55, +0.48] accuracy; the interval contains 0, which does not establish equivalence.
+- Token accounting excludes work discarded by the 3 failed-then-resumed rows.
+- E-0001 together with E-0026 now serves as the computation calibration baseline (PHP on Euler, MathConstraint and OR). The original OR RECIPE-vs-PHP contrast stays unvalidated.
