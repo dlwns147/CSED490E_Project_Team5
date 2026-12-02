@@ -2836,3 +2836,27 @@ Read (poc/php_or_c.py score): one attempt and ASC-2 (corrected, stored seeds 1/2
 - The Euler ASC-2 vs ONE utilities do not establish how often agreement is wrong, nor a stopping mechanism.
 - "Identification is the binding constraint" is a hypothesis for C-0034 / C-0035, not a finding.
 - The direction of the empty-text bias on MathConstruct's ASC-2 is not established.
+
+## E-0040 DISCORD-2 — do trace signals pick the right attempt inside a problem? (written 2026-12-02 07:21 UTC; registration E-0039 → E-0040 after Codex pre-flight; poc/discord.py, zero GPU, stored rows, recorded labels)
+**Measure.** On every discordant pair (two stored attempts at the same problem, exactly one right), how often a fixed-direction signal points to the right one. Difficulty is held fixed inside the pair, so a difficulty-only signal scores 0.5. Intervals are simultaneous over 12 cells and problem-clustered. Known-answer test: 200 / 200.
+
+| family (discordant pairs / problems) | fewer tokens | more calls | finished normally | answer printed by own code |
+|---|---|---|---|---|
+| Euler (387 / 59) | 0.53 [0.41, 0.65] | 0.51 [0.39, 0.63] | 0.66 [0.59, 0.74] | 0.62 [0.54, 0.70] |
+| OR (448 / 224) | 0.49 [0.41, 0.57] | 0.52 [0.45, 0.59] | 0.52 [0.50, 0.54] | 0.58 [0.55, 0.62] |
+| MathConstruct (2,436 / 110) | **0.66 [0.55, 0.77]** | 0.44 [0.34, 0.55] | 0.60 [0.54, 0.67] | not stored |
+
+**Registered verdicts.**
+- C-0044 (difficulty-only): **FALSIFIED on MathConstruct**, where the shorter attempt is right in 66% of pairs. **IMPRECISE** on Euler and OR.
+- C-0053 (shortcut mode, more calls = right): **IMPRECISE** on all three families. The MathConstruct point estimate, 0.44, leans the other way.
+
+**Selection value (descriptive).** Paying for two attempts and picking by any one signal **loses** to one attempt:
+- Euler −2.4 to −4.2 U.
+- OR −0.2 to −0.6 U.
+- MathConstruct −1.3 to −3.9 U.
+
+**Reading** (theory: loop claim C-0046).
+- The value of buying attempt 2 is 100·p(1−p)(2r−1) − c, where p is the chance an attempt is right, r the signal's within-pair accuracy, and c the cost of the extra attempt.
+- With r ≤ 0.66, (2r − 1) ≤ 0.32 and p(1−p) ≤ 0.25, so the gain is at most about 8 U before cost, and only for problems near p = ½. That does not pay for a second attempt (about 4.5 U on Euler).
+- The E-0035 headroom (7–14 U) exists, but these trace signals identify a small part of it.
+- The open question for C-0035 is whether a **checking** signal can push r much higher, toward 1. Candidates: execution against a small instance, or the MathConstruct checker run on its own output. Bounded from below, a gain needs r ≳ 0.5 + c / (200·p(1−p)), i.e. r ≳ 0.59 at p = ½ on Euler.
