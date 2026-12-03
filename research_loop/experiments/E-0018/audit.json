@@ -1,0 +1,21 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Multiplicity lacks per-seed uniqueness/completeness checks; raw not readable.",
+  "Increment is relative to a restricted log-linear baseline, without reported uncertainty.",
+  "Consistency across folds or populations is not established."
+ ],
+ "prereg_deviations": [
+  "No preregistration.",
+  "Analysis retains only extracted submitted answers and zero-imputes missing effort."
+ ],
+ "licensed_claim": "The recorded descriptive Euler analysis reports lower grouped-CV log loss after adding output-support fraction to the specified multiplicity-and-effort model.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0017.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0018"
+ ]
+}

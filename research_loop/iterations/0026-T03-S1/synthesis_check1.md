@@ -1,0 +1,11 @@
+I checked the synthesis against both candidates, both reviews, and the project records. It preserves the main diagnostic and correctly attributes the reviewer’s addition, but remaining statistical and execution-validity problems prevent approval. [OBS:candidates/B.md] [OBS:reviews/R1.md] [OBS:reviews/R2.md] [OBS:synthesis.md]
+
+```verdict
+approved: false
+issues:
+  - "Correct the power interpretation in Conflict 1, the preregistration, and the brief. An upper bound on minimum detectable effect does not establish that only changes of roughly 39 percentage points are detectable. The historical 51 pairs also do not establish 51 distinct eligible problem clusters. State the bound conditional on the actual cluster count, leave actual power unknown, and remove the unsupported assertion that the bound exceeds every plausible artefact effect."
+  - "Restore candidate B's explicit stop condition when initial-attempt lineage cannot be established. Presence of final_lp establishes schema compatibility, not historical writer provenance; file modification time does not establish provenance either. Specify acceptable lineage evidence and prevent Phase 2 from proceeding when that evidence is absent."
+  - "Correct the brief's statement that regeneration is the only route if local files are missing. context/code_pointers.md identifies a full stored-results collection on gpu-server at /NAS/SJ/POSTECH/nlp/results/x44. Local absence establishes local infeasibility only; checking that documented collection should precede claiming regeneration is necessary."
+  - "Make the preregistration executable for sparse and missing-field inputs. The pseudocode samples 20 pairs before checking whether 20 exist and accesses m['lp'] although missing lp is an expected census outcome. Specify an audit of all available pairs when fewer than 20 exist, handle absent fields safely, and keep the label-free census separate from the correctness-conditioned census."
+  - "Do not report the output-token-only quantity as the project's U. The preregistration explicitly lacks some token costs required by the all-stage accounting rule. Label the quantity as a partial-cost proxy and report full-cost utility as unavailable unless the missing accounting is recovered."
+```

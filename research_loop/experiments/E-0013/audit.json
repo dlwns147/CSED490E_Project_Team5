@@ -1,0 +1,19 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Input loading lacks duplicate, exact-membership, and complete-history checks.",
+  "Four-class smoothing allocates mass to an impossible class when hint equals gold.",
+  "Predictive fit and miscalibration do not identify copying or changed computation.",
+  "The failed model's plug-in likelihood ratio is not validated evidence weight."
+ ],
+ "prereg_deviations": [],
+ "licensed_claim": "The adoption mixture improved recorded held-out log-loss over independence but failed the registered calibration requirement on the selected 127 problems.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0009.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0013"
+ ]
+}

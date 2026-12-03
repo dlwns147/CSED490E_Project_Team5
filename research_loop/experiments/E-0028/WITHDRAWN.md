@@ -1,0 +1,1 @@
+Withdrawn 2026-12-02 before any execution: the locked text declares itself a non-executable draft; it was locked from a synthesis rejected twice (engine fix F4). Both agents' votes in iteration 3 named this. Registration history is kept here.

@@ -1,0 +1,7 @@
+# Preregistration — E-0023: FALSE-STEPS false-step enrichment among holes
+
+- Imported 2026-12-02 from `host/PROOF.md` lines [814] (registered).
+- Registration text copied verbatim from the record; it was written before the run (see its timestamp).
+
+## Registration FALSE-STEPS — are false steps enriched among single holes? (written 2026-12-01 23:27 UTC, before measuring; cycle 20 from gaps G3-Q1; Claude, zero GPU)
+Gap (verified with Codex G3): false intermediate claims are already quantified elsewhere (MechMath 2603.24465: 1.2–7.1% LLM-flagged subgoal errors over all generated subgoals; He et al. OSDI 2026: 52.3% counterexample-bearing states in one theorem); counterexample filtering of subgoals is published (Goedel-Code-Prover 2603.19329, CoCo-Prover 2610.09681). Open for us: in a competition-style prover's failed attempts on generated math, does the single-hole selection enrich false steps (the prover closes its structure by asserting a convenient false claim), and how many false steps are refuted by plain numeric evaluation? **Sample (frozen, blocker/multi40.json):** 40 failing obligations drawn with random.Random(20) from skeleton-valid KIT-G dev attempts that have ≥ 2 failing obligations. **Measure:** the same diagnosis as the 30 single holes (truth in context by enumeration / root location; refutable by evaluating the claim at a point; burden). **Hypothesis:** the false share among multi-hole obligations is lower than among single holes (15 / 30). **Falsified** if the multi-hole false share ≥ 50%; reported with exact binomial intervals.

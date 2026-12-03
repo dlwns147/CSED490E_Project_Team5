@@ -1,0 +1,22 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Different detectors, selected answer-bearing populations, and limited effort adjustment restrict interpretation.",
+  "No completeness or optimizer-success guards; raw not readable.",
+  "Euler-specific and difficulty-explanation language exceeds the descriptive comparison."
+ ],
+ "prereg_deviations": [
+  "No preregistration.",
+  "OR expands from seed 1 in the raw-gap analysis to seeds 1,2,5 in G-a.",
+  "Missing effort values are zero-imputed; MathConstruct drops missing-token rows."
+ ],
+ "licensed_claim": "The recorded grouped-CV analysis reports appreciable incremental prediction from output support on retained Euler attempts, with little increment on the analyzed OR and MathConstruct rows.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0017.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0017"
+ ]
+}

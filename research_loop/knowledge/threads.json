@@ -1,0 +1,32 @@
+{
+  "C-0070": {
+    "key_hypothesis": "C-0071",
+    "key_solution": null,
+    "why": "Whether a trace reward keeps correctness information after controls decides whether label-free training is worth testing at all.",
+    "iter": 34
+  },
+  "C-0024": {
+    "key_hypothesis": "C-0163",
+    "key_solution": null,
+    "why": "Integer-set reference solutions make the benchmark parser reject multi-element answers, so whether Part B's rewards are biased against valid answers is the question to watch.",
+    "iter": 84
+  },
+  "C-0101": {
+    "key_hypothesis": "C-0127",
+    "key_solution": null,
+    "why": "Whether label-free training beats the frozen model's own non-thinking and budget settings is the bar every Part B arm must clear, and it can be built without any training.",
+    "iter": 58
+  },
+  "C-0102": {
+    "key_hypothesis": "C-0107",
+    "key_solution": "C-0138",
+    "why": "Restarting at a token cutoff is the cheapest real no-check proof policy, and whether long thinking is wasted decides whether any cutoff policy can win; nothing can be tested until the budget-bounded preparation run shows the measuring instrument is sound.",
+    "iter": 76
+  },
+  "C-0100": {
+    "key_hypothesis": "C-0145",
+    "key_solution": "C-0146",
+    "why": "Whether failed first attempts stop early (C-0145) decides if a cutoff restart (C-0146) can matter, and the instrument check is the one blocker before that comparison can be designed.",
+    "iter": 79
+  }
+}

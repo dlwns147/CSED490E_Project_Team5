@@ -1,0 +1,21 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Extraction restricts inference to recoverable verifiers; P2 notation omits half-credit ties.",
+  "Claims about binding constraints and verification-gated methods exceed the association screen.",
+  "Raw not readable."
+ ],
+ "prereg_deviations": [
+  "Pre-run amendments added persisted manifest checks, failure diagnostics, full sensitivity metrics, and explicit P2 eligibility.",
+  "SV-GATE is an appended descriptive analysis, not a registered MUTVER endpoint."
+ ],
+ "licensed_claim": "The recorded official-grade analysis fails the registered mutation-discrimination and coverage criteria among recoverable self-accepted verifiers, without falsifying verifier-based methods generally.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0001.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0004"
+ ]
+}

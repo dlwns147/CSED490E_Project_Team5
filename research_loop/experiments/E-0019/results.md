@@ -1,0 +1,6 @@
+# Results — E-0019
+
+Source: `docs/prereg/PREREG_DIFF.md` lines [2740]
+
+### SPEC-AGG — result (written 2026-12-01 23:15 UTC; poc/spec_agg_score.py; exploratory)
+55 fresh-OEIS sequences citing omitted definitions, three attempts per prompt: **original (seeds 1–3)** pass@1 50.9%, pass@3 54.5%, plurality-of-3 53.3% (gain **+2.4**), three-way agreement 56.4%, 2.37k tokens / attempt; **REF (seeds 4–6)** pass@1 68.5%, pass@3 74.5%, plurality 69.7% (gain **+1.2**), agreement 69.1%, 2.85k. REF − original: plurality-gain difference −1.2 [−4.8, +1.8], agreement +12.7 [0.0, +25.5] → by the registered rule (gain smaller AND agreement higher) **H is supported directionally, but neither difference is resolved** (the agreement interval touches 0; the gain interval spans 0). **Against the model's parenthetical prediction, pass@3 − pass@1 grew (3.6 → 6.0)**: completing the definition makes attempts agree more and raises the single-attempt rate, yet leaves more right answers outside the plurality — the remaining disagreements are no longer competing readings a vote can resolve. Reading: an aggregation method's measured value on this benchmark depends on specification completeness (direction consistent, magnitudes unresolved at n = 55); pass@k headroom and plurality gain move in opposite directions, so "coverage headroom" is not a proxy for what a selector can recover.

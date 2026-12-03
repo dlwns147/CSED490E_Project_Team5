@@ -1,0 +1,25 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "The 107-ID manifest and pre-run freezing cannot be independently checked.",
+  "Resume windows extend the originally stated admission schedule.",
+  "Printed-token provenance is not proof of computation.",
+  "Constraint counts do not identify gamma or near-total copying mediation.",
+  "Conditional precision does not establish a stable likelihood ratio.",
+  "Superseded failed-attempt costs are not retained."
+ ],
+ "prereg_deviations": [
+  "LOSSY population changed from 111 to 107 under exact positive-integer parsing.",
+  "Pre-run amendments fixed comparator handling, submitted-only P-PHP bases, provenance definition, and scoring guards.",
+  "Incomplete LCTRL and P-PHP panels resumed with unchanged seeds and longer additional admission windows."
+ ],
+ "licensed_claim": "Neither LOSSY-HINT's information contrast nor P-PHP's utility contrast met its registered gate on the completed reported panels.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0009.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0015"
+ ]
+}

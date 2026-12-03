@@ -1,0 +1,23 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Sample/cap matching is not token or compute matching; promised CPU-seconds are absent.",
+  "Completeness guards are weaker than intended, although inspected artifacts have exact coverage; logs retain /31.",
+  "Text overlap does not establish semantic localization or majority-session compliance.",
+  "Post-hoc truth/burden annotations do not establish a causal explanation of zero closures."
+ ],
+ "prereg_deviations": [
+  "Prelaunch population reduction to 30, SHOW addition and stronger checking.",
+  "Documented implementation-holdout reuse and later baseline reframing.",
+  "Post-hoc truth/burden diagnosis; wall time reported instead of CPU-seconds."
+ ],
+ "licensed_claim": "On these 30 selected development statements, none of the three arms produced an accepted whole proof in eight samples per statement under the recorded budget.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0017.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0022"
+ ]
+}

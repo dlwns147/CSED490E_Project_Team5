@@ -1,0 +1,10 @@
+flowchart LR
+  P["Frozen development problems"] --> Q["Qwen3-4B, no tools"]
+  Q --> T["Fresh traces (changed)"]
+  T --> G["Offline correctness audit"]
+  T --> R["Shortness, finish, majority scores"]
+  G --> W["Within-state vs between-state alignment"]
+  R --> W
+  T --> C["Tokens and execution costs"]
+  W --> D["Capability and precision decision"]
+  C --> D

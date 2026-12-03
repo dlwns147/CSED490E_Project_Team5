@@ -1,0 +1,11 @@
+flowchart LR
+  P[15 dry-run problems] --> S[unmodified solve, cap 38k]
+  W["transport-level logger: every HTTP attempt"] --> S
+  S --> L[event log]
+  L --> C{"three classes"}
+  C -->|conditionally replayable| T["truncate(log, tau), hard-cap rule (changed)"]
+  C -->|unresolved| U[unidentified weight]
+  D["direct same-seed run, T.CAP = 8k (directly observed)"] --> K[prefix agreement I7]
+  B[batch-invariant server] --> K2[prefix agreement I8]
+  M[prefix-consistent mock] --> F[mock differential test I1]
+  T --> F

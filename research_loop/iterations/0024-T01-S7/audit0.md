@@ -1,0 +1,38 @@
+E-0050 (the stored MathConstruct matching-metadata inventory) does not pass audit: the retained evidence does not establish the claimed completeness of the metadata search or the eligibility of the lineage-relaxed pairs. [INFER] The fixture and census have matching job records and recoverable logs, but successful execution does not resolve these validity problems. [OBS:~/SJ/POSTECH/nlp/host/rloop/experiments/E-0050/results/jobs/] The reported zero strict pairs should remain provisional; it does not falsify C-0073 (the hypothesis that termination explains the shorter-attempt correctness signal). [INFER]
+
+The implementation references below are relative to `~/SJ/POSTECH/nlp/`.
+
+**Checks that passed.** The preregistration hash matches its lock, and the implementation and dependency hashes match `experiment/results/manifest.json`. Both recorded jobs have logs in the original experiment directory; the fixture log reports its declared checks passing, and the census log agrees with `report.json`. [OBS:experiment/prereg.lock] [OBS:experiment/results/manifest.json] [OBS:~/SJ/POSTECH/nlp/host/rloop/experiments/E-0050/results/jobs/]
+
+Manual arithmetic checks agree: 3,307 valid-token records plus 5 coerced-token records equal 3,312 records; the reported finish-specific relaxed-pair counts sum to 17,038 pairs. These are internal consistency checks, not independent reconstruction from original records. [OBS:experiment/results/report.json] Accuracy, utility, baseline comparisons and statistical power are appropriately unevaluated for this metadata-only registration; no training or correctness endpoint was executed by the inspected census code. [OBS:experiment/prereg.md] [OBS:~/SJ/POSTECH/nlp/poc/e0050_mcmeta.py]
+
+**Blocking findings**
+
+1. **The central absence conclusion lacks auditable search evidence.** `poc/e0050_mcmeta.py:240` supplies an empty session mapping unconditionally. Lines 248–250 inspect selected field names in rows, but do not establish absence from directly linked generation/session metadata. The queue scripts and generation logs referenced in `run_mapping.json` were not retained in the accessible evidence package. Consequently, zero strict pairs follows from the supplied empty mapping; it does not independently demonstrate a completed search establishing unavailable lineage. Retain the inspected metadata sources and a bounded search record, or classify lineage recovery as unresolved rather than completed infeasibility. [OBS:~/SJ/POSTECH/nlp/poc/e0050_mcmeta.py:240] [OBS:experiment/results/run_mapping.json] [INFER]
+
+2. **The file-to-run mapping does not prove row-level configuration.** `poc/e0050_mcmeta.py:220` accepts one logged invocation and a final “of 276” summary as sufficient provenance for every row. However, `poc/tir_submit_fmt.py:80` loads existing IDs, lines 88–90 append only missing records, and lines 91–92 summarize the entire accumulated file. A resumed invocation can therefore satisfy the mapping criterion while retaining earlier rows. Moreover, the earlier executor report acknowledges an unrecorded generator revision across the panel. Retain evidence of empty output files at initialization or explicit provenance for each contributing invocation; otherwise mark affected configurations unresolved and regenerate eligibility. [OBS:~/SJ/POSTECH/nlp/poc/e0050_mcmeta.py:220] [OBS:~/SJ/POSTECH/nlp/poc/tir_submit_fmt.py:80] [OBS:~/SJ/POSTECH/nlp/host/rloop/iterations/0024-T01-S7/claude.md.manual.md]
+
+3. **Derived truncation is presented as explicit metadata, and the fixture misses that distinction.** `poc/e0050_mcmeta.py:89–92` substitutes a finish-to-truncation lookup when explicit truncation is absent. The recorded row schema contains no truncation field, while the registration requires explicit truncation and the relaxed inventory must preserve every non-lineage requirement. Current generator code provides a rationale for a derived interpretation, but does not establish the historical implementation for every row. The fixture at lines 137–146 also supplies no explicit truncation Boolean, so it does not test the registered explicit-versus-unknown distinction. Preserve recorded and derived status separately, retain historically applicable evidence, and have the executor repair the fixture and eligibility inventory. [OBS:experiment/results/schema.json] [OBS:experiment/prereg.md] [OBS:~/SJ/POSTECH/nlp/poc/e0050_mcmeta.py:89] [INFER]
+
+**Nonblocking findings**
+
+4. **The final report erased material disclosures.** `experiment/exec_stdout.md:9–10` declares no deviations or outside changes. The earlier executor report identifies the new `poc/e0050_mcmeta.py` file, the implementation-path substitution, an unlogged scratch fixture run, and missing historical generator-version evidence. Restore these disclosures. Also replace “no seeds apply” at line 18 with “12 stored inference seeds; no training seeds.” [OBS:experiment/exec_stdout.md] [OBS:~/SJ/POSTECH/nlp/host/rloop/iterations/0024-T01-S7/claude.md.manual.md]
+
+5. **Execution safeguards are not enforced by the inspected entry point.** `poc/e0050_mcmeta.py:273–274` permits `run` without a successful fixture, and `host/rloop/tools/gpu-server_job.sh:6` applies no execution timeout. The retained logs show the fixture passed before this census, and reported durations are within budget, so this did not invalidate the observed execution. Add a fixture-success gate and the registered wall-clock cap before reuse. [OBS:~/SJ/POSTECH/nlp/poc/e0050_mcmeta.py:273] [OBS:~/SJ/POSTECH/nlp/host/rloop/tools/gpu-server_job.sh:6] [OBS:experiment/results/jobs.jsonl]
+
+```verdict
+pass: false
+blocking:
+  - "The zero-strict-pair conclusion depends on an empty session mapping without retained evidence of a completed search of linked metadata. Retain the inspected sources and search record, or report lineage recovery as unresolved."
+  - "The configuration mapper treats one invocation and a final file-wide row count as proof of provenance for every row, although the generator resumes existing files. Establish provenance for every contributing invocation or mark configuration unresolved."
+  - "The inventory substitutes derived finish-based truncation for required explicit truncation, and its fixture does not exercise explicit truncation fields. Separate recorded from derived status, validate historical applicability, and repair the fixture and eligibility outputs."
+nonblocking:
+  - "The final execution report omits disclosures preserved in the earlier executor report, including the new implementation file, path substitution, scratch fixture run and historical-version uncertainty. Restore the disclosures and identify the twelve stored inference seeds."
+  - "The inspected execution entry point does not enforce fixture success or the wall-clock cap. The recorded fixture passed and durations were within budget, but enforce both safeguards before reuse."
+prereg_deviations:
+  - "The implementation uses poc/e0050_mcmeta.py instead of the proposed poc/t01_fields.py."
+  - "Explicit truncation eligibility was replaced with a derived finish-string mapping."
+  - "The fixture does not include explicit truncation Boolean inputs required by the registered sanity-test design."
+  - "The executor reports a scratch fixture run without a corresponding retained job record."
+  - "Linked metadata search evidence was not retained sufficiently to substantiate the completed-inventory outcome."
+```

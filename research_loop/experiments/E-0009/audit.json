@@ -1,0 +1,23 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Crash imputation and rerun limit resource-accounting interpretation.",
+  "Initial cost guards and exact-population validation are incomplete.",
+  "Shared grading can accept unsubmitted finals.",
+  "Keyword counts and failed gates do not establish unchanged behavior or a capability ceiling."
+ ],
+ "prereg_deviations": [
+  "Pre-run amendment: seed-21 OWN crash scored wrong with zero tokens; keyword proxy and sensitivity clarified.",
+  "Replication admission budget changed to 45 minutes per arm, with draining overrun.",
+  "Post-run amendment: one seed-22 OWN crash rerun at the same seed, with zero-cost failure fallback."
+ ],
+ "licensed_claim": "SWI did not meet its exploratory or prospective improvement criteria on the selected MathConstruct panels.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0009.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0009"
+ ]
+}

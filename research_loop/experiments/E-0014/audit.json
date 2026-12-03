@@ -1,0 +1,21 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Gold-conditioned hint exclusion limits deployment interpretation.",
+  "Successful-row scoring omits any superseded failed-attempt costs.",
+  "Similar copying counts do not establish plausibility independence or a fallback mechanism."
+ ],
+ "prereg_deviations": [
+  "Pre-run interpretation narrowed from distance/any-number mechanisms to near-versus-extreme contrasts.",
+  "Pre-run guards, error supersession, and 45-minute per-lane admission windows added."
+ ],
+ "licensed_claim": "Neither registered correctness contrast separated the near, extreme, and no-hint conditions at the tested sample size.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0009.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0014"
+ ]
+}

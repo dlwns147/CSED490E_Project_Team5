@@ -1,0 +1,21 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Raw not readable; headline values reconcile with run.log only.",
+  "Bootstrap omits threshold refitting and provides marginal intervals; family-wide token grid is transductive.",
+  "Sanity checks cover aggregate accuracy only; execution is not evidenced.",
+  "PHP uniqueness/completeness, answer eligibility, and zero-token/error costs remain qualified.",
+  "ASC-2 equivalence, selector-wide impossibility, mechanism, and attainable-hindsight claims exceed the evidence."
+ ],
+ "prereg_deviations": [
+  "Explicit Pareto reporting is omitted.",
+  "Registered exact sanity identities are checked only for aggregate accuracy; sanity-before-run is unverified.",
+  "Seed s+1 means next sorted seed position, including OR 1\u21922\u21925."
+ ],
+ "licensed_claim": "On the stored 276-instance MathConstruct evaluation, the reported cross-fitted GATE-SHORT results satisfy the registered efficiency criterion versus ONE (+1.87 accuracy points for +1.88k tokens, with point-estimate efficiency above ALWAYS-SHORT), while Euler and OR select ONE and no advantage over Euler PHP is established.",
+ "claims": [
+  "C-0058"
+ ],
+ "source": "iterations/import/audit_codex_E-0047.md"
+}

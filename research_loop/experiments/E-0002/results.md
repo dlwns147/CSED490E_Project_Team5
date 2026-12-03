@@ -1,0 +1,17 @@
+# Results — E-0002
+
+Source: `host/PROOF.md` lines [605]
+
+### KIT-G model baselines on dev (2026-11-26 04:43 UTC; host/proof/kit_gen/model.py check; Slurm CPU jobs 1603981, 1604870; native_decide counted as not proved)
+- Goedel-Prover-V2-8B ×8 (16k tokens): G1 10³ 6 of 15 (divis 1, square 2, gcd 3: all also proved by brute force), G1 ≥ 10⁴ 0 of 45, G2 A 0 of 30, G2 B 3 of 30 (g2_dev_076, 077, 086: the three count-0 statements, by a Cauchy–Schwarz bound in nlinarith). 320 of 960 attempts cut at 16k with no proof; errors otherwise recursion depth (236), linarith (138).
+- gpt-oss-120b medium ×4 (24k): 0 of 120 (6 cut, 19 no body).
+- **Tier rule (drop a tier models prove > half of):** no tier is dropped. The count-0 G2 statements are a trivial sub-tier (models prove 3 of 3): reported separately and not counted in the G2 score (dev 3, test 4); written into BRIEF.md before the teammate starts. MODELBASELINE filled in BRIEF.md.
+- Reading: both families sit beyond both model baselines and beyond brute force above 10³ (G1) and at every tier with a root (G2), so the boundary "a program on held-out generated statements" leaves the teammate real room and no model shortcut.
+- Kit scorer with the B-zero line re-checked (Slurm job 1606139): Goedel's 9 accepted proofs re-accepted 9 of 9, the 3 count-0 statements print as tier B-zero. Hand-over archive built: host/proof/kitg_kit.tar.gz (BRIEF with both model baselines, dev, frozen test (sha 3226f71e…), score.py, brute.py, run_lean.py, 4 example proofs, lean_env, HOWTO with sbatch lines); untracked, like every proof file.
+- KIT-G model baseline on the **test** split queued (gpu-server GPU 6, lane kitgt_g: Goedel-Prover-V2-8B ×8, 16k, same as dev), so the teammate's one test run can be compared with a model on the same statements; gpt-oss-120b is not run on test (0 of 120 on dev). The rows are not shown to the teammate before his test run.
+
+- 2026-11-26 12:15 UTC — KIT-G test-split Goedel ×8: generation done (1,920 rows, results/proof/lean_goedel_kitg_test.jsonl, copied here). First Lean check (Slurm 1612694) crashed after 1 h 50 min: a compiler message cut at a 4,096-byte boundary was not valid UTF-8 and `communicate()` raised. Fix: `errors="replace"` on both Lean `Popen` calls in poc/run_lean.py (left uncommitted: Lean, not in git) and in the kit's run_lean.py; **kitg_kit.tar.gz rebuilt** (test.jsonl sha unchanged 3226f71e). If the teammate already has the old archive, he should replace run_lean.py (same crash would hit him on long error output). Re-check submitted: Slurm 1614864.
+- 2026-11-26 14:50 UTC — **KIT-G Goedel-Prover-V2-8B ×8 on the TEST split** (re-check Slurm 1614864 after the UTF-8 fix; 1,920 attempts, 10.1k tokens / attempt, 678 cut at 16k with no body; native_decide never needed). **Not to be shown to the teammate before his test run.**
+  - G1 (120): 10³ 16/30 (gcd 6/6, divis 5/6, square 5/6, digitset 0/6, digitsum 0/6); 10⁴ 1/30 (square); 10⁶ 0/30; 10⁹ 0/30 → **17 of 120**.
+  - G2 (120): A 0/60; B 4/60 = **exactly the 4 count-0 statements** (g2_test_129/141/160/172) → counted G2 score **0 of 116** (B-zero 4/4 reported apart, as BRIEF says).
+  - Same picture as dev (G1 6/60 all at 10³ ; G2 0 counted): the model's reach is the 10³ tier of the "easy" G1 kinds, where brute force also proves; it never reaches ≥ 10⁶ or any G2 statement with a root. The boundary for the teammate stands on both splits.

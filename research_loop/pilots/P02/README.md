@@ -1,0 +1,1 @@
+# P02 — small-model screen (pilot tier). Seeds 121 / 122 = gpt-oss-20b (files tirsub3_S0_{euler,eulert}_medium_s121, tirsubf_OWN_mcong_medium_s121 / s122); seeds 21–26 = gpt-oss-120b. Qwen3-1.7B / 4B need a Qwen-compatible tool harness (next).

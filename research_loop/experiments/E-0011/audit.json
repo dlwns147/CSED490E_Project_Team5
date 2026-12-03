@@ -1,0 +1,21 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Effects on historical methods, seeds, and never-right rates are not directly established.",
+  "Residual labels on the selected 55 do not establish population-wide opportunity counts.",
+  "The imported result includes an unrelated cycle-15 resume note."
+ ],
+ "prereg_deviations": [
+  "Pre-run amendment clarified available-term grading, completeness guards, and prompt-information scope.",
+  "Residual failure classification was a post-hoc addition."
+ ],
+ "licensed_claim": "The recorded seed-4 comparison supports a prompt-information benefit from cited sequence names on the selected 55 targets.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0009.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0011"
+ ]
+}

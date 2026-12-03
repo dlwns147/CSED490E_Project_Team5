@@ -1,0 +1,1 @@
+Withdrawn 2026-12-02 before any row: Codex pre-flight STOP (host/collab/reviews/preflight_e0025_by_codex.md) — or_regrade.grader is gold-dependent and fed hints / agreement. Replaced by E-0026 (gold-independent reader).

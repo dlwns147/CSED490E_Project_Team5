@@ -1,0 +1,21 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Infrastructure failures contaminate 'not refuted'; diagnostics are truncated and suffixes retained.",
+  "No planted positive control; combined timeouts and conditional flags limit interpretation.",
+  "Selected clustered observations do not support the withdrawn refutation-rate bound."
+ ],
+ "prereg_deviations": [
+  "Two documented precheck amendments refine eligibility, elaboration, controls, completeness and regexes.",
+  "Post-hoc measurable-subset analysis and rate claim were subsequently corrected/withdrawn."
+ ],
+ "licensed_claim": "This implementation produced zero flagged unconditional refutation certificates on the frozen 100 obligations and therefore failed its continuation gate.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0017.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0020"
+ ]
+}

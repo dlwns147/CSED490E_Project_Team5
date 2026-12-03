@@ -1,0 +1,6 @@
+# Results — E-0007
+
+Source: `docs/prereg/PREREG_DIFF.md` lines [2552]
+
+### TOREPLAY — result (written 2026-12-01 12:09 UTC; registered scorer)
+175 sessions on 47 problems: 16 truncated (not replayed); 159 replayed twice. The 60-s control timed out again in 155 (2 finished, 2 context time-outs) — the original time-outs are reproducible. **84 sessions are eligible** (control timed out, the 30-min replay finished without a traceback after > 60 s; runtime median 162 s, max 1,796 s); 57 timed out again at 30 min; 16 ended in an exception or crash. **HIT: 0 sessions, 0 problems** (no gold literal in any replayed code); 2 eligible replays print the session's own wrong final. **REGISTERED: DROP the compute-budget explanation.** Reading: the frozen programs that ran out of time at 60 s, given 30 minutes, finish with a *wrong* value or keep running — none produces the answer. Together with EUL-T600 (policy level) the never-solved residue is not a compute-budget problem. Caveats: in 98 replays at least one context call raised (state lost before the restart, e.g. files or variables), so some replays ran in a partially reconstructed state; execution randomness unseeded. gpu-server cleanup: no sbx_tir_* directories left.

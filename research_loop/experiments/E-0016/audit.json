@@ -1,0 +1,24 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Printed-token association does not validate the claimed likelihood ratios.",
+  "Repeated seeds on shared problems and bases are not independent populations.",
+  "Pooled extra-token and break-even summaries conflict with the displayed per-seed costs.",
+  "Superseded failed-attempt costs are not retained.",
+  "Seed-91 launchers use longer admission windows than the preceding amended run."
+ ],
+ "prereg_deviations": [
+  "Pre-run amendment changed confirmation from pooled seeds to seed 91 alone; pooling became exploratory.",
+  "Pre-run amendment added exact-membership, duplicate, token, and problem-cluster guards.",
+  "Seed-91 admission windows set to 75 minutes per lane."
+ ],
+ "licensed_claim": "The prospective seed-91 comparison did not establish a utility benefit for P-PHP, while both recorded seeds had positive point estimates.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0009.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0016"
+ ]
+}

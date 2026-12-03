@@ -1,0 +1,21 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Imported preregistration contains withdrawn results rather than the actual prospective protocol.",
+  "Blinding and the original sampling frame cannot be independently verified.",
+  "The 9% attribution extrapolation and population-threshold interpretation exceed the labels."
+ ],
+ "prereg_deviations": [
+  "Truncated initial export voided and replaced by full statements and code.",
+  "Codex measurements withdrawn; Claude relabeled the same frozen sample."
+ ],
+ "licensed_claim": "Claude labeled 20 of the 40 frozen old-grader errors as benchmark/grader defects and eight as two-readings cases, so the registered point-estimate screen drops the proposal.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0001.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0006"
+ ]
+}

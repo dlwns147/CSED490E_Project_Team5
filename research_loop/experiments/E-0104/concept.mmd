@@ -1,0 +1,11 @@
+flowchart LR
+  G["E-0102 graded rows (answer_text, finish, L)"] --> W[whitelist loader: no labels]
+  W --> P["rho_ref: reference type + get_depth (contract B)"]
+  W --> C["rho_S coerce: public type + depth (contract S, changed)"]
+  W --> V["rho_S valid: exact depth or one-level wrap, else reject (changed)"]
+  P --> R["F, R=F*S, Z, majority"]
+  C --> R
+  V --> R
+  R --> T["field-status strata: match / conflict / int-set / str-or-None depth 0 / ref-undefined / unspecified"]
+  R --> K["frozen coefficients T_F, T_R, W_R, T_M"]
+  K --> Y["Y* review by max abs c, bounds L,H"]

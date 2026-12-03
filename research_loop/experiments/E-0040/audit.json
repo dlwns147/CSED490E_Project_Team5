@@ -1,0 +1,23 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Raw not readable; headline figures reconcile across readable records only.",
+  "Loader duplicate handling, incomplete-OR filtering, and missing-field defaults cannot be audited against stored rows.",
+  "KA validates three singleton-cluster synthetic cells, not the complete production pipeline.",
+  "PROV is a censored numeric-matching proxy; FIN/PROV do not test visible/silent strata.",
+  "Reading overclaims conditional profitability, an accuracy upper bound, and an inverted-U mechanism; utility losses are point estimates.",
+  "The MathConstruct result is problem-weighted, tie-adjusted, and restricted to recorded labels and observed discordance."
+ ],
+ "prereg_deviations": [
+  "FIN/PROV are pooled descriptive estimates rather than the preregistration's literal 'visible stratum'; already flagged in preflight."
+ ],
+ "licensed_claim": "Under recorded labels and the registered null assumptions, shorter attempts discriminate correctness on MathConstruct problems with observed discordance (problem-weighted, tie-adjusted rate 0.661; simultaneous interval [0.545, 0.770]), rejecting scoped C-0044 there, while C-0044 remains imprecise on Euler and OR and C-0053 remains imprecise in all three families.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "source": "iterations/import/audit_codex_E-0040.md",
+ "claims": [
+  "C-0044",
+  "C-0054"
+ ],
+ "round": 1
+}

@@ -1,0 +1,21 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Entailment under assumed donors does not establish donor transport or completed proofs.",
+  "Dependency-free flags are structural checks, not complete dependency audits.",
+  "The donor search is not compute-matched to its no-donor control."
+ ],
+ "prereg_deviations": [
+  "Two documented precheck amendments strengthen controls, diagnostics and provenance.",
+  "Post-hoc decision overrides the promised continuation despite nominal PASS."
+ ],
+ "licensed_claim": "The bounded donor test met its nominal gate with six candidate implications, only one of which had a donor flagged dependency-free, without demonstrating recombination success.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0017.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0021"
+ ]
+}

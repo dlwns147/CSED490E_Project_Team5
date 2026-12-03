@@ -1,0 +1,23 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Pass applies to calibration with E-0026 replacing the OR row, not to the original defective OR RECIPE-versus-PHP comparison.",
+  "E-0026 does not test RECIPE; the old OR comparison and three-family equivalence claim remain unlicensed.",
+  "Original scorers intersect available IDs and overwrite duplicates; failed sessions can be omitted.",
+  "Policies are cost-accounted rather than token- or sample-matched; zero-containing intervals do not establish equivalence.",
+  "Original OR/Euler ONE averages recipe candidates rather than denoting PHP's particular base; the original OR +0.79 is utility.",
+  "Raw not readable for the relevant gpu-server panels; E-0026's retry-cost and verification qualifications carry forward."
+ ],
+ "prereg_deviations": [
+  "Original OR comparison used 2591 rather than 2596 problems after five failed sessions.",
+  "A separately preregistered repair, E-0026, replaces OR calibration with seed-73 fixed-reader PHP on the reported full panel and one-attempt/ASC-2 comparators, rather than reproducing the original RECIPE contrast."
+ ],
+ "licensed_claim": "E-0001 with E-0026's corrected OR replacement supplies the PHP computation calibration baseline for CHARTER section 4, while RECIPE superiority remains unshown on Euler and MathConstraint and its original OR comparison remains unvalidated.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "source": "iterations/import/audit_codex_E-0026.md",
+ "claims": [
+  "C-0001"
+ ],
+ "round": 2
+}

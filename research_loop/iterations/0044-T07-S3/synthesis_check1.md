@@ -1,0 +1,28 @@
+The synthesis preserves the main hypotheses and repairs the unrestricted capability ceiling and restart-accuracy guarantee. Approval is still blocked by incorrect discrimination claims, a faulty first-error test, and qualifications lost from the PI-facing text. These are validity and faithfulness problems, not disagreements about which hypothesis to prioritize. [OBS:synthesis.md] [OBS:reviews/R1.md] [OBS:reviews/R2.md] [INFER]
+
+1. **The discrimination table retains claims the reviews explicitly challenged.** The correction list says unsupported predictions were removed, but the table still assigns decreasing completion hazard to C-0104 (early route lock-in), and flat within-problem hazard plus absent prefix covariance to C-0107 (difficulty composition). Neither follows from those hypotheses. C-0105 (constant local-error hazard) also does not imply increasing continuation validity at later *thinking-token* forks without controlling remaining inference count. Likewise, C-0106 (thinking-budget waste) cannot be separated from local errors merely through submitted-proof length when the latter model concerns annotated inference count. Replace these cells with “unrestricted,” or state additional assumptions and retain a resolving measurement. [OBS:synthesis.md:113] [OBS:synthesis.md:138] [OBS:synthesis.md:176] [OBS:reviews/R2.md] [INFER]
+
+2. **The local-error ledger entry uses the wrong risk set.** C-0105 predicts flat first-error hazard “in invalid proofs.” Conditioning on eventual failure changes the hazard. For fixed proof length \(M\), first-error position \(J\), and constant step-error probability \(\epsilon\),
+   \[
+   P(J=j\mid J\ge j,\ J\le M)
+   =\frac{\epsilon}{1-(1-\epsilon)^{M-j+1}},
+   \]
+   which is not constant. The proposed test could therefore reject its own model. Include valid proofs in the at-risk population, with appropriate censoring, or fit the failure-conditioned distribution. Also state the assumptions needed when proof length depends on earlier errors. [OBS:synthesis.md:176] [OBS:reviews/R2.md] [INFER]
+
+3. **The brief strengthens the capability-floor falsifier.** It says an average \(p(1-p)\) of at least 0.08 kills C-0108 (limited opportunity for two-attempt reselection). The ledger additionally requires a problem-clustered bootstrap lower bound above 0.04. Restore that uncertainty requirement, define \(p\) as per-problem proof-validity probability, and explain that the thresholds remain provisional. A point estimate alone must not become decisive evidence in the brief. [OBS:synthesis.md:179] [OBS:synthesis.md:220] [INFER]
+
+4. **The research overview loses material scope and interpretation.** C-0031 (corrected hint-prompting evaluation) establishes no *demonstrated* utility advantage, not absence of an advantage; its accounting excludes discarded failed-attempt work. C-0058 (token gate with shorter-attempt selection) merely “met its scoped criterion” leaves readers without the actual comparison. Restore the stored MathConstruct result against keeping the first attempt: 1.87 percentage points more accuracy for 1.88 thousand additional tokens. The Lean paragraph also calls the reported test populations “development statements” and omits the eight-attempt, 16,000-token setting recorded for C-0002 (formal-proof baseline). Correct those descriptions. [OBS:synthesis.md:241] [OBS:synthesis.md:242] [OBS:synthesis.md:244] [OBS:knowledge/INDEX.md] [INFER]
+
+5. **Individual prior plausibilities were dropped without explanation.** Both candidates supplied hypothesis-specific priors and reasons. The synthesis retains an overall confidence statement and an answer-channel prior, but omits most individual assessments. Restore the assessments, preserving disagreements where applicable, or explicitly explain their exclusion. [OBS:candidates/A.md] [OBS:candidates/B.md] [OBS:synthesis.md] [INFER]
+
+The `claims-jsonl` and `refs-jsonl` blocks parse successfully. New claim IDs run sequentially from C-0103 through C-0111, remain `hypothesized`, and leave C-0102 open. No experiment admission block is proposed, so the S1/S6 queue checks do not apply. [OBS:synthesis.md]
+
+```verdict
+approved: false
+issues:
+  - "Correct the discrimination table and corresponding ledger predictions: route lock-in does not imply decreasing completion hazard, difficulty composition does not exclude prefix covariance or imply flat completion hazard, and later thinking-token forks do not imply fewer remaining inference steps. Mark unsupported cells unrestricted or supply explicit assumptions and resolving measurements."
+  - "Repair C-0105's first-error test. Constant unconditional step hazard is not constant after restricting the sample to invalid proofs. Include valid proofs in the risk set with appropriate censoring, or derive the failure-conditioned test, and address outcome-dependent proof length."
+  - "Restore the brief's uncertainty qualification for C-0108: define the per-problem validity probability, retain the problem-clustered lower-bound requirement, and identify the numerical thresholds as provisional."
+  - "Repair the research overview's scope: describe C-0031 as no demonstrated utility advantage with incomplete historical cost accounting; state C-0058's actual accuracy-token comparison; and distinguish C-0002's test populations from development populations while restoring its sampling budget."
+  - "Restore hypothesis-specific prior plausibilities and their reasons from the candidates, or state why those substantive assessments were excluded."
+```

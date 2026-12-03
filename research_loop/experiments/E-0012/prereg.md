@@ -1,0 +1,8 @@
+# Preregistration — E-0012: THEORY-ZIBB / THEORY-DIST finite-budget failure models
+
+- Imported 2026-12-02 from `docs/prereg/PREREG_DIFF.md` lines [2654] (registered).
+- Registration text copied verbatim from the record; it was written before the run (see its timestamp).
+
+## Registration THEORY-ZIBB and THEORY-DIST (written 2026-12-01 16:21 UTC, before fitting; collab cycle 13 Claude T1 / T2; user asked for mathematical / theoretical hypotheses)
+**T1 (zero-inflated beta-binomial).** p_i ~ (1 − π0)·Beta(a, b) + π0·δ0; s_i | p_i ~ Binomial(n, p_i); pass@k = (1 − π0)[1 − B(a, b + k)/B(a, b)]; ceiling of any sample-and-select method = 1 − π0. Fit by maximum likelihood on seeds 1–3 only. **H1:** the fitted model predicts the number of problems with 0 successes in all n seeds (Euler n = 6, 170 problems, stored S0 seeds 1–6; MathConstruct n = 12, 276 instances, OWN-EF seeds 1–12) inside its 90% parametric-bootstrap interval, AND the plain beta-binomial (π0 = 0) fitted on the same seeds misses it (outside its 90% interval) on at least one of the two families; else H1 fails. **H2:** fresh-OEIS (n = 3) fitted π0 ≥ 0.17 (12 / 30 audited undetermined × 132 / 309). Reported: (π0, a, b), predicted vs observed pass@k curves, implied k* under U with t̄ the family's mean attempt tokens.
+**T2 (computational distance, Euler).** D_i = log10 N_i − 7, N_i = the size argument of the requested evaluation parsed from the statement by a fixed rule (largest power-of-ten-like or integer argument inside the last "find …" sentence; problems without one excluded and counted). **H3:** logistic regression of "solved in ≥ 1 of 6 seeds" on D has β > 0 (solving less likely as D grows) with the AUROC of D for never-solved ≥ 0.70; else fails. Zero GPU; one script (poc/theory_fit.py).

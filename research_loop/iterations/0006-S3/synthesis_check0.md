@@ -1,0 +1,11 @@
+The JSONL blocks parse, new IDs run sequentially from C-0044 through C-0052, and no claim is newly promoted to supported or refuted. However, substantive distortions remain. [OBS:synthesis.md]
+
+```verdict
+approved: false
+issues:
+  - "C-0048 reverses A's correction identity: the positive RHS equals recorded minus corrected Delta U, not corrected minus recorded. Restore A's sign convention consistently. [OBS:candidates/A.md] [OBS:synthesis.md]"
+  - "Sections 1.4/3 and C-0045 retain the unconditional identity O2-CPV2=E[(1-Y1)(1-Y2)c2], despite R2's explicit rescue-cost caveat. Require and verify that rescue costs do not exceed the correctness reward, or retain the positive-part oracle expression. Independence of c2 from Y1 alone also does not justify replacing double-failure costs by the overall mean. [OBS:reviews/R2.md] [OBS:synthesis.md] [INFER]"
+  - "C-0046 strengthens B's ambiguous rescue-rate prediction into 'success conditional on first failure ... is inverted-U', despite R2 requiring that distinction. Under the stated conditionally independent model, conditional second-attempt success is p; the unconditional rescue mass is p(1-p). Correct the prediction, M3 and falsifier consistently. [OBS:candidates/B.md] [OBS:reviews/R2.md] [OBS:synthesis.md] [INFER]"
+  - "C-0044 omits A's conditional exchangeability assumption while retaining zero selection value for every rule. Restore exchangeability/equal conditional success probabilities and restrict the conclusion to the declared feature set; joint feature-correctness independence alone does not eliminate positional or execution-state advantages. [OBS:candidates/A.md] [OBS:synthesis.md] [INFER]"
+  - "C-0050 turns A's complete-log falsifier into 're-execution ... finds no missed support', although R1 explicitly calls replay partial because code is truncated and session-dependent. Limit this falsifier to demonstrably complete, faithful replays; unsuccessful or incomplete replay leaves censoring unidentified. [OBS:candidates/A.md] [OBS:reviews/R1.md] [OBS:synthesis.md]"
+```

@@ -1,0 +1,23 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Relabeling separates the endpoints consistently; all 40 multi-hole IDs match the frozen sample, with 29 standalone FALSE, 8 context-not-entailed, and 1 context UNKNOWN.",
+  "host/PROOF.md:841-843 should identify standalone falsification as a post-hoc alternative endpoint, not a second registered verdict; the contextual result is not falsified.",
+  "Some scope judgments are inferred from truncated attempts; numerical root scans are not exact completeness certificates, and claimed blinding remains independently unverified.",
+  "Binomial intervals ignore clustering; 'clustered by attempt' and first-false-step repair recommendations exceed the reported obligation counts and do not demonstrate causal dependence or repair effectiveness."
+ ],
+ "prereg_deviations": [
+  "Operational labels depart from the registered truth-in-context endpoint.",
+  "Post-hoc exclusion of the dominant attempt and pooled 70-obligation/external comparisons."
+ ],
+ "licensed_claim": "The revised annotations do not meet the registered contextual falsification threshold, while the separately reported standalone endpoint labels 29 of 40 selected multi-hole obligations false.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 2,
+ "source": "iterations/import/reaudit2_codex.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0023"
+ ],
+ "round1": "iterations/import/ (blocking resolved by fix_report.md)"
+}

@@ -1,0 +1,21 @@
+The synthesis preserves the main hypotheses and repairs both reviews’ fatal objections: correctness-dependent acquisition cells and the claim that independence makes gating pointless. However, it drops the evaluation-distortion hypothesis’s decision criteria and overstates what a partition ceiling can establish in the PI brief. These are substantive faithfulness problems. [OBS:synthesis.md] [OBS:reviews/R1.md] [OBS:reviews/R2.md]
+
+```verdict
+approved: false
+issues:
+  - "Section 1.4 retains C-0048 (grading and omitted-cost distortion) but omits both candidates' quantitative prediction and falsifier without explaining the omission. Restore the prediction that corrected, re-optimized hindsight headroom falls below 2 utility units, and the falsifier that a contribution-weighted audit leaves its lower confidence bound above 2. The shortlist's 'H5 / C-0048' reference also incorrectly identifies execution-state confounding as evaluation distortion."
+  - "The brief says a grouping ceiling above or below 2 utility points supports or rejects 'that explanation.' This overstates the body: a small ceiling can reflect an uninformative partition rather than late information, and failure-kind heterogeneity additionally predicts a rescue-rate contrast. Replace the generic decision rule with the relevant hypothesis-specific conditions and define utility within the standalone brief."
+  - "Section 5 instructs computing s_D and the MDE for both the population partition ceiling A_Z and held-out learned-policy value V_CF, contradicting Section 1.3's explicit distinction between their power procedures. Restrict the paired MDE approximation to the learned-policy endpoint and retain calibrated simulation for the nonlinear ceiling. Describe a failed pre-run power gate as an underpowered design requiring redesign, rather than an observed imprecise result."
+  - "The research overview presents the Euler trace-signal figures under 'What is established' without retaining the ledger's recorded-label qualification and imprecise Euler inference. Restore those qualifications for C-0054 (stored trace discrimination), and identify the single-attempt baseline for the reported MathConstruct improvement under C-0058 (stored token-gate evaluation), so the overview stands alone without strengthening the audited claims."
+]
+```
+
+<!-- rloop: format repair -->
+```verdict
+approved: false
+issues:
+  - "Section 1.4 retains C-0048 (grading and omitted-cost distortion) but omits both candidates' quantitative prediction and falsifier without explaining the omission. Restore the prediction that corrected, re-optimized hindsight headroom falls below 2 utility units, and the falsifier that a contribution-weighted audit leaves its lower confidence bound above 2. The shortlist's 'H5 / C-0048' reference also incorrectly identifies execution-state confounding as evaluation distortion."
+  - "The brief says a grouping ceiling above or below 2 utility points supports or rejects 'that explanation.' This overstates the body: a small ceiling can reflect an uninformative partition rather than late information, and failure-kind heterogeneity additionally predicts a rescue-rate contrast. Replace the generic decision rule with the relevant hypothesis-specific conditions and define utility within the standalone brief."
+  - "Section 5 instructs computing s_D and the MDE for both the population partition ceiling A_Z and held-out learned-policy value V_CF, contradicting Section 1.3's explicit distinction between their power procedures. Restrict the paired MDE approximation to the learned-policy endpoint and retain calibrated simulation for the nonlinear ceiling. Describe a failed pre-run power gate as an underpowered design requiring redesign, rather than an observed imprecise result."
+  - "The research overview presents the Euler trace-signal figures under 'What is established' without retaining the ledger's recorded-label qualification and imprecise Euler inference. Restore those qualifications for C-0054 (stored trace discrimination), and identify the single-attempt baseline for the reported MathConstruct improvement under C-0058 (stored token-gate evaluation), so the overview stands alone without strengthening the audited claims."
+```

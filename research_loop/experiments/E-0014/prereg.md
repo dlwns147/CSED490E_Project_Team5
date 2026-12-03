@@ -1,0 +1,9 @@
+# Preregistration — E-0014: HINT-DIST wrong-hint closeness
+
+- Imported 2026-12-02 from `docs/prereg/PREREG_DIFF.md` lines [2678] (registered).
+- Registration text copied verbatim from the record; it was written before the run (see its timestamp).
+
+## Registration HINT-DIST — does a wrong hint help by closeness or by being any number? (written 2026-12-01 16:56 UTC, before any row; cycle 14b, the extension ADOPT-FIT pointed to)
+Model: Q(a | h) = c_d·1[a = h] + (1 − c_d)·π^h(a), π^h(Y) = π(Y) + κ_d(1 − π(Y)), d = hint distance. New arm **FAR** (the hint sentence with the base answer × 1000 + 7, or × 1000 for non-integers; never equal to base or gold) on exactly the 127 Euler problems where PERT exists, same prompt template, seed 81, harness (TIR_ENV=1) as the stored NONE / BASE / PERT rows; two lanes by alternating problems. **Readout fixed now:** PERT − FAR correctness ≥ +5 points with paired 95% lower bound > 0 → the gain is distance-driven (κ_near > κ_far: content); else FAR − NONE ≥ +5 with lower bound > 0 → any number helps (commitment / fallback); else no separable hint-content effect at n = 127. Reported per arm and by base right / wrong: correctness, copy rate, no-answer rate, tokens, U. poc/hint_far.py; ≤ 1.5 GPU-h.
+
+*HINT-DIST amendment (2026-12-01 16:57 UTC, Codex pre-flight STOP → fixed, before any row):* readout renamed "near vs extreme" (×1000+7 changes magnitude, digit count, plausibility and adoption together; distance is from the base, which may be wrong; a non-significant PERT − FAR is not equivalence; FAR > NONE does not prove "any number helps"); population asserted equal to the stored 127 with unchanged base answers; TIR_ENV=1 asserted and recorded; stored arms and FAR checked for exactly-once coverage and finite tokens, error rows superseded by a later success; 45-min admission stop per lane (≤ 3 GPU-h with overrun).

@@ -1,0 +1,29 @@
+I reviewed the proposed reader comparison and inspected the grading and reward-analysis source without executing experiments. The revised covariance bounds and separate majority-partition test are sound improvements, but the draft still contains an execution hazard and contradictory interpretation rules. I would return it for targeted corrections, keeping the zero-GPU preparation followed by a gated comparison. [OBS:draft.md] [INFER]
+
+**C-0155 — negligible reader effects.** The revised conjunction correctly allows any demonstrated component failure to reject the prediction. However, zero explicit schema conflicts does not imply zero reader contrast when some fields remain unspecified: those fields still change the parser’s arguments. Replace “zero conflicts and few unspecified fields” with “every field explicitly matches,” or establish negligible effects from the actual coefficient bounds. [OBS:draft.md] [INFER]
+
+**C-0156 — reference shape improves reward alignment.** The positive-only rule now appropriately requires a material positive effect in at least one endpoint while excluding material negative effects in both. Keep that rule, but distinguish the empirical reader contrast from its proposed explanation. The related C-0163 hypothesis, concerning a negative reader contrast, still declares absence of explicit conflicts a falsifier even though unspecified fields can produce a negative contrast. Remove that falsifier from the empirical claim and apply it only to the explicit-conflict mechanism. [OBS:draft.md] [INFER]
+
+**C-0157 — reference shape merges majority classes.** The common-domain coarsening test and full-domain majority-membership endpoint answer different questions, and the draft now separates them appropriately. Retain both, including the explicit handling of tie-rule changes and unresolved equivalence judgments. No additional substantive objection to this target. [OBS:draft.md] [INFER]
+
+The main execution issue affects all targets. P0, the preparation experiment, says to import `poc/e0102_analysis.py` unchanged. That file reads command-line arguments at module scope and unconditionally dispatches an analysis mode; an ordinary import can therefore fail or execute analysis, including reading correctness labels and writing outputs. Furthermore, `graded.jsonl` contains primitive grading fields; shortness reward, state keys and majority membership are derived by the analysis code rather than stored as per-row fields. Claude should isolate the pure functions and explicitly distinguish stored-field reproduction from derived-function agreement. [OBS:~/SJ/POSTECH/nlp/poc/e0102_analysis.py] [OBS:~/SJ/POSTECH/nlp/poc/e0102_grade.py]
+
+Source inspection also resolves the finished-state uncertainty: the grader assigns `failure_kind="none"` whenever the finish indicator is one. Under this implementation, all finished rows share the same state within an instance. Retain a regression assertion, but remove the contradictory instruction that its failure both aborts preparation and merely drops a bound. [OBS:~/SJ/POSTECH/nlp/poc/e0102_grade.py] [INFER]
+
+```verdict
+pass: false
+issues:
+  - issue: "P0 requires an unchanged import of e0102_analysis.py, but that module reads command-line arguments and executes a mode at import time. The reproduction gate also treats derived rewards, state keys and majority memberships as stored per-row fields."
+    counter_proposal: "Have Claude isolate the unchanged pure shortness, zkey, majority and decomposition functions behind an import-safe interface. Compare parsed, canonical and F directly with stored grading fields; compare R, Z and majority membership with outputs independently derived from those fields using the frozen baseline functions. Keep correctness labels inaccessible during P0."
+    severity: major
+  - issue: "The draft concludes that the primary contrast is zero from zero explicit conflicts and few unspecified fields, although unspecified fields can change parsing and rewards. C-0163 also treats absence of explicit conflicts as falsifying a negative empirical contrast."
+    counter_proposal: "Assert equality by construction only when every relevant manifest field explicitly matches the reference and extraction is identical. Otherwise compute the registered contrasts, retaining unspecified-field contributions. Define C-0163's empirical outcome solely by its signed endpoint rules, and report explicit-conflict and parameter-change mechanisms separately."
+    severity: major
+  - issue: "C-0162's disagreement-disappearance statistic identifies the effect of changing validation to coercion at a fixed public schema, but its statement and decision table additionally interpret residual disagreement as proof that information differs."
+    counter_proposal: "Rename C-0162 as an operational comparator-sensitivity hypothesis. Preserve the registered set-disappearance statistic, but interpret a below-threshold result only as residual reference-versus-public-reader disagreement. Attribute that residual using the manifest strata without claiming that publicly available information is insufficient."
+    severity: major
+  - issue: "P0 makes the single-finished-state assertion both a mandatory fixture and a condition whose failure merely removes the within-state bound, despite the inspected grader already implying a single finished state."
+    counter_proposal: "Document the implication from F=1 to failure_kind=none and retain the assertion as a regression check. Treat a violation as an implementation mismatch requiring repair before P1, consistently across the gate and decision table."
+    severity: minor
+endorse: []
+```

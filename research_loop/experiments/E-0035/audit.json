@@ -1,0 +1,22 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "PREREG_DIFF.md:2830: descriptive hindsight gaps over PHP do not establish achievable gains or resolve broader C-0025/C-0033 claims.",
+  "PREREG_DIFF.md:2831-2832: aggregate utilities do not establish wrong-agreement frequency, a stopping mechanism, or identification as the binding constraint.",
+  "PREREG_DIFF.md:2826: empty extracted text affects ASC, but the direction of utility bias is unestablished.",
+  "headroom.py:173-176: sensitivity classifications are enforced, but sensitivity estimates and intervals are not retained in the supplied output.",
+  "headroom.py:97-137: population identity is not independently checked against a frozen manifest.",
+  "ka_result.json:3: 186/200 passes the registered calibration criterion; exact nominal coverage is not established.",
+  "Raw not readable; numerical checks reconcile supplied summaries only, and inference remains restricted to recorded labels and tokens."
+ ],
+ "prereg_deviations": [],
+ "licensed_claim": "For the specified stored populations under recorded-label and recorded-token utility, all six registered prefix hindsight-oracle gaps over ONE at K=2 and ASC-2 at K=3 have nominal simultaneous bootstrap lower limits above 2.0 U, refuting scoped C-0041 without establishing achievable policy gains.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "source": "iterations/import/audit_codex_E-0035.md",
+ "claims": [
+  "C-0041",
+  "C-0042"
+ ],
+ "round": 1
+}

@@ -1,0 +1,24 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Displayed cost and utility statistics use zero imputation for unknown usage despite the correct INCONCLUSIVE guard.",
+  "Compliance detects function definitions, not valid chain execution, and uses truncated logs.",
+  "Selected sampled-instance difficulty does not establish failure at every size.",
+  "Raw not readable."
+ ],
+ "prereg_deviations": [
+  "Pre-run amendment added completeness and unknown-cost guards plus numeric decision bounds.",
+  "CONTROL tolerance changed from minus three percentage points to minus one instance.",
+  "Budget changed to a 75-minute session-start deadline per lane with a three-GPU-hour allowance.",
+  "One harness failure retained unknown cost; descriptive statistics nevertheless impute zero."
+ ],
+ "licensed_claim": "MCOP is formally inconclusive because one cost is unknown, while its recorded HARD accuracy outcomes cannot meet the registered three-net-success gate and therefore do not demonstrate benefit on the selected families.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0001.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0008"
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "The corrected 1/11 statement-and-checker-valid family count excludes BMO appropriately; stored solved_valid statuses still denote checker acceptance.",
+  "The eight-worker limit is solver wall time, excluding model construction, rather than aggregate CPU time.",
+  "Unsupported representations and particular encoding timeouts do not establish limits of constraint compilation generally."
+ ],
+ "prereg_deviations": [
+  "Post-feedback BMO encoding replacement, with initial failures retained.",
+  "Six unsupported families rather than the five anticipated.",
+  "Solver elapsed-time budget substituted for CPU-time wording.",
+  "BMO counted despite the newly acknowledged statement/checker dispute."
+ ],
+ "licensed_claim": "The implemented pipeline achieved the recorded statement-and-checker-valid result on one of eleven families and failed the six-family continuation gate.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 2,
+ "source": "iterations/import/reaudit2_codex.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0010"
+ ],
+ "round1": "iterations/import/ (blocking resolved by fix_report.md)"
+}

@@ -1,0 +1,25 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "predict_zero_count_refit now simulates training counts and refits each model; reported intervals contain both observed counts, supporting H1 failure.",
+  "poc/theory_fit.py:73-81 inaccurately describes shared-p_i all-n simulation: the implementation draws an independent aggregate count from refitted parameters, so it is a marginal predictive construction rather than a joint simulation of overlapping training and evaluation seeds.",
+  "BOOT=refit is required; the default still uses fixed-parameter intervals.",
+  "Raw not readable; optimizer convergence is unchecked, duplicate/incomplete-panel handling remains weak, the size parser differs from registration, and k* remains unreported."
+ ],
+ "prereg_deviations": [
+  "Fixed-parameter binomial simulation substituted for the registered uncertainty procedure.",
+  "Expanded and truncated sentence heuristic substituted for last-find-sentence argument extraction.",
+  "H1 implemented as ZIBB coverage on both datasets plus BB failure on at least one.",
+  "Implied optimal sampling budget was not reported."
+ ],
+ "licensed_claim": "Under the reported refit-based predictive intervals, neither family distinguishes ZIBB from BB by the H1 rule, without establishing absence or presence of a zero-success atom.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 2,
+ "source": "iterations/import/reaudit2_codex.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0012"
+ ],
+ "round1": "iterations/import/ (blocking resolved by fix_report.md)"
+}

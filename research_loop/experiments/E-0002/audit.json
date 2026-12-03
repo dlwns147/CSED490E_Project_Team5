@@ -1,0 +1,22 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Models have unequal sampling and token budgets.",
+  "Checker implementation is weaker than its documented axiom whitelist.",
+  "Finite-budget failures do not establish no model shortcut or a universal capability boundary."
+ ],
+ "prereg_deviations": [
+  "No pre-run registration.",
+  "Count-zero G2 statements excluded after dev baseline outcomes, before teammate evaluation.",
+  "Test proofs rechecked after a UTF-8 decoding fix."
+ ],
+ "licensed_claim": "The stored checks record Goedel solving 17/120 G1 and 0/116 nonzero-count G2 test statements under eight 16k attempts, while OSS solved none of the 120 dev statements under its separate budget.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0001.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0002"
+ ]
+}

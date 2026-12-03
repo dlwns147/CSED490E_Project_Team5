@@ -1,0 +1,26 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "N1: Stale seed/root-agreement documentation and an unexplained cancelled checker job.",
+  "N2: Report lacks check-artifact provenance and coverage guards; current coverage was independently verified.",
+  "N3: Axiom recheck lacks exit-status and theorem-specific output checks; no accepted proofs were affected.",
+  "N4: Comment-sensitive rejection excludes one HINT body; insufficient to change the registered decision.",
+  "N5: Samples and output caps match, but seeds, input length, realized tokens, and assistance cost do not.",
+  "N6: Secondary HINT median-length discrepancy and unreconciled WHOLE pi-expression count.",
+  "N7: Rational-multiple qualification is lost in import; mechanism and degree-effect claims exceed the evidence."
+ ],
+ "prereg_deviations": [
+  "Documented before generation: add the closed endpoint 2π.",
+  "Documented before generation: replace WHOLE seeds 9–16 with 401–408.",
+  "Documented before generation: require exact statement/seed pairs and acknowledge prompt-length confounding.",
+  "Checker log records a cancellation followed by completion; restart details are not documented."
+ ],
+ "licensed_claim": "On the 57 selected G2 dev statements previously unsolved by stored Goedel ×8, both numerical-root HINT and fresh WHOLE sampling produced zero accepted closures under eight samples per statement and a 16k output cap, so the registered improvement criterion was not met.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0024.md",
+ "claims": [
+  "C-0030"
+ ]
+}

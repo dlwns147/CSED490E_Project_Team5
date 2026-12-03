@@ -1,0 +1,22 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Context failures remain eligible and submission extraction is not restricted explicitly to the target call.",
+  "Unseeded execution and incomplete state reconstruction limit the counterfactual.",
+  "Zero registered recoveries do not exclude compute-budget limitations generally.",
+  "Raw not readable."
+ ],
+ "prereg_deviations": [
+  "Three pre-run amendments narrowed the counterfactual, extraction, eligibility, literal exclusion, and rule precedence.",
+  "Sixteen truncated chains were excluded as specified; context failures were reported rather than excluded."
+ ],
+ "licensed_claim": "The recorded replay protocol found no qualifying recovery and therefore met its DROP screen, without establishing that additional computation cannot help the broader Euler residue.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0001.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0007"
+ ]
+}

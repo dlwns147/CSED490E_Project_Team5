@@ -1,0 +1,23 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "vec() now excludes execution-status entries, resolving the registered invalid-vector violation; missing token counts now fail explicitly.",
+  "Raw not readable; corrected rates and intervals could not be independently checked against attempt rows.",
+  "Prompt remains confounded with seed set and prior seed-4 knowledge, and realized token use differs.",
+  "The plurality-gain interval includes zero; the directional result does not establish a disagreement mechanism."
+ ],
+ "prereg_deviations": [
+  "Prelaunch amendment freezes scoring conventions and exploratory status.",
+  "Implemented vector validity omits the registered error-vector exclusion."
+ ],
+ "licensed_claim": "The corrected report meets the exploratory directional rule on the selected 55 sequences, with higher agreement and a smaller point-estimated plurality gain under REF.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 2,
+ "source": "iterations/import/reaudit2_codex.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0019"
+ ],
+ "round1": "iterations/import/ (blocking resolved by fix_report.md)"
+}

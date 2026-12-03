@@ -1,0 +1,21 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Duplicate rows can overwrite; supplemental utility statistics lack provenance in the named scorer.",
+  "The recognition-mechanism conclusion exceeds the null answer result.",
+  "Raw not readable."
+ ],
+ "prereg_deviations": [
+  "Pre-run amendment changed artifact capture, retained the harness budget, revised matching and frozen inputs, and narrowed the interpretation.",
+  "Planned artifact-based follow-up audit was not feasible."
+ ],
+ "licensed_claim": "On the selected 57 previously unsolved problems, this single-round menu intervention did not demonstrate an answer-accuracy benefit over the matched artifact-instructed PHP control.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 1,
+ "source": "iterations/import/audit_codex_E-0001.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0003"
+ ]
+}

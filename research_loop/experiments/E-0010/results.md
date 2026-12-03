@@ -1,0 +1,6 @@
+# Results — E-0010
+
+Source: `docs/prereg/PREREG_DIFF.md` lines [2630]
+
+### CPS-ORACLE — result (written 2026-12-01 14:35 UTC; Claude subagent, hand-encoded CP-SAT, 60 s per instance; host/collab/data/cps_oracle_claude.jsonl, encoders in host/collab/data/cps/)
+29 instances of the 11 undisputed HARD families: solved_valid 4, timeout 7, unsupported 18 (real / rational objects — emc-2023-2, 2017-n6, swiss-2019-3, swiss-2024-3, tot-2018-1, usamts-1998-1-4), solved_invalid 0, infeasible 0. Families with every instance valid: **2 / 11** (bmo-shortlist-2019-c1 — after one encoding fix, recorded with its first-run verdict; imo-shortlist-2016-c4); imo-shortlist-2022-c8, 2023-a5 and 2023-c2 time out at 60 s even with correct hand encodings (2023-c2 needs a lazy cut loop for its for-all-signs condition). **Gate 2 / 11 < 6 → the compile-constraints-for-a-complete-solver line STOPS.** Reading: on these families a correct hand encoding plus a 60-s complete search solves only the two easiest ones; even a perfect model-written encoding would leave most of the hard set unsolved. One more statement / checker tension: bmo-shortlist-2019-c1 says each step may contain "many" (not necessarily adjacent) swaps, but the checker treats a step as one arbitrary swap (under the literal reading no valid answer exists).

@@ -1,0 +1,10 @@
+{
+ "pass": false,
+ "rounds": 3,
+ "gpu_h": 0.0,
+ "gpu_h_source": "self_reported",
+ "jobs": 0,
+ "t": "2026-12-02T20:20:00",
+ "note": "finalized by operator: engine crashed in measured_gpu_h on a hand-written jobs.jsonl row without 't' (fixed); audit2 verdict pass=false",
+ "source": "iterations/0008-S7/audit2.md"
+}

@@ -1,0 +1,22 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Full raw not readable; the reported cross-tab reconciles internally: 27 flips = 23 PHP-right + 4 PHP-wrong, and 56 recorded repairs = 23 artifact + 33 remaining.",
+  "poc/or_regrade_reconcile.py silently intersects populations and lacks duplicate and base_correct-consistency assertions.",
+  "poc/or_regrade.py retains stale upper-bound terminology; the correction supersedes it, and remaining repairs are not independently validated corrected PHP successes."
+ ],
+ "prereg_deviations": [
+  "No pre-run registration.",
+  "Post-hoc symbolic and NBS corrections, last-nonempty/zero fixes, seed-order sensitivity, and PHP outcome imputation."
+ ],
+ "licensed_claim": "The reported reconciliation resolves the arithmetic discrepancy, but corrected PHP final-answer accuracy and corrected-hint performance remain unidentified.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "round": 2,
+ "source": "iterations/import/reaudit2_codex.md",
+ "t": "2026-12-02T03:22Z",
+ "claims": [
+  "C-0005"
+ ],
+ "round1": "iterations/import/ (blocking resolved by fix_report.md)"
+}

@@ -1,0 +1,24 @@
+{
+ "pass": true,
+ "blocking": [],
+ "nonblocking": [
+  "Raw not readable: gpu-server rows/logs cannot independently verify counts, CIs, retry history, or resource-budget compliance.",
+  "php_or_r.py:46-53 omits partial failed-attempt costs from reported tokens and utility after resume.",
+  "php_or_r.py:67-75 overwrites baseline duplicates and does not independently enforce the registered population count.",
+  "or_reader.py:21-39 has limited symbolic parsing; corrected extraction does not validate benchmark gold.",
+  "php_or_r.py:84-86 measures tolerant answer matches, not causal copying, and omits base-only fallback finals.",
+  "PREREG_DIFF.md:2797-2805 overstates equivalence; the accuracy artifact screen is not met, and old-versus-new differences do not isolate grading effects.",
+  "php_or_r.py:8 retains stale seed-72 output documentation."
+ ],
+ "prereg_deviations": [
+  "Three missing rows were completed through two set-specific resume launches; this is one retry per missing problem as reported, but the preregistration did not explicitly define one resume this way.",
+  "Any work consumed by discarded failed attempts is absent from the registered all-stage token accounting."
+ ],
+ "licensed_claim": "For the reported 2596-problem OR panel under the fixed gold-independent reader, PHP improves accuracy over its stored base by 0.96 points but does not demonstrate a utility gain or a difference from ASC-2, with costs excluding discarded failed-attempt work.",
+ "auditor": "codex gpt-6-astra (read-only)",
+ "source": "iterations/import/audit_codex_E-0026.md",
+ "claims": [
+  "C-0031"
+ ],
+ "round": 1
+}
