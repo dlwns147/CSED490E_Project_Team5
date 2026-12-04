@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-04",
+  "scope": "Pre-inference CPU and exact-request validation; no model generation.",
+  "tests": {
+    "command": ".venv/bin/python -m unittest discover -s tests -p test_konig_preservation_replication.py",
+    "count": 11,
+    "passed": true,
+    "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.303s\n\nOK"
+  },
+  "historical_requests": {
+    "baseline_seed_only_matches": 18,
+    "guided_seed_only_matches": 18,
+    "new_seeds": [
+      3,
+      4,
+      5
+    ],
+    "prior_relevant_metadata_files": 63,
+    "prior_call_seeds": [
+      0,
+      1,
+      2,
+      1001,
+      1002,
+      1003,
+      1011,
+      1012,
+      1013,
+      1021,
+      1022,
+      1023
+    ]
+  },
+  "request_checks": {
+    "new_requests": 36,
+    "maximum_output_tokens": 184320,
+    "first_arm_counts": {
+      "one_shot": 9,
+      "preservation_guide": 9
+    },
+    "appendix_rendered_bytes": 1310,
+    "maximum_conservative_context_use": 14918,
+    "context_limit": 16384
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "lean": "4.15.0",
+    "engine_version": "0.40.19",
+    "model": "qwen3:4b-q4_K_M",
+    "model_digest": "2bfd38a7daaf4b1037efe517ccb73d1a3bbd4822cf89f1a82be1569050a114e0",
+    "gpu": "NVIDIA GeForce RTX 4070 SUPER",
+    "driver_version": "610.88"
+  },
+  "core_changes": "No statement generator, prompt, parser, audit, inference rule, search, exporter, or Lean checker changes."
+}
