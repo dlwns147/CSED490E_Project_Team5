@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "symbols": [
+    {"name": "E", "type": "edges"},
+    {"name": "N", "type": "edges"},
+    {"name": "M", "type": "edges"},
+    {"name": "CL", "type": "left"},
+    {"name": "CR", "type": "right"}
+  ],
+  "assumptions": [
+    {"predicate": "matching", "edges": "E", "matching": "N"},
+    {"predicate": "subset", "small": "M", "large": "N"},
+    {"predicate": "cover", "edges": "E", "left": "CL", "right": "CR"}
+  ],
+  "goal": {
+    "predicate": "card_le",
+    "left": [{"image": "edges", "set": "M"}],
+    "right": [{"image": "left", "set": "CL"}, {"image": "right", "set": "CR"}]
+  }
+}

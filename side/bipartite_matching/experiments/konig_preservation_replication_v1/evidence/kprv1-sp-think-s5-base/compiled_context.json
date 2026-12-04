@@ -1,0 +1,17 @@
+{
+  "source_statement_sha256": "329ea33f278c64b0f00db0dc38287a2a4ec7eefa5ff85ba3b7684a53f2b499cf",
+  "normalized_statement_sha256": "fda2f77dc0a877c218b1298e6944c431819bd7cf4bd12172dc9a70b4f5ae6988",
+  "roots": {
+    "E": "Term(op='symbol', sort='edges', args=('E',))",
+    "M": "Term(op='symbol', sort='edges', args=('M',))",
+    "N": "Term(op='symbol', sort='edges', args=('N',))",
+    "hM": "Fact(kind='matching', args=(Term(op='symbol', sort='edges', args=('E',)), Term(op='symbol', sort='edges', args=('M',))))",
+    "hNM": "Fact(kind='subset', args=(Term(op='symbol', sort='edges', args=('N',)), Term(op='symbol', sort='edges', args=('M',))))"
+  },
+  "goal": "Fact(kind='and', args=(Fact(kind='eq', args=(Term(op='card', sort='nat', args=(Term(op='image', sort='left', args=('left', Term(op='symbol', sort='edges', args=('N',)))),)), Term(op='card', sort='nat', args=(Term(op='symbol', sort='edges', args=('N',)),)))), Fact(kind='eq', args=(Term(op='card', sort='nat', args=(Term(op='image', sort='right', args=('right', Term(op='symbol', sort='edges', args=('N',)))),)), Term(op='card', sort='nat', args=(Term(op='symbol', sort='edges', args=('N',)),))))))",
+  "renaming": {
+    "E": "E",
+    "M": "M",
+    "N": "N"
+  }
+}

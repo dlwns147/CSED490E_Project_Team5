@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "task": "submatching_projections",
+  "nodes": [
+    {
+      "id": "n0",
+      "rule": "matching_injective",
+      "matching": "hM",
+      "side": "left"
+    },
+    {
+      "id": "n1",
+      "rule": "matching_injective",
+      "matching": "hM",
+      "side": "right"
+    },
+    {
+      "id": "n2",
+      "rule": "restrict_injective",
+      "injective": "n0",
+      "subset": "hNM"
+    },
+    {
+      "id": "n3",
+      "rule": "restrict_injective",
+      "injective": "n1",
+      "subset": "hNM"
+    },
+    {
+      "id": "n6",
+      "rule": "image_card",
+      "injective": "n2"
+    },
+    {
+      "id": "n7",
+      "rule": "image_card",
+      "injective": "n3"
+    },
+    {
+      "id": "n19",
+      "rule": "and_intro",
+      "left": "n6",
+      "right": "n7"
+    }
+  ],
+  "result": "n19"
+}

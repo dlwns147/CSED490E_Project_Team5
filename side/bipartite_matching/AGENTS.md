@@ -236,3 +236,31 @@ model call. No such event occurred in the registered study, and no scores were
 changed. Executed source is preserved by registration commit 2595e37 and its
 hashes; the current runner/test differ deliberately. Do not rewrite the protocol
 or treat current source as the exact version that produced these results.
+
+
+Fixed-guidance seed replication is complete; read
+docs/KONIG_PRESERVATION_REPLICATION_RESULTS.md and
+experiments/konig_preservation_replication_v1/results.json. Both arms were new:
+seeds 3/4/5, eighteen conditions each, 36 calls and 108,341 tokens
+(46,140 input, 62,201 output). Original: 3/18 at 54,489; guide: 0/18 at 53,852.
+Pairing gives zero gains, three losses, zero shared successes and fifteen
+shared failures. The three original successes (sp-think4, sp-think5, sc-think3)
+pass raw faithfulness, actual search and full Lean with 7/7/20-node certificates.
+Guide structure validity of 10/18 does not imply faithfulness: none are faithful.
+Cheap remains 0/9 in both arms. No prompt, schema, parser, rule, search or checker
+changed. Registration 4b515db freezes 124 sources and 36 requests; implementation
+67d34b2 adds the runner and eleven CPU tests.
+
+Pooled seeds 0-5: original 6/36 at 105,264; guide 2/36 at 104,159. This is
+secondary known-task development evidence. Current new spending of 108,341 must
+not be confused with pooled spending of 209,423. Four-study unique spending
+(transfer + seed control + guide + replication) is 122 calls and 345,846 tokens,
+excluding earlier weak-duality studies.
+Keep the original prompt baseline; do not promote this guide. Three related
+tasks repeated over seeds are not independent theorem-level evidence.
+Wrong-target statements may be true: expanded-cover cheap guide seed 5 requests
+a cover-size monotonicity consequence instead of the matching bound. Do not
+label every preservation rejection a false theorem. No posthoc relaxed scoring.
+The finite replication is finished. Next work needs independently chosen tasks
+with frozen methods or a separately registered representation intervention,
+rather than unbounded seed/prompt tuning. General Konig remains pending.

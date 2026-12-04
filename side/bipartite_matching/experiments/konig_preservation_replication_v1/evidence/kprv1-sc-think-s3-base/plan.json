@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "task": "submatching_cover_bound",
+  "nodes": [
+    {
+      "id": "n0",
+      "rule": "filter",
+      "positive": true,
+      "side": "left",
+      "source": "M",
+      "target": "CL"
+    },
+    {
+      "id": "n1",
+      "rule": "filter",
+      "positive": false,
+      "side": "left",
+      "source": "M",
+      "target": "CL"
+    },
+    {
+      "id": "n4",
+      "rule": "matching_subset",
+      "matching": "hN"
+    },
+    {
+      "id": "n5",
+      "rule": "matching_injective",
+      "matching": "hN",
+      "side": "left"
+    },
+    {
+      "id": "n6",
+      "rule": "matching_injective",
+      "matching": "hN",
+      "side": "right"
+    },
+    {
+      "id": "n7",
+      "rule": "filter_subset",
+      "set": "n0"
+    },
+    {
+      "id": "n8",
+      "rule": "filter_subset",
+      "set": "n1"
+    },
+    {
+      "id": "n11",
+      "rule": "subset_trans",
+      "first": "hMN",
+      "second": "n4"
+    },
+    {
+      "id": "n12",
+      "rule": "restrict_injective",
+      "injective": "n5",
+      "subset": "hMN"
+    },
+    {
+      "id": "n13",
+      "rule": "restrict_injective",
+      "injective": "n6",
+      "subset": "hMN"
+    },
+    {
+      "id": "n14",
+      "rule": "filter_image",
+      "set": "n0"
+    },
+    {
+      "id": "n16",
+      "rule": "partition_card",
+      "negative": "n1",
+      "positive": "n0"
+    },
+    {
+      "id": "n21",
+      "rule": "subset_trans",
+      "first": "n8",
+      "second": "n11"
+    },
+    {
+      "id": "n26",
+      "rule": "restrict_injective",
+      "injective": "n12",
+      "subset": "n7"
+    },
+    {
+      "id": "n31",
+      "rule": "restrict_injective",
+      "injective": "n13",
+      "subset": "n8"
+    },
+    {
+      "id": "n34",
+      "rule": "cover_image",
+      "cover": "hC",
+      "set": "n1",
+      "subset": "n21"
+    },
+    {
+      "id": "n36",
+      "rule": "card_bound",
+      "image_subset": "n14",
+      "injective": "n26"
+    },
+    {
+      "id": "n39",
+      "rule": "card_bound",
+      "image_subset": "n34",
+      "injective": "n31"
+    },
+    {
+      "id": "n45",
+      "rule": "add_bounds",
+      "left": "n36",
+      "right": "n39"
+    },
+    {
+      "id": "n58",
+      "rule": "rewrite_card",
+      "bound": "n45",
+      "equality": "n16"
+    }
+  ],
+  "result": "n58"
+}

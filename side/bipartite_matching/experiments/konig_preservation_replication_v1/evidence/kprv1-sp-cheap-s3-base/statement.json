@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "symbols": [
+    {"name": "L", "type": "left"},
+    {"name": "R", "type": "right"},
+    {"name": "E", "type": "edges"},
+    {"name": "M", "type": "edges"},
+    {"name": "N", "type": "edges"}
+  ],
+  "assumptions": [
+    {
+      "predicate": "matching",
+      "edges": "M",
+      "matching": "E"
+    },
+    {
+      "predicate": "subset",
+      "small": "N",
+      "large": "M"
+    }
+  ],
+  "goal": {
+    "all": [
+      {
+        "relation": "eq",
+        "left": [{"image": "left", "set": "N"}],
+        "right": [{"image": "left", "set": "N"}]
+      },
+      {
+        "relation": "eq",
+        "left": [{"image": "right", "set": "N"}],
+        "right": [{"image": "right", "set": "N"}]
+      }
+    ]
+  }
+}

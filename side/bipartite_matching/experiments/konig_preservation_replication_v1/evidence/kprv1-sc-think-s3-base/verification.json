@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-04T08:14:07.758817+00:00",
+  "task": {
+    "id": "submatching_cover_bound",
+    "title": "Cover bound for a subset of a matching",
+    "statement_en": "Every subset of a matching has cardinality at most the total cardinality of every vertex cover of the same graph.",
+    "imports": [
+      "MatchingProofs.Basic"
+    ],
+    "declaration": "theorem candidate {L R : Type*} [DecidableEq L] [DecidableEq R] {E N M : Finset (L \u00d7 R)} {CL : Finset L} {CR : Finset R} (hN : MatchingProofs.IsMatching E N) (hMN : M \u2286 N) (hC : MatchingProofs.IsCover E CL CR) : M.card \u2264 CL.card + CR.card",
+    "status": "reference_checked",
+    "reference_file": "proofs/references/submatching_cover_bound.leanproof",
+    "split": "prospective_transfer",
+    "allowed_local_lemmas": []
+  },
+  "run_id": "kprv1-sc-think-s3-base-proof-check",
+  "status": "ACCEPTED",
+  "limits_per_stage": {
+    "cpu_seconds": 30,
+    "wall_seconds": 45,
+    "memory_mib": 3072,
+    "file_mib": 64
+  },
+  "reference_module_available": false,
+  "steps": {
+    "parse": {
+      "returncode": 0,
+      "wall_seconds": 1.4672813030000498,
+      "timed_out": false,
+      "stdout": "PROOF_PARSE_OK\n",
+      "stderr": ""
+    },
+    "compile": {
+      "returncode": 0,
+      "wall_seconds": 0.5153462640000726,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": ""
+    },
+    "audit": {
+      "returncode": 0,
+      "wall_seconds": 1.5172993810000435,
+      "timed_out": false,
+      "stdout": "PROOF_AUDIT_OK {\"type_matches\":true,\"status\":\"accepted\",\"kernel_replayed\":true,\"declarations_replayed\":1,\"candidate\":\"candidate\",\"axioms\":[\"propext\",\"Quot.sound\",\"Classical.choice\"]}\n",
+      "stderr": ""
+    }
+  },
+  "proof_sha256": "9412d26f4d9fbd70035d711f7f7af173355600830be05525181a501147838b1c",
+  "manifest_sha256": "b4d000b1721ba9601ba12dbe52b98f3390be4ddba3112c02fbc059a5a97127a1",
+  "basic_source_sha256": "6339d0475b29390fbba3d68db596b3c709324622ba2670cbf08448ef324609df",
+  "basic_olean_sha256": "fb7c73038be6002a34be647efe4824656d1f81711c1b91fd6c084a6b72b6af88",
+  "audit_source_sha256": "ca86b59bff0e7e5604bb52df6162a4f4fb0f5d55093c6a6ab3e25dada9bbcc33",
+  "lake_manifest_sha256": "72c03a3178b5b9d2d3b35142aab67ae100ec1fdaf380e444034cd755a0ded24d",
+  "lean_binary_sha256": "eacf754d25ae86ea076882a34b9444f2485659d9df4266b821443b28ca95a215",
+  "bubblewrap_sha256": "e318903862396f96de3df57264e0158682b952fd3fb53ac23d876413e7b30f71",
+  "checker_source_sha256": "aae68f15c09b7ee931feffe3fba6faa17950dbf5720157cf4d7617d846dc247c",
+  "candidate_olean_sha256": "70c6635d0f3d571b3de1a22bf51be89df5339b0b6bc90c0cbae944928791967f",
+  "wall_seconds": 3.502762985000004
+}

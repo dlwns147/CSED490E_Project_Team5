@@ -389,3 +389,12 @@ does not expose an independently authenticated digest. See
 
 The user authorizes coherent verified commits on the current side branch. Pushing
 requires an explicit request.
+
+
+The [fixed-guide new-seed replication](docs/KONIG_PRESERVATION_REPLICATION_RESULTS.md)
+runs both arms anew with seeds 3/4/5: original 3/18 at 54,489 tokens, guide 0/18
+at 53,852. New usage is 36 calls and 108,341 tokens. All three faithful original
+statements pass search and Lean; no guided statement is faithful. Across seeds
+0-5 the descriptive totals are original 6/36 at 105,264 and guide 2/36 at 104,159.
+Keep the guide experimental. This is same-task seed robustness, not unseen-task
+generalization; general Konig remains pending.

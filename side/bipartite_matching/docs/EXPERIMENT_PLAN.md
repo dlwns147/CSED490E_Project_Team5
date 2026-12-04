@@ -355,3 +355,21 @@ followed by independently selected tasks with the guide fixed. Any combined
 prompt strategy needs an explicit budget and selection rule; the union of
 successful stored answers is not itself a deployable result. No extra calls
 or posthoc audit changes belong to this completed registration.
+
+
+## Fixed-guide new-seed replication completed
+
+The [registered replication](../experiments/konig_preservation_replication_v1/PROTOCOL.md)
+kept both prompts byte-identical and used previously unused seeds 3/4/5 for both
+new arms. [Results](KONIG_PRESERVATION_REPLICATION_RESULTS.md): original 3/18 at
+54,489 tokens, guide 0/18 at 53,852. New spending was 36 calls and 108,341 tokens;
+there was no extra repair or sampling. There are three paired losses and no
+guided gain. All three faithful original statements pass search and Lean; the
+guide's ten structurally valid outputs all fail preservation.
+
+Across the two seed blocks, original 6/36 at 105,264 and guide 2/36 at 104,159 is
+a secondary descriptive comparison, not new-task generalization. This completes
+the bounded seed-robustness question. Keep the original prompt baseline and
+the guide experimental. The next study should freeze methods on independently
+chosen tasks, or explicitly preregister a representation intervention; avoid
+unbounded wording/seed tuning and retrospective combined-prompt selection.
