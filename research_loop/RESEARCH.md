@@ -3,10 +3,16 @@
 Updated: 2026-12-16 02:1x KST (kit a19a7ff)
 
 ## Now
-- G-25 reopened (04:1x): E-0291 p1 + both readings agree: an opportunity exists (THINK-only rescues 3.6-26 pt; single-defect share is hindsight-labelled), no method yet -> batch B2fV scouts done 04:14: K1 thinking-mode activation steer vs budgeted thinking (claude), K2 contrastive decoding against the failed formulation (codex) -> attacks done (K1: budgeted THINK + one FACT repair omitted; K2: DET-first omitted, no trigger for silent wrong) -> answers 04:24: K2 dropped by its author; K1 value split -> regate: both moderate, test objections -> First test E-0292 p1 (activation write vs budgeted THINK, q8b MAMO dev 128; step 0 reproduces the paper first; <= 2 GPU-h) started 04:4x. D-g25-spent superseded (G-25 not closed).
-- E-0290 retired (name removal = FACT-1; reading agrees). D4 batch PypB closed, 0 adoptions; leads: named+ban +3.2 pt at equal tokens (q4b MAMO), receiver-specific suppression.
-- FACT reference per cell settled (E-0273/0278/0281, audited): FACT-7 q4b OptiBench; FACT-5 q4b MAMO, q8b optc; FACT-3 other 12.
-- Kit bb03733. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
+- G-25 (fix units still wrong after FACT 3-7): batch B2fV closed 08:2x, 0 adoptions. E-0292 p2 retired the dense thinking-mode
+  activation write on q8b MAMO dev (0.664 @ 2.2k vs DET 0.885 @ 2.2k, -21.7 [-31.6,-12.1]); Codex reading agrees on dense,
+  wanted a Jacobian contrast -> D-e0292-jac: no p3 (needs +25 pt over dense; paper J-dense -1.4).
+- Next batch 7eKY started 08:24 (scouts/261216-0824-7eKY; first tests ready 0 vs 2 lanes): areas decode-time suppression /
+  selection among cheap outputs, answer-time consistency checks on silent wrong; leads L1 goss BWOR coefficient-consistency
+  repair, L2 receiver-specific ban (named+ban +3.2 q4b MAMO), L3 selector over paid cheap outputs. When batch.done: attacks,
+  answers, gates, then First tests.
+- FACT reference per cell settled: FACT-7 q4b OptiBench; FACT-5 q4b MAMO, q8b optc; FACT-3 other 12.
+- Reply owed: none (E-0292 result reported 08:2x). Kit bb03733. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels,
+  D-contrib, D-cap, D-team12.
 
 ## Standing
 - Idea 1 (OR program synthesis, small models): failure causes E-0238 (tool-fixable share of wrong answers 1.7B 0.92 > 4B 0.79 >
@@ -17,11 +23,12 @@ Updated: 2026-12-16 02:1x KST (kit a19a7ff)
 - B (RL): killed / infeasible on current panels (E-0147, E-0193).
 
 ## Queue
-- Ready buffer: empty (no gated First test waiting; E-0287 PARK check runs).
+- Ready buffer: empty (batch 7eKY scouting).
 - Older, not active: closing tables for E-0239/0242/0243/0244 (no slides here, D-098); line-level edit repair (E-0241,
   not approved); Lean missing-fact retrieval (E-0220).
 
 ## Recent
+- 12-16 E-0292 p2 (batch B2fV K1): early thinking-mode activation write retired on q8b MAMO dev; batch B2fV 0 adoptions.
 - 12-16 E-0290 (batch PypB K2): name-free fact display retired on q4b MAMO; batch PypB 0 adoptions.
 - 12-16 E-0288 p1 (batch Cou3 K2): released class hints in between (= same-length generic checklist); batch Cou3 0 adoptions.
 - 12-16 E-0289 p1 (batch Cou3 K1): activation-link compilation retired on q8b MAMO (0 of 15 DET misses involve a link).

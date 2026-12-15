@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-16 04:58 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-16 08:22 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 244 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 1 · measured GPU-h 658.9 · claims 379 · graveyard 74 · open decisions 7
+Experiments 244 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 661.9 · claims 379 · graveyard 74 · open decisions 7
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+|  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
@@ -102,7 +103,7 @@ Experiments 244 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRES
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0292](experiments/E-0292/) |  |  |  | – | – | – | – | – | 2 (1 running) |
+| [E-0292](experiments/E-0292/) |  |  |  | – | – | – | – | – | 7 |
 | [E-0291](experiments/E-0291/) |  |  |  | – | – | – | – | – | 8 |
 | [E-0290](experiments/E-0290/) |  |  |  | – | – | – | – | – | 3 |
 | [E-0289](experiments/E-0289/) |  |  |  | – | – | – | – | – | 1 |
@@ -526,7 +527,7 @@ Adopted claims by gate class:
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0292](experiments/E-0292/) |  | – | – | – | 0.04 |
+| [E-0292](experiments/E-0292/) |  | – | – | – | 3.09 |
 | [E-0291](experiments/E-0291/) |  | – | – | – | 0.00 |
 | [E-0290](experiments/E-0290/) |  | – | – | – | 0.53 |
 | [E-0289](experiments/E-0289/) |  | – | – | – | 0.00 |
