@@ -3,9 +3,9 @@
 Updated: 2026-12-15 19:2x KST (kit 6a7dc1f)
 
 ## Now
-- 19:4x G-25 (user: what rounds 3-7 still miss and how to fix it): analysis E-0282 p1; batch 261215-1533-40UV closed with 0 adoptions: K1 source-derived domains (E-0284) 0 fixable rows; K2 solver certificates (E-0285) < 15% reach; K3 real-API decoding (E-0283 p2) +0.35 pt vs hull on q4b optc / LogiOR -> all retired. Residual = formulation errors (missing constraints, coefficients) that thinking mode partly fixes. -> batch scouts/261215-1945-Mw2G (formulation; claude=literature, codex=observations): K1 plain-Python semantics + deterministic search vs solver code (claude), K2 joint source binding of coefficients (codex) -> pre-gate attacks queued (codex attack done; claude attack in slot wait: user memory 12.6/14 GB, mostly editor servers) -> answers, gates, apply. Reply owed: K3 result + batch close.
+- 19:4x G-25 (user: what rounds 3-7 still miss and how to fix it): analysis E-0282 p1; batch 261215-1533-40UV closed with 0 adoptions: K1 source-derived domains (E-0284) 0 fixable rows; K2 solver certificates (E-0285) < 15% reach; K3 real-API decoding (E-0283 p2) +0.35 pt vs hull on q4b optc / LogiOR -> all retired. Residual = formulation errors (missing constraints, coefficients) that thinking mode partly fixes. -> batch scouts/261215-1945-Mw2G (formulation; claude=literature, codex=observations): K1 plain-Python semantics + deterministic search vs solver code (claude), K2 joint source binding of coefficients (codex) -> pre-gate attacks queued (codex attack done; claude attack started 22:2x after kit a19a7ff slot fix, ~2 h lost in slot wait) -> answers, gates, apply. Reply owed: K3 result + batch close.
 - Fact-checked re-solving per cell is settled (E-0273/E-0278/E-0281, audited): multi-repair reference FACT-7 q4b OptiBench, FACT-5 q4b MAMO and q8b optc, FACT-3 in the other 12 cells.
-- Kit 6a7dc1f. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
+- Kit a19a7ff. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
 
 ## Standing
 - Idea 1 (OR program synthesis, small models): failure causes E-0238 (tool-fixable share of wrong answers 1.7B 0.92 > 4B 0.79 >
