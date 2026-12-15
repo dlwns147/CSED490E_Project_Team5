@@ -3,10 +3,11 @@
 Updated: 2026-12-16 02:1x KST (kit a19a7ff)
 
 ## Now
+- reading G25-chain (PI, before Codex): shows each of 7 cheap add-ons reaches < 3 pp on dev / stored rows (ceilings 0-2.3 pp, or below hull); residual heterogeneous; only THINK fixes many / next: close G-25 as spent, D4. Fixed untested (PI view): seed 1 dev only; q4b/q8b MAMO-heavy; one repair per method; no combination of add-ons tested. Codex reading running (process/readings/G25-chain).
 - G-25 spent (02:1x): 3 batches, 7 cheap add-ons all retired / in between (E-0283..E-0289; last: E-0288 released class hints = generic checklist, E-0289 activation links 0/15 misses). Residual = heterogeneous reading / structure errors; only THINK fixes many. Decision row D-g25-spent (open; PI default: close G-25 with this result, move on). Reply owed: this result.
-- Moved component (spent-search rule): D4 API-exposure evidence on stored rows -> batch scouts/261216-0212-PypB (pid 1617569, started 02:1x) -> attacks, answers, gates, apply.
+- Moved component (spent-search rule): D4 API-exposure evidence on stored rows -> batch scouts/261216-0212-PypB scouts done 02:19: K1 does naming the invalid symbol in the fact cause its reuse (codex), K2 why facts are ignored: missing knowledge vs look-alike prior vs priming (claude) -> attacks done 02:22 (K1: FRESH baseline + production-wording arm missing; K2: priming WIN can come from the valid name gaining, not the invalid one) -> answers 02:35 (K1 + FRESH baseline, production wording; K2 now a method contest FACT vs placeholder vs BAN + 0-token PATCH) -> gates 02:59: K1 not adopted (claude regate: repair settled, not D4 evidence); K2 First test E-0290 p1 step 0 (headroom e x rho + 0-token PATCH on stored FACT-1 rows, CPU) running.
 - FACT reference per cell settled (E-0273/0278/0281, audited): FACT-7 q4b OptiBench; FACT-5 q4b MAMO, q8b optc; FACT-3 other 12.
-- Kit b15474d. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
+- Kit bb03733. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
 
 ## Standing
 - Idea 1 (OR program synthesis, small models): failure causes E-0238 (tool-fixable share of wrong answers 1.7B 0.92 > 4B 0.79 >
