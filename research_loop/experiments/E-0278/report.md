@@ -1,4 +1,4 @@
-status: done (finalize 12:3x; score.py run; audit_1 pending)
+status: done (verdict of record results/verdict_record.json; audit_1 pass, no findings)
 
 # Report E-0278
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
@@ -11,8 +11,7 @@ status: done (finalize 12:3x; score.py run; audit_1 pending)
 - [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
 
 ## Against published work
-<!-- PI, at close, from the audit's `published` lines: published vs our value, difference and tolerance,
-reproduction status; for settings that cannot be compared, the difference and the claim still open -->
+None registered (audit_1): project FACT procedure only; no published-method reproduction claim.
 
 ## Calls
 - 2026-12-15 · exec_1: copied E-0273 code to E-0278, added the new cells (q4b/q8b bwor logior optc, goss five tasks, goss server settings as E-0258), smoke on Slurm RTX3090 (3 jobs, all EXIT 0) + CPU checks, status ready · files changed: only experiments/E-0278/ (code/, results/, jobs.jsonl, report.md); rows outside the project: nlp_data/rloop_raw/E-0278/smoke_raw (kept for the audit)
@@ -20,7 +19,7 @@ reproduction status; for settings that cannot be compared, the difference and th
 <!-- one line per executor call: date · what it did · files changed -->
 
 ## Breakdown and outputs
-No full run yet (status ready). Smoke only (2 units per cell, seed 1; not results): results/smoke/tables.md per cell and round; 37 round-4/5 rows: finish stop 36, length 1 (q4b optc); categories api_invention 22, runtime_failure 8, no_output 3, answered_correct 2, answered_wrong 2. Units to run (stored rows, results/unit_counts.json, still visible after round 3, seeds 1-3 summed): q4b bwor 91, logior 170, optc 205; q8b bwor 63, logior 115, optc 169; goss mamo 8, optibench 27, bwor 0, logior 9, optc 5 (862 units; goss bwor needs no new call).
+Full run (7 Slurm jobs, rc 0; results/tables.md per cell, round and failure type). FACT-5 - FACT-3 [95% CI], decision: q4b bwor +0.81 [0,+2.03] FACT-3; q4b logior +1.45 [+0.36,+2.90] FACT-3; q4b optc +1.04 [+0.26,+2.08] FACT-3; q8b bwor +0.81 [0,+2.03] FACT-3; q8b logior +1.45 [+0.36,+2.90] FACT-3; q8b optc +2.86 [+1.30,+4.95] FACT-5; goss mamo +0.36, optibench +0.50, bwor 0, logior +0.36, optc 0 -> FACT-3. Accuracy is low for Qwen on bwor/logior/optc (FACT-5 7-17%); api_invention dominates failed rounds (q4b bwor round 5: 50 of 75 reached). Audit: diminishing returns hold in 21/22 marginal comparisons (q8b optc round 4 the exception); the q8b optc gain would fall below 2 pt if 4 of its 11 gains were grading differences (not checkable from retained files).
 
 ## Deviations from the prereg
 - goss runs on Slurm RTX3090 (24 GB) with the E-0258 lane settings (40960 / 0.85, reasoning effort low, 64 workers); E-0258 ran its goss rows on gs hosts: numerics of sampled calls may differ; rounds 4-5 rows are `local_variant` as registered. Does not change what the win / kill rows compare.
@@ -30,7 +29,7 @@ No full run yet (status ready). Smoke only (2 units per cell, seed 1; not result
 - One job per model x task for q4b / q8b (6 jobs) and one for goss (7 in all); E-0273 used one job per model. Row files are per task x seed, so no collision.
 
 ## Audit findings
-<!-- - Audit N finding k: rerun | corrected estimate <old -> new> | scope narrowed <how> | caveat | rejected — why -->
+- Audit 1: no findings (pass). Caveat carried: q8b optc FACT-5 decision rests on 11 units' gains; 4 grading differences would undo it (could not be regraded end-to-end).
 
 ## Problems / what a fix round needs
 - Fix round 1 (launch_1): issues 3, 4, 5 fixed (smoke.md "Fix round 1"); issues 1 and 6 rejected by the PI, noted in smoke.md only. Analyzer / finalize / launch code unchanged; only ref273.py and lane273.sh changed, so the first call's smoke outputs stand. Not launched.

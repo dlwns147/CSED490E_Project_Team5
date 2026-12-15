@@ -3,7 +3,6 @@
 Updated: 2026-12-15 12:2x KST (kit 1e47c3f)
 
 ## Now
-- 12-15 12:3x E-0278 (FACT rounds 4-5, remaining 11 cells): all 7 jobs done, finalize.done, score.py lock_ok; reference FACT-5 only in q8b optc (+2.86 [+1.30,+4.95]), else FACT-3 -> blind audit_1 (cx) running -> answer findings in report.md, close, report 5 tasks x 3 models with E-0273.
 - E-0281 (D-127: rounds 6-7 in cells with FACT-5 tokens < THINK): prereg locked (baseline brief); exec_1 running (pid 3292414) -> smoke ok -> launch check -> launch E-0273 cells; E-0278 cells after its finalize.done.
 - Batch 261215-1114-okjS closed: K1 PARK check E-0280 -> C-0391 parked (dev NATIVE-first 76.9% vs FACT-5 69.2%, n=26, not resolvable at 377); K2 First test E-0279 p1 -> HOLD (NED-Tree release expired, re-implementation accepted 3/6 < 70%: feasibility finding; n=6 only).
 - Kit 1e47c3f (12-15). gs07 4-7 + Slurm. Reply owed: none (E-0279 status in the next reply).
@@ -23,6 +22,7 @@ Updated: 2026-12-15 12:2x KST (kit 1e47c3f)
   not approved); Lean missing-fact retrieval (E-0220).
 
 ## Recent
+- 12-15 E-0278 done, audit pass: FACT-5 - FACT-3 >= 2 pt only q8b optc (+2.86 [+1.30,+4.95]); FACT-3 elsewhere (q4b/q8b bwor, logior, optc +0.8..+1.5; goss 0..+0.5).
 - 12-15 E-0279 HOLD (feasibility): NED-Tree vs native routes, q8b n=6: N 3/6 @3.9k, T 1/6 @14k, THINK 1/6 @11.5k; T invalid (accept 50%).
 - 12-15 E-0277 corrected-key re-score: no registered decision changed.
 - 12-15 E-0273 done, audit pass (D-120 baseline): FACT-5 - FACT-3 q4b MAMO +4.37, OptiBench +3.80 (-> FACT-5 reference); q8b MAMO +1.58, OptiBench +0.83 (-> FACT-3).
