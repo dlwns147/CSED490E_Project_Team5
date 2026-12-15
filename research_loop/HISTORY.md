@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-15 15:53 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-15 16:21 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 234 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 655.0 · claims 379 · graveyard 74 · open decisions 6
+Experiments 237 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 655.0 · claims 379 · graveyard 74 · open decisions 6
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+|  | [None](experiments/None/) | **** |  /  |  |
 | 2026-12-15T15:55 | [E-0281](experiments/E-0281/) | **done** | per cell:… / promote (… | Rounds 6-7 add 0..+1.6 pt except q4b OptiBench +2.48 [+1.32,+3.80] (15/606 problem-seeds). Caveat: smoke-to-full generation source identity unverified; 3 fewer… |
 | 2026-12-15T12:40 | [E-0278](experiments/E-0278/) | **done** | per cell:… / same | Rounds 4-5 add <= +1.45 pt in q4b/q8b bwor, logior, optc and goss all tasks; only q8b optc +2.86 [+1.30,+4.95]. Qwen accuracy on bwor/logior/optc stays 7-17% w… |
 |  | [None](experiments/None/) | **** |  /  |  |
@@ -94,6 +95,9 @@ Experiments 234 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRES
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0285](experiments/E-0285/) |  |  |  | – | – | – | – | – | 0 |
+| [E-0284](experiments/E-0284/) |  |  |  | – | – | – | – | – | 0 |
+| [E-0283](experiments/E-0283/) |  |  |  | – | – | – | – | – | 1 |
 | [E-0282](experiments/E-0282/) |  |  |  | – | – | – | – | – | 0 |
 | [E-0280](experiments/E-0280/) |  |  |  | – | – | – | – | – | 1 |
 | [E-0279](experiments/E-0279/) |  |  |  | – | – | – | – | – | 4 |
@@ -151,9 +155,6 @@ Experiments 234 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRES
 | [E-0165](experiments/E-0165/) | Preregistration — Paraphrase sampling versus original-wording resampl… | (metrics) faithful_proved_selection_rate, paired_diff_ci_lo… | new | – | ✓ | – | none | fail | 8 |
 | [E-0164](experiments/E-0164/) | Preregistration — Strength-order selector versus proof-filtered plura… | (metrics) faithful_selection_rate, paired_diff_ci_low, pair… | new | – | ✓ | – | none | fail | 9 |
 | [E-0163](experiments/E-0163/) | Preregistration — Paired Part P proof baseline suite | (question) Does net repair from one critique and one rewrit… | new | – | ✓ | – | hold | pass | 15 |
-| [E-0162](experiments/E-0162/) | Preregistration — TTRL-style majority-reward RL versus the frozen fro… | (metrics) acc_excess_ub95, acc_excess_lb95, cond_cov_reward… | new | – | ✓ | – | – | – | 0 |
-| [E-0161](experiments/E-0161/) | Preregistration — L1-style length RL versus the frozen frontier (pilo… | (metrics) acc_excess_ub95, acc_excess_lb95, acc_excess | new | – | ✓ | – | – | – | 0 |
-| [E-0159](experiments/E-0159/) | Preregistration — Part A answering frontier | (question) Which measured no-check policies supply reusable… | new | – | ✓ | – | none | ? | 21 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
@@ -282,7 +283,7 @@ generic executable check + 1 retry (E-0266 infeasible: 46-82% false flags).
 - New fact: E-0278 (audited pass): rounds 4-5 add >= 2 pt only in q4b MAMO/OptiBench (E-0273) and q8b optc (+2.86 [+1.30,+4.95]); 0-1.5 pt elsewhere. E-0281 (unaudited): rounds 6-7 add +0..+2.5 pt (q4b OptiBench +2.48).
 - New fact: E-0282 p1 (unaudited): residual after round 5 is mostly silent wrong (q4b 46-74%, q8b 59-90%, gpt-oss 90-100%); 17-51% of those are the program's No-Best-Solution line accepted as an answer; half of MAMO/OptiBench invention rounds repeat a flagged symbol (Solver.INFINITY); THINK solves 8-55% of the misses with IntVar, enumeration or other libraries; ceiling 33-59% on q4b/q8b optc and q4b OptiBench.
 - New fact: THINK vs FACT-5 per cell (stored rows): THINK more accurate by 10-20 pt on Qwen BWOR/LogiOR/optc and q8b OptiBench, by 4-12 pt on gpt-oss OptiBench/BWOR/optc, at 1.4-3.7x (Qwen) / ~2x (gpt-oss) the tokens; FACT-5 ahead on MAMO (all models) and gpt-oss LogiOR.
-WARN: observations.md copied unordered (the PI did not prepare scouts/261215-1533-40UV/observations.md)) | [1 gaps](scouts/261215-1533-40UV/codex.md) (bridge 1) | [2 gaps](scouts/261215-1533-40UV/claude.md) (bridge 2) | – | – | 0 |
+WARN: observations.md copied unordered (the PI did not prepare scouts/261215-1533-40UV/observations.md)) | [1 gaps](scouts/261215-1533-40UV/codex.md) (bridge 1) | [2 gaps](scouts/261215-1533-40UV/claude.md) (bridge 2) | [claude](scouts/261215-1533-40UV/gate_claude.md): 0 / 0 / 1 / 2<br>[codex](scouts/261215-1533-40UV/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 2; codex: ; split 0 | 0 |
 | 261215-1114-okjS (claude=literature codex=observations | areas: solver API grounding; constrained decoding; code repair; nonlinear; global solver; formulation
 # Batch areas (2026-12-15; user directions G-23, G-24, D-111, D-118, D-119, D-125)
 Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
@@ -423,7 +424,7 @@ nlp_data/rloop_raw/E-0258/raw):
   the fact block's 4B MAMO gain is on missing-member crashes, not silent errors.) | [1 gaps](scouts/261214-1905-RSWS/codex.md) (bridge 1) | [1 gaps](scouts/261214-1905-RSWS/claude.md) (bridge 1) | [claude](scouts/261214-1905-RSWS/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261214-1905-RSWS/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 2; codex: ; split 0 | 0 |
 | 261206-0006-novelty | – | [0 gaps](scouts/261206-0006-novelty/claude.md) | – | – | 0 |
 
-Last 30 batches: 9 gate verdicts, 0 PASS, 0 candidates the two gates split on, 4 adopted.
+Last 30 batches: 12 gate verdicts, 0 PASS, 0 candidates the two gates split on, 4 adopted.
 
 Adopted claims by gate class: 
 
@@ -431,6 +432,9 @@ Adopted claims by gate class:
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0285](experiments/E-0285/) |  | – | – | – | 0.00 |
+| [E-0284](experiments/E-0284/) |  | – | – | – | 0.00 |
+| [E-0283](experiments/E-0283/) |  | – | – | – | 0.00 |
 | [E-0282](experiments/E-0282/) |  | – | – | – | 0.00 |
 | [E-0281](experiments/E-0281/) | FACT re-solve rounds 6-7 where FACT-5 is still cheaper than THINK (all task x m… | done | kill | pass (promote) | 2.73 |
 | [E-0280](experiments/E-0280/) |  | – | – | – | 0.10 |
