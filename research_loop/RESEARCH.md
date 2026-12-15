@@ -16,6 +16,7 @@ Updated: 2026-12-15 19:2x KST (kit 6a7dc1f)
 - B (RL): killed / infeasible on current panels (E-0147, E-0193).
 
 ## Queue
+- D-129 (admin): before the next Slurm submission, the experiment's executor routes --output/--error and job files to /local-data on the node and copies back at the end (site_notes); the shared poc/slurm/job.sh path is checked in that call.
 - Ready buffer (kit 07bcaee): empty — no gated First test waiting; fill with prepare-only calls after batch Mw2G's gate.
 - Older, not active: closing tables for E-0239/0242/0243/0244 (no slides here, D-098); line-level edit repair (E-0241,
   not approved); Lean missing-fact retrieval (E-0220).
