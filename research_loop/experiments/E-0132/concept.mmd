@@ -1,0 +1,11 @@
+flowchart LR
+  B["E-0107 bank: 510 Euler attempts, token log-probs"] --> L["labels from E-0129 regrade"]
+  B --> F["final-message tokens: legacy vs content-only (changed)"]
+  B --> W["lowest-group confidence: full vs equal-length (changed)"]
+  B --> D["DeepConf top-5 with declared floors F1, F2 (changed)"]
+  L --> P["one-right-one-wrong pairs per problem"]
+  F --> P
+  W --> P
+  D --> P
+  P --> R["problem-clustered bootstrap rates"]
+  P --> C["within-cell calls-confidence correlation"]

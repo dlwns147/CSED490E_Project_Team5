@@ -1,0 +1,9 @@
+flowchart LR
+  B["200 base traces, 42 source families"] --> R["finish-only reward: closed think + boxed answer"]
+  R --> U["one LoRA step, 4 learning rates"]
+  U --> D["10-problem GPU dry gate (changed)"]
+  D --> P["probe: 16 problems, pick lr by 80% lower bound (changed)"]
+  P --> H["held-out: 98 problems, 34 unseen families"]
+  F["frozen Qwen3-4B"] --> H
+  H --> M["m = finish gain; accuracy, tokens, U"]
+  S["stage 0 CPU gates: one panel model, analysis bootstrap (changed)"] --> D

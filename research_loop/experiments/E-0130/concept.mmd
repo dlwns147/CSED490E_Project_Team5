@@ -1,0 +1,8 @@
+flowchart LR
+  B[512 stored base rollouts, 42 train families] --> R[finish-only reward, no label]
+  R --> S["one Adam LoRA step, lr grid (changed)"]
+  S --> P[in-sample probe: 16 problems, fresh seeds]
+  P -->|"log odds ratio >= stage-0 requirement"| E["held-out panel: 98 problems, 34 families"]
+  Base[frozen Qwen3-4B] --> E
+  E --> M["finish-rate change m (primary)"]
+  E --> T[tokens, accuracy, utility: descriptive]

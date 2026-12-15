@@ -1,0 +1,3 @@
+# Blocking issues from audit round 0
+
+- experiment/results/figures.yaml line 4 says that none of the 27 lattice-missed translations has a real counterexample, although two remain undecided. This turns an observed certified-witness count of zero into a claim of nonexistence and can make the reader infer that the recall ceiling equals the 41.3% lattice baseline instead of the reported 45.7% upper bound. State zero certified witnesses and two undecided targets, and give the corresponding zero certified witnesses and four undecided cases for the faithful controls. The stored results suffice for the correction.

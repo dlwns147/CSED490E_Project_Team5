@@ -1,0 +1,9 @@
+flowchart LR
+  P["40 OPC problems, random, no labels read"] --> G["gen bank: 120b high, 6 x 48k, attempt-major"]
+  G --> L["logs: token ids, channel, finish reason, logprob"]
+  G --> J["judge: strict 0-7 score x2, offline, uncharged"]
+  J --> A["Claude audit: 20 early + 20 late proofs"]
+  L --> R["replay: ONE@b, short-1@k, RESTART(b,K) (changed)"]
+  J --> R
+  R --> S["same-cell test-fold eval, s_D, yield curve"]
+  S --> D["verdict: discontinue / hold / confirm tier"]

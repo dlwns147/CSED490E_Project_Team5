@@ -1,0 +1,10 @@
+flowchart LR
+  P[E-0102 problem] --> G[frozen Qwen3-4B attempt]
+  G -->|finished ≤16k| F[graded as stored]
+  G -->|capped at 16k| C{at the cut}
+  C --> K["resume exact prefix to 32k (changed)"]
+  C --> S["force answer at 16k if thinking open (changed)"]
+  C --> R[restart: pay first attempt, use fresh attempt]
+  K --> Gr[validated reader + original reader]
+  S --> Gr
+  Gr --> Pol[paired accuracy and charged tokens: cap16 / cap32 / force16 / restart]

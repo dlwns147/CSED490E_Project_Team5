@@ -1,0 +1,8 @@
+flowchart LR
+  P[Euler problem] --> A1[attempt 1 fresh]
+  A1 --> C{reminders before submit?}
+  C -->|0| K1[answer attempt 1]
+  C -->|">=1 or never submitted (changed: RESTART buys only if never submitted)"| A2[fresh attempt 2]
+  A2 --> S["select: fewer reminders, then end confidence (changed)"]
+  S --> ANS[answer]
+  ANS --> M[accuracy, generated + input tokens, U]

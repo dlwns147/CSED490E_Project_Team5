@@ -1,0 +1,32 @@
+E-0105 (the reader-validity comparison) passes for its narrow, fixed-panel conclusion: the retained results support zero reward contrasts between the reference reader and the two public-format readers. The execution logs, inspected rows, and coefficient formulas are consistent with that conclusion; several reporting and provenance issues remain nonblocking. This does not establish population equivalence, correct grading, or a training benefit. [OBS:experiment/results/labelfree.json] [INFER]
+
+I performed a read-only audit, including the original project artifacts under `~/SJ/POSTECH/nlp/host/rloop/experiments/`; I ran no experiment or new measurement.
+
+**Evidence supporting the conclusion**
+
+- All three reported jobs have matching successful logs in the original E-0105 directory. Those logs were omitted from the supplied workspace copy. The label-free log records replay agreement on all 512 attempts across 64 instances with eight attempts each. [OBS:~/SJ/POSTECH/nlp/host/rloop/experiments/E-0105/results/jobs/]
+- The coefficient archive, panel-reader records, summary, and preregistration match their recorded hashes. The current script differs from its recorded hash, as the executor disclosed. [OBS:experiment/results/coefficients_hash.json] [OBS:experiment/exec_report.md]
+- The coefficient implementation computes the registered difference of within-instance centered rewards. If the reward vectors coincide, every coefficient vanishes, so \(\sum c_{ij}Y_{ij}=0\) for every possible correctness labeling. Thus the reported zero-width identification bounds require no adjudication; they are not population confidence intervals. [OBS:experiment/code/t08_p1.py] [INFER]
+- Inspection of the stored string-versus-integer disagreements supports unchanged majority membership. For example, the repeated scalar answers remain grouped together under both representations; the inspected list-answer tie retains its lexical winner. The summary, endpoint results, and `metrics.json` agree on zero contrasts. [OBS:experiment/results/panel_readers.jsonl] [OBS:experiment/results/labels.json] [OBS:experiment/results/metrics.json]
+- E-0104 (parser preparation and fixture testing) has retained successful fixture logs and a passing final pre-flight. E-0105 reuses those implementations and checks their hashes, but does not rerun the complete fixture suite as its preregistration promised. [OBS:~/SJ/POSTECH/nlp/host/rloop/experiments/E-0104/results/p0_log.json] [OBS:experiment/code/t08_p1.py]
+
+The comparison uses identical stored attempts and lengths across readers, with checker evidence collected only afterward. No training, checkpoint, or answer-time checking comparison occurs here. The reported truncation-heavy panel limits generalization; accuracy and utility improvements remain untested. No figures were supplied, and no independent filesystem change record establishes the report’s assertion of no outside-experiment changes. [OBS:experiment/exec_report.md] [INFER]
+
+```verdict
+pass: true
+blocking: []
+nonblocking:
+  - "experiment/code/t08_p1.py:146 computes the difference between readers' token covariances, whereas prereg.md:10 requests covariance per reader and exec_report.md:30 labels the result ambiguously. Rename the existing quantity as a covariance contrast and report the individual reader covariances. The zero contrast does not imply zero individual covariances. [OBS:experiment/code/t08_p1.py]"
+  - "experiment/code/t08_p1.py:45 reuses the preparation-stage gate record and frozen dependencies without rerunning the complete fixture suite promised by prereg.md:47. Retained E-0104 fixture logs support the underlying implementation, so this does not invalidate the panel identity. Record the reuse explicitly and have the executor retain a logged fixture rerun for strict conformance. [OBS:experiment/code/t08_p1.py]"
+  - "experiment/results/coefficients_hash.json identifies an earlier script version, while exec_report.md:55 discloses a subsequent checker-review edit. The output hashes match, but the original executed source is not retained beside the current script. Archive both source versions and their diff, and bind each job to its executed source hash. [OBS:experiment/results/coefficients_hash.json]"
+  - "experiment/code/t08_p1.py:150 reports attribution by depth, parser type, and reference type but omits the separately promised original-versus-variation public-schema attribution. Add that attribution or disclose its omission; zero coefficient mass leaves the primary result unaffected. [OBS:experiment/code/t08_p1.py]"
+  - "experiment/exec_report.md:51 says the checker accepts the string parse, but review_queue.jsonl records rejection of both representations: a mathematical rejection for the string and an exception for the integer. Replace 'accepts' with 'processes without a type exception' and avoid claiming that these wrong-answer examples demonstrate rejection of a specification-valid answer. [OBS:experiment/results/review_queue.jsonl]"
+  - "The supplied experiment/results/jobs directory omits the logs referenced by jobs.jsonl, although those logs exist and were inspected in the original project directory. Include the logs and dependency references in future audit bundles. Also distinguish E-0104's passing pre-flight from its separate audit.json entry recording pass false with outcome env. [OBS:~/SJ/POSTECH/nlp/host/rloop/experiments/E-0104/audit.json]"
+prereg_deviations:
+  - "The complete preparation-stage fixture suite was reused through stored results and hash checks instead of being rerun during E-0105."
+  - "The review stage was extended after coefficient freezing to collect separate checker evidence on canonical disagreements."
+  - "The requested per-reader token covariances were replaced by covariance contrasts."
+  - "The original-versus-variation public-schema attribution was omitted."
+  - "Recorded-label contrasts were also emitted for the validating reader, although that secondary comparison was designated label-free only."
+  - "Execution used the bfcl environment on a Slurm CPU node, as disclosed. Omitting adjudication when every primary coefficient is zero is justified; freezing parse-status disagreement separately from canonical disagreement conforms to the final preregistration."
+```

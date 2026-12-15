@@ -1,0 +1,9 @@
+flowchart LR
+  U[25 proved-true wrong translations] --> M["positional point mapping (changed)"]
+  M --> Q1[hypotheses both ways]
+  M --> Q3["conclusions unconditional (changed)"]
+  Q1 --> C{certified?}
+  Q3 --> C
+  C -->|all unsat| EQ[equivalent: artifact]
+  C -->|witness| SEP[separated: real error]
+  C -->|timeout| UN[unresolved]

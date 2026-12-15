@@ -1,0 +1,6 @@
+flowchart LR
+  P[Euler problem] --> A[attempt: tool loop]
+  A -->|submits| S[submitted answer]
+  A -->|no submission| T[text fallback, 0 of 125 correct]
+  A -->|no submission| R["last printed integer, frozen reader (changed)"]
+  R --> G[graded offline, tokens unchanged]

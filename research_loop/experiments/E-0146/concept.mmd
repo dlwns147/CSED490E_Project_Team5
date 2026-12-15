@@ -1,0 +1,8 @@
+flowchart LR
+  T[200 finish-reward traces] --> G[per-trace gradients]
+  G --> D["one-step LoRA update, KL dose set on fresh traces (changed rule: lower bound >= 0.55)"]
+  S[label-shuffled twin] --> D
+  B[256 to 512 fresh base traces] --> W[exact importance weights]
+  D --> W
+  W --> E[finish log-odds shift, KL, ESS]
+  E --> R{"W / N / I"}

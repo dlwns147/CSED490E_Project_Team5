@@ -1,0 +1,9 @@
+- D-115 · 12-15 KST · all · merged D-004, D-027, D-039 — methods paper only, novelty from full reading of the closest work, math model per hypothesis; accuracy AND tokens ("토큰 사용량도 같이 비교하라고") vs measured baselines (+ active params x tokens, GPU / CPU s), same accounting for every arm, never redefine a cost post hoc; per task x model, never a pooled average ("평균을 보이지말고"); read tokens, logits, finish reasons.
+- D-006 · 12-01/05 · all · Codex read-only: never runs code, measures or labels.
+- D-009 · 11-18/05 · all · never edit docs/progress/**, paper/**, proposals, other sessions' preregs; git: dlwns147, named files, no raw results / keys.
+- D-116 · 12-15 KST · PI, exec · merged D-054, D-108(2) — one repair for new runs ("여러번 고치지 말라고 일단").
+- D-117 · 12-15 KST · all · merged D-060, D-064, D-074, D-113, D-114 — weights only at /SSD/huggingface/<org>/<name>; GPUs: gs07 4-7 + shared Slurm ("slurm써도됨"), no cap on own pending nlp_ jobs ("4개 제한 도 풀어"); a GPU only at < 1 GB used; never touch others' containers, files, processes, GPUs or other projects' jobs (qt_*, aqrl_*); every task removes our temp files, caches, logs, remote copies.
+- D-062 · 12-07 KST · PI, exec · executor problems: fix and continue if the design is unchanged (log a deviation); else stop, other lanes run.
+- D-105 · 12-13 KST · PI, exec · at most 2 of this project's model calls at once on this login node ("프로세스 제한 걸게 한 2개 정도로").
+- D-111 · 12-14 KST · PI, exec · find which part of THINK's silent-wrong fixes a cheaper pipeline can take over (reasoning text saved and measured).
+- D-120 · 12-15 KST · PI, exec · "GPU 가 남으면 5회까지 반복한거 실험해볼래? 어떻게 생각하는지"

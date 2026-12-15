@@ -1,0 +1,6 @@
+flowchart LR
+  B[E-0107 stored attempts] --> R[rebuild each request prompt]
+  R --> S["split input: overlap R vs non-overlap N (changed)"]
+  S --> C["cost K = G + ku*N + (ku(1-h)+kc*h)*R (changed)"]
+  C --> P[ONE / RESTART / RG1 replay]
+  P --> D[paired shifts and kc break-even with intervals]

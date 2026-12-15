@@ -1,0 +1,10 @@
+`review_N.md` is absent. I used the five issues in `launch_1.md`, which Revision 4 names as the launch check it addresses.
+
+```fix_check
+- {issue: 1, status: partial, clause: "the authoritative verdict is the per-model table computed by code/analyze.py (results/decisions.json) with the interval gates and Holm step-down above; score.py's output is a cross-check only.", gap: "The body assigns authority to the per-model table, but the prediction rows encode estimate thresholds alone and no finalization or manifest clause sends the live and mixed cases to that table. The old promotion can still be published."}
+- {issue: 2, status: partial, clause: "Test: paired cluster bootstrap over problems (10k, seed 0), Holm over the 2 decided cells.", gap: "The body never specifies when the second-step bounds govern the remaining cell, so applying first-step bounds to both can still leave a second-step qualifier at HOLD."}
+- {issue: 3, status: partial, clause: "Self-Debugging (stored SD-1, E-0239) is reported beside it", gap: "The body supplies no model, task, problem, and seed join or scored SD-1 output rule, so the comparison can still be absent from the report."}
+- {issue: 4, status: log-only, clause: "FACT-1 (E-0258 round-1 prompt), FRAME-1 (FACT minus the fact block), FRESH-1 (original prompt).", gap: "The gs07 hint deviation appears only in the revision note. The body retains the historical prompt rule and supplies no matched configuration or scorer-output rule for the three arms, so the smoke mismatch still leaves reference equivalence unresolved."}
+- {issue: 5, status: closed, clause: "Suite: CHARTER 3b Part A (answering), idea-1 suite restricted to MAMO (656) and OptiBench (202), where the information effect exists, and to Qwen3-4B / Qwen3-8B, the two models with a measured information effect (gpt-oss ~0, Nemotron at floor, E-0258)."}
+ok_to_lock: false
+```

@@ -1,0 +1,11 @@
+flowchart LR
+  B["E-0114 completed proofs, n=73"] --> L["Claude labels blind, no verdict shown"]
+  S["40 human-labelled sanity proofs"] --> L
+  L --> F["flagged judge-accepted proofs"]
+  L --> U["unflagged judge-accepted proofs"]
+  F --> P["PI confirms flagged, cap 14 (changed)"]
+  U --> R["PI reads random 10, optional (changed)"]
+  P --> K["K confirmed invalid"]
+  K --> D1{"K >= 7: shortfall certificate"}
+  R --> D2{"hypergeometric bound: adequacy"}
+  K --> D2

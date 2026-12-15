@@ -1,0 +1,68 @@
+# E-0239 · Tool-sourced repair feedback on small models vs execution-feedback agents and recent baselines, per task
+
+- Id: E-0239
+- Gap: E-0238 shows that for small models most wrong answers are tool-fixable (share of wrong answers that are API +
+  environment + output-contract failures, OptiBench third: Qwen3-1.7B 0.92, 4B 0.79, 8B 0.75 vs 32B 0.55, gpt-oss-20b
+  0.42). Whether FB (on a visible failure, deterministic code extracts the failing call from the traceback and gives its
+  introspected signature / non-existence + real names, solver list, output contract) beats execution-feedback repair as
+  published for these exact models (OptiCycle, arXiv 2610.30917: Qwen3-1.7B / 4B / 8B, traceback-feedback revision up to 10
+  rounds), Self-Debug, OptiMind-style multi-turn solver feedback (arXiv 2509.22979), documentation retrieval (DAG++,
+  arXiv 2407.09726) and ReAct, at equal cost, is open (D-042, D-045). Decided per task (D-039).
+- Estimand: per task (OptiBench third 202, MAMO audited 656, BWOR 82, LogiOR 92, optc 128), for each FB policy, its accuracy
+  minus the upper hull of the baseline (input + output tokens, accuracy) points at its tokens, problem-weighted over the
+  task's small-model cells (Qwen3-1.7B, Qwen3-4B, Qwen3-8B).
+- Hypothesis (mechanism): a small model's failing program lacks one library fact; the traceback names the call, and the
+  installed library states the fact; giving it directly costs one short turn, while execution-only feedback leaves the
+  model to guess (it re-makes the same wrong call: E-0231 shows the same wrong calls recur across problems), a doc retriever
+  keyed on the problem text returns the wrong page, and ReAct spends turns deciding what to look up. Predicted: FB above
+  every baseline at equal tokens on the tasks where the tool-fixable share of wrong answers is high, with the margin
+  largest for 1.7B / 4B and on rows whose first failure is an API error.
+- Rival mechanism: repair gains are resampling (E-0232: one FEEDBACK repair fixed 33% of API failures, stderr-only 30%, a
+  fresh draw 27%); a small model cannot use a correct signature it is given, and a fixed crash becomes a silently wrong
+  program (records 10-18: 30% -> 38%). Opposite prediction: FB - SD within +-1 pt per task at equal turns; FB's repaired
+  programs wrong at a higher rate than SD's; OptiCycle-style 10-round loop at or above FB at equal tokens.
+- Code change: new
+- Inputs: experiments/E-0234/code (FB / SD / SD+C / ReAct harness, strict reader, budgets, hull, studentized max-t; copy),
+  E-0236 raw rows (Qwen3-1.7B / 4B CHEAP / THINK s1-3 and first repairs) and E-0232 / E-0234 raw rows (Qwen3-8B) read-only,
+  experiments/E-0232/inputs/run_nlopt.py, eval_ids.json; OptiMind's released hint library (github.com/microsoft/OptiGuide,
+  optimind) if its licence allows use; the installed libraries' own docstrings (for the DAG++-style retriever index).
+- Arms (Qwen3-1.7B, Qwen3-4B, Qwen3-8B; seeds 1..3; non-thinking unless named; every call's input + output tokens charged;
+  turn caps fixed here, the same for every repair arm):
+  - Ours: FB-K (CHEAP s; on a visible failure, FEEDBACK -> repair; up to K turns) for K = 3 and K = 10; FB-THINK-2.
+  - SD-K: FB-K with stderr / status only (Self-Debug; the OptiCycle feedback as described: traceback + output), K = 3, 10.
+  - SD+C-K: SD-K + the same solver list and output-contract line (no symbol facts), K = 3, 10.
+  - DOC-K (DAG++-style): SD-K + the top-3 docstring chunks of the installed libraries retrieved by BM25 over the failing
+    program's error text and code (index built once from the libraries' docstrings; doctest lines stripped), K = 3, 10.
+  - OPTIMIND-5: up to 5 turns of solver-feedback revision as OptiMind's inference recipe (without and, if available, with
+    its hint library); tokens charged.
+  - REACT / REACT-THINK and budget-matched REACT-B (E-0234 harness, candidate / test calls declared).
+  - Reused / single-pass: CHEAP, THINK, SC-3, DIFF, RESAMPLE-K (fresh draws on a visible failure, up to K).
+  - Reported reference rows (not in any hull): the same model writing no code (E-0237 NL-CHEAP / NL-THINK), trained OR
+    models of similar size (E-0235: STORM-Qwen3-4B, SIRL-7B, ORLM-8B), OptiCycle's reported numbers (cited, different
+    harness).
+- Hull (per task): upper hull of every non-FB arm above (+ null point, randomised mixtures, free disposal), per model cell,
+  at the FB policy's input + output tokens; task gain = problem-weighted mean over the 3 small-model cells.
+- Decision with uncertainty: E-0234's paired bootstrap within task (2,000 draws, seed 0; all models / seeds / arms carried
+  together; hulls rebuilt per draw) and studentized simultaneous max-t band over the tests (3 FB policies x 5 tasks = 15).
+  A test WINS iff gain >= +0.01 and lcb > 0; a task is FUTILE iff every FB policy's ucb < +0.01. WIN iff tasks_won >= 1;
+  KILL iff tasks_not_futile = 0; else HOLD. Per-task table of all tests is the primary report (no pooled number).
+- Mechanism (reported, per task x model): for each first-failure category (E-0231 / E-0238), fix rate per repair turn of FB
+  vs SD vs SD+C vs DOC vs RESAMPLE, and the share of repaired programs that run but are wrong; whether the wrong call
+  recurs after SD feedback vs FB feedback.
+- Units: problem x small-model cell (3 x 1,160 = 3,480), 3 seeds averaged into the unit.
+- Units per arm: 3480
+- Scorer: E-0232's strict reader and run_nlopt.correct against OR_CLEAN keys; scripts/score.py on results/per_unit.jsonl.
+- Sanity test: (0) FB / SD / SD+C / DOC prompts differ only in the detail block (byte check on 10 stored failures);
+  (1) DOC retriever returns a chunk naming the failing symbol on >= 1 of 10 fixtures (reported, no threshold); (2) the
+  hull / max-t fixture; (3) smoke 1.7B and 4B x 2 tasks x 5 problems x every arm through the production scorer.
+- Threshold basis: as E-0234 (+1 pt; studentized simultaneous bounds; futility below +1 pt).
+- Budget: 24 GPU-h (small models; 10-turn arms dominate); executor $25.
+- Where (D-035, D-044, D-045): gpu-server unified queue process/gpu-serverq (small-model lines first) + Slurm -p
+  RTX6000ADA,L40S,A6000,RTXPro6000 --exclude=n46,n62,n63,n64; pack several 1.7B / 4B servers per GPU where memory allows.
+- Actions: win on a task -> idea 1 = FB for small models on that task; hold -> per-task report with the mechanism rows;
+  kill -> FB is not distinguishable from execution-feedback repair for small models on these tasks.
+
+```predictions
+- {role: win, metric: tasks_won, group: fb, direction: above, threshold: 0.5, p: 0.4}
+- {role: kill, metric: tasks_not_futile, group: fb, direction: below, threshold: 0.5, p: 0.3}
+```

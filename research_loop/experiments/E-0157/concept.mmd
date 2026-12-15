@@ -1,0 +1,11 @@
+flowchart LR
+  P[Euler problem] --> A3[3 stored attempts]
+  A3 --> C{"all running at checkpoint?"}
+  C -->|yes| X["cancel all (tested rule)"]
+  C -->|no| V[plurality vote]
+  X --> Pt[accuracy and tokens]
+  V --> Pt
+  R[restart baseline] --> CH["chord: restart to 3-way vote (changed)"]
+  V --> CH
+  Pt --> D[gate minus chord]
+  CH --> D

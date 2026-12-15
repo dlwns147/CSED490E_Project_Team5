@@ -1,0 +1,11 @@
+flowchart LR
+  E[English theorem] --> P["4 distinct paraphrases (changed)"]
+  E --> T["Qwen3-4B translator, thinking on (repaired)"]
+  P --> T
+  T --> G[guard + search + Lean]
+  G --> V[proved vote]
+  G --> S["strength order (changed)"]
+  G --> F[stop at first proved]
+  V --> M[faithful rate vs tokens]
+  S --> M
+  F --> M

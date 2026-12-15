@@ -1,0 +1,9 @@
+flowchart LR
+  P[Euler problem] --> L[gpt-oss-120b tool loop]
+  L --> T{"requests used > J*? (changed)"}
+  T -- no --> L
+  T -- yes --> S["stop, no answer (changed)"]
+  L --> A[submitted answer]
+  H["hazard h_c(j) and cost c_j, problem folds"] --> J["J* = argmax cumulative marginal value"]
+  J --> T
+  K["calibrated fixed cap (control)"] -.compare.-> J

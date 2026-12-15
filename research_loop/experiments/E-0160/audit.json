@@ -1,0 +1,12 @@
+{
+ "pass": true,
+ "verdict": "promote",
+ "blocking": [],
+ "nonblocking": [
+  "The analysis retry duplicated all 636 evaluation metric rows. Deduplication preserves the means and registered family-clustered intervals.",
+  "Original E-0147 execution logs are absent for the seven reused arm/split combinations. Their graded rows are available.",
+  "The reported pre-scale precision uses same-panel outcomes, and realized SE is inferred from percentile-interval width. Neither enters the decision rule."
+ ],
+ "source": "codex_session_audit",
+ "t": "2026-12-05T15:07:14"
+}

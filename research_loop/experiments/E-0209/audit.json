@@ -1,0 +1,15 @@
+{
+ "pass": false,
+ "verdict": "hold",
+ "blocking": [
+  "Reference-class lookup across splits can determine veto survival and reuse stored Lean labels.",
+  "Majority-4 bypasses registered bidirectional equivalence checks for equal isomorphism-class IDs, potentially changing the matched rival and precision gate."
+ ],
+ "nonblocking": [
+  "The registered precision stop explains the absence of fresh held-out coverage. The finalizer exports development rows in eval mode.",
+  "The hull flattens after peak success, allowing a cheaper baseline in some resamples. The observed full-pilot mixture is exactly token-matched.",
+  "The successful smoke generation and final analysis lack jobs.jsonl entries. The cancelled smoke duplicate is recorded separately."
+ ],
+ "source": "codex_session_audit",
+ "t": "2026-12-05T15:33:52"
+}

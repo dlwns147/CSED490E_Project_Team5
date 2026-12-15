@@ -6,27 +6,117 @@
     "iter": 34
   },
   "C-0024": {
-    "key_hypothesis": "C-0163",
+    "key_hypothesis": "C-0224",
     "key_solution": null,
-    "why": "Integer-set reference solutions make the benchmark parser reject multi-element answers, so whether Part B's rewards are biased against valid answers is the question to watch.",
-    "iter": 84
+    "why": "The judge accepts invalid OpenAI-family proofs about 2.7 times as often as other generators' within the same problem, which sets the precision expected when T07's E-0128 adjudicates the judge on our own model's proofs.",
+    "iter": 193
   },
   "C-0101": {
-    "key_hypothesis": "C-0127",
-    "key_solution": null,
-    "why": "Whether label-free training beats the frozen model's own non-thinking and budget settings is the bar every Part B arm must clear, and it can be built without any training.",
-    "iter": 58
+    "key_hypothesis": null,
+    "key_solution": "C-0264",
+    "why": "C-0264 (finish-short RL versus frozen decoding) is the one live route to a token saving in this thread, and it does not depend on answer agreement.",
+    "iter": 238
   },
   "C-0102": {
-    "key_hypothesis": "C-0107",
-    "key_solution": "C-0138",
-    "why": "Restarting at a token cutoff is the cheapest real no-check proof policy, and whether long thinking is wasted decides whether any cutoff policy can win; nothing can be tested until the budget-bounded preparation run shows the measuring instrument is sound.",
-    "iter": 76
+    "key_hypothesis": "C-0217",
+    "key_solution": null,
+    "why": "Every token-saving idea for proofs has died on the stored bank, and progress now depends on whether proof validity can be measured at all, which the PI's labels on the 16-proof packet (strict-judge precision, C-0217) decide.",
+    "iter": 221
   },
   "C-0100": {
-    "key_hypothesis": "C-0145",
-    "key_solution": "C-0146",
-    "why": "Whether failed first attempts stop early (C-0145) decides if a cutoff restart (C-0146) can matter, and the instrument check is the one blocker before that comparison can be designed.",
-    "iter": 79
+    "key_hypothesis": "C-0047",
+    "key_solution": null,
+    "why": "Turn caps are parked and RESTART is still undecided on Euler; the remaining question is whether any gate using first-attempt information can pay off, best tested on MathConstruct.",
+    "iter": 216
+  },
+  "C-0169": {
+    "key_hypothesis": "C-0175",
+    "key_solution": null,
+    "why": "Whether a submission-based restart objective preserves accuracy while saving tokens remains untested because E-0109 selected its own comparator and stopped before evaluation.",
+    "iter": 120
+  },
+  "C-0172": {
+    "key_hypothesis": "C-0181",
+    "key_solution": null,
+    "why": "First-reminder restarting failed its admission screen; the next proposal must explain why replacement can beat continuation after all costs are charged.",
+    "iter": 128
+  },
+  "C-0267": {
+    "key_hypothesis": null,
+    "key_solution": null,
+    "why": "The token-efficiency gap remains open because the strongest candidate, training on shorter proofs that preserve inference scope, lacks a verified route to a decisive comparison.",
+    "iter": 240
+  },
+  "C-0269": {
+    "key_hypothesis": "C-0275",
+    "key_solution": null,
+    "why": "The intermediate-result reveal hypothesis gives a controlled test of the value of code output, and a qualifying benchmark panel is the prerequisite for testing it.",
+    "iter": 281
+  },
+  "C-0268": {
+    "key_hypothesis": "C-0271",
+    "key_solution": null,
+    "why": "It is the thread's main hypothesis; it is proposed for parking because the screen found no detectable gain in the comparable budget range, not because it was refuted.",
+    "iter": 248
+  },
+  "C-0270": {
+    "key_hypothesis": null,
+    "key_solution": "C-0289",
+    "why": "The only open item is whether an audit of the corrected E-0157 replay, including gold and specification checks, confirms that this cancel rule should be recorded as killed.",
+    "iter": 282
+  },
+  "C-0299": {
+    "key_hypothesis": "C-0329",
+    "key_solution": "C-0314",
+    "why": "Countermodel search has reached its ceiling in geometry, so the remaining errors need a reference-free test for true-but-wrong statements; meanwhile E-0171 tests whether countermodel-filtered self-training raises one-shot faithfulness.",
+    "iter": 401
+  },
+  "C-0301": {
+    "key_hypothesis": "C-0326",
+    "key_solution": null,
+    "why": "The generator already gets nearly all the gain the veto can give, so the open question is whether the veto improves selection at all (C-0326).",
+    "iter": 406
+  },
+  "C-0294": {
+    "key_hypothesis": "C-0298",
+    "key_solution": null,
+    "why": "The fixed critique and rewrite hypothesis is the suite’s only registered efficacy question, and blind grades on the archived proofs can test it.",
+    "iter": 372
+  },
+  "C-0297": {
+    "key_hypothesis": "C-0298",
+    "key_solution": null,
+    "why": "The diagnostic frontier is measured, and the remaining refinement comparison depends on blind calibration of the measured rows.",
+    "iter": 372
+  },
+  "C-0343": {
+    "key_hypothesis": "C-0359",
+    "key_solution": null,
+    "why": "One run decides whether statement translation loses faithfulness at shared-object bindings beyond what isolated clauses predict.",
+    "iter": 427
+  },
+  "C-0341": {
+    "key_hypothesis": "C-0360",
+    "key_solution": null,
+    "why": "A 2 GPU-hour rescoring test shows whether corrected answer keys, rather than lost reasoning, explain part of the base model's lead at 64 attempts.",
+    "iter": 425
+  },
+  "C-0337": {
+    "key_hypothesis": "C-0362",
+    "key_solution": null,
+    "why": "One paired run decides whether masking the final formal statement after reasoning costs at least 4 points of faithfulness, which decides whether our translator can use cheap masked decoding.",
+    "iter": 424
+  },
+  "C-0334": {
+    "key_hypothesis": "C-0346",
+    "key_solution": null,
+    "why": "The pending paired-draw replay tests whether low recovery after cutoff misses limits restart gains at matched tokens.",
+    "iter": 467
+  },
+  "C-0335": {
+    "key_hypothesis": "C-0349",
+    "key_solution": null,
+    "why": "With the source-guard veto killed, the open question is whether part of the geometry blind spot is a grading artifact, and the redesigned CPU-only audit settles that cheaply.",
+    "iter": 472
   }
 }

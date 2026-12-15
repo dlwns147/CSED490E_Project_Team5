@@ -1,6 +1,6 @@
 # E-0105 — reader-validity comparison on E-0102's panel (T08)
 
-**prediction not checked** · not run yet
+**prediction not checked** · audit ✓ passed · 0 GPU-h (measured)
 
 
 ## 1. What the idea changes
@@ -29,8 +29,8 @@ _None listed in `results/figures.yaml`._
 
 ## Model usage
 
-- Running and auditing: Claude – | Codex –
-- The iteration that designed it (shared with any other experiment it designed): Claude 1.43M tok · 2 calls · ≈$1.58 | Codex 918.6k tok · 2 calls
+- Running and auditing: Claude 1 calls · ≈$0.00 · 0 tok | Codex 1 calls (6-astra 1) · 96.4k fresh of 722.1k tok
+- The iteration that designed it (shared with any other experiment it designed): Claude 2 calls · ≈$1.58 · 1.43M tok | Codex 2 calls (6-astra 2) · 145.0k fresh of 918.6k tok
 
 _Tokens and calls; ≈$ is an API-equivalent estimate, not a bill._
 

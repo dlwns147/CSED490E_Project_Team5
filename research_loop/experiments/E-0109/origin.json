@@ -1,0 +1,6 @@
+{
+  "iter": 100,
+  "stage": "P",
+  "synthesis": "iterations/0100-T09-P/synthesis.md",
+  "thread": "T09"
+}

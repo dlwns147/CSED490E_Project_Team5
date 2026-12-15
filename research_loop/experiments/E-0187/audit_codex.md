@@ -1,0 +1,22 @@
+E-0187, the real-arithmetic audit of geometry translations missed by integer-lattice search, passes re-audit. The corrected figure guide and execution report distinguish zero certified counterexamples from two undecided targets. The stored results meet the preregistered thresholds for C-0329, the hypothesis that most lattice-missed translations are true under the encoded geometry semantics. This conclusion applies to the fixed panel. [OBS:experiment/results/figures.yaml] [OBS:experiment/exec_report.md] [OBS:experiment/results/metrics.json] [OBS:experiment/prereg.md]
+
+In one deterministic run using zero model tokens, both solver routes proved 25 of 27 lattice-missed translations, including four with contradictory hypotheses. The run certified zero counterexamples among the targets and left two undecided. It proved all 40 reference statements and recorded zero soundness violations across the 19 lattice-detected candidates and 53 faithful controls. Four faithful controls remained undecided. The refreshed smoke record reports a pass, and the retained solver log shows the expected proof, certified counterexample, and contradictory-hypothesis result. [OBS:experiment/results/summary.json] [OBS:experiment/results/smoke_check.json] [OBS:experiment/results/logs_txt/20261205-124023_8eae3b_e0187_smoke_v2.txt]
+
+The lattice baseline caught 19 of 46 unfaithful translations (41.3%). Counting both undecided targets as potentially catchable gives a recall upper bound of 21 of 46 (45.7%) for counterexample search under the same semantics. The reported 95% theorem-cluster bootstrap interval for that upper-bound statistic is 31.1% to 60.4%. The comparison establishes a ceiling on this panel. The prover and lattice baseline used different computing budgets. [OBS:experiment/results/summary.json] [OBS:experiment/exec_report.md] [OBS:experiment/prereg.md] [INFER]
+
+```verdict
+pass: true
+redesign: false
+redesign_reason: ""
+blocking: []
+nonblocking:
+  - "The original lattice inputs and source-level faithfulness annotations are absent from the audit snapshot. The retained unit manifest supports an audit of the fixed panel conditional on its labels. Independent validation of those labels would require the original inputs and annotations."
+  - "The final solver shards have job records and retained plain-text logs. The original log paths are absent, and the recorded provenance does not fingerprint the unit manifest or distinguish the two prover revisions. Retaining those fingerprints would improve reproducibility."
+  - "The analysis merger at experiment/code/analyze329.py lines 14–26 silently overwrites duplicate unit identifiers and accepts rows from any shard. Rejecting duplicates and checking each row's expected shard would improve reproducibility. The prior audit matched both undecided targets to the final shard log and found agreement with the stored metrics."
+  - "The main plot counts 21 proofs with consistent hypotheses, including two conclusions provable without hypotheses. The report counts 19 proofs after excluding those two conclusions as well. The report's opening should also say the solver evaluated 145 statements, since six remained undecided."
+prereg_deviations:
+  - "The first full run missed one of the 19 required lattice-detected control witnesses and failed the known-answer gate. The executor changed the first route from translation-only coordinates to a similarity frame and reran all statements. The preregistration left coordinate frames unspecified, and the final run retained two routes and the registered 120-second timeout."
+  - "The executor supplemented the registered 1,000 random assignments per statement with up to 300 hypothesis-satisfying lattice draws and added a 90-digit numerical cross-check with executor-selected tolerances alongside exact solver evaluation for witness certification."
+  - "Per-unit metric values used scaled indicators so that their mean equals the registered count. The bootstrap used observed theorem clusters, and the subtype analysis recorded differences in hypotheses without testing whether the candidate hypotheses were stronger."
+  - "The vacuity check used the second route only when the first route was undecided. The faithful-control soundness check flagged a certified counterexample from either route."
+```

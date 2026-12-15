@@ -1,0 +1,112 @@
+# Literature map: IR2Solve; deterministic compiler; formulation; optimization modeling; budget forcing
+
+16 papers (newest 2026-12); showing 16. Ids listed here need not be searched again.
+
+- arXiv:2612.02965 (2026-12) Neuro-Symbolic Verification and Refinement for LLM-Based Optimisation Modelling
+  - result: Expert-judged formulation accuracy rose from 82.3% to 96.8% on LPWP and from 30.9% to 49.1% on IndustryOR.
+  - assumption: Reviewed symbolic requirements provide sound premises for counterexample-guided refinement.
+  - endpoint: Expert-judged formulation accuracy after refinement.
+  - open: Overly restrictive models, automated rule fidelity with small models, and executed accuracy at matched tokens.
+- arXiv:2610.30917 (2026-10) Harnessing Language Models as Optimization Modeling Agents
+  - result: Execution-guided revision improved macro accuracy by up to 49.46 points across 11 Qwen variants and 2,634 problems. Gains from explicit formulation state depended on the model.
+  - assumption: A persistent execution trace provides feedback for revision.
+  - endpoint: Benchmark answer accuracy and cumulative model tokens, with up to ten code turns.
+  - open: Residual silent-error accuracy under the project's one-repair limit.
+- arXiv:2610.12529 (2026-10) Fix What’s Wrong, Keep What’s Right: Hallucination Repair for LLM-Based Optimization Modeling
+  - result: OPT-Kraken improves DeepSeek V4 Flash from 44.8% to 64.9% in Table 2, with 0.6% regression as reported.
+  - assumption: Source evidence and artifact evidence can define an audited, scope-limited edit.
+  - endpoint: Executed accuracy and artifact-fidelity audit across OR tasks.
+  - open: The single-repair small-model accuracy–tokens contest using answer-changing witnesses.
+- arXiv:2610.36952 (2026-10) Does More Thinking Pay Off? Reasoning Cost and Correctness of LLMs in Code Generation and Bug Fixing
+  - result: Qwen3-32B with reasoning on vs off: HumanEval Pro 71.1 -> 76.5%, BugsInPy 3.5 -> 7.9%, MBPP Pro n.s.; keeping the first half of a trace causes no significant drop; repetition or first-code stop rules do not beat fixed truncation
+  - assumption: offline truncation of stored traces; a non-reasoning writer finishes the answer
+  - endpoint: pass@1 on 866 Python tasks
+  - open: formulation tasks; small models; what the discarded part of the trace contributes
+  - contradicts: arXiv:2609.03436 (partly)
+- arXiv:2609.19545 (2026-09) Where the LLM Ends and Reliable Decisions Begin
+  - result: ANVIL compiled 329 of 354 generated NLP4LP formulations. Compilation reached 95.2% on easy and 83.1% on hard problems.
+  - assumption: Generated LaTeX can be bound to the dataset schema by a typed compiler.
+  - endpoint: Compilation and executed objective or status on NLP4LP.
+  - open: Whether generating typed relational operators avoids hard-case declaration and binding failures and improves executed accuracy.
+- arXiv:2609.38434 (2026-09) 
+  - result: repairs 78.9% of 38 misspecification scenarios vs 60.5% for the best baseline
+  - assumption: historical solutions and user overrides are available
+  - endpoint: ground-truth formulation recovered
+  - open: needs override data, so it does not apply at answer time without gold
+- doi:10.3233/FAIA260737 (2026-09) COVER: Counterexample-Guided Repair for Natural-Language Constraint Modelling
+  - result: Reported 75/101 semantically correct in oracle mode and 72.1% accuracy with five lightweight tests in a simulated test-driven setting.
+  - assumption: A reference formulation or supplied tests provide repair evidence.
+  - endpoint: Solution-level semantic correctness on CP-Bench.
+  - open: Can source-only model labels replace the supplied evidence on silent OR failures within a one-repair budget?
+- arXiv:2608.02641 (2026-08) IR2Solve: Structured Intermediate Representations for Cost-Efficient Optimization Autoformulation
+  - result: One GPT-4o call plus deterministic processing reached 97.4% on cleaned MAMO EasyLP and 70.3% on ComplexLP. Mean cost was 1,603 tokens on a separate 10-instance NL4Opt profiling panel.
+  - assumption: Explicit scalar constraints simplify finite indexing.
+  - endpoint: Executed objective correctness on six cleaned benchmark splits. Separate token panel.
+  - open: Compositional symbolic generation versus scalarization at matched cost on small backbones.
+- arXiv:2607.20474 (2026-07) VeriSimpl: Robust Optimization Modeling from Natural Language using Simplification-based Verification
+  - result: GPT-4o average answer accuracy was 65.5% versus 56.8% for BaseLLM and 59.1% for SelfDebug in Table 1.
+  - assumption: Candidate-relative constraint mutations and masked optimum valuations produce tractable questions.
+  - endpoint: Executed accuracy after ranking programs on NL4Opt, NLP4LP, CompOR and IndOR.
+  - open: One-repair selection using witnesses derived from answer-changing disagreements between candidate edits.
+- arXiv:2606.31511 (2026-06) 
+  - result: 290 dead units, 0.5-1.5B frozen code models, HumanEval+/MBPP+: blind resampling vs bare-code retry +18 (p=0.0021); code+facts vs retry +18; code+facts vs generic placebo +15; instruction-only +3 (ns); code+facts = blind resampling (26 each); external-controller follow-ups tie a content-free placebo
+  - assumption: public tests act as executable counterexamples
+  - endpoint: net unlocks on dead task-cells
+  - open: silent errors without tests; formulation tasks; token frontier
+  - contradicts: arXiv:2607.26117 (partly: facts beat placebo here, feedback = placebo there)
+- arXiv:2605.29556 (2026-05) Opt-Verifier: Unleashing the Power of LLMs for Optimization Modeling via Dual-Side Verification
+  - result: Table 1 reports 64.3% micro-average solving accuracy versus OptiMUS at 50.6%, and 66.7% versus 45.0% on MAMO ComplexLP.
+  - assumption: Uses structure-side and solution-side verification, including toy-instance execution.
+  - endpoint: Solving accuracy on five OR benchmarks.
+  - open: Matched-token transfer to small frozen models under the project's no-check rule.
+- arXiv:2602.02029 (2026-02) Canonical Intermediate Representation for LLM-based optimization problem formulation and code generation
+  - result: R2C reached 47.2% versus 22.4% for standard prompting on ORCOpt-Bench with DeepSeek-v3.2. It reached 21.2% versus 8.0% with Qwen3-32B.
+  - assumption: Retrieved constraint archetypes and modeling paradigms support composite rules.
+  - endpoint: Solved-problem accuracy and execution rate.
+  - open: A matched-token comparison of retrieved templates with composable operators that lower deterministically.
+- arXiv:2601.21372 (2026-01) NEMO: Execution-Aware Optimization Modeling via Autonomous Coding Agents
+  - result: Standard OptiBench 90.4%; BWOR simulator-only ablation 71.9→75.6%, Tables 1–2
+  - assumption: General but large backbones, optimizer and independently generated simulator
+  - endpoint: Objective-value execution accuracy (%)
+  - open: Correlated extraction, top-model costs and no increase from simulator on IndustryOR
+- arXiv:2510.16943 (2025-10) Peering Inside the Black Box
+  - result: solver success depends mainly on constraint recall and low constraint RMSE; CoT, self-consistency and modular prompting are the best of 6 strategies
+  - assumption: component-level reference formulations
+  - endpoint: component metrics vs solver outcome
+  - open: correct formulation with wrong code not addressed
+- arXiv:2510.05115 (2025-09) Optimization Modeling via Semantic Anchored Alignment
+  - result: GPT-4o ComplexLP 63.8→79.6% and IndustryOR 50.3→63.7% with correction, Table 3
+  - assumption: Extracted source anchors and model-based comparison to code
+  - endpoint: Optimization modeling accuracy (%)
+  - open: Anchor omissions and transfer to small models at matched tokens
+- SAC-Opt (ICML 2026, arXiv id not seen) () SAC-Opt: Semantic Anchors for Iterative Correction in Optimization Modeling
+  - result: GPT-4o: ComplexLP 79.6 vs 52.1 best baseline; IndustryOR 63.8 vs 54.3
+  - assumption: back-translated anchors by the same model reflect the true formulation
+  - endpoint: accuracy; 40-90 s per problem
+  - open: linear and integer programs only; reader-agent errors
+
+## Searches already made
+
+- s1: Simple test-time scaling budget forcing arXiv 2501.19393 -> Uncertified cap with forced answer.
+- benchmark comparison early exit reasoning models budget forcing vs entropy-based stopping unified evaluation cost-accuracy frontier 2026 -> Entropy exits against static budgets have close prior work; a gpt-oss tool-loop adaptation was not found in what was read.
+- reasoning efficiency training-free budget forcing versus length reinforcement learning same accuracy token frontier frozen decoder arxiv -> The comparison class already exists. The suite tests its practical result on held-out construction families at the matched pilot dose.
+- SelfBudgeter frozen budget prompt s1 budget forcing adaptive budget control L1 LCPO arxiv; Spurious Rewards Rethinking Training Signals RLVR clipping random reward arxiv DLER reward ranking -> Budget prefilling is useful comparator calibration. The clipping-only random-reward claim has a close published counterexample.
+- SIRL optimization modeling MAMO answer correction StarOR arxiv reinforcement learning dataset corrected gold answer unchanged text -> SIRL documents replacement answers, and a local ComplexLP correction file exists. Eligibility and precision remain unverified.
+- self-reported unresolved step reasoning model proof extend thinking selective budget forcing Wait only when uncertain hedge words -> No source tests an unresolved-step admission as a continuation trigger for proofs, so the idea is not already published, but detection and injected-doubt precedents are close.
+- ArXiv reasoning trace verbal lexical uncertainty triggering continuation LLM gap repair no verifier math proof budget forcing self doubts uncertainty marker -> The located studies cover detection, steering, and retry value. The search did not establish a precedent for the proposed proof comparison.
+- 2026 December optimization modeling LLM semantic verification constraint OptiBench, NEMO simulator, ReLoop falsification, SAC-Opt -> Matched small-model costs and diagnosis of shared extraction errors
+- detect silent errors LLM optimization modeling formulation without ground truth 2026 -> no small-model results; no repair step charged for tokens
+- LLM optimization modeling self-verification solver feedback NL4Opt IndustryOR BWOR training-free arXiv 2026 -> BWOR not found in any hit
+- LLM optimization modeling deterministic compiler typed intermediate representation NLP4LP constraint grounding -> ANVIL compiles model-written equations. It reports silent formulation errors and leaves the token-matched comparison with a compiler that derives constraints open.
+- LLM optimization modeling event transition flow conservation equations Petri net mathematical programming -> The Petri-net work establishes synthesis from an existing operational model. little m audits conservation in generated formulations. Neither tests whether small models can extract the operations accurately enough to improve executed answers at matched token cost.
+- after:2026-12-14 optimization modeling LLM constraint compilation silent wrong OptiBench -> No result I could verify was newer than the 14 December frontier refresh and displaced the relevant comparison. The closest December study was published on 11 December and compares direct code generation with model-written formulations followed by model-written code.
+- optimization modeling solution feasibility source requirements and directional semantic repair -> These establish close precedents for both PI leads. They do not establish the full-cell no-check comparison for resource-effect compilation.
+- counterexample-guided repair LLM optimization modeling formulation small models silent errors 2026 -> no small-model counterexample repair of silent formulation errors at matched tokens
+- LLM optimization modeling silent wrong formulation detection repair Qwen3 8B small model falsification counterexample November 2026 -> small-model work is training-based (out of scope, G-13); no training-free small-model method
+- LLM optimization modeling verify solution by substituting decision variable values into constraints extracted from problem text feasibility check repair -> No hit substitutes the program's solution into requirements extracted independently from the text, for small models at matched tokens. LLM-OptiRA substitutes into the original (known) constraints of a relaxed non-convex problem; VeriSimpl uses solver-generated diagnostic queries judged by the LLM.
+- LLM optimization autoformulation deterministic compiler, scalar versus symbolic constraints, compositional operational rules -> Existing work covers compilation, rule abstractions and template retrieval. The proposed contest is whether compositional generation reduces silent errors beyond those methods on the same small models at matched cost.
+- natural-language optimization formulation, verification and compilers after the 2026-12-14 frontier refresh -> The date-filtered search surfaced adjacent announcements and earlier December submissions. None of the results settled the three matched-cost comparisons.
+- LLM optimization modeling correct mathematical formulation but code implementation mismatch translation error -> No paper measures how much of the small-model silent-wrong residual is spec-to-code mismatch, or removes it by deterministic compilation at matched tokens.
+- thinking mode vs non-thinking Qwen3 optimization modeling formulation errors -> No study of Qwen3 thinking vs non-thinking on OR formulation.
+- LLM writes algebraic model then deterministic compiler to solver code small models vs direct code generation -> No head-to-head of compile-from-spec against direct code on small models at matched tokens.
+- optimization modeling LLM silent errors formulation verification December 2026 small models training-free -> Nothing newer than the 2026-12-14 frontier refresh.

@@ -1,0 +1,9 @@
+flowchart LR
+  P[211 original prompts] --> M1[Qwen2.5-7B x128]
+  P --> M2[SimpleRL-Zoo x128]
+  M1 --> S[identical outputs]
+  M2 --> S
+  S --> K1[original key]
+  S --> K2["corrected key (changed)"]
+  K1 --> C[C = 0.70 D_old - D_corr]
+  K2 --> C

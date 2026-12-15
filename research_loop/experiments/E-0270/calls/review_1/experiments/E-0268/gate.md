@@ -1,0 +1,7 @@
+# E-0268 gate record (batch scouts/261215-0221-Ack2, K1; First test, PROCESS.md step 1)
+- Candidate K1 (claude scout #1): no-think scalar IR (IR2Solve ModelIR, arXiv:2608.02641 App. A) then deterministic lowering, vs the same IR then model-written code + one FACT repair, vs the repair frontier, Qwen3-4B / 8B, MAMO and OptiBench.
+- Codex gate: REJECT, strong, strawman-rival (frontier omits FACT-3 75.8% @1,604 and FRAME-1; D-108: historical multi-repair separate). Repair: identical post-verification IR in both lowering arms; verifier credit separate; eligible complete frontier.
+- Claude gate: PARK, moderate. Missing: compile/schema failure rate G after one retry and the dev point vs the hull incl. FACT-3; G <= 0.15 and at/above line in a MAMO cell -> go; G > 0.3 everywhere or >= 3 pt below everywhere -> retire. Compiler unit test on gold formulations.
+- Rule applied: both valuable (strong, moderate); every remaining objection is about the test (comparator, precision, cost) -> First test (no repair round). Budget: both gates price <= 2 GPU-h.
+- shown (Codex): IR2Solve GPT-4o direct 7.2 -> IR 35.9 -> scalar 57.5 -> verified 68.6% (153 IndustryOR/ComplexLP); LLM vs deterministic compilation not isolated (§4.4). E-0267: SPEC < CHEAP, 0-1/12 silent fixes; 11/26 correct spec not implemented.
+- open (Codex): Does deterministic lowering of the identical finalized scalar IR improve the deployable accuracy-token frontier over model-written lowering with one repair and the strongest existing code-generation recipes on each Qwen cell?

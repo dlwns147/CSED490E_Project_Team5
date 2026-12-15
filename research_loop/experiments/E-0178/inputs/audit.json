@@ -1,0 +1,34 @@
+{
+ "overrides": {
+  "G37-00cc699b6d": {
+   "label": "unfaithful",
+   "note": "hand audit: the conclusion is angle BAC = angle DAC instead of the reference's angle ABC = angle ADC; both follow from the hypotheses, so the pointwise grader agrees, but it is a different claim"
+  },
+  "G39-16c0b6d8b5": {
+   "label": "faithful",
+   "note": "hand audit: grader flagged unfaithful because the circumcentre o must be an integer point; equivalent after quantifying o away"
+  }
+ },
+ "hand_verified_faithful": {
+  "G02-a29b6dd23e": "adds between a m b; between a n c; between b k c, which a midpoint of distinct points already satisfies (strictly between), so the hypotheses are equivalent; goal identical",
+  "G07-0f614eb75e": "circle o a b c with midp o a b is oa=ob=oc, i.e. cong o a o c given the midpoint; ncoll a b c holds for any c on the circle other than a, b; goal perp a c b c is perp c a c b with segments reversed",
+  "G07-4b81ecdd2e": "circle o a b c with midp o a b is oa=ob=oc, i.e. cong o a o c given the midpoint; goal perp a c b c is perp c a c b with segments reversed",
+  "G08-2ddc4d5997": "drops ncoll a b c, which perp a c b c (two non-zero perpendicular vectors at c) already implies; goal identical",
+  "G10-69ad82a7cc": "circle o a b c is oa=ob=oc, the two cong hypotheses of the reference; rest identical",
+  "G15-82da0cc735": "adds cong d a a b, which follows from AB=BC=CD=DA by transitivity; rest identical",
+  "G18-46475a766d": "drops ncoll a b c; if A, B, C were collinear then the foot D of A on line BC would be A itself, impossible because different names are different points, so ncoll is implied; rest identical",
+  "G19-42c105e8c7": "drops ncoll a b c; with AB=AC and M the midpoint of BC, collinear A, B, C would force A=D (A the midpoint), impossible for different names, so ncoll is implied; rest identical",
+  "G20-e7c04c20ed": "circle o a b c d is oa=ob=oc=od, the three cong hypotheses of the reference; rest identical",
+  "G25-b1dd92d6cd": "adds coll b d c, which between b d c already says; rest identical",
+  "G27-9449ae738e": "hypothesis AD/DB=AE/EC rewritten as AD/AB=AE/AC; with D strictly between A,B and E between A,C, AD/DB = t/(1-t)-type ratio equals AE/EC iff AD/AB = AE/AC (x/(1-x) is injective), so the hypotheses are equivalent; goal identical",
+  "G28-8c3fe68171": "circle o a b is oa=ob (the reference's cong o a o b); perp o a p a is perp o a a p with the second segment reversed",
+  "G28-a6a37b5c9e": "as G28-8171 plus ncoll o a p and ncoll o b p, which perp o a p a / perp o b p b (non-zero perpendicular vectors) already imply",
+  "G29-f4dd3b8607": "circle o a b is oa=ob; coll a b m is coll m a b; rest identical",
+  "G29-437f35293c": "as G29-8607 plus ncoll a b o; with oa=ob a collinear o would be the midpoint of ab and m=o is excluded (different names), so the hypothesis is implied",
+  "G35-c0667cae3a": "adds ncoll a b c, implied by perp a b b c; coll a d c is coll d a c; rest identical",
+  "G35-6bcd0a9a15": "adds ncoll a b c (implied); goal eqratio b d a d d c b d equals the reference's c d b d because segments dc and cd are the same length",
+  "G38-ed57fdde5e": "adds between a f b; between b d c; between c e a, which the three midpoint hypotheses already give; rest identical",
+  "G39-95f75d2ac5": "declares an extra point o that no hypothesis or goal uses (a free point); the statement about a b c d is unchanged",
+  "G39-16c0b6d8b5": "adds the circumcentre o (circle o a b c d) of the four concyclic points: o is determined by a b c d and does not occur in the goal, so the statement is equivalent after quantifying o away; the grader's mismatch is a grid artifact (o must be an integer point)"
+ }
+}

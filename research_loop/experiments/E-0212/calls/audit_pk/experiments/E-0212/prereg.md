@@ -1,0 +1,44 @@
+# Live Python workspace across a fresh-context restart on Euler (gpt-oss-20b)
+
+- Id: E-0212
+- Part / setting: Part A, standard no-check setting (iii): the method changes generation (what a restarted context inherits); no answer-time judge or test.
+- Gap: E-0185 (gpt-oss-20b, Euler held-out 160, seeds 181/182): one unforced attempt is 27.5% exact at 12.1k generated tokens, 48% of attempts end at the cap and 65% never box an answer; forcing a close at 4k/8k cuts tokens but loses accuracy (close@8k -4.1 pt). Restarts (RESTART, short-m@k, arXiv:2505.17813) discard both the transcript and the computation; context-management work masks or drops old tool observations (The Complexity Trap, JetBrains 2025; DTOC arXiv:2609.26121) but keeps the transcript. Nobody has measured a restart that drops the transcript but keeps the live interpreter state (Codex scout 261205-155052, gap 2).
+- Estimand: on the E-0185 held-out Euler panel, the per-problem paired gain in exact accuracy of LIVE (fresh context + the live Python workspace and a bounded inventory of it) over the upper hull of the comparators {FULL, EMPTY, MASK, CLOSE, INV-EMPTY} at the same fork and the independently timed RESTART-T and SHORT-1@2, evaluated at LIVE's mean generated tokens.
+- Model (theory): after the fork at generated length L, remaining budget R = 16,384 - L. Let the commit hazard per generated token be h(c) for context length c, and let a be the accuracy of a committed answer. If h falls with c (long transcripts stall: E-0185 cap share 48%), a fresh context gains P_commit = 1 - exp(-h(c0) R) > 1 - exp(-h(L) R). Let pi be the share of the attempt's progress held in interpreter objects (arrays, functions, partial sums) rather than in prose. Then acc(LIVE) ~ a·[pi·P_fresh,resumed + (1-pi)·P_fresh,scratch] and acc(EMPTY) ~ a·P_fresh,scratch(R): LIVE - EMPTY measures pi (> 0 iff state carries progress), EMPTY - FULL measures the hazard reset. The method pays iff both terms are positive at matched tokens.
+- Hypothesis: on Euler, where solutions are mostly computational, pi is large: LIVE beats EMPTY and FULL at no higher generated-token cost; gain over the comparator hull >= 0.05.
+- Rival mechanism: the progress is in the derivation (what the variables mean), not in the objects; LIVE then behaves like EMPTY (or spends its saving re-deriving), LIVE - EMPTY ~ 0, and FULL or MASK matches LIVE at its cost; gain <= 0.
+- Code change: new
+- Inputs: ~/SJ/POSTECH/nlp/poc/tir_native.py (native gpt-oss tool loop, persistent `python -I` child per attempt); experiments/E-0185/code/ (b0_static.py runner, request ledger, final-channel serialization, b0_parse.py grader path, b0_stats.py bootstrap); experiments/E-0185/inputs/{manifest.json, model_provenance_gptoss20b.json}; ~/SJ/POSTECH/nlp_data/compute/euler_{dev,test}.json; /SSD/huggingface/openai/gpt-oss-20b (execution host).
+- Units: one Euler problem (value = mean over seeds 211 and 212). Panel = the 160 E-0185 held-out problems (same split; its 10 engineering problems are the smoke/dev set). Fresh generations only.
+- Units per arm: 160
+- Shared prefix and fork: per problem-seed, one attempt runs with E-0185's settings (medium reasoning, temperature 1.0, top-p 0.95, cap 16,384 generated tokens, context 32,768, 30 tool calls, 60 s per call). The fork is the first completed Python call after 4,000 cumulative generated tokens. At the fork the interpreter child is duplicated (os.fork inside the child, or an equivalent exact copy) so every arm that keeps state gets an identical copy. Attempts that end before the fork contribute the same outcome and tokens to every arm.
+- Arms (all continue from the same fork, with the same remaining generation budget R and tool limits):
+  - FULL = ordinary continuation of the original context (= one attempt, ONE).
+  - LIVE (ours) = a fresh context: the system prompt, the problem, and one tool message listing the live workspace (user-defined names, types, shapes, short reprs and function signatures; <= 1,500 characters, built by code, no model), with the existing interpreter copy attached.
+  - EMPTY = a fresh context with the problem only and a new empty interpreter (= RESTART at the same boundary, charged the prefix).
+  - MASK = the original context with every earlier tool output replaced by a fixed placeholder (observation masking, The Complexity Trap), same interpreter copy.
+  - CLOSE = force the native final channel at the fork (E-0185's close@4000 path).
+  - INV-EMPTY (review issue 1) = a fresh context with the identical inventory text and a new empty interpreter. LIVE's
+    tool message says truthfully "these objects exist in your Python session"; INV-EMPTY's says truthfully "these
+    objects were defined in an earlier session that is gone". LIVE - INV-EMPTY isolates retained objects from the
+    information in the inventory text.
+  Every fork arm is charged the shared prefix plus its own continuation.
+- Independently timed comparators (review issue 3; for the advancement decision, not the mechanism): same 160
+  problems and seeds, fresh independent attempts, all generated tokens charged: RESTART-T = sequential restarts: an
+  attempt that has not boxed an answer by tau generated tokens is abandoned and a new attempt starts (new context, new
+  interpreter), until the 16,384 total cap; tau chosen from {2k, 4k, 8k} on the 10 engineering problems only and frozen
+  before the panel runs. SHORT-1@2 = two parallel attempts, the first to box an answer wins, both charged until it
+  stops (short-m@k, arXiv:2505.17813, at k = 2).
+- Scorer: E-0185's offline Euler grader (exact match of the boxed final answer; missing answer = wrong), same parser.
+- Metric: gain_vs_hull per problem = acc(LIVE) - hull(acc) at LIVE's mean generated tokens, hull = upper concave hull of {FULL, EMPTY, MASK, CLOSE, INV-EMPTY, RESTART-T, SHORT-1@2} on (mean generated tokens, accuracy), flat beyond its best point; hull recomputed inside every problem-level bootstrap resample. Secondary (reported, not decision rows): live_minus_inv_empty (the mechanism contrast), live_minus_empty, empty_minus_full, gross billed tokens incl. uncached prefill, commit rate, cap rate, tool calls, inventory length, re-derivation tokens (calls that recompute an existing name), per-arm finish reasons and logprob traces.
+- Sanity test (smoke stage, before any full generation): (0) a scripted trace forks at its first eligible call and all arms see the identical interpreter copy (a planted variable `x = 12345` is readable in FULL, LIVE and MASK and absent in EMPTY and INV-EMPTY; INV-EMPTY's inventory text equals LIVE's byte for byte); (1) the inventory builder lists a planted array / function correctly and stays within 1,500 characters; (2) the identical-policy pair (FULL vs a second FULL from the same fork with the same seed) gives zero token and outcome difference; (3) hull fixture: synthetic points give the known hull value within 1e-9; (4) one real problem end to end through all five arms with reconciled token ledgers.
+- Threshold basis: E-0185 paired per-problem SD of arm differences ~0.35 (two-seed means) gives a 95% half-width ~0.055 at 160 problems. Win needs gain >= 0.05 (about 8 net problems; comparable to the whole ONE -> short-1@4 gap on 120b). Interval rules (review issue 2, applied by the auditor with the paired problem-level bootstrap, hull recomputed per resample): WIN only if the gain's lower bound > 0 AND the LIVE - INV-EMPTY lower bound > 0 (else the gain is not credited to retained objects: HOLD with a note); KILL (futility) only if the gain's 95% upper bound < 0.05, which at half-width ~0.055 means a point estimate <= -0.01 (the kill row); state transfer is dropped as a mechanism only if the LIVE - INV-EMPTY upper bound < 0.03 (the smallest worthwhile contrast, ~5 problems); everything else is HOLD.
+- Budget: 10 GPU-hours (gpt-oss-20b, 160 x 2 prefixes + 5 fork continuations each + RESTART-T and SHORT-1@2 attempts, gpu-server GPUs first, else gpu24 Slurm); CPU grading.
+- Actions: win -> the workspace carries progress: test it as the restart step inside short-m@k and on MathConstruct (does it transfer to a second family), and against early-exit restarts; kill -> read LIVE - EMPTY: if ~0, interpreter state does not carry Euler progress and Part A drops state-carrying restarts; if EMPTY or MASK is the frontier at the fork, the hazard-reset term is the lead and the next prereg targets when to reset.
+
+```predictions
+- {role: win, metric: gain_vs_hull, group: ours, direction: above, threshold: 0.05, p: 0.3}
+- {role: kill, metric: gain_vs_hull, group: ours, direction: below, threshold: -0.01, p: 0.35}
+```
+
+Review 261205-155636 (Codex): all 3 blocking issues adopted (INV-EMPTY arm; interval-based kill / HOLD; independently timed RESTART-T and SHORT-1@2 in the hull).

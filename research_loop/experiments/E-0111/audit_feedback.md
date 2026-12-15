@@ -1,0 +1,4 @@
+# Blocking issues from audit round 0
+
+- experiment/code/replay.py:68 and 98-100 do not reproduce the feedback-arm benchmark scores from stored a_norm with the replay grader. Historical correct labels are compared with newly graded first submissions without the preregistered evaluation-equivalence check. Regrade retained final answer objects using the frozen common grader, reconcile disagreements, and bound unrecoverable objects. Corrections could change the accuracy difference and the win/kill classification. [OBS:experiment/code/replay.py]
+- experiment/code/metrics_fig.py:10-19 plots full-population feedback accuracy against identifiable-subset first-submission accuracy and describes their gap as the feedback effect. Plot matched populations together and separate the full-population bounds; correct the axis and caption. The fix changes the displayed effect used to interpret the prediction. [OBS:experiment/code/metrics_fig.py]

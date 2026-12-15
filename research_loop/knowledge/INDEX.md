@@ -1,0 +1,366 @@
+# Knowledge index
+
+Every claim in one line (`id · kind · status · title`); full statements are in `claims.jsonl`.
+
+- C-0001 · fact · supported · E-0001 with E-0026's corrected OR replacement supplies the PHP computation calibration baseline for CHARTER section 4, while RECIPE superiority remains unshown on Euler and MathConstraint and its original OR comparison remains unvalidated.
+- C-0002 · fact · supported · The stored checks record Goedel solving 17/120 G1 and 0/116 nonzero-count G2 test statements under eight 16k attempts, while OSS solved none of the 120 dev statements under its separate budget.
+- C-0003 · fact · supported · On the selected 57 previously unsolved problems, this single-round menu intervention did not demonstrate an answer-accuracy benefit over the matched artifact-instructed PHP control.
+- C-0004 · fact · supported · The recorded official-grade analysis fails the registered mutation-discrimination and coverage criteria among recoverable self-accepted verifiers, without falsifying verifier-based methods generally.
+- C-0005 · fact · supported · The reported reconciliation resolves the arithmetic discrepancy, but corrected PHP final-answer accuracy and corrected-hint performance remain unidentified.
+- C-0006 · fact · supported · Claude labeled 20 of the 40 frozen old-grader errors as benchmark/grader defects and eight as two-readings cases, so the registered point-estimate screen drops the proposal.
+- C-0007 · fact · supported · The recorded replay protocol found no qualifying recovery and therefore met its DROP screen, without establishing that additional computation cannot help the broader Euler residue.
+- C-0008 · fact · supported · MCOP is formally inconclusive because one cost is unknown, while its recorded HARD accuracy outcomes cannot meet the registered three-net-success gate and therefore do not demonstrate benefit on the selected families.
+- C-0009 · fact · supported · SWI did not meet its exploratory or prospective improvement criteria on the selected MathConstruct panels.
+- C-0010 · fact · supported · The implemented pipeline achieved the recorded statement-and-checker-valid result on one of eleven families and failed the six-family continuation gate.
+- C-0011 · fact · supported · The recorded seed-4 comparison supports a prompt-information benefit from cited sequence names on the selected 55 targets.
+- C-0012 · fact · supported · Under the reported refit-based predictive intervals, neither family distinguishes ZIBB from BB by the H1 rule, without establishing absence or presence of a zero-success atom.
+- C-0013 · fact · supported · The adoption mixture improved recorded held-out log-loss over independence but failed the registered calibration requirement on the selected 127 problems.
+- C-0014 · fact · supported · Neither registered correctness contrast separated the near, extreme, and no-hint conditions at the tested sample size.
+- C-0015 · fact · supported · Neither LOSSY-HINT's information contrast nor P-PHP's utility contrast met its registered gate on the completed reported panels.
+- C-0016 · fact · supported · The prospective seed-91 comparison did not establish a utility benefit for P-PHP, while both recorded seeds had positive point estimates.
+- C-0017 · fact · supported · The recorded grouped-CV analysis reports appreciable incremental prediction from output support on retained Euler attempts, with little increment on the analyzed OR and MathConstruct rows.
+- C-0018 · fact · supported · The recorded descriptive Euler analysis reports lower grouped-CV log loss after adding output-support fraction to the specified multiplicity-and-effort model.
+- C-0019 · fact · supported · The corrected report meets the exploratory directional rule on the selected 55 sequences, with higher agreement and a smaller point-estimated plurality gain under REF.
+- C-0020 · fact · supported · This implementation produced zero flagged unconditional refutation certificates on the frozen 100 obligations and therefore failed its continuation gate.
+- C-0021 · fact · supported · The bounded donor test met its nominal gate with six candidate implications, only one of which had a donor flagged dependency-free, without demonstrating recombination success.
+- C-0022 · fact · supported · On these 30 selected development statements, none of the three arms produced an accepted whole proof in eight samples per statement under the recorded budget.
+- C-0023 · fact · supported · The revised annotations do not meet the registered contextual falsification threshold, while the separately reported standalone endpoint labels 29 of 40 selected multi-hole obligations false.
+- C-0024 · problem · open · Correcting final scores does not identify the utility of a policy whose reader also changes hints, agreement or stopping; the OR comparison requires the existing corrected-policy evaluation.
+- C-0025 · question · open · Do explicitly restricted static and sequential selection policies have detectable positive utility headroom over matched baselines on correctly evaluated populations?
+- C-0026 · question · open · On matched G1 development families, does the size-dependent failure boundary reflect tactic execution limits or failure to construct general structural lemmas?
+- C-0027 · question · open · After validating contexts and discharging dependencies, are residual proof obligations easier than their parent theorems at matched total cost?
+- C-0028 · question · open · Does the proof generation cap censor useful completions on a specified development population, and what is their fully charged utility under consistent success denominators?
+- C-0029 · question · open · Can provenance or singleton trace information improve held-out answer decisions enough to pay its full cost beyond agreement, conditional on frontier headroom and a nonduplicative estimand?
+- C-0030 · fact · supported · On the 57 selected G2 dev statements previously unsolved by stored Goedel ×8, both numerical-root HINT and fresh WHOLE sampling produced zero accepted closures under eight samples per statement and a 16k output cap, so the registered improvement criterion was not met.
+- C-0031 · fact · supported · For the reported 2596-problem OR panel under the fixed gold-independent reader, PHP improves accuracy over its stored base by 0.96 points but does not demonstrate a utility gain or a difference from ASC-2, with costs excluding discarded failed-attempt work.
+- C-0032 · observation · observed · The pre-E-0001 computation record (PREREG_DIFF: CONF-E2, selection map, GATE-J, JUDGE-MC2, DIFF-T phase 1, SUBMIT-F, GATE-JP/JP3, MCST, PROV-CONF) contains measured confidence and selection results absent from claims.jsonl: DeepConf tail confidence picks the right attempt in 0.70-0.79 of Euler one-right pairs and 0.45 on MathConstruct; CONF-TAIL - PROV2 U = -0.87 [-3.34, +1.53]; pooled free-signal AUROC 0.77-0.83 against within-pair rates 0.33-0.62; GATE-J +2.17 [-0.21, +4.69] U over ONE offline; JUDGE-MC2 -1.70 [-4.05, +0.64]; OWN-EF-GJ - ONE pooled +2.33 [+1.06, +3.73] on MathConstruct (seed pairs 7/8, 9/10, 11/12); GJ-7536 - ONE +0.88 [+0.03, +1.65] on MathConstraint; PROV-CONF - PROV2 -0.15 [-1.18, +0.88] on Euler; answer-token logprob AUROC 0.437/0.378.
+- C-0033 · hypothesis · hypothesized · For a frozen action class c (static S_K or prefix P_K, K<=3) and a correctly evaluated computation family f, the same-class hindsight utility headroom over the strongest supported same-class comparator is smaller than the prespecified useful effect delta_U = 2.0 U.
+- C-0034 · hypothesis · parked · Where same-class headroom is established above delta_U = 2.0 U, the frozen cross-fitted free-signal policy family (provenance, log tokens, finish reason, tail confidence where stored, agreement; logistic correctness model; noisy-OR or plurality selector; tau grid) does not convert a useful part of it into held-out utility over the comparator.
+- C-0035 · hypothesis · parked · Some free trace signal carries within-problem information that converts a useful part of same-class headroom into held-out utility over the strongest supported same-class comparator.
+- C-0036 · hypothesis · parked · Part of the G1 10^3 -> 10^4 failure boundary is an execution-resource limit: unchanged complete dev artifacts that failed on a resource error are accepted when only the binding resource limit is raised, following h(N) = a N^p per resource coordinate.
+- C-0037 · hypothesis · parked · The G1 failures at >= 10^4 are structural: failing artifacts are invalid (V_i = 0), so raising execution resources recovers none of them, and the missing piece is a general size-parameter lemma (e.g. the period-counting lemma).
+- C-0038 · hypothesis · hypothesized · Within each computation family, stored independent seeds are exchangeable given the problem, so any symmetric headroom statistic computed on disjoint equal-size seed blocks has equal expectation.
+- C-0039 · hypothesis · parked · Under i.i.d. attempts per problem with answer law (p correct, e empty, s = non-empty collision probability, empties never collide), the correctness part of static-oracle headroom equals A_3 = 1-(1-p)^3 - p^2 - p(1-s) - e*p*(1-p+e) over ASC-2 at K=3 and A_2 = p(1-p-e) over the capped ASC-2|2 at K=2.
+- C-0040 · observation · observed · In the stored KIT-G dev Goedel x8 rows, G1 at N >= 1e4 has 360 attempts (91 generation-truncated). 209 complete attempts record a maximum-recursion-depth error (75 at 1e4); for 184 it is the only error. No heartbeat or timeout errors occur. Every dev header sets maxHeartbeats 0, so heartbeats are not a resource coordinate. 28 G1 attempts are accepted.
+- C-0041 · hypothesis · refuted · Scoped C-0033: on recorded labels and recorded tokens, the priced headroom of a perfect verifier with optimal stopping over <= K stored attempts, against the fixed same-class comparator (ONE for K = 2, ASC-2 for K = 3), is below 2.0 U on each of Euler, OR and MathConstruct.
+- C-0042 · fact · supported · For the specified stored populations under recorded-label and recorded-token utility, all six registered prefix hindsight-oracle gaps over ONE at K=2 and ASC-2 at K=3 have nominal simultaneous bootstrap lower limits above 2.0 U, refuting scoped C-0041 without establishing achievable policy gains.
+- C-0043 · question · parked · On the frozen E-0035 stored panels, does a fixed K=2 provenance acquisition-and-selection rule achieve at least 2.0 U over ONE, and how do its rescue, harm, selection and acquisition-cost components explain that result?
+- C-0044 · hypothesis · refuted · Difficulty-only: for a declared stored feature set X (scoped per R1 to features not fixed by failure type, e.g. log tokens and tool calls), attempts within a problem are conditionally exchangeable with equal conditional success probability p_i, and the joint feature vector (X_1,X_2) is independent of the correctness vector (Y_1,Y_2) given problem i, so pooled predictive performance reflects difficulty only.
+- C-0045 · hypothesis · parked · K=2 hindsight decomposition of E-0035 headroom: O_2-ONE=E[(1-Y1)Y2(100-c2)_+]; the always-continue perfect-verifier policy AC_2 (buy attempt 2 iff Y1=0) has AC_2-ONE=E[(1-Y1)(100Y2-c2)], a lower bound on the best F1-measurable policy when F1 contains Y1 (not a causal ceiling); O_2-AC_2=E[(1-Y1)(1-Y2)c2]+E[(1-Y1)Y2(c2-100)_+] upper-bounds the hindsight-only part, and B approximates its first term by (q-a)*c_bar.
+- C-0046 · hypothesis · parked · Under conditionally independent attempts with success p_i, a selector with symmetric within-pair accuracy r and acquisition cost c_A, the value of buying attempt 2 is 100 p_i(1-p_i)(2r-1)-c_A, inverted-U in p_i; with U-shaped difficulty (plain BB fit, E-0012) difficulty-based gates are bounded by G_band(r)=E[(100 p(1-p)(2r-1)-c_A)_+]. Correlation, gate-dependent selector accuracy or heterogeneous costs change the bound.
+- C-0047 · hypothesis · hypothesized · Decision-relevant information arrives mainly after the acquisition decision: terminal traces distinguish good answers, but information available before buying attempt 2 (F1) poorly predicts whether it pays.
+- C-0048 · hypothesis · hypothesized · Recorded correctness or recorded cost differs from specification-valid correctness or full cost, and hindsight maximisation preferentially selects misgraded or undercharged attempts, so discordant pairs are enriched for grader/gold defects or answer-independent grades and apparent convertible headroom is inflated.
+- C-0049 · hypothesis · parked · Wrong attempts are visible (not submitted, empty/unparseable final, truncated, or answer not printed by own code) or silent (normal, executed, printed, submitted wrong answer); trace features separate only visible failures from correct attempts, so trace-only conversion is bounded by the visible fraction v of first-attempt errors (TPR <= v+f(1-v)).
+- C-0050 · hypothesis · hypothesized · Stored provenance is a censored measurement of execution support: an answer printed by code may be absent from the retained 300-character output prefix, so recorded absence of support mixes unsupported answers with logging false negatives.
+- C-0051 · hypothesis · parked · Apparent trace-signal value comes from features that identify a stronger seed block, recipe or continuation state b rather than an attempt-specific correctness advantage: P(Y=1|i,b,X)=p_ib.
+- C-0052 · hypothesis · parked · Attempts sharing an execution lineage inherit a latent reasoning state Z whose erroneous values concentrate mass on the same wrong answer, making agreement misleading.
+- C-0053 · hypothesis · hypothesized · Wrong attempts arise partly from a latent confident shortcut mode (fewer tool calls, higher answer confidence), making effort and confidence signals anti-informative within problems.
+- C-0054 · fact · supported · Under recorded labels and the registered null assumptions, shorter attempts discriminate correctness on MathConstruct problems with observed discordance (problem-weighted, tie-adjusted rate 0.661; simultaneous interval [0.545, 0.770]), rejecting scoped C-0044 there, while C-0044 remains imprecise on Euler and OR and C-0053 remains imprecise in all three families.
+- C-0055 · question · open · On the frozen E-0035 panels, what are the visible/silent headroom decomposition, the restricted homogeneous-checker quantities S1, S0 and pi_u, and the submitted-status acquisition ceiling with free perfect terminal selection?
+- C-0056 · question · open · On stored MathConstruct OWN-EF attempts covering 276 instances and seeds 1–12, does the frozen CHECK-GATE failure detector identify replacement opportunities exceeding 2.0 utility units over retaining the first attempt, where U = 100*accuracy - 0.5*thousands of tokens and every incurred stage is charged?
+- C-0057 · question · open · On stored Euler (170 problems, seeds 1-6), MathConstruct OWN-EF (276 instances, seeds 1-12) and OR (2,596 problems) attempt pairs in the no-check setting, where S=1 if the second attempt has fewer generated tokens than the first, Y is validated correctness, K_b is the fully charged cost of the second attempt in thousands of tokens and D=100*S*(Y_b-Y_a)-0.5*K_b is the utility change of buying the second attempt and keeping the shorter one rather than keeping the first, how large are the hindsight ceiling H_D=E[max(D,0)], the first-attempt partition ceiling A_Z=sum_z P(z)*max(E[D|z],0) and the held-out value of a cross-fitted cell sign rule, relative to 2.0 utility units?
+- C-0058 · solution · supported · (Standard no-check setting) On the stored 276-instance MathConstruct evaluation, the reported cross-fitted GATE-SHORT results satisfy the registered efficiency criterion versus ONE (+1.87 accuracy points for +1.88k tokens, with point-estimate efficiency above ALWAYS-SHORT), while Euler and OR select ONE and no advantage over Euler PHP is established.
+- C-0059 · hypothesis · parked · On stored Euler attempt pairs (170 problems, seeds 1-6) in the no-check setting, first attempts that end in an observable process failure (timeout, truncation, no parsable submitted answer, or code error) are rescued by a fresh second attempt more often than first attempts that submit an answer which turns out wrong, so an observable failure-kind partition of first attempts carries acquisition value that the token-count gate GATE-NC does not capture.
+- C-0060 · hypothesis · parked · On eligible stored Euler attempt pairs in the no-check setting, the acquisition opportunity is limited by the keep-the-shorter-attempt selector rather than by the purchase decision: under the prespecified submitted-status partition (answer submitted versus no parsable final answer), the population partition ceiling over keeping the first attempt exceeds 2.0 utility units with the existing tail-confidence selector CONF-TAIL but not with the shorter-attempt selector.
+- C-0061 · hypothesis · killed · On Euler (170 problems), the held-out value of a gate whose cell signs on the submitted-status partition are learned on training folds of problems and applied to held-out problems cannot be distinguished from a 2.0-utility-unit effect, because its minimum detectable effect exceeds 2.0 utility units.
+- C-0070 · problem · open · Part B (RL training, standard no-check setting): can reinforcement learning with a label-free reward improve math computation on the accuracy–tokens trade-off? Candidate rewards include agreement or consistency between samples, and signals measured in Part A such as the shorter-attempt rule (0.66 within pairs on MathConstruct). Comparisons: the untrained model, gold-answer RLVR, and TTRL-style majority-vote reward, measured on the same problems. Theory to test: the learning signal scales with p(1-p)(2r-1), where r is the reward's within-pair accuracy.
+- C-0071 · hypothesis · hypothesized · Correctness-aligned reward transfer
+- C-0072 · hypothesis · hypothesized · Wrong-mode reinforcement
+- C-0073 · hypothesis · hypothesized · Termination explains shortness
+- C-0074 · hypothesis · parked · Shared-parameter reward interference
+- C-0075 · hypothesis · hypothesized · Reward evaluation and accounting artifacts
+- C-0076 · hypothesis · hypothesized · Degenerate-answer reward exploitation
+- C-0077 · hypothesis · hypothesized · Difficulty limits correctness signal
+- C-0078 · hypothesis · hypothesized · Training comparison underpower
+- C-0079 · observation · observed · Rare-failure ceiling detection weak in E-0048 calibration
+- C-0080 · question · open · Stored MathConstruct rows support termination matching
+- C-0081 · hypothesis · hypothesized · Replicator covariance screens label-free rewards
+- C-0082 · hypothesis · parked · More tool calls identify right attempts (restricted)
+- C-0083 · hypothesis · parked · Final-message confidence reversed within Euler pairs
+- C-0084 · hypothesis · parked · Lowest-group confidence penalizes longer traces
+- C-0085 · question · open · Hinted versus fresh second attempts on Euler
+- C-0086 · question · open · Difficulty-dependent sign of shorter-is-right
+- C-0087 · question · open · Discordance rate limits random-baseline selection utility
+- C-0088 · hypothesis · parked · Execution confounding explains hinted Euler contrast
+- C-0089 · hypothesis · parked · Separate outcome-linked call and confidence signals
+- C-0090 · hypothesis · parked · Logger composition inflates legacy final-message confidence
+- C-0091 · hypothesis · parked · Problem-dependent route reverses the call signal
+- C-0092 · hypothesis · parked · Finish-and-submit filter distorts the call signal
+- C-0093 · hypothesis · parked · No within-problem trace information on Euler
+- C-0094 · hypothesis · hypothesized · Evaluation errors in Euler discordant pairs
+- C-0095 · observation · observed · Legacy final-slice logger includes structural positions
+- C-0100 · problem · open · Part A frontier: on Euler and MathConstruct (gpt-oss-120b, standard no-check setting), does RESTART or a successor (stop attempt 2 once it can no longer be the shorter one; RESTART with a PHP hint on the restart) sit above the accuracy–tokens frontier of measured baselines and their matched-cost mixtures? Baselines: PHP, short-m@k (arXiv:2505.17813), online DeepConf, PROV2, GATE-SHORT, ASC / ESC.
+- C-0101 · problem · open · Part B: with fresh Qwen3-4B LoRA rollouts on MathConstruct (families disjoint between train and test, bucket 0 kept untouched for confirmation), can label-free RL reduce tokens and active-parameter tokens at stable accuracy in the standard no-check setting? Arms: termination-controlled shortness reward, gold-answer RLVR, length-RL (ShorterBetter / L1), majority-vote reward (TTRL, arXiv:2504.16084) and the untrained model, all compared with a frozen policy class. A reward screen and small matched updates come first.
+- C-0102 · problem · open · Part P: for hard natural-language proofs in the standard NO-CHECK setting (no self-judging, grader or verifier at answer time), can a generation-side method raise valid-proof accuracy per token? Candidates: a budgeted continue / revise / restart policy trained offline from graded outcomes; generation-side stopping or restarting; RL toward shorter valid proofs. Accuracy is measured OFFLINE on human-graded sets (OPC, ProofBench / ProofGrader, IMO-GradingBench). Self-judged selection (SKO, GenSelect, DeepSeekMath-V2-style self-verification) is a with-check comparator only. A capability screen first establishes valid-proof yield.
+- C-0103 · hypothesis · parked · Efficiency learning fails across unseen families
+- C-0104 · hypothesis · hypothesized · Generation cap censors valid proof completions
+- C-0105 · hypothesis · parked · Early route lock-in fixes proof validity
+- C-0106 · hypothesis · parked · Local proof errors accumulate at constant hazard
+- C-0107 · hypothesis · hypothesized · Long thinking wastes tokens on proof attempts
+- C-0108 · hypothesis · parked · Difficulty composition explains pooled length-validity link
+- C-0109 · hypothesis · parked · Two-attempt reselection limited by few mixed problems
+- C-0110 · hypothesis · parked · Proof gains from grading or cost-accounting artifacts
+- C-0111 · hypothesis · parked · Offline proof grader errs differently by length
+- C-0112 · hypothesis · parked · Wrong final answers dominate proof invalidity
+- C-0113 · hypothesis · parked · Within-problem submission hazard declines
+- C-0114 · hypothesis · parked · Problem heterogeneity explains pooled hazard
+- C-0115 · hypothesis · parked · Completed-answer shortness carries correctness information
+- C-0116 · hypothesis · parked · Hints improve restart submission probability
+- C-0117 · hypothesis · hypothesized · Baseline mixtures explain apparent frontier gain
+- C-0118 · hypothesis · hypothesized · Evaluation artifacts explain apparent utility gain
+- C-0119 · hypothesis · parked · Grader false accepts mostly proof-specific
+- C-0120 · hypothesis · parked · Late-finishing proofs are less often valid
+- C-0121 · hypothesis · parked · Proof validity degrades with thinking length reached
+- C-0122 · question · open · Output size may reverse shortness alignment
+- C-0123 · question · open · Shuffled-shortness training control for Part B
+- C-0124 · hypothesis · hypothesized · Finish-only reward transfers mass at base precision
+- C-0125 · hypothesis · hypothesized · Efficiency RL learns premature forced answering
+- C-0126 · hypothesis · parked · Shortness reward reorders precision among finished attempts
+- C-0127 · hypothesis · hypothesized · Label-free RL stays inside frozen policy class
+- C-0128 · hypothesis · parked · Token change persists under within-problem reward shuffle
+- C-0129 · hypothesis · parked · Capped frozen attempts rarely finish correct when continued
+- C-0130 · observation · observed · Qwen3-4B dry run: most attempts hit cap
+- C-0131 · hypothesis · parked · Forcing the proof at 16k loses validity
+- C-0132 · hypothesis · parked · Late restart beats continuing on Euler
+- C-0133 · hypothesis · hypothesized · Text-equality reader splits identical MathConstruct answers
+- C-0134 · hypothesis · hypothesized · Distinct valid constructions make agreement rare, not misleading
+- C-0135 · hypothesis · hypothesized · Canonical-reader gains from false merges or parseability
+- C-0136 · hypothesis · parked · Degenerate wrong answers attract plurality
+- C-0137 · hypothesis · parked · OR reader feedback small; gold defects dominate
+- C-0138 · solution · parked · Dev-selected restart cutoff for proof generation
+- C-0139 · solution · parked · Forced proof at a thinking cap (policy)
+- C-0140 · hypothesis · parked · Medium reasoning effort matches cap policies
+- C-0141 · solution · killed · Completion-gated 20b-to-120b proof cascade
+- C-0142 · hypothesis · hypothesized · Proof valid-yield curve peaks at the cap
+- C-0143 · observation · observed · E-0100 Euler RESTART records (unaudited)
+- C-0144 · hypothesis · parked · Late Euler submissions less precise than restarts
+- C-0145 · hypothesis · parked · Early unsubmitted stops make cutoffs irrelevant
+- C-0146 · solution · parked · Cross-fitted cutoff restart with answer fallback
+- C-0147 · observation · observed · E-0102 calibration: low finish rate, mixed groups rare
+- C-0148 · observation · observed · Text reader cannot extract doubly nested boxed answers
+- C-0149 · hypothesis · parked · Reader contrast R_G vs text is negligible
+- C-0150 · observation · observed · OWN-EF feeds reference-derived format errors to model
+- C-0151 · observation · observed · Stored OWN-EF finals possibly censored when long
+- C-0152 · hypothesis · parked · Submission hazard follows per-call clock
+- C-0153 · hypothesis · parked · Nudge protocol shapes submission hazard
+- C-0154 · observation · observed · E-0102 label-free rewards use reference-shaped parser
+- C-0155 · hypothesis · hypothesized · Reference parser steps add nothing beyond public schema
+- C-0156 · hypothesis · parked · Reference shape raises reward alignment with valid answers
+- C-0157 · hypothesis · parked · Reference shape merges majority-vote classes
+- C-0158 · hypothesis · parked · Qwen3 valid constructions are multiple per instance
+- C-0159 · hypothesis · parked · Qwen3 wrong answers collide on degenerate objects
+- C-0160 · hypothesis · hypothesized · Conditional replay of capped runs from long logs
+- C-0161 · question · open · Does cost accounting change frontier conclusions
+- C-0162 · hypothesis · parked · Comparator sensitivity: validation versus coercion
+- C-0163 · hypothesis · parked · Benchmark parser lowers alignment versus public reader
+- C-0164 · observation · observed · Same-seed gpt-oss-120b requests do not reproduce
+- C-0165 · observation · observed · Server text omits terminal stop token
+- C-0166 · observation · observed · Late unsubmitted Euler stops in a small sample
+- C-0167 · hypothesis · parked · Distributional cap-invariance makes truncation replay valid
+- C-0168 · hypothesis · parked · Cap does not change first-token logprobs
+- C-0169 · problem · parked · Part A (computation, standard no-check, gpt-oss-120b; Euler,
+- C-0170 · observation · observed · Qwen3-4B 16k MathConstruct: finishing carries all correctness
+- C-0171 · observation · observed · Tool-free Qwen3-4B looks cost-dominated by gpt-oss-120b
+- C-0172 · problem · open · Decision value of submission-reminder history
+- C-0173 · observation · observed · Same-seed requests diverge even at batch size one
+- C-0174 · question · parked · Correct printed value lost before submission
+- C-0175 · hypothesis · parked · Submission objective transfers to utility
+- C-0176 · hypothesis · parked · Submission savings sacrifice accuracy
+- C-0177 · hypothesis · hypothesized · Parser feedback inflates ONE in self-test setting
+- C-0178 · hypothesis · parked · Capped Qwen3-4B attempts are budget-limited late solvers
+- C-0179 · hypothesis · parked · Forced completion recovers correct answers at the cut
+- C-0180 · hypothesis · parked · Late continuation failures are reader artifacts
+- C-0181 · hypothesis · hypothesized · First-reminder restart improves charged utility
+- C-0182 · observation · observed · Ten-cell restart kill rule blind at 40 problems
+- C-0183 · observation · observed · Truncation, not reader, bounds Qwen3 reward variation
+- C-0184 · observation · observed · Checker crashes on integer parse of string-stored answer
+- C-0185 · hypothesis · hypothesized · Proof policy contrasts limited by within-problem noise
+- C-0186 · observation · observed · Each reminder sharply lowers Euler submission accuracy
+- C-0187 · observation · observed · Re-sent input tokens dwarf generated tokens
+- C-0188 · observation · observed · Late Euler submissions beat their restart replacements
+- C-0189 · observation · observed · Paired Euler restart-contrast noise at 170x3
+- C-0190 · hypothesis · parked · Second-reminder restart beats termination-triggered RESTART
+- C-0191 · hypothesis · killed · Printed-value fallback for non-submitters
+- C-0192 · observation · observed · E-0115 restart-at-reminder replay results
+- C-0193 · observation · observed · Second-reminder restart gain is structurally capped
+- C-0194 · observation · observed · 32k resumption gain hinges on prefix charging
+- C-0195 · observation · observed · Forced answers at 16k cut rarely correct
+- C-0196 · observation · observed · Continuing capped attempts beats restarting them
+- C-0197 · observation · observed · Re-capped continuations end in low-entropy loops
+- C-0198 · observation · observed · Wrong Euler attempts never print the gold answer
+- C-0199 · observation · observed · Never-submitting Euler attempts print small-case values
+- C-0200 · observation · observed · Proof completion by 16k is problem-determined
+- C-0201 · observation · observed · Proof utility still rises from 32k to 48k
+- C-0202 · observation · observed · Residual proof-judge score parser gap
+- C-0203 · observation · observed · Canonical reader changes ASC-2 via fallback, not stopping
+- C-0204 · observation · observed · MathConstruct agreement far below both-correct rate
+- C-0205 · observation · observed · ASC-2 below one attempt on utility, either reader
+- C-0206 · observation · observed · Grader rejects exact radical, accepts rounded decimal
+- C-0207 · hypothesis · hypothesized · Late-reminder struggle mode explains wrong Euler submissions
+- C-0208 · observation · observed · Planned s_D was three times too small
+- C-0209 · hypothesis · parked · Length-grading gap depends on acceptance threshold
+- C-0210 · hypothesis · parked · Length-grading gap is a generator-style confound
+- C-0211 · observation · observed · No printed gold in wrong integer-gold Euler attempts
+- C-0212 · observation · observed · Euler grader rejects plus-signed exponents
+- C-0213 · observation · observed · PGRADE planted-slope test unreachable by design
+- C-0214 · observation · observed · OPC labelled pool outside E-0114 sets
+- C-0215 · observation · observed · Low precision where Qwen3-4B finishing can change
+- C-0216 · observation · observed · FINUP mechanism residual unresolvable at 8+8 attempts
+- C-0217 · hypothesis · hypothesized · Strict judge precision on own proofs
+- C-0218 · observation · observed · Low-effort judge rejects long valid proofs
+- C-0219 · observation · observed · OPC length thirds confounded with generator
+- C-0220 · observation · observed · OPC proof-label misalignment found in sample
+- C-0221 · hypothesis · hypothesized · Finish-only update transfers to unseen families
+- C-0222 · observation · observed · Early confidence fails, end confidence picks correct (Euler)
+- C-0223 · observation · observed · Stored Euler logprobs miss top-5 entries
+- C-0224 · hypothesis · hypothesized · Proof judge favours OpenAI-family invalid proofs
+- C-0225 · observation · observed · 0.14 precision shortfall needs 3.5x false accepts
+- C-0226 · observation · observed · Tilt vs hazard finish-CDF gap larger than noted
+- C-0227 · observation · observed · No zero-inflation in Qwen3-4B finish counts
+- C-0228 · observation · observed · Wrong Euler attempts never printed the gold
+- C-0229 · observation · observed · pe776 mislabelled in older Euler result files
+- C-0230 · observation · observed · gpt-oss-20b proofs not shorter than 120b's
+- C-0231 · observation · observed · Cascade saving shrinks by finish-cost covariance
+- C-0232 · observation · observed · Claude audit flags 9 of 21 judge-accepted proofs
+- C-0233 · observation · observed · Medium effort: 0.19x tokens, higher judged utility
+- C-0234 · observation · observed · K>=7 certificate underpowered at precision 0.79
+- C-0235 · observation · observed · Judge false-accept rate varies widely by generator
+- C-0236 · observation · observed · Length slope driven by flagged short texts
+- C-0237 · solution · parked · Reminder-gated second attempt, fewest-reminder selection
+- C-0238 · hypothesis · parked · Reminder gate has no oracle rescue value
+- C-0239 · hypothesis · hypothesized · Medium-vs-high judged utility is evaluation-limited
+- C-0240 · observation · observed · Reminder gate nearly always fires; cost binds
+- C-0241 · observation · observed · Judge-shortfall refutation cost depends on flags
+- C-0242 · observation · observed · Census erases medium-effort proof advantage
+- C-0243 · observation · observed · Two Claude reading passes disagree on validity
+- C-0244 · observation · observed · Tool-loop re-sent input is append-only
+- C-0245 · observation · observed · RESTART edge vanishes at ~2.5% input price
+- C-0246 · solution · parked · TURN-STOP: hazard-priced tool-turn cap
+- C-0247 · solution · parked · Completion-risk early abort for proofs
+- C-0248 · observation · observed · Euler argmax turn caps bind on one attempt
+- C-0249 · observation · observed · Binding turn caps lose utility on Euler
+- C-0250 · observation · observed · Proof completions run to the 48k cap
+- C-0251 · observation · observed · Proof truncation is problem-level, not trace-signalled
+- C-0252 · solution · parked · Medium-effort probe skips cap-bound high attempts
+- C-0253 · observation · observed · Medium probe length misses cap-bound proof problems
+- C-0254 · observation · observed · One Adam step lowers all trace log-probs
+- C-0255 · observation · observed · Single sign-step wastes over 99% of KL
+- C-0256 · hypothesis · parked · Finish step beats label-shuffled step in-sample
+- C-0257 · hypothesis · parked · Stop bias is the minimal-KL finish shift
+- C-0258 · observation · observed · Smallest lr already 45x over KL floor
+- C-0259 · hypothesis · parked · KL-targeted step reaches finish shift
+- C-0260 · hypothesis · parked · Finish step is noise-limited, not dose-limited
+- C-0261 · hypothesis · parked · In-sample KL overstates fresh-trace KL
+- C-0262 · observation · observed · E-0145 win rule inconsistent with its power gate
+- C-0263 · observation · observed · E-0146 reweighting does not identify updated policies
+- C-0264 · solution · parked · Label-free finish-short RL versus frozen decoding
+- C-0265 · hypothesis · parked · Consensus adds correctness signal among publishers
+- C-0266 · observation · observed · Agreement replay lacked headroom for its threshold
+- C-0267 · problem · open · Gap G1 (PI, 2026-12-04; context/papers/literature_2026-12-04
+- C-0268 · problem · open · Gap G2 (PI, 2026-12-04): generate-versus-verify budget split
+- C-0269 · problem · open · Gap G3 (PI, 2026-12-04): compute-in-code versus compute-in-t
+- C-0270 · problem · open · Gap G4 (PI, 2026-12-04): stopping and abstention with a cert
+- C-0271 · hypothesis · parked · Fallback-aware model predicts proof budget split
+- C-0272 · hypothesis · parked · Repeat judging loses to extra generation
+- C-0273 · solution · killed · Abort by correctness per remaining token
+- C-0274 · solution · killed · Sequential betting calibration for stop rules
+- C-0275 · hypothesis · parked · Intermediate results improve program revision
+- C-0276 · observation · observed · Short capped proof splits lose through non-completion
+- C-0277 · observation · observed · Judge-rate sweep also shifts assumed proof validity
+- C-0278 · observation · observed · Saving requirement sets the calibration count
+- C-0279 · observation · observed · Near-all-in loss bets cost betting its power
+- C-0280 · observation · observed · Reminded attempts are cheap to keep, not cancel
+- C-0281 · observation · observed · Dev power gate underestimates variance of rare-acting rules
+- C-0282 · observation · observed · Tail-confidence stop sits slightly above caps (imprecise)
+- C-0283 · observation · observed · Loss test alone needs 124 problems at 1% loss
+- C-0284 · solution · parked · 4k-token confidence abort at matched tokens
+- C-0285 · solution · parked · Valid three-seed test shrinks calibration set
+- C-0286 · observation · observed · Three attempts lose power near cutoff jumps
+- C-0287 · observation · observed · Valid three-attempt cutoff is about 3x one-attempt
+- C-0288 · hypothesis · parked · Real cap losses cluster within problems
+- C-0289 · solution · parked · Joint-lateness abstention for parallel attempts
+- C-0290 · problem · open · Baseline suite B0 (PI 2026-12-04: 'are you measuring baselin
+- C-0291 · observation · observed · Computed case-split panel below threshold
+- C-0292 · observation · observed · Joint lateness does not mark hopeless problems
+- C-0293 · problem · open · Baseline suite B0-B (PI 2026-12-05, split from T15 so it run
+- C-0294 · problem · open · Baseline suite B0-P (PI 2026-12-05, split from T15 so it run
+- C-0295 · hypothesis · hypothesized · Six-step length RL stays within frozen frontier
+- C-0296 · hypothesis · hypothesized · Short majority-reward RL gives no frontier gain
+- C-0297 · problem · open · Measure the proof baseline frontier
+- C-0298 · hypothesis · parked · Net proof repairs beat extra generation
+- C-0299 · problem · open · Part P formal track PF1 (PI 2026-12-05, extends the teammate
+- C-0300 · problem · open · Part P formal track PF2 (PI 2026-12-05, extends the teammate
+- C-0301 · problem · open · Part P formal track GF3 (PI 2026-12-05; context/teammate_for
+- C-0302 · solution · parked · Strength-order selector over Lean-proved translations
+- C-0303 · solution · parked · Paraphrase sampling for faithful formal translation
+- C-0304 · hypothesis · hypothesized · Dependency preservation reduces false certification
+- C-0305 · solution · parked · One source-grounded question on disagreeing instances
+- C-0306 · solution · parked · Premise-witness priority after countermodel veto
+- C-0307 · observation · observed · Translator setting differs between failed and working runs
+- C-0308 · observation · observed · E-0165 paraphrases were near-verbatim copies
+- C-0309 · observation · observed · Exact-match grader rejects split-premise translations
+- C-0310 · observation · observed · Wrong development survivors omit the ambient graph
+- C-0311 · observation · observed · Stopping at first survivor needs fewer tokens
+- C-0312 · observation · observed · Witness test rarely separates countermodel survivors
+- C-0313 · observation · observed · First survivor leaves little selection headroom
+- C-0314 · solution · killed · Countermodel-veto self-training for one-shot translation
+- C-0315 · solution · refuted · One countermodel repair versus one fresh draw
+- C-0316 · hypothesis · parked · Wrong-meaning mass concentrates on one class
+- C-0317 · solution · parked · Phrasing-breadth vote over proved translations
+- C-0318 · hypothesis · parked · Paraphrasing decorrelates wrong translation meanings
+- C-0319 · hypothesis · parked · Scaffold varies wrong meanings more than wording
+- C-0320 · hypothesis · parked · Wrong translation meanings are diffuse
+- C-0321 · solution · killed · Boundary-stratified counterexample sampling for geometry
+- C-0322 · solution · parked · Non-thinking resampling under a countermodel veto
+- C-0323 · observation · observed · Non-thinking draws gave zero faithful survivors
+- C-0324 · observation · observed · Dominant wrong translation drops the ambient graph
+- C-0325 · observation · observed · Plain translation vote plateaus after eight draws
+- C-0326 · hypothesis · parked · Countermodel veto removes the repeated wrong meaning
+- C-0327 · solution · parked · Premise-conditioned witness search for veto
+- C-0328 · observation · observed · Lattice veto catches 19 of 46 geometry errors
+- C-0329 · hypothesis · supported · Veto blind spot is true theorems
+- C-0330 · observation · observed · Refinement trails matched judge frontier
+- C-0331 · observation · observed · Verified best-of-two exceeds measured cost overlap
+- C-0332 · problem · open · Adjudicated supply for the paired proof panel
+- C-0333 · problem · open · Gap G5 (PI 2026-12-05, Part A computation; context/pi_gaps_2
+- C-0334 · problem · open · Gap G6 (PI 2026-12-05, Part P natural-language proofs; conte
+- C-0335 · problem · open · Gap GF4 (PI 2026-12-05, Part P formal; context/pi_gaps_2026-
+- C-0336 · problem · open · Adam's first step wastes few-step RL's KL
+- C-0337 · problem · open · Grammar-constrained decoding shifts formal translation meani
+- C-0338 · problem · open · Forking tokens decide Lean translation faithfulness
+- C-0339 · observation · observed · Generator at 5s nearly reaches ceiling
+- C-0340 · observation · observed · Premise-first speedup imprecise, slope positive
+- C-0341 · problem · open · Ambiguous gold answers penalize sharpened models
+- C-0342 · problem · open · Length RL erases long-solution problems from coverage
+- C-0343 · problem · open · Do statement translation errors compose per hypothesis?
+- C-0344 · solution · parked · Worked-example mismatches guide independent replacements
+- C-0345 · hypothesis · parked · Proof write-out signals productive extra tokens
+- C-0346 · hypothesis · hypothesized · Shared difficulty limits unchecked proof restart
+- C-0347 · solution · parked · Label-free finish-short RL on accuracy-tokens plane
+- C-0348 · solution · killed · Source-guard degeneracy veto for geometry
+- C-0349 · hypothesis · hypothesized · Some true-but-wrong geometry cases are grader artifacts
+- C-0350 · hypothesis · hypothesized · Low margins locate sharp faithfulness drops
+- C-0351 · problem · open · Admitted proof gaps in thinking trigger continuation
+- C-0352 · hypothesis · hypothesized · First-step reward efficiency follows held-out geometry
+- C-0353 · observation · observed · Vacuity and trivial-goal flags catch geometry errors
+- C-0354 · observation · observed · Matching grader marks equivalent statements unfaithful
+- C-0355 · solution · hypothesized · Label-blind countermodel veto before voting
+- C-0356 · solution · parked · Veto-screened early stopping beats matched fixed budgets
+- C-0357 · hypothesis · hypothesized · Large first-step reward gap at matched KL
+- C-0358 · hypothesis · hypothesized · Correct-solution length predicts coverage loss
+- C-0359 · hypothesis · hypothesized · Shared-object binding penalty in statement translation
+- C-0360 · hypothesis · hypothesized · Wrong answer keys inflate base-over-RL gap
+- C-0361 · hypothesis · hypothesized · Reader or truncation artifact fakes key effect
+- C-0362 · hypothesis · hypothesized · Post-reasoning schema masking lowers translation faithfulness
+- C-0363 · hypothesis · hypothesized · Admitted gaps identify worthwhile proof continuation
+- C-0364 · solution · parked · Voting after veto beats first survivor
+- C-0365 · solution · hypothesized · Preference training on refuted translations
+- C-0366 · observation · observed · Final-channel eligibility was rare at cutoff
+- C-0367 · observation · observed · Prefix resend reverses the frontier estimate
+- C-0368 · observation · observed · Source guards rarely constrain wrong geometry translations
+- C-0369 · solution · hypothesized · Veto-screened stopping versus first survivor
+- C-0370 · hypothesis · hypothesized · Survivors concentrate; voting adds little
+- C-0371 · solution · hypothesized · Agreement stopping versus matched-token frontier
+- C-0372 · hypothesis · hypothesized · Wrong-survivor dispersion predicts early agreement
+- C-0373 · solution · hypothesized · Mean-centered length advantage inside plurality class
+- C-0374 · hypothesis · hypothesized · Finish incentive drives vote-reward shortening

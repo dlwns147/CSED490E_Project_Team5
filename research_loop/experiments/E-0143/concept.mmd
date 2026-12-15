@@ -1,0 +1,7 @@
+flowchart LR
+  P[proof problem] --> M["medium-effort probe (changed: always run)"]
+  M --> S{"probe tokens >= tau? (changed)"}
+  S -- yes --> O1[submit medium proof]
+  S -- no --> H[high-effort 48k attempt]
+  H -- completes --> O2[submit high proof]
+  H -- hits cap --> O1

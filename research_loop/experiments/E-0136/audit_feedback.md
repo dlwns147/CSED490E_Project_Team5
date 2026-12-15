@@ -1,0 +1,3 @@
+# Blocking issues from audit round 0
+
+- experiment/code/rg1_replay.py:289-295 exports development-bank intervals under the exact fresh-bank prediction keys in results/metrics.json. In particular, dU_RG1_minus_RESTART_hi95 = -0.2276 satisfies the registered kill threshold for C-0237 (the reminder-gated method), although the preregistration explicitly makes Stage 0 rejection a resource decision with no falsification. This can change the claim conclusion. Export development-only names, leave unexecuted fresh endpoints absent, and retain an explicit screening-rejection outcome. No new generation is needed. [OBS:experiment/code/rg1_replay.py] [OBS:experiment/prereg.md]

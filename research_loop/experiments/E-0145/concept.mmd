@@ -1,0 +1,9 @@
+flowchart LR
+  B["200 on-policy traces<br/>finish reward"] --> G["per-trace gradients (changed)"]
+  G --> D["directions: Adam-sign, plain-gradient, shuffled, random-sign"]
+  D --> S["scale set by fresh-trace KL (changed)"]
+  S --> A["adapter"]
+  T["256 fresh base traces"] --> W["sequence weights w = q'/q (changed)"]
+  A --> W
+  W --> R["finish shift, KL, accuracy, tokens"]
+  R --> C["gates K1-K5, G8"]

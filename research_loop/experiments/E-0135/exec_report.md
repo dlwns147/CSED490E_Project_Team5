@@ -1,0 +1,23 @@
+# E-0135 exec report: INFEASIBLE at the G7 dry gate (stage 0 certificate passed; 1.37 GPU-h used on training only)
+
+**Summary.** Stage 0 passed every gate (G1 to G6, `certificate_pass: true`). The training job (Slurm job 1714740, one-item check then the 200-trace accumulated step at four learning rates) ran to completion, but the G7 log-probability check failed at every learning rate: after the single step the summed log-probability of the F=1 training traces fell instead of rising (0 of 79 F=1 traces rose at any lr). `results/dry_gate.json` records `pass: false`, so the lane refuses probe and eval; no probe or evaluation generation ran. Nothing about C-0221 was learned (decision table: technical gate fails -> infeasible).
+
+## Stage 0 (results/stage0.json; CPU, run once, fixed seeds)
+- G1 pass. G2: delta_req = 1.271 (4000 simulated panels, family effect sigma 1.53, ICC clamped 0.5; ICC 0.25 sensitivity 1.221; no-family-effect surrogate value 1.166); in-sample gain equivalent 0.243; predictions at rho 1 / 0.5: common-shift m 0.129 / 0.061, dA +0.046 / +0.022, dktok -0.50 / -0.24, dU +4.9 / +2.3; capped-share weighting m 0.100 / 0.049, dA +0.041 / +0.020, dktok -0.47 / -0.23, dU +4.4 / +2.1.
+- G3 pass (1500 replicates, fin_stats.boot B=20000, seed per replicate, c = 0.05): erroneous stop at m=0.10 0.018, "transfers" at m=0.10 0.982, at m=0 0.004, MDE 2.8 x 0.0195 = 0.055.
+- G4 pass (2000 replicates, threshold 0.91): planted tilt coverage 0.937 (4+4), 0.9345 (8+8), mean errors -0.0003; shuffled null 0.947, 0.942; no-clustering control (descriptive, 500 reps) 0.946, 0.932; token accounting 512/512; loss mask 200/200.
+- G6 pass: dry run into scratch left E-0121 and E-0130 results and raw byte-identical; wrong fingerprint refused; launcher exit 6 without certificate and exit 7 for probe without dry gate.
+
+## Training job (results/train_log.json, results/one_item/train_log.json, logs in results/logs_txt/)
+- The first submission (`train`, job 1714739) failed in 10 s with rc 127 because the command ran from the wrong directory (`poc/slurm/job.sh` not found); it was rerun under the same name (job 1714740, rc 0, 1.36 GPU-h). GPU-h counted: 1.366.
+- Model sha256 equals the E-0102 reference; torch 2.11, peft 0.19.1, transformers 4.57.6; peak 53 GiB.
+- One-item check (1 group, 8 traces, lr 1e-4): F=1 summed log-probability +19.7, F=0 -314.5 (direction as required).
+- Full step (200 traces, gradient norm 1.37): after one AdamW step, summed log-probability change of F=1 / F=0 traces (per-trace mean per token): lr 1e-4: -3414 / -9450 (-0.0034 / -0.0048 nats per token); 3e-4: -18,550 / -55,364 (-0.018 / -0.028); 1e-3: -87,290 / -248,341 (-0.087 / -0.125); 3e-3: -320,451 / -797,106 (-0.33 / -0.40). F=1 traces fall less than F=0 traces (relative direction is as intended; mean F1 minus F0 per-trace difference +35 nats at 1e-4) but none rises, so the registered absolute criterion fails at all four lrs. Loss mask and per-trace losses are in train_log.json (mask sum equals response tokens for all 200).
+- `train_log.json` was not copied to results/ by the lane (staging); I copied it from the raw adapter directory afterwards.
+
+## Deviations
+- G7 dry10 generation for base and lr0.0001 was not run: the gate had already failed on the training-side log-probability condition, so no generation GPU time was spent. `dry_gate.json` has `pass: false`.
+- metrics.json has empty groups (base, fin) and per_unit.jsonl has null values: nothing was measured. No file under the prereg was changed; nothing outside the experiment directory was changed.
+
+## Exact fix
+A one-step AdamW update moves every parameter by about the learning rate regardless of gradient size, so even at the smallest registered lr 1e-4 (and one to three orders of magnitude above the useful scale) the update lowers the log-probability of all on-policy traces; the signal only appears as F=1 falling less than F=0. Fix the dose, not the data: (a) extend the lr grid downward (for example 1e-6, 3e-6, 1e-5, 3e-5; the mean per-token drop scales about linearly with lr, so 1e-5 should be about -0.0003 nats per token, and the sign of the F=1 change may become positive near 1e-6 to 1e-5) or use a normalised first-order step; and (b) restate the G7 criterion in a form that the intended mechanism can satisfy, for example that the F=1 minus F=0 difference of the summed log-probability change is positive, plus the F=1 mean per-token change is above -1e-3. Stage 0, the generation client, lane and analysis code (fin_probe.py with the 80% lower bound, fin_grade.py, fin_analysis.py, fin_dry_gate.py) are ready; the dry10, probe and evaluation parts have not been run on GPU.

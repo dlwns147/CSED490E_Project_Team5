@@ -1,0 +1,9 @@
+flowchart LR
+  P[OPC proofs + human labels] --> R["within-problem length third (stratifier)"]
+  R --> C["common-support problems, equal weights (changed)"]
+  P --> J1[stored gpt-oss-120b verdicts]
+  P --> J2["fresh strict 0-7 judge, full traces (changed)"]
+  J2 --> T["score>=5 vs 7/7 threshold interaction (changed)"]
+  C --> E[paired false-accept and sensitivity gaps]
+  J1 --> E
+  T --> E

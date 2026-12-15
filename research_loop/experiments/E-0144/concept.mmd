@@ -1,0 +1,9 @@
+flowchart LR
+  B[200 on-policy traces, finish reward] --> R["real step: lr 1e-5..1e-3 (changed grid)"]
+  B --> S["shuffled-advantage step (new control)"]
+  R --> P[probe: 16 in-sample problems, fresh seeds]
+  S --> P
+  K["stop bias +2.5, no training (new control)"] --> P
+  P --> G{"dose and control gates"}
+  G --> H["held-out: 98 problems, 34 unseen families"]
+  H --> M[finish rate, accuracy, tokens, U]

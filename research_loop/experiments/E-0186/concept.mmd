@@ -1,0 +1,10 @@
+flowchart LR
+  T[wrong Lean candidate] --> P[premise rate p_A from stored ensemble]
+  T --> G["existing generator, reseeded (baseline)"]
+  T --> F["premise-first constructor (changed)"]
+  T --> X[exact solver, secondary]
+  G --> R[CPU to first validated witness]
+  F --> R
+  X --> R
+  R --> M["log2 rate ratio vs log2 p_A"]
+  R --> S[veto, vote, theorem-level room]

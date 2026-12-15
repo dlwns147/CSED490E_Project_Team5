@@ -1,0 +1,31 @@
+E-0172 compared one countermodel-guided repair with one fresh draw after the first veto. At the corrected cap of 10,379 tokens, the original grader recorded 30.5% faithful Lean-proved submissions for repair at 8,239 mean tokens, versus 34.5% for a fresh draw at 8,090 mean tokens. The paired gain was −4.0 percentage points, with a 95% interval of −5.6 to −2.4 points across 128 held-out theorems, two wordings per theorem, and four paired replicates per wording. [OBS:experiment/results/eval_an_locked/summary.json] The replay and reachability checks resolve two earlier blockers. The faithfulness bounds and prediction figures still block a verdict on C-0315, the claim that repair improves faithful Lean-proved submissions. [INFER]
+
+### Earlier findings
+
+- **The development cap was applied.** The replay command used `10379.2083`, which matches the development estimate to within a fraction of a token. The four registered metric values in `metrics.json` agree with the locked replay under the original grader. A spot check of theorem `P000` found one additional success for repair across eight paired outcomes, matching its stored theorem-level gain of 0.125. [OBS:experiment/results/dev_an/summary.json] [OBS:experiment/results/jobs/20261205-070026_acdbed_evan_locked.sbatch] [OBS:experiment/results/eval_an_locked/per_unit.jsonl] [OBS:experiment/results/per_unit.jsonl] [OBS:experiment/results/metrics.json]
+- **The six-draw bank covers the primary replay.** The reachability check found no omitted repair or exhausted continuation that could start with budget left at the primary cap. The reachability check, locked replay, and two successful reruns of the disagreement audit have matching job records and retained logs. [OBS:experiment/code/fix172.py:23] [OBS:experiment/results/reach.json] [OBS:experiment/results/jobs.jsonl] [OBS:experiment/results/logs_txt]
+
+### Blocking findings
+
+1. **The disagreement audit treats unrun Lean checks as failures in both sensitivity bounds.** The original replay skipped proof search for classes rejected by every grade. The new audit can relabel those submissions unresolved, then returns zero before applying either sensitivity label if the proof cache lacks a result. For theorem `P038`, wording A, replicate 3, the fresh arm submitted within budget, the repair arm exhausted the cap, and the fresh submission has `lean_ok: null`. The audit lists the discordant submission as unresolved. The report also describes the sole unfaithful verdict as an exact witness, but its stored entry contains an empty witness record. Run the same bounded Lean check on unresolved discordant submissions with missing results, or include those missing outcomes in a conservative bound. Record the claimed witness or retain that submission as unresolved. Propagate the resulting bounds through the paired gain and its interval. The reported best-case upper endpoint of +0.3 percentage points is conditional on the existing cache and does not yet establish the registered upper-bound comparison with +7 points. [OBS:experiment/code/an172.py:151] [OBS:experiment/code/audit172.py:40] [OBS:experiment/code/audit172.py:53] [OBS:experiment/results/eval_an_locked/per_unit.jsonl:644] [OBS:~/SJ/POSTECH/nlp/host/rloop/experiments/E-0172/results/eval_an_locked/candidates.jsonl:425] [OBS:experiment/results/audit_summary.json:43] [OBS:experiment/results/audit_summary.json:128] [OBS:experiment/results/audit_summary.json:342] [INFER]
+2. **Three prediction figures still display superseded decision values.** Figures 1–3 show the evaluation-cap values for the paired gain, its lower confidence bound, and the matched-cost frontier lower bound. Figure 1 also labels the registered gain criterion as “lower is predicted” and reports “no data.” Rebuild the figures and prediction table from the locked results after resolving the label bounds, using **above +7 percentage points** for the win criterion. The existing figures misstate metrics used directly by the preregistered decision. [OBS:experiment/poc.md:13] [OBS:experiment/figures/prediction-1.svg] [OBS:experiment/figures/prediction-2.svg] [OBS:experiment/figures/prediction-3.svg] [OBS:experiment/prereg.md:22] [OBS:experiment/results/metrics.json]
+
+The six-draw frontier and larger-cap sensitivity remain caveats. The seven- and eight-draw entries repeat the six-draw point, and the reachability check applies only to the primary cap. The matched-cost frontier interval uses the original grader. The executor can address the blocking findings with stored traces and CPU work. [OBS:experiment/code/an172.py:176] [OBS:experiment/code/an172.py:220] [OBS:experiment/exec_report.md:45] [INFER]
+
+```verdict
+pass: false
+redesign: false
+redesign_reason: ""
+blocking:
+  - "Complete or conservatively bound missing Lean outcomes for unresolved discordant submissions, record the claimed exact witness or treat its label as unresolved, and propagate both sources of uncertainty to the paired gain and its confidence bounds."
+  - "Regenerate the prediction figures and table from the locked decision metrics and restore the above-seven-percentage-point direction for the gain win criterion."
+nonblocking:
+  - "The six-draw frontier repeats its terminal point for seven and eight draws. The larger-cap sensitivity uses the same six-draw bank, and omitted-path reachability was established only at the primary cap."
+  - "The matched-cost frontier interval was computed with the original grader and has no corresponding label-sensitivity interval."
+  - "Overflow charges are replayed from completed calls, retained records lack logits, and some GPU-hours were estimated from timestamped logs."
+  - "The executor reported no changes outside the experiment directory. The audit did not independently establish the history of external edits."
+prereg_deviations:
+  - "The executor stored six fresh draws per unit and omitted late repair calls. The reachability check showed that the omissions cannot affect the primary-cap comparison."
+  - "The executor expanded the discordant-submission audit beyond the registered sample of up to 40 pairs. Its label sensitivity still treats missing Lean results as failures."
+  - "Part of the GPU-hour total was estimated from logs following an engine accounting fault."
+```

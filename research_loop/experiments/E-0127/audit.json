@@ -1,0 +1,12 @@
+{
+  "pass": false,
+  "outcome": "infeasible",
+  "audit_level": "standard",
+  "code_change": "small",
+  "rounds": 1,
+  "gpu_h": 0.171742,
+  "gpu_h_source": "measured",
+  "tier_pilot": "standard",
+  "jobs": 9,
+  "t": "2026-12-04T02:48:51"
+}

@@ -1,0 +1,3 @@
+# Blocking issues from audit round 0
+
+- experiment/code/e0117_printfb.py:141-153 constructs the shuffled donor pool from candidate strings alone, discarding donor problem identities. Consequently ONE_PFSHUF can draw the recipient problem's own candidate, although the preregistration requires another problem of the same seed. This changes the comparator in the registered ONE_PF minus ONE_PFSHUF prediction and can change its utility difference against the +0.75 threshold. Preserve donor problem identities, exclude the recipient problem before sampling, explicitly retain the preregistered fallback for absent candidates, and regenerate the shuffled statistic and metrics. The primary ONE_PF minus ONE kill statistic does not depend on this repair.

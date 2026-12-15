@@ -1,0 +1,45 @@
+# E-0273 smoke (fix round after launch_1)
+
+code hash (find code -type f | sort | xargs sha256sum | sha256sum, in experiments/E-0273): 22ed736cae6fa85ad93976efc4ba88e04b1e7690569cd22febbdf5ef98423110
+
+GPU smoke: Slurm RTX3090 jobs E-0273-smoke3-q4b (1785131), E-0273-smoke3-q8b (1785132), both EXIT 0; 3 units per cell (mamo s1, optibench s1) x 2 models; rows in results/smoke/opt_<m>_<t>_fact45_s1.jsonl.
+Smoke analysis lists 'missing 10' units: smoke restricts each cell to the first 15 problems plus units with a fact45 row, and the visible-after-round-3 ones among the 15 that were not sampled (--limit 3) have no row; they are dropped (smoke only; the full run errors on any missing row: finalize rc 3, cell verdict invalid_missing_arm).
+
+## Sanity test
+stored rounds 1-3 regrade: expected 100% equal, tolerance 0; actual 5649/5649 (mismatch 0).
+
+## Decision fixtures through the successful finalize path (finalize.sh -> analyze273.py --fixture -> verdict_record.json -> finalize.done; score.py = pooled diagnostic)
+| case | expected cell verdict | actual | finalize rc / done | cell FACT-5 minus FACT-3, 95% CI (pt) | score.py pooled (diagnostic) |
+|---|---|---|---|---|---|
+| gain_below_1p5pt | {'q4b/mamo': 'FACT-3'} (rc 0, done True) | {'q4b/mamo': 'FACT-3'} | 0 / True | {'q4b/mamo': [1.5, 0.8, 2.3]} | kill |
+| gain_exactly_2pt_lb_pos | {'q4b/mamo': 'FACT-5'} (rc 0, done True) | {'q4b/mamo': 'FACT-5'} | 0 / True | {'q4b/mamo': [2.0, 1.2, 2.9]} | promote |
+| gain_above_3pt | {'q4b/mamo': 'FACT-5'} (rc 0, done True) | {'q4b/mamo': 'FACT-5'} | 0 / True | {'q4b/mamo': [3.0, 2.0, 4.1]} | promote |
+| interval_spans_zero_mean_3pt | {'q4b/mamo': 'FACT-3'} (rc 0, done True) | {'q4b/mamo': 'FACT-3'} | 0 / True | {'q4b/mamo': [3.0, -3.0, 9.0]} | promote |
+| missing_FACT5_arm | {'q4b/mamo': 'invalid_missing_arm'} (rc 3, done False) | {'q4b/mamo': 'invalid_missing_arm'} | 3 / False | {'q4b/mamo': [None, None, None]} | hold |
+| two_cells_pooled_vs_cell | {'q4b/mamo': 'FACT-5', 'q8b/mamo': 'FACT-3'} (rc 0, done True) | {'q4b/mamo': 'FACT-5', 'q8b/mamo': 'FACT-3'} | 0 / True | {'q4b/mamo': [3.0, 2.0, 4.1], 'q8b/mamo': [3.0, -3.0, 9.0]} | promote |
+all fixtures as expected: True. Fixtures: exactly +2.0 pt (20 gains / 1000, lower bound +1.2) -> FACT-5; +1.5 -> FACT-3; +3.0 -> FACT-5; +3.0 with CI [-3.0, +9.0] -> FACT-3 while score.py pooled says promote (the launch_1 disagreement, now only a diagnostic); a cell without FACT-5 -> invalid_missing_arm, finalize rc 3, no finalize.done.
+
+## Known-answer contrast
+FACT-3 50.0% vs FACT-5 52.0% (fixture, tokens FACT-3 900, FACT-5 1900): registered difference expected +0.02 / +1000 tokens; actual 0.0200 / 1000; ok True.
+
+## Reference match (results/smoke/ref_rows_q4b.json, ref_rows_q8b.json; results/ref_source_hashes.json)
+- q4b: loaded dir /SSD/huggingface/Qwen/Qwen3-4B; sha256 of every loaded safetensors file equals the Hugging Face LFS sha256 of the source repo commit 1cfa9a720891: True (3 files); config torch_dtype bfloat16; server log dtype=torch.bfloat16, vLLM 0.22.0 (engine log line); E-0258 stored rows used the same /SSD/huggingface/<org>/<name> path convention (E-0258 lane.sh:49), identity of the E-0258-time files is by path only.
+  - FACT-1 q4b/mamo/mamo_easy-123/s1: prompt sha 9ddffcd378f6632c (stored 9ddffcd378f6632c, match True); server input tokens 497 vs stored 497 (match True); regrade matches stored flag: True; reference: stored E-0258 round (FACT-1..3)
+  - FACT-2 q4b/mamo/mamo_easy-123/s1: prompt sha c91b97400b862d24 (stored c91b97400b862d24, match True); server input tokens 644 vs stored 644 (match True); regrade matches stored flag: True; reference: stored E-0258 round (FACT-1..3)
+  - FACT-3 q4b/mamo/mamo_easy-123/s1: prompt sha cf44d35c380d28fc (stored cf44d35c380d28fc, match True); server input tokens 657 vs stored 657 (match True); regrade matches stored flag: True; reference: stored E-0258 round (FACT-1..3)
+  - FACT-4 q4b/mamo/mamo_easy-123/s1: prompt sha 050fc47383918d3b (stored 050fc47383918d3b, match True); server input tokens 671 vs stored 671 (match True); regrade matches stored flag: n/a (new round: stored = this smoke row); reference: none exists (new round); builder identical to rounds 1-3, difference = round depth (registered)
+  - FACT-5 q4b/mamo/mamo_easy-123/s1: prompt sha 27c54b9c1b5bb60c (stored 27c54b9c1b5bb60c, match True); server input tokens 787 vs stored 787 (match True); regrade matches stored flag: n/a (new round: stored = this smoke row); reference: none exists (new round); builder identical to rounds 1-3, difference = round depth (registered)
+- q8b: loaded dir /SSD/huggingface/Qwen/Qwen3-8B; sha256 of every loaded safetensors file equals the Hugging Face LFS sha256 of the source repo commit b968826d9c46: True (5 files); config torch_dtype bfloat16; server log dtype=torch.bfloat16, vLLM 0.22.0 (engine log line); E-0258 stored rows used the same /SSD/huggingface/<org>/<name> path convention (E-0258 lane.sh:49), identity of the E-0258-time files is by path only.
+  - FACT-1 q8b/mamo/mamo_easy-32/s1: prompt sha ad0cea3386fb5b7b (stored ad0cea3386fb5b7b, match True); server input tokens 461 vs stored 461 (match True); regrade matches stored flag: True; reference: stored E-0258 round (FACT-1..3)
+  - FACT-2 q8b/mamo/mamo_easy-32/s1: prompt sha d6ff39815d1e4091 (stored d6ff39815d1e4091, match True); server input tokens 552 vs stored 552 (match True); regrade matches stored flag: True; reference: stored E-0258 round (FACT-1..3)
+  - FACT-3 q8b/mamo/mamo_easy-32/s1: prompt sha 3bb26a1dd057a59f (stored 3bb26a1dd057a59f, match True); server input tokens 571 vs stored 571 (match True); regrade matches stored flag: True; reference: stored E-0258 round (FACT-1..3)
+  - FACT-4 q8b/mamo/mamo_easy-32/s1: prompt sha bc1bcec7f666769b (stored bc1bcec7f666769b, match True); server input tokens 590 vs stored 590 (match True); regrade matches stored flag: n/a (new round: stored = this smoke row); reference: none exists (new round); builder identical to rounds 1-3, difference = round depth (registered)
+  - FACT-5 q8b/mamo/mamo_easy-32/s1: prompt sha 4aacc0d2c1a035dd (stored 4aacc0d2c1a035dd, match True); server input tokens 609 vs stored 609 (match True); regrade matches stored flag: n/a (new round: stored = this smoke row); reference: none exists (new round); builder identical to rounds 1-3, difference = round depth (registered)
+- Token ids of the rendered input are not listed (no tokenizer on the login node); the server's prompt_tokens equals the stored in_tokens for every FACT-1..3 row and the rebuilt prompt sha equals the stored sha.
+- FACT-4 / FACT-5: no released reference exists (new rounds); registered difference = round depth; rows labelled local variant: sandbox E0258 limits without RLIMIT_NPROC.
+
+## Production scorer
+results/smoke/per_unit.jsonl, metrics.json, verdict_record.json (analyze273.py --smoke); score.py output results/smoke/score_stdout.txt: no problems (pooled value is diagnostic only). Per-task execution limits verified on the rows: mamo cpu_limit_s 60 (8 rounds), optibench 3600 (11 rounds), all `sandbox`=E0258_limits+no_RLIMIT_NPROC.
+
+## Failure categories
+results/smoke/tables.md: per round 1-5 incl. the last round: answered_correct / answered_wrong / api_invention / runtime_failure / timeout / no_output / unclassified (0 in smoke); outputs.jsonl `category`.

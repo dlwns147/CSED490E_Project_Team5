@@ -1,0 +1,8 @@
+flowchart LR
+  B["stored E-0114 bank: 120 attempts, logprobs, T, think, final"] --> S0["Stage 0 CPU screen (changed): 2 signals x tau 8k/16k/24k"]
+  S0 --> G{"in-sample L at least 2 and N fits pool and GPU cap"}
+  G -->|no| K["stop spending: park, 0 GPU"]
+  G -->|yes| F["freeze rule and static cap (sha256)"]
+  F --> P["Stage 1: N fresh problems, 1 full 48k attempt each"]
+  P --> R["certify completion loss at most 0.02 for rule and cap"]
+  R --> L["guarantee L and paired saved ktok vs cap"]

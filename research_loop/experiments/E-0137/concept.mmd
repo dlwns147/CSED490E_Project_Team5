@@ -1,0 +1,11 @@
+flowchart LR
+  S["stored rows: 120 high + 60 medium attempts"] --> V["variance of medium minus each frozen comparator"]
+  V --> N["n and cost table at several planned effects"]
+  S --> C["blind census of all completed proofs (changed)"]
+  C --> I["identification: census-corrected utility contrast"]
+  S --> R["router ceiling from problem-by-arm variance (changed)"]
+  N --> G{any GPU run decidable?}
+  I --> G
+  R --> G
+  F["PI reads 16 proofs"] --> K["interval for judge precision: 1-B/45 to 1-K/45"]
+  K --> I

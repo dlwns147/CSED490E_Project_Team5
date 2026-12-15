@@ -1,0 +1,7 @@
+Probe p2 closes the missing-data issue. The joins are complete, and the probe measures paired repair discordance on the registered MAMO units. It confirms that Qwen3-4B clears the precision requirement and Qwen3-8B falls short. Using the smoke discordance and audited cluster design effects gives first-step Holm half-widths of 3.59 and 6.40 percentage points, against win–kill gaps of 5.5 and 5.0 points, respectively. [Probe p2](experiments/E-0264/results/probes/p2.md)
+
+```review
+ok_to_lock: false
+issues:
+  - {class: D, flip: "Qwen3-4B KILL + Qwen3-8B HOLD → registered CLAIM CHANGED for MAMO → change the claim for Qwen3-4B and leave Qwen3-8B unresolved. A lone WIN likewise supports a claim only for the winning model.", bound: "On the audited units, 24 net FACT repairs out of 1,211 give Qwen3-4B +1.98 pp and an upper bound of +5.57 pp, below its +7.5 pp cutoff. Ten net FACT repairs out of 532 give Qwen3-8B +1.88 pp and a projected upper bound of +8.28 pp. Even at the second Holm step, the smoke-based bound is +7.24 pp, above the strict +7 pp cutoff.", issue: "The revised precision rationale relies on one decided cell to settle the paper claim across both models. In this reachable case Qwen3-8B remains compatible with a fact contribution that reaches its registered win threshold.", fix: "Scope each decisive action to the model that earns it and report Qwen3-8B as unresolved when it returns HOLD. If the paper requires a claim across both models, redesign the Qwen3-8B contrast to separate its registered thresholds before locking.", severity: blocking}
+```

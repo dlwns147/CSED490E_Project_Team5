@@ -1,0 +1,9 @@
+{
+  "pass": false,
+  "outcome": "failed",
+  "rounds": 3,
+  "gpu_h": 5.02,
+  "gpu_h_source": "self_reported",
+  "jobs": 0,
+  "t": "2026-12-03T11:27:18"
+}

@@ -1,0 +1,14 @@
+{
+ "pass": false,
+ "verdict": "promote",
+ "blocking": [
+  "Search was tuned on all seven evaluation references before the freeze.",
+  "Three decision-relevant closures use hand-written chains selected by evaluation task ID. Requiring a generic plan produced from the statement leaves 3/7, HOLD."
+ ],
+ "nonblocking": [
+  "V2 zero is the registered construction baseline. Aggregation hard-codes it, and the parser comparison uses V3 inputs.",
+  "Legacy compatibility remains unverified for four reference self-grades because the test supplies different class-ID inputs."
+ ],
+ "source": "codex_session_audit",
+ "t": "2026-12-05T17:29:07"
+}

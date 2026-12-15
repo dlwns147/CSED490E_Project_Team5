@@ -1,0 +1,11 @@
+flowchart LR
+  P[40 frozen OPC problems] --> H["6 high-effort attempts, 48k cap"]
+  P --> M["2 medium-effort attempts (changed: new arm)"]
+  H --> F["fork at 16k: close thinking, 6k proof (changed: new arm)"]
+  H --> R["replay RESTART(b,K) and ONE@b"]
+  M --> J[offline strict judge]
+  F --> J
+  H --> J
+  J --> S["split-half variance: sigma_b, sigma_w"]
+  R --> S
+  S --> N["held-out size n = 1.96 s_D^2"]

@@ -17,7 +17,7 @@ _None listed in `results/figures.yaml`._
 
 ## Model usage
 
-- Running and auditing: Claude 0 tok · 1 calls · ≈$0.00 | Codex 383.3k tok · 1 calls
+- Running and auditing: Claude 1 calls · ≈$0.00 · 0 tok | Codex 1 calls (CLI default 1) · 80.4k fresh of 383.3k tok
 - The iteration that designed it (shared with any other experiment it designed): Claude – | Codex –
 
 _Tokens and calls; ≈$ is an API-equivalent estimate, not a bill._

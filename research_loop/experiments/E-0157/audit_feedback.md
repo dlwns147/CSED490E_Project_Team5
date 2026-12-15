@@ -1,0 +1,4 @@
+# Blocking issues from audit round 1
+
+- experiment/code/e0157_gate_chord.py:191 and :282 let the hindsight ceiling cancel after an attempt has finished. Apply the all-three-running eligibility mask within every bootstrap replicate and in the exported per-problem contributions. This can change whether ceiling_ci_high crosses 0.02 and whether the preregistered decision closes the cancellation class. [OBS:experiment/code/e0157_gate_chord.py] [OBS:experiment/results/per_problem.jsonl]
+- experiment/code/e0157_gate_chord.py:36–41 substitutes the gold answer into an answer-time vote key for Project Euler problem pe776. This can alter agreement-stop token cost and the d_front_ci_low prediction. Apply the label override only to offline correctness, construct vote keys with the registered answer normalizer, and regenerate the affected frontier results. [OBS:experiment/code/e0157_gate_chord.py] [OBS:host/rloop/experiments/E-0107/results/bank_attempts.jsonl]

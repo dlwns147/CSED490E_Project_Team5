@@ -1,0 +1,10 @@
+flowchart LR
+  A[E-0107 510 Euler attempts] --> G["grader (changed: lossless exponent normalisation)"]
+  G --> L[label changes]
+  L --> C["census: both members of 36 + 62 discordant pairs"]
+  L --> R["rebuild pairs, recompute frozen E-0123 endpoints"]
+  A --> S["tool-output scan (changed: gold-free candidates)"]
+  S --> H["finite-bank hit interval, unresolved as 0 and 1"]
+  C --> D{any endpoint interpretation changes?}
+  R --> D
+  H --> D

@@ -1,0 +1,8 @@
+```launch
+ok_to_launch: false
+code_sha256: 22ed736cae6fa85ad93976efc4ba88e04b1e7690569cd22febbdf5ef98423110
+issues:
+- {where: "new_code/ref273.py; new_smoke/smoke.md:Reference match", registered: "Verify the loaded checkpoint and runtime against the E-0258 run that produced FACT-1 through FACT-3.", computed: "The current weights match Hugging Face LFS hashes. The historical E-0258 checkpoint is identified only by its directory path, and the runtime evidence covers the current smoke.", flip: "Prompt and token-count agreement cannot establish that the stored baseline and new continuation used the same checkpoint and runtime.", fix: "Match the loaded checkpoint and runtime to contemporaneous E-0258 evidence or register and label the unmatched continuation as a local variant."}
+- {where: "new_code/analyze273.py:fail_cat; new_smoke/outputs.jsonl", registered: "Distinguish API invention from other runtime failures at every round.", computed: "The classifier treats any named library symbol as API invention. Four emitted rows classify CVXPY DCPError from non-DCP expressions as API invention. Extraction errors also become a zero symbol count.", flip: "Ordinary solver and modeling errors inflate API invention counts, including at the final round.", fix: "Require evidence of an invented or invalid API call, classify DCP rule violations as runtime failures, and record extraction failures as unclassified."}
+- {where: "prereg_r1.md:Reviewed and Fix-checked", registered: "A passing Reviewed or Fix-checked marker names its review file.", computed: "Both fields still read none.", flip: "Revision 1 lacks the required review marker.", fix: "Run the fix check and record the passing fixcheck_N marker."}
+```

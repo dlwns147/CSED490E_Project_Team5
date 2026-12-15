@@ -1,0 +1,25 @@
+E-0104 (preparation of alternative answer readers) passes **as a development diagnostic, with no claim promotion**. The final execution log corroborates the stored gate results, and inspected source hashes match the freeze. The report needs corrections concerning freeze chronology and the interpretation of inferred answer types. [OBS:experiment/results/p0_log.json] [OBS:experiment/results/frozen_hashes.json] [INFER]
+
+The reported replay covers 80 calibration attempts across 10 instances, comparing against E-0102’s stored parsing fields; these are not independent experimental replications. The recorded known-answer tests pass, and `metrics.json` agrees with the final execution summary. No experiment code was executed during this audit. [OBS:experiment/results/metrics.json] [OBS:experiment/results/p0_log.json]
+
+The job logs omitted from the supplied snapshot exist under `~/SJ/POSTECH/nlp/host/rloop/experiments/E-0104/results/jobs/`. The final run’s log records passing gates and the same strata and disagreement counts as the report. The earlier extraction failure is documented and followed by successful executions, so it does not establish final-run infeasibility. [OBS:~/SJ/POSTECH/nlp/host/rloop/experiments/E-0104/results/jobs/20261203-155652_4e6d22_p0_run_v4.log] [OBS:experiment/results/jobs.jsonl]
+
+The implementation compares readers on the same stored attempts, preserves finish reasons and completion lengths, and excludes correctness fields from downstream calculations. Accuracy, utility, and minimum detectable effect are not estimated by this preparation run; its results cannot establish an accuracy–tokens improvement or validate E-0102’s correctness grader. No figures are claimed. The reported external change is the copied instance-data file; a complete repository change inventory was unavailable. [OBS:experiment/code/t08_p0.py] [OBS:experiment/exec_stdout.md] [INFER]
+
+```verdict
+pass: true
+blocking: []
+nonblocking:
+  - "experiment/exec_report.md:61 incorrectly says every freeze preceded reference-shape or disagreement computation. Archived v2 and v3 p0_log.json files already contain those results, and jobs.jsonl places their successful runs before subsequent freezes. Correct the report and exec_stdout.md to describe iterative development after earlier results were available. This does not invalidate the final descriptive replay, but it precludes describing the final definitions as prospectively untouched."
+  - "experiment/exec_report.md:52 overstates the public specification by saying the text says int for the type-conflict instances. For example, manifest_public.json assigns usamo-2006-4__g4 int from an illustrative boxed list and explicitly records type_provenance as example. Describe these as frozen parser-mode mapping conflicts, distinguishing explicit requirements from example-derived assumptions; do not interpret every conflict as a benchmark specification defect."
+  - "experiment/code/t08_p0.py:550-552 compares full partitions against copies of unchanged canonical inputs. This portion of the label-permutation test is tautological, although coefficients and modal memberships are recomputed. Return partitions and relations from both endpoint evaluations and compare those outputs."
+  - "experiment/code/t08_p0.py:367-368 checks segment hashes after extract_pure has executed the generated definitions. Earlier source-file hash checks mitigate drift, so this is nonblocking. Move the segment comparison inside extract_pure before exec to implement the stated ordering."
+  - "experiment/code/t08_p0.py:407-410 deserializes complete graded records before discarding correctness fields. The downstream calculations exclude those fields, but the report's literal claim that no correctness label was loaded is inaccurate. Say that correctness labels were discarded before analysis, or supply a separately generated label-free input."
+  - "The supplied experiment/results/jobs directory omits execution logs that remain available in the original project directory. Include those logs in future audit snapshots so the execution provenance remains independently reviewable."
+prereg_deviations:
+  - "The freeze was revised repeatedly, including revisions after earlier reference strata and calibration disagreements had been computed."
+  - "Semantic-type and provenance fields, partition-relation outputs, expanded fixtures, and stronger coverage and integrity gates were added during development."
+  - "Execution used the bfcl interpreter on Slurm CPU nodes, and instances_g.jsonl was copied from gpu-server into the local data directory."
+  - "The extracted helper was written inside experiment/code rather than the preregistered poc path, and auxiliary fixture functions were extracted alongside the named analysis functions."
+  - "Segment verification occurs after generated definitions execute, and the full-partition permutation check remains weaker than the preregistered invariance test."
+```

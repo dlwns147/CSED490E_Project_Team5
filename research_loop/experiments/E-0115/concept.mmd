@@ -1,0 +1,7 @@
+flowchart LR
+  P[Euler problem] --> A1[attempt 1 tool loop]
+  A1 --> M1[unsubmitted msg 1, reminder]
+  M1 --> M2["unsubmitted msg 2: stop and restart (changed)"]
+  M2 --> A2[fresh attempt 2]
+  M1 -.RESTART continues.-> M4[msg 4: stop and restart]
+  A2 --> F[answer by runner's selection rules]

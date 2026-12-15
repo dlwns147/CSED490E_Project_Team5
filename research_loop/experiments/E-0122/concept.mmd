@@ -1,0 +1,10 @@
+flowchart LR
+  B[E-0107 logged Euler bank: 510 attempts] --> P[pairs within a problem]
+  L[top-5 logprobs] --> T[terminal confidence]
+  L --> F["prefix confidence at 2,048 tokens (new)"]
+  E[events] --> S[calls and reminder stage]
+  P --> R[within-pair rates]
+  T --> R
+  F --> R
+  S --> R
+  R --> D{shortcut, late struggle, terminal-only, or imprecise}

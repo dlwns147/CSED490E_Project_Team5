@@ -1,0 +1,10 @@
+flowchart LR
+  F[Fit rollouts] --> G[Shared reward gradient]
+  G --> A[First AdamW step]
+  G --> S[First SGD step]
+  C[Calibration traces] --> M[Freeze forecast and match KL]
+  A --> M
+  S --> M
+  M --> Z["Size for large-gap contrast (changed)"]
+  Z --> E[Fresh paired evaluation]
+  E --> O[Reward, offline accuracy, tokens]

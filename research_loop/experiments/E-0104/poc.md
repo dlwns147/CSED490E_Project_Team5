@@ -1,6 +1,6 @@
 # E-0104 — preparation and dry run for the reader-validity check (T08)
 
-**prediction not checked** · not run yet
+**prediction not checked** · audit ✓ passed · 0 GPU-h (self_reported)
 
 
 ## 1. What the idea changes
@@ -29,8 +29,8 @@ _None listed in `results/figures.yaml`._
 
 ## Model usage
 
-- Running and auditing: Claude – | Codex –
-- The iteration that designed it (shared with any other experiment it designed): Claude 1.43M tok · 2 calls · ≈$1.58 | Codex 918.6k tok · 2 calls
+- Running and auditing: Claude 4 calls · ≈$1.48 · 1.68M tok | Codex 4 calls (6-astra 4) · 236.5k fresh of 1.40M tok
+- The iteration that designed it (shared with any other experiment it designed): Claude 2 calls · ≈$1.58 · 1.43M tok | Codex 2 calls (6-astra 2) · 145.0k fresh of 918.6k tok
 
 _Tokens and calls; ≈$ is an API-equivalent estimate, not a bill._
 

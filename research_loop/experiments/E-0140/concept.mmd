@@ -1,0 +1,8 @@
+flowchart LR
+  P["E-0137 blind packet (unchanged): 9 flagged + 7 unflagged proofs"] --> L["PI labels INVALID / BORDERLINE / VALID"]
+  L --> K["K_lo, K_hi: invalid count (new scoring)"]
+  L --> F["C-0232 flag check reported separately (changed)"]
+  K -->|"K_lo >= 7"| S["shortfall supported"]
+  K -->|"K_hi <= 6"| V["v = flags confirmed valid"]
+  V --> N["n_final(v) unflagged reads, fixed in advance (changed)"]
+  N --> B["B <= 6 refutes for this bank only; else unresolved (changed)"]

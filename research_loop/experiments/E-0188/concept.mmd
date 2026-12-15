@@ -1,0 +1,7 @@
+flowchart LR
+  S[27 lattice-missed unfaithful translations] --> P["real-arithmetic prover (changed)"]
+  P -->|unsat| T[proved true, some vacuous]
+  P -->|sat| W[certified real witness]
+  P -->|timeout| U[unknown]
+  T --> R[recall ceiling about 50 percent]
+  W --> K[lattice was the limit]

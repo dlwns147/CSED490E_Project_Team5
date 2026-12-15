@@ -1,0 +1,8 @@
+flowchart LR
+  T[111 eval theorems] --> G["Qwen3-4B original-wording draws, 32 then 64"]
+  G --> P[guard, class key, reference label, no Lean]
+  P --> S["split draws into halves A and B"]
+  S --> A["A: eligibility and top wrong class"]
+  S --> B["B: shares, cross-fit Y (no-wrong-class counts 0) and vote V(m) (changed)"]
+  A --> B
+  B --> D["win / kill / imprecise"]

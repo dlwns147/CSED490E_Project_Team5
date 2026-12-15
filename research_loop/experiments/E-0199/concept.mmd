@@ -1,0 +1,8 @@
+flowchart LR
+  T[reference theorem] --> U["unshared twin: one edge set per premise (changed)"]
+  T --> W1[whole draw, gold symbols]
+  U --> W2[whole draw, gold symbols]
+  T --> C1[clause draws alone]
+  U --> C2[clause draws alone]
+  W1 & W2 & C1 & C2 --> G[two-way equivalence grader]
+  G --> D["Delta = shortfall(shared) minus shortfall(unshared)"]

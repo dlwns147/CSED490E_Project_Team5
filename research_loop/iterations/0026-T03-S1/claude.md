@@ -1,1 +1,0 @@
-A background file search I started earlier, looking for where the stored Euler attempt rows live, has finished. It doesn't change the proposals I already gave. Those rest on the logger code I read and on the record in `PREREG_DIFF.md`, not on that search.

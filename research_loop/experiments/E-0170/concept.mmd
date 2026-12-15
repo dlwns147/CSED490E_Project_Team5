@@ -1,0 +1,11 @@
+flowchart LR
+  E[English theorem] --> S["8 translations"]
+  S --> V[countermodel veto]
+  V --> F[first survivor]
+  V --> W["witness priority (tested)"]
+  V --> C["symbol coverage (new)"]
+  F --> B["token frontier (new)"]
+  C --> B
+  W --> G["name-preserving grade (changed)"]
+  B --> G
+  G --> L[Lean check]

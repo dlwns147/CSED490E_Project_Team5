@@ -1,0 +1,8 @@
+flowchart LR
+  V[stored judge verdicts] --> S[alignment scan and 14 reused readings]
+  S --> K["known-answer stage (changed): planted-gap coverage, family tests on ALIGNED"]
+  K --> G[power gate on analysed structures]
+  G --> N[null permutations on permuted verdicts only]
+  N --> L[length contrast: long vs short third]
+  N --> F[family contrast: OpenAI vs other]
+  F --> P[implied precision shortfall]

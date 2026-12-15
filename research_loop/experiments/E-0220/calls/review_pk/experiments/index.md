@@ -1,0 +1,173 @@
+# Experiments (id · title · estimand · outcome) — for scouts and the reviewer to dedupe against
+
+- E-0001 · E-0001: PHP baselines on OR / Euler / MathConstraint (S0 calibration) · - · open
+- E-0002 · E-0002: KIT-G Goedel-Prover-V2-8B whole-proof baseline (S0 calibration, proof) · - · open
+- E-0003 · E-0003: MENU-PROBE reduction menu on never-right Euler · - · open
+- E-0004 · E-0004: MUTVER self-verifier mutation discrimination on MathConstraint · - · open
+- E-0005 · E-0005: OR-REGRADE grading artifact inside PHP's OR gain · - · open
+- E-0006 · E-0006: OR wrong-answer audit (Claude labels) · - · open
+- E-0007 · E-0007: TOREPLAY clean-state replay of timed-out Euler sessions · - · open
+- E-0008 · E-0008: MCOP MathConstruct operator arms · - · open
+- E-0009 · E-0009: SWI small-witness induction + SWI-R replication · - · open
+- E-0010 · E-0010: CPS-ORACLE CP-SAT oracle on hard MathConstruct families · - · open
+- E-0011 · E-0011: OEIS-REF referenced-sequence names in the fresh-OEIS prompt · - · open
+- E-0012 · E-0012: THEORY-ZIBB / THEORY-DIST finite-budget failure models · - · open
+- E-0013 · E-0013: ADOPT-FIT hint-adoption mixture model · - · open
+- E-0014 · E-0014: HINT-DIST wrong-hint closeness · - · open
+- E-0015 · E-0015: LOSSY-HINT and P-PHP (cycle 15) · - · open
+- E-0016 · E-0016: P-PHP-R prospective replication · - · open
+- E-0017 · E-0017: G-a provenance beyond difficulty · - · open
+- E-0018 · E-0018: G2-2 provenance beyond agreement multiplicity (Euler) · - · open
+- E-0019 · E-0019: SPEC-AGG specification completeness vs aggregation · - · open
+- E-0020 · E-0020: REFUTE gate on failing proof obligations · - · open
+- E-0021 · E-0021: DONOR-ENTAIL sibling-lemma entailment · - · open
+- E-0022 · E-0022: BLOCKER single-hole discharge · - · open
+- E-0023 · E-0023: FALSE-STEPS false-step enrichment among holes · - · open
+- E-0024 · E-0024: NUMHINT numerically located roots as a prover hint · - · open
+- E-0025 · E-0025: PHP-OR-C, the PHP baseline on OR under the corrected grader (S0 re-calibration) · - · open
+- E-0026 · E-0026: PHP-OR-R, the PHP baseline on OR with a gold-independent answer reader (S0 re-calibration) · - · open
+- E-0027 · E-0027: Same-class decision headroom and signal conversion on stored computation pools · - · open
+- E-0028 · E-0027 revision draft: Fixed-class headroom and operational signal value · - · open
+- E-0030 · E-0030: HEADROOM, priced sequential-oracle headroom over ASC-2 (zero GPU) · - · open
+- E-0031 · E-0031: G1LADDER, resource-limit ladder on stored G1 dev failures (zero GPU) · - · open
+- E-0032 · E-0032: HEADROOM (revised after pre-flight), recorded-label priced oracle headroom over same-class fixed compa · - · open
+- E-0033 · E-0033: G1LADDER-2, depth-only ladder on stored G1 dev failures (zero GPU) · - · open
+- E-0034 · E-0034: HEADROOM-3 · - · open
+- E-0035 · E-0035: HEADROOM-3 · - · open
+- E-0036 · E-0036: G1LADDER-3, depth-only ladder on stored G1 dev failures (zero GPU) · - · open
+- E-0037 · E-0037: G1LADDER-4 (zero GPU) · - · open
+- E-0038 · E-0038: G1LADDER-5 (zero GPU) · - · open
+- E-0039 · E-0039: DISCORD, within-discordant-pair signal accuracy (zero GPU) · - · open
+- E-0040 · E-0040: DISCORD-2 (zero GPU) · - · open
+- E-0041 · E-0041: G1LADDER-6 (zero GPU) · - · open
+- E-0042 · Restricted STRAT-LEDGER · - · open
+- E-0043 · E-0043: G1LADDER-7 (zero GPU) · - · open
+- E-0044 · E-0044: G1LADDER-8 (zero GPU) · - · open
+- E-0045 · E-0045: CHK-EUL, execution-based checker vs PHP / ASC-2 / ONE on Project Euler · - · open
+- E-0046 · E-0046: GATE-NC, a token-gated second attempt with a label-free shorter-attempt selector (standard NO-CHECK se · - · open
+- E-0047 · E-0047: GATE-NC (revised after pre-flight), standard NO-CHECK setting · - · open
+- E-0048 · Project Euler binary failure-partition diagnostic · - · open
+- E-0049 · E-0049: Euler identification and precision preparation · - · open
+- E-0050 · Stored MathConstruct matching prerequisites · - · open
+- E-0051 · Historical provenance evidence and paired logging · - · open
+- E-0052 · Stored Euler selector ceilings and fallback decomposition · - · open
+- E-0100 · E-0100: RESTART confirmation on fresh Euler seeds (confirm tier; operator experiments use the E-01xx range so  · - · open
+- E-0101 · E-0101: RESTART confirmation on fresh MathConstruct seeds (confirm tier, operator E-01xx) · - · open
+- E-0102 · Fresh Qwen3-4B capability and reward screen · - · open
+- E-0103 · T05 Stage 0 (rev. 79, final): hard-cap truncation replay and real-server prefix agreement (dry run) · - · open
+- E-0104 · P0: preparation and dry run for the reader-validity check (T08) · - · open
+- E-0105 · P1: reader-validity comparison on E-0102's panel (T08) · - · open
+- E-0106 · Pilot 1: cap-association probes and fixed-history logprob comparison (gpt-oss-120b, vLLM) · - · open
+- E-0107 · Pilot 2: fresh logged Euler bank (noise model for the C-0146 contrast, submission-hazard clocks, input-token c · - · open
+- E-0108 · PSCREEN-DEV: restart-at-cutoff versus one attempt on a fresh 40-problem proof bank · - · open
+- E-0109 · Finite submission-objective restart versus one measured rival · - · open
+- E-0110 · T08 S0: fresh no-check reader panel (text vs canonical reader) on MathConstruct · - · open
+- E-0111 · T08 F1: bounded feedback replay for ONE inside the self-test-prompted setting · - · open
+- E-0112 · Frozen continue-or-force on capped Qwen3-4B attempts (exploratory policy measurement) · - · open
+- E-0113 · First-reminder restart admission screen · - · open
+- E-0114 · PSCREEN-CAL: calibration bank for restart, medium effort and forced proof on 40 frozen proof problems (redesig · - · open
+- E-0115 · RESTART-k accounting and feasibility screen on the E-0107 Euler bank · - · open
+- E-0116 · NOT ADMITTED: unchanged submission-objective restart · - · open
+- E-0117 · Printed-value reader replay on the E-0107 Euler bank · - · open
+- E-0118 · Preregistration disposition — no experiment admitted · - · open
+- E-0119 · Preregistration disposition — no experiment admitted · - · open
+- E-0120 · Preregistration disposition — no experiment admitted · - · open
+- E-0121 · FINUP: one accumulated finish-only label-free LoRA step of Qwen3-4B vs frozen model and a matched logit-bias p · - · open
+- E-0122 · Any-position printed-gold scan: hindsight ceiling on wrong E-0107 Euler attempts · - · open
+- E-0123 · Prefix vs terminal confidence within problems on the E-0107 Euler bank (exploratory) · - · open
+- E-0124 · PFORCE: forced proof at 16k from stored prefixes (kill-or-size screen) plus medium-effort diagnostic (E-NEW-A; · - · open
+- E-0125 · PCASC: token cost of the gpt-oss-20b to gpt-oss-120b completion-gated cascade (E-NEW-B; id assigned by the que · - · open
+- E-0126 · PGRADE: does the strict offline proof judge's false-accept rate depend on proof length? (E-NEW-C; id assigned  · - · open
+- E-0127 · LENGRADE-R: rubric-matched, within-problem test of length-dependent proof-grader error · - · open
+- E-0128 · OWNADJ: blind adjudication of the strict judge on our own completed proofs (E-NEW-D; id assigned by the queue) · - · open
+- E-0129 · EVALFULL: lossless regrade, two-sided pair census, endpoint recomputation and gold-free printed-candidate scan · - · open
+- E-0130 · FINUP-2: does a one-step label-free finish-only LoRA update of Qwen3-4B raise the finish rate on unseen MathCo · - · open
+- E-0131 · LENGRADE-R2: aligned, gemini-excluded length test of the proof grader and a within-problem family-affinity bou · - · open
+- E-0132 · CONFFLOOR: token-level confidence signals within Euler pairs on the E-0107 bank, with declared floors for miss · - · open
+- E-0133 · OWNADJ-3: bounded blind audit of the strict judge's precision on our own completed proofs (id assigned by the  · - · open
+- E-0134 · LENGRADE-R3: repaired known-answer stage for the aligned, gemini-excluded length test of the proof grader and  · - · open
+- E-0135 · FINUP-3 (redesign of E-0130): does a one-step label-free finish-only LoRA update of Qwen3-4B raise the finish  · - · open
+- E-0136 · RG1: reminder-gated second attempt versus termination-triggered RESTART on a fresh Euler bank · - · open
+- E-0137 · OWNADJ-4: PI-adjudicated invalid count among the strict judge's 45 accepted own proofs (finite-bank certificat · - · open
+- E-0138 · EFFORT-0: sizing against the registered comparator, census of both arms' completed proofs, and an identificati · - · open
+- E-0139 · ACCOUNTING-SENSITIVITY: overlapping vs non-overlapping re-sent input on the E-0107 Euler bank · - · open
+- E-0140 · OWNADJ-5: scoring redesign for the PI adjudication of the strict judge's 45 accepted own proofs (reuses the un · - · open
+- E-0141 · TURN-STOP: hazard-priced turn cap vs. uncapped attempt and calibrated turn cap on Euler · - · open
+- E-0142 · STAGE0-GATE-ABORT: completion-risk early abort for proof attempts, CPU screen first, certified fresh confirmat · - · open
+- E-0143 · PROBE-SKIP CPU screen (medium-effort probe skips cap-bound high-effort proof attempts) · - · open
+- E-0144 · FINUP-4: dose-corrected, label-controlled one-step finish-only LoRA update of Qwen3-4B (redesign of E-0135) · - · open
+- E-0145 · FINUP-5: KL-dosed one-step finish update of Qwen3-4B, measured by exact importance reweighting (redesign of E- · - · open
+- E-0146 · FINUP-6: KL-dosed one-step finish update of Qwen3-4B with a power-consistent decision rule (redesign of E-0145 · - · open
+- E-0147 · Label-free finish-short RL versus frozen decoding (pilot) · - · open
+- E-0148 · Does cross-seed plurality add correctness signal among publishers? · - · open
+- E-0149 · SPLIT-SCREEN: can a judged split beat one long proof attempt by a measurable amount? · - · open
+- E-0150 · abort-only stopping by correct answers per remaining token (Euler replay) · - · open
+- E-0151 · calibration cost of sequential certification · - · open
+- E-0152 · Routing headroom among math solving modes · - · open
+- E-0153 · 4k-token confidence abort on stored Euler attempts · - · open
+- E-0154 · Can three seeds per problem shrink a valid loss certificate? · - · open
+- E-0155 · Joint-lateness abstention replay · - · open
+- E-0156 · Reveal a computed value before program revision · - · open
+- E-0157 · Joint-lateness gate against the restart-to-voting frontier · - · open
+- E-0158 · Verify the supply of computed case splits · - · open
+- E-0159 · Part A answering frontier · - · open
+- E-0160 · Part B frozen decoding reference · - · promote
+- E-0161 · L1-style length RL versus the frozen frontier (pilot) · - · open
+- E-0162 · TTRL-style majority-reward RL versus the frozen frontier (pilot) · - · open
+- E-0163 · Paired Part P proof baseline suite · - · open
+- E-0164 · Strength-order selector versus proof-filtered plurality · - · open
+- E-0165 · Paraphrase sampling versus original-wording resampling · - · open
+- E-0166 · Paired break certification · - · open
+- E-0167 · premise-witness priority versus first countermodel survivor · - · open
+- E-0168 · one instance question versus direct comparison · - · open
+- E-0169 · Paraphrase sampling and strength-order selection with a working translator · - · open
+- E-0170 · premise-witness priority diagnostic on unseen theorems · - · open
+- E-0171 · countermodel-veto self-training versus valid-sample self-training · - · kill
+- E-0172 · countermodel repair versus fresh draw after the first veto · - · open
+- E-0173 · Meaning-class mass profile and phrasing-breadth vote for formal translation · - · open
+- E-0174 · Wrong-meaning collision across English wordings (C-0318) · - · open
+- E-0175 · Symbol-scaffold versus wording decorrelation (C-0319) · - · open
+- E-0176 · Do wrong translation meanings concentrate on one class? (original wording only, cross-fitted) · - · open
+- E-0177 · Do wrong translation meanings concentrate on one class? (original wording only, cross-fitted, redesign) · - · open
+- E-0178 · E-0178: boundary-stratified versus ordinary counterexample sampling for geometry translations · - · open
+- E-0179 · E-0179: non-thinking resampling versus thinking-mode retries under the countermodel veto · - · open
+- E-0180 · E-xxxx (id assigned by the engine): failure classes of non-thinking translation draws on stored development da · - · open
+- E-0181 · E-xxxx (id assigned by the engine): is non-thinking translation failure a grader artifact, one repairable clas · - · open
+- E-0182 · Countermodel veto versus first survivor on stored E-0177 draws · - · open
+- E-0183 · Premise-conditioned witness search versus the existing generator · - · open
+- E-0184 · Premise-conditioned witness search: can better refutation coverage change any faithful translation selection? · - · open
+- E-0185 · Live fixed-budget closure on Project Euler · - · open
+- E-0186 · Premise-first versus reseeded counterexample search: CPU to first witness on exact-refutable translations · - · open
+- E-0187 · Can any sampler catch the 27 geometry errors that lattice search misses? (real-arithmetic prover test) · - · open
+- E-0188 · Close E-0172's audit gaps: bound the repair-minus-fresh gain with Lean outcomes for discordant submissions · - · open
+- E-0189 · E-0189: Adjudicated supply for paired proof certification · - · open
+- E-0190 · Worked-example replacement on logged Euler attempts · - · open
+- E-0191 · Final-channel proof extension · - · open
+- E-0192 · Shared difficulty and restart recovery · - · open
+- E-0193 · Label-free finish-short LoRA vs a dev-frozen decoding policy (deployment-costed redesign) · - · open
+- E-0194 · Grader-artifact audit of the 25 proved-true geometry "errors" · - · open
+- E-0195 · Source-guard veto screen with replay preflight, geometry · - · open
+- E-0196 · Locate decisive Lean translation tokens · - · hold
+- E-0197 · First-step completion reward at matched divergence · - · open
+- E-0198 · Does correct length predict 64-draw losses? · - · hold
+- E-0199 · Matched twin theorems: does sharing an edge set add a translation penalty? · - · hold
+- E-0200 · MAMO ComplexLP answer-key swap on identical outputs · - · hold
+- E-0201 · Route proof continuation on admitted gaps · - · hold
+- E-0202 · Does schema masking after reasoning lower formal-statement faithfulness? · per-theorem pooled shares, cluster bootstrap, within/between split. · hold
+- E-0203 · Countermodel veto screening pilot (C-0355) · - · open
+- E-0204 · DPO on refuted translations vs survivor-only SFT (Qwen3-4B, bipartite matching lemmas) · - · open
+- E-0205 · Screened plurality vs plain plurality and the first-survivor frontier (E-0177 draw replay) · - · open
+- E-0206 · Preference training on refuted translations vs survivor-only SFT at matched compute · - · open
+- E-0207 · Grader-artifact audit of 25 proved-true wrong geometry translations (redesign of E-0194) · - · drop
+- E-0208 · Veto-screened stopping and first-survivor voting on stored E-0177 draws · - · open
+- E-0209 · Countermodel veto on gpt-oss-20b translations at matched tokens · on E-0171's 128 held-out matching theorems, gpt-oss-20b, the faithful-and-Lean-verified success of "first countermodel survivor, cap k=4" minus the best compute-matched baseline (upper hull of one-shot / independent-draw · hold
+- E-0210 · Worked-example selection on gpt-oss-20b computation attempts · on a frozen panel of Project Euler problems with a stated small case plus fresh OEIS items, gpt-oss-20b with a Python tool, the per-problem accuracy of "first example-passing attempt, else majority" minus the upper hull  · drop
+- E-0211 · Confirm countermodel-veto selection on gpt-oss-20b on an enlarged matching panel · on a frozen panel of 288 matching theorems unseen in E-0209 (E-0171 eval + E-0171 train-split theorems, which gpt-oss-20b never trained on), the mean per-theorem gain of "first countermodel survivor, cap 4" over the uppe · kill
+- E-0212 · Live Python workspace across a fresh-context restart on Euler (gpt-oss-20b) · on the E-0185 held-out Euler panel, the per-problem paired gain in exact accuracy of LIVE (fresh context + the live Python workspace and a bounded inventory of it) over the upper hull of the comparators {FULL, EMPTY, MAS · open
+- E-0213 · Primal-dual agreement reward for label-free RL on continuous LP word problems (Qwen3-4B) · held-out exact accuracy of Qwen3-4B after LoRA RL with the cross-view (primal-dual) agreement reward, minus the upper hull of the baselines {frozen decoding at caps 2k / 4k / 8k, frozen MAJ@4 at 4k, TTRL-4, PRIMAL-LP} on · hold
+- E-0214 · Premise: primal-dual vs within-view agreement as a label-free reward signal on generated LPs (Qwen3-4B) · on a generated bank of continuous LP word problems, the WITHIN-PROBLEM AUROC difference (review issue 1) wAUC(r_X) - wAUC(r_W), where wAUC = mean over eligible problems (>= 1 correct and >= 1 incorrect primal sample) of  · open
+- E-0215 · Goal-swap likelihood contrast to rank proved geometry translations (Part P formal) · on the 40 E-0187/E-0178 geometry theorems, the per-theorem gain in faithful AND Lean-proved submissions of the goal-swap ranker over the upper hull of comparators at the ranker's mean charged tokens. · drop
+- E-0216 · One parameterized construction program amortized over four MathConstruct instances (Part A) · per-family gain in valid objects per request of BUILD (one parameterized program, materialized for 4 unseen parameter values) over the upper hull of per-instance comparators at BUILD's mean charged tokens per request. · open
+- E-0217 · Teammate's Konig route on all 12 tasks with gpt-oss-20b + countermodel veto (Part P main line) · per task, the end-to-end success rate (faithful statement AND search finds a certificate AND Lean accepts) of OURS minus the upper hull of the comparators at OURS' mean charged tokens, averaged over the 12 tasks; per-tas · open
+- E-0218 · Statement language v3 and backend for the teammate's 7 remaining Konig tasks (Part P main line) · the number of the 7 tasks for which a human-written v3 reference statement goes end to end through the extended backend (guard -> search or a registered proof plan -> certificate -> Lean ProofAudit), plus whether the off · hold
+- E-0219 · Model-written proof plans for the teammate's Konig route on held-out lemmas (Part P main line) · on a held-out set of Konig-family lemmas frozen before any backend change, the share closed end to end (statement given as its frozen v3 reference; model writes a plan over the frozen rule library; plan checker + Lean ex · hold

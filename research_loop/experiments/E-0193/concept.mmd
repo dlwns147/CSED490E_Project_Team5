@@ -1,0 +1,7 @@
+flowchart LR
+  M["family manifest + runner config, hashed (changed)"] --> S0["stage 0: fixtures, dev smoke, power and kill gate"]
+  S0 -->|gate passes| TR["train: 16 rollouts, 3 rounds, reward varies only"]
+  S0 --> FZ["frozen_selected chosen on dev"]
+  TR --> EV["held-out bucket 1: accuracy + charged tokens per served problem"]
+  FZ --> EV
+  EV --> B["paired family bootstrap: win / kill rows + break-even N"]

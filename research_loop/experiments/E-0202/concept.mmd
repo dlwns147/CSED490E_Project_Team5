@@ -1,0 +1,11 @@
+flowchart LR
+  P[English theorem] --> T[Qwen3-4B thinking prefix, shared]
+  T -->|capped| X[charged, scored as failure]
+  T --> M["final block: schema-masked, log Z_t (changed)"]
+  T --> U[final block: unconstrained]
+  U --> R[accept if closed, in L(G), guard passes]
+  M --> R2[accept if closed, in L(G), guard passes]
+  R --> D[paired faithful-share contrast with label bounds]
+  R2 --> D
+  R --> Q[policy replay: accuracy vs tokens]
+  R2 --> Q

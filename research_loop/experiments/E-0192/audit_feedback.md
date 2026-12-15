@@ -1,0 +1,4 @@
+# Blocking issues from audit round 0
+
+- The failed development size gate is bypassed when experiment/code/e0192.py:433–445 and :488–502 export the lower-bound mechanism metrics, and experiment/poc.md:13–24 displays an apparent joint win. Enforce the preregistered upper-bound-only interpretation in the decision artifacts and preserve the lower-bound mechanism estimates as descriptive results.
+- The blind changed-submission, specification, and reference audit required by the preregistration was omitted at experiment/exec_report.md:150–159. The separate fixture sensitivity has an upper endpoint of +4.9 percentage points against the +3-point decision threshold. Conduct blinded adjudication on the archived disagreements and report whether plausible label changes move the matched proof-validity upper bound.

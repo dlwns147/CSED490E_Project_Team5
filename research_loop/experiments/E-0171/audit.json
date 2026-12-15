@@ -1,0 +1,12 @@
+{
+ "pass": true,
+ "verdict": "kill",
+ "blocking": [],
+ "nonblocking": [
+  "The original scorer ignored symbol types in normal-form matches. The typed correction leaves both registered evaluation intervals unchanged.",
+  "The blinded review used Codex after arm totals existed. Its one disputed success leaves the kill threshold satisfied.",
+  "The later typed regrade and review sensitivity analysis lack corresponding rc 0 ledger entries and logs."
+ ],
+ "source": "codex_session_audit",
+ "t": "2026-12-05T14:59:50"
+}

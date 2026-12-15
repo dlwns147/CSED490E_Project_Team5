@@ -1,0 +1,7 @@
+flowchart LR
+  D[8 to 32 stored draws] --> W[candidate-only witness search]
+  W --> V[drop refuted draws (changed)]
+  V --> P[plurality over survivors]
+  V --> F[first survivor frontier]
+  P --> C[paired comparison at matched tokens]
+  F --> C

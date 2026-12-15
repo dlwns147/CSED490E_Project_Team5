@@ -1,0 +1,10 @@
+flowchart LR
+  P[OPC proofs and human labels] --> A["alignment scan (new)"]
+  A --> G["power gate in code (new)"]
+  V[stored judge verdicts] --> L["length thirds, gemini excluded (changed)"]
+  G --> L
+  G --> F["family contrast: OpenAI vs others (new)"]
+  V --> F
+  L --> C111[C-0111 length bias]
+  F --> PPV["implied own-proof PPV shortfall"]
+  PPV --> C217[C-0217 and E-0128 prediction]

@@ -1,0 +1,8 @@
+flowchart LR
+  B[E-0114 completed proofs, n=73] --> J[stored strict judge verdicts]
+  B --> L["blind Claude labels (new)"]
+  C[E-0127 corpus f and g] --> P[predicted PPV about 0.93]
+  J --> M[judge PPV vs labels]
+  L --> M
+  M --> D{lower bound >= 0.80?}
+  P --> D

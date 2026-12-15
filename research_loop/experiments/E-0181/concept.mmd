@@ -1,0 +1,11 @@
+flowchart LR
+  D["stored E-0179 draws"] --> S["108 non-thinking survivors"]
+  S --> E["semantic equivalence on small graphs (changed)"]
+  E -->|equivalent| F["f_now: corrected precision"]
+  E -->|not equivalent| C["class by premise and conclusion change"]
+  C --> T["f_ceiling: one class repaired"]
+  F --> R{"vs f_req from tokens"}
+  T --> R
+  R -->|f_now reaches| A["re-grade; bigger held-out test"]
+  R -->|only ceiling reaches| P["repaired arm on fresh dev"]
+  R -->|neither| K["kill C-0322"]

@@ -1,0 +1,13 @@
+{
+ "pass": true,
+ "verdict": "kill",
+ "blocking": [],
+ "nonblocking": [
+  "Offline scoring calls the grader in one direction. Every accepted evaluation draw matched the symmetric typed normal form.",
+  "Smoke and evaluation scoring shared a statement-keyed Lean cache, limiting the freshness claim. Selection ran separately.",
+  "The pre-generation power simulation held hull weights fixed. The decision bootstrap recomputed them.",
+  "Lean-first prover CPU was not reported separately. The registered decision uses generation tokens."
+ ],
+ "source": "codex_session_audit",
+ "t": "2026-12-05T16:44:44"
+}

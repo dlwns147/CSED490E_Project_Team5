@@ -1,0 +1,6 @@
+```launch
+ok_to_launch: false
+code_sha256: 9c612d68b0cffb30e9073b1cc8381c1f0e880dc1945f64d59b7b3dd01a145592
+issues:
+- {where: "new_code2/analyze273.py:fail_cat; new_smoke2/outputs.jsonl; new_smoke2/smoke.md:Failure categories", registered: "Count invalid API calls, including wrong-signature calls, separately from other runtime failures at every round.", computed: "All four DCP errors now count as runtime failures. Four MakeRowConstraint overload mismatches also count as runtime failures because the stored stderr tail retains only the overload prototypes. A fifth invalid call, SetInteger() without its required argument, is missed by the regex. The smoke narrative says the four overload mismatches still count as API invention, but the emitted rows show otherwise.", flip: "The per-round API invention counts are understated, including at round 5.", fix: "Classify from the full exception diagnostic before truncating stderr, cover missing required arguments and overload mismatches, and regenerate the rows, tables, and smoke narrative."}
+```

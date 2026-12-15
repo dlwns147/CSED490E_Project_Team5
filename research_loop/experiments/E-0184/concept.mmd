@@ -1,0 +1,8 @@
+flowchart LR
+  S[stored E-0177 candidates] --> R[rebuild candidate-only ensembles and verify stored flag]
+  R --> X[exact premise-ordered search on all candidates]
+  X --> B["optimistic bound on theorems that could gain"]
+  B -->|"bound below 3"| K[kill C-0327]
+  B -->|"3 to 8"| H[hold]
+  B -->|"9 or more"| T["equal-CPU test (changed): existing reseeded vs solver vs premise-first"]
+  T --> N[net faithful selection at 8 draws]
