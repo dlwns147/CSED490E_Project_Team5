@@ -1,6 +1,6 @@
 # rloop — history
 
-Updated 2026-12-15 19:44 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-15 20:23 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
 Experiments 237 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 657.6 · claims 379 · graveyard 74 · open decisions 6
 
@@ -266,6 +266,27 @@ Graveyard entries with a revive condition (check whether it is now met): G-0051 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261215-1945-Mw2G (claude=literature codex=observations | areas: formulation verification; constraint extraction; test-time compute; self-refinement; program synthesis; optimization modeling
+# Batch areas (2026-12-15 19:5x; user direction G-25: fix what 3-7 fact-checked re-solve rounds still miss; D-119, D-125)
+Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
+solver answers, accuracy vs all input + output tokens per task x model (MAMO, OptiBench, BWOR, LogiOR, optc), standard
+no-check setting (CHARTER 3a, 3e). Out of scope: routing hard problems to THINK from the start (D-110); more than one
+repair for a new method (D-123). Rejected or retired families (need something new to return): two-sample agreement
+(E-0232), executable check + 1 retry (E-0266), stored NBS -> THINK replay (E-0265), spec-first no-think (E-0267),
+one-edit repair (E-0269), source-derived domains (E-0284), solver-certificate feedback (E-0285), real-API decoding (E-0283).
+Component moved (PROCESS spent-search rule): the last two batches on API grounding / repair adopted nothing; this batch
+is on the FORMULATION component.
+
+## Area 1 — missing / wrong constraints and coefficients in programs that run (the dominant residual after the loop)
+## Area 2 — what thinking mode adds to the formulation (it fixes 8-55% of loop misses) that a cheaper, non-thinking
+## procedure could supply (structure, enumeration, integer typing), charged at full tokens
+
+- Families: (1) direct solver code + fact-checked re-solve rounds (CHEAP, FACT-1..7); (2) code + execution-feedback repair then THINK (FB-1>T); (3) thinking mode (THINK); (4) model-written IR + deterministic lowering (DET, E-0268).
+- New fact: E-0283 p2 (unaudited): decoding restricted to real API members ties the hull (+0.35 pt) on q4b optc / LogiOR; invented-API first passes barely fall (219/384); THINK on q4b LogiOR 18.1% vs every cheap arm <= 8.7%.
+- New fact: E-0284 p1: on DET-wrong rows (q4b/q8b MAMO 131, OptiBench 40) making variables integer fixes 0; DET-wrong MAMO rows are transcription, missing constraints, missing objective terms, TSP structure.
+- New fact: E-0282 p1: silent-wrong labels (300 problems): missing constraint 89, coefficient/unit 74, extra constraint 36, integrality 28, misread data 19, objective sense 10; ceiling (no stored arm solves) q4b optc 59%, q4b OptiBench 36%, q8b optc 33%.
+- New fact: E-0281 (audited): fact-checked loop saturates by round 5 in 14 of 15 cells.
+WARN: observations.md copied unordered (the PI did not prepare scouts/261215-1945-Mw2G/observations.md)) | [1 gaps](scouts/261215-1945-Mw2G/codex.md) (bridge 1) | [1 gaps](scouts/261215-1945-Mw2G/claude.md) (bridge 1) | – | – | 0 |
 | 261215-1533-40UV (codex=literature claude=observations | areas: formulation; code repair; self-verification; solver API grounding; constrained decoding; integer programming; program synthesis
 # Batch areas (2026-12-15; user direction G-25: what rounds 3-7 of fact-checked re-solving still miss, and how to fix it; D-119, D-125)
 Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
