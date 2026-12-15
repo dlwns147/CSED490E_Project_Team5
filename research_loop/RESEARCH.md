@@ -1,13 +1,11 @@
 # RESEARCH.md — POSTECH NLP (PI state page; rewritten, not appended; <= 5 KB)
 
-Updated: 2026-12-15 12:2x KST (kit 1e47c3f)
+Updated: 2026-12-15 19:2x KST (kit 6a7dc1f)
 
 ## Now
-- 16:0x G-25 (user: analyse what rounds 3-7 still miss, propose fixes, run the process): E-0282 p1 probed -> batch scouts/261215-1533-40UV, all 3 candidates to First test step 0 (CPU, stored rows, pre-set go/retire): K1 source-derived domains -> E-0284 p1 RETIRED (0 fixable rows; ub 2.3/7.2 < 8); K2 solver certificate for NBS -> E-0285 p1 RETIRED (first-attempt NBS < 15% everywhere; E-0262 pilot gains <= 0); K3 whitelist decoding -> E-0283 p1: rule met only at q4b optc 6.25% (24/384; logior 4.35%, others < 2.7%; < 6% everywhere after FACT-7) -> p2 step 1: jobs 1790805/06 failed at vLLM start (logits processor FQCN) -> mask fixed and checked (wlcheck3/4: 17 masked steps); -r2 jobs failed in smoke (missing module e0232_build) -> exec_p2fix2 running (import check, row-writing smoke, resubmit -r3) -> on both ends: bash experiments/E-0283/code/p2/finish_p2.sh, apply the rule; q4b optc + logior (WL, VR, FRESH + stored hull; go only if WL >= hull + 2 and WL - VR >= 1.5). K1/K2 via value split re-gate (both valuable, test objections). Reply owed: probe results.
-- Batch 261215-1114-okjS closed: K1 PARK check E-0280 -> C-0391 parked (dev NATIVE-first 76.9% vs FACT-5 69.2%, n=26, not resolvable at 377); K2 First test E-0279 p1 -> HOLD (NED-Tree release expired, re-implementation accepted 3/6 < 70%: feasibility finding; n=6 only).
-- Kit 1e47c3f (12-15). gs07 4-7 + Slurm. Reply owed: none (E-0279 status in the next reply).
-- Final state for write-up (per task x model; outcomes.jsonl): E-0258 HOLD (FACT wins Qwen3-4B / 8B MAMO; ~SD elsewhere at 20-40% fewer tokens); E-0273 FACT-5 reference q4b MAMO/OptiBench, FACT-3 q8b.
-- Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
+- 19:2x G-25 (user: what rounds 3-7 still miss and how to fix it): E-0282 p1 analysis -> batch scouts/261215-1533-40UV: K1 source-derived domains RETIRED (E-0284 p1, 0 fixable rows); K2 solver certificate for NBS RETIRED (E-0285 p1, first-attempt NBS < 15%, E-0262 gains <= 0); K3 whitelist decoding: E-0283 p1 rule met only at q4b optc 6.25% -> p2 GPU First test: logior-r3 done (rc 0), optc-r3 (Slurm 1792179) running, eta ~22:55 -> on end: bash experiments/E-0283/code/p2/finish_p2.sh, then the gates' rule (go only if WL+FACT-1 >= hull + 2 and WL - VR >= 1.5; VR ties -> VR; else retire). Reply owed: K3 result.
+- Fact-checked re-solving per cell is settled (E-0273/E-0278/E-0281, audited): multi-repair reference FACT-7 q4b OptiBench, FACT-5 q4b MAMO and q8b optc, FACT-3 in the other 12 cells.
+- Kit 6a7dc1f. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
 
 ## Standing
 - Idea 1 (OR program synthesis, small models): failure causes E-0238 (tool-fixable share of wrong answers 1.7B 0.92 > 4B 0.79 >
@@ -22,6 +20,8 @@ Updated: 2026-12-15 12:2x KST (kit 1e47c3f)
   not approved); Lean missing-fact retrieval (E-0220).
 
 ## Recent
+- 12-15 batch 40UV (G-25): K1 (E-0284) and K2 (E-0285) retired at step 0; K3 at step 1 (E-0283 p2).
+- 12-15 E-0282 p1: residual after 5 rounds mostly silent wrong (46-100%); NBS accepted 17-51%; THINK solves 8-55% of misses.
 - 12-15 E-0281 done, audit pass: rounds 6-7 promote FACT-7 only in q4b OptiBench (+2.48 [+1.32,+3.80]); 0..+1.6 pt elsewhere.
 - 12-15 E-0278 done, audit pass: FACT-5 - FACT-3 >= 2 pt only q8b optc (+2.86 [+1.30,+4.95]); FACT-3 elsewhere (q4b/q8b bwor, logior, optc +0.8..+1.5; goss 0..+0.5).
 - 12-15 E-0279 HOLD (feasibility): NED-Tree vs native routes, q8b n=6: N 3/6 @3.9k, T 1/6 @14k, THINK 1/6 @11.5k; T invalid (accept 50%).
