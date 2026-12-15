@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-16 02:10 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-16 04:58 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 241 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 658.3 · claims 379 · graveyard 74 · open decisions 7
+Experiments 244 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 1 · measured GPU-h 658.9 · claims 379 · graveyard 74 · open decisions 7
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+|  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
@@ -101,6 +102,9 @@ Experiments 241 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRES
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0292](experiments/E-0292/) |  |  |  | – | – | – | – | – | 2 (1 running) |
+| [E-0291](experiments/E-0291/) |  |  |  | – | – | – | – | – | 8 |
+| [E-0290](experiments/E-0290/) |  |  |  | – | – | – | – | – | 3 |
 | [E-0289](experiments/E-0289/) |  |  |  | – | – | – | – | – | 1 |
 | [E-0288](experiments/E-0288/) |  |  |  | – | – | – | – | – | 5 |
 | [E-0287](experiments/E-0287/) |  |  |  | – | – | – | – | – | 3 |
@@ -158,9 +162,6 @@ Experiments 241 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRES
 | [E-0173](experiments/E-0173/) | Preregistration — Meaning-class mass profile and phrasing-breadth vot… | (metrics) faithful_proved_selection_rate, paired_diff_ci_lo… | small | – | ✓ | – | none | fail | 0 |
 | [E-0172](experiments/E-0172/) | Preregistration — countermodel repair versus fresh draw after the fir… | (metrics) end_to_end_gain, end_to_end_gain_ci_low, frontier… | new | – | ✓ | – | none | ? | 32 |
 | [E-0170](experiments/E-0170/) | Preregistration — premise-witness priority diagnostic on unseen theor… | (metrics) rescue_share_upper95, frontier_gain_ci_low, front… | small | – | ✓ | – | none | pass | 10 |
-| [E-0169](experiments/E-0169/) | Preregistration — Paraphrase sampling and strength-order selection wi… | (metrics) faithful_proved_selection_rate, paired_diff_ci_lo… | new | – | ✓ | – | none | fail | 23 |
-| [E-0168](experiments/E-0168/) | Preregistration — one instance question versus direct comparison | (metrics) success_gain_ci_low, success_gain, success_gain_c… | new | – | ✓ | – | none | fail | 7 |
-| [E-0167](experiments/E-0167/) | Preregistration — premise-witness priority versus first countermodel … | (metrics) success_gain_ci_low, success_gain, success_gain_c… | new | – | ✓ | – | none | fail | 14 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
@@ -270,6 +271,49 @@ Graveyard entries with a revive condition (check whether it is now met): G-0051 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261216-0408-B2fV (codex=literature claude=observations | areas: self-correction; program repair; formulation error detection; optimization modeling; test-time compute; verification
+# Batch areas (2026-12-16 04:1x; G-25 reopened by a new measurement: E-0291 p1 + two Result readings, decisions D-g25-reading)
+Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
+solver answers, accuracy vs all input + output tokens per task x model (MAMO, OptiBench corrected 127, BWOR, LogiOR, optc),
+standard no-check setting. User directions: G-25 (fix units still wrong after FACT rounds 3-7) and D-128 (which part of
+THINK's silent-wrong fixes a cheaper pipeline can take over, reasoning text saved and measured). One repair for a new
+method; no routing to THINK from the start; no gold, THINK output or reviewer information at answer time.
+Retired / tested families (need something new): two-sample agreement (E-0232), executable check + 1 retry (E-0266), stored
+NBS -> THINK replay (E-0265), spec-first (E-0267), one-edit repair (E-0269), source-derived integer domains (E-0284),
+first-attempt certificate trigger (E-0285), whitelist decoding (E-0283), plain-Python search (E-0286), joint coefficient
+binding on DET IRs (E-0287), released class hints (E-0288), activation links on DET (E-0289); 0-token API PATCH (-4..-5 pt, E-0290 p1).
+
+## Area 1 — answer-time detection and one-repair fixing of a single formulation defect in a program that runs (coefficient,
+## constraint sense, missing bound, wrong aggregation) on the units still wrong after FACT, without thinking
+## Area 2 — what THINK's correct program differs in from the persistent FACT program, and which of those differences a
+## non-thinking procedure can find from the problem text and the program alone (terminal NBS included)
+
+- Families: CHEAP; FACT-1..7 (reference round per cell: FACT-7 q4b OptiBench, FACT-5 q4b MAMO / q8b optc, FACT-3 others); FRESH; FB-1>T; THINK; DET; NATIVE-first.
+- New fact: E-0291 p1 (stored rows, 15 cells): among units wrong at the reference round, THINK solves 3.6-26 pt of all units (q8b 14-26 pt, goss BWOR 19.9, goss optc 18.8); another stored cheap arm is right on 0.6-7.4 pt (oracle, no selector); an LLM reviewer who saw THINK's correct program called 40-95% of the THINK-only rescues a single defect (20 labels per cell, hindsight); damage unmeasured.
+- New fact: E-0291 p1: persistent failures split per cell into invented API / other runtime / wrong NBS accepted / silent number (q8b optc 49/70/100/99 of 318; goss BWOR 0/0/31/92 of 123); terminal NBS 17-38% of persistent units in Qwen hard cells.
+- New fact: Codex Result reading of E-0291 (process/readings/E-0291-p1): proposes one frozen answer-time coefficient-consistency repair on gpt-oss BWOR (41 silent-number THINK rescues, 7 coefficient judgments of 20), full cell incl. initially right outputs, damage counted.
+- New fact: E-0290 p1: e x rho (name repeated after its fact) 8.9 pt q4b MAMO, 9.5 q4b OptiBench, 0.5 q8b MAMO.
+WARN: observations.md copied unordered (the PI did not prepare scouts/261216-0408-B2fV/observations.md)) | [1 gaps](scouts/261216-0408-B2fV/codex.md) (bridge 1) | [1 gaps](scouts/261216-0408-B2fV/claude.md) (bridge 1) | [claude](scouts/261216-0408-B2fV/gate_claude.md): 0 / 0 / 0 / 1<br>[codex](scouts/261216-0408-B2fV/gate_codex.md): 0 / 0 / 0 / 0 | claude: incremental 1; codex: ; split 0 | 0 |
+| 261216-0212-PypB (claude=literature codex=observations | areas: API knowledge; code generation; membership inference; training data frequency; library hallucination; tool documentation
+# Batch areas (2026-12-16 02:2x; component moved by the spent-search rule: G-25 add-on directions spent, decision row D-g25-spent)
+Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
+solver answers; deliverable D4 (CHARTER 1.1, G-13 / G-14): evidence for the story "small models' code fails on solver APIs
+they saw little in training, and checked facts fix exactly those", against a control. Authorized as a test on STORED rows
+only (CHARTER 1.3, P1): no new generations unless a gate prices one. Per task x model, never pooled.
+Out of scope: trained / specialist OR models; routing to THINK from the start. Rejected families as in the previous batch.
+
+## Area 1 — measuring a model's exposure to an API symbol without its training data: corpus frequency proxies (public code
+## counts, library version history), the model's own likelihood / surprisal of the symbol, membership-inference style signals
+## Area 2 — attributing a repair's gain to information the model lacked: per-symbol FACT-minus-FRESH gain vs exposure, with a
+## control that separates exposure from symbol difficulty, frequency in the prompt, or receiver type
+
+- Families: (1) CHEAP; (2) FACT-1..7 (fact-checked re-solve rounds); (3) FRESH (new draw, same budget); (4) FRAME (format-only control, E-0264); (5) THINK.
+- New fact: E-0264 (audited): Qwen3-4B MAMO FACT-1 - FRAME-1 +17.9 pt (missing-member failures); q8b +6.0 HOLD; facts' truth not isolated.
+- New fact: E-0282 p1: about half of MAMO / OptiBench invention rounds repeat a flagged symbol (Solver.INFINITY recurs 232 times after its fact); optc / LogiOR mostly new symbols each round.
+- New fact: E-0283 p2: whitelist decoding barely lowers first-pass invented members (219/384 q4b optc) - receivers untyped.
+- New fact: E-0258 stored rows hold per-unit failing symbols, facts and outcomes for CHEAP, FACT-1..3, FRESH on 5 tasks x 3 models x 3 seeds; E-0273/E-0278/E-0281 extend FACT to 7 rounds.
+WARN: only 8 papers in the slice (< 10): consider a literature reader first
+WARN: observations.md copied unordered (the PI did not prepare scouts/261216-0212-PypB/observations.md)) | [1 gaps](scouts/261216-0212-PypB/codex.md) (bridge 1) | [1 gaps](scouts/261216-0212-PypB/claude.md) (bridge 1) | [claude](scouts/261216-0212-PypB/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261216-0212-PypB/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 1; codex: ; split 0 | 0 |
 | 261216-0010-Cou3 (codex=literature claude=observations | areas: problem comprehension; quantity extraction; unit consistency; entity linking; semantic parsing; optimization modeling
 # Batch areas (2026-12-16 00:2x; user direction G-25: fix what 3-7 fact-checked re-solve rounds still miss; D-119, D-128)
 Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
@@ -474,7 +518,7 @@ nlp_data/rloop_raw/E-0258/raw):
   the fact block's 4B MAMO gain is on missing-member crashes, not silent errors.) | [1 gaps](scouts/261214-1905-RSWS/codex.md) (bridge 1) | [1 gaps](scouts/261214-1905-RSWS/claude.md) (bridge 1) | [claude](scouts/261214-1905-RSWS/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261214-1905-RSWS/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 2; codex: ; split 0 | 0 |
 | 261206-0006-novelty | – | [0 gaps](scouts/261206-0006-novelty/claude.md) | – | – | 0 |
 
-Last 30 batches: 16 gate verdicts, 0 PASS, 0 candidates the two gates split on, 4 adopted.
+Last 30 batches: 19 gate verdicts, 0 PASS, 0 candidates the two gates split on, 4 adopted.
 
 Adopted claims by gate class: 
 
@@ -482,6 +526,9 @@ Adopted claims by gate class:
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0292](experiments/E-0292/) |  | – | – | – | 0.04 |
+| [E-0291](experiments/E-0291/) |  | – | – | – | 0.00 |
+| [E-0290](experiments/E-0290/) |  | – | – | – | 0.53 |
 | [E-0289](experiments/E-0289/) |  | – | – | – | 0.00 |
 | [E-0288](experiments/E-0288/) |  | – | – | – | 0.00 |
 | [E-0287](experiments/E-0287/) |  | – | – | – | 0.00 |

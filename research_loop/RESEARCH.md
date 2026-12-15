@@ -3,9 +3,8 @@
 Updated: 2026-12-16 02:1x KST (kit a19a7ff)
 
 ## Now
-- G-25 reopened (04:1x): E-0291 p1 + both readings agree: an opportunity exists (THINK-only rescues 3.6-26 pt; single-defect share is hindsight-labelled), no method yet -> batch B2fV scouts done 04:14: K1 thinking-mode activation steer vs budgeted thinking (claude), K2 contrastive decoding against the failed formulation (codex) -> attacks done (K1: budgeted THINK + one FACT repair omitted; K2: DET-first omitted, no trigger for silent wrong) -> answers running 04:2x. D-g25-spent superseded (G-25 not closed).
-- E-0290 p2 (D4 PypB K2, name-free fact display, q4b MAMO): Slurm 1800176 on n81, eta 05:30; then analysis (code/p2_analyze.py) by a follow-up call.
-- Moved component (spent-search rule): D4 API-exposure evidence on stored rows -> batch scouts/261216-0212-PypB scouts done 02:19: K1 does naming the invalid symbol in the fact cause its reuse (codex), K2 why facts are ignored: missing knowledge vs look-alike prior vs priming (claude) -> attacks done 02:22 (K1: FRESH baseline + production-wording arm missing; K2: priming WIN can come from the valid name gaining, not the invalid one) -> answers 02:35 (K1 + FRESH baseline, production wording; K2 now a method contest FACT vs placeholder vs BAN + 0-token PATCH) -> gates 02:59: K1 not adopted (claude regate: repair settled, not D4 evidence); K2 First test E-0290 p1 step 0 (headroom e x rho + 0-token PATCH on stored FACT-1 rows, CPU) running.
+- G-25 reopened (04:1x): E-0291 p1 + both readings agree: an opportunity exists (THINK-only rescues 3.6-26 pt; single-defect share is hindsight-labelled), no method yet -> batch B2fV scouts done 04:14: K1 thinking-mode activation steer vs budgeted thinking (claude), K2 contrastive decoding against the failed formulation (codex) -> attacks done (K1: budgeted THINK + one FACT repair omitted; K2: DET-first omitted, no trigger for silent wrong) -> answers 04:24: K2 dropped by its author; K1 value split -> regate: both moderate, test objections -> First test E-0292 p1 (activation write vs budgeted THINK, q8b MAMO dev 128; step 0 reproduces the paper first; <= 2 GPU-h) started 04:4x. D-g25-spent superseded (G-25 not closed).
+- E-0290 retired (name removal = FACT-1; reading agrees). D4 batch PypB closed, 0 adoptions; leads: named+ban +3.2 pt at equal tokens (q4b MAMO), receiver-specific suppression.
 - FACT reference per cell settled (E-0273/0278/0281, audited): FACT-7 q4b OptiBench; FACT-5 q4b MAMO, q8b optc; FACT-3 other 12.
 - Kit bb03733. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
 
@@ -23,6 +22,7 @@ Updated: 2026-12-16 02:1x KST (kit a19a7ff)
   not approved); Lean missing-fact retrieval (E-0220).
 
 ## Recent
+- 12-16 E-0290 (batch PypB K2): name-free fact display retired on q4b MAMO; batch PypB 0 adoptions.
 - 12-16 E-0288 p1 (batch Cou3 K2): released class hints in between (= same-length generic checklist); batch Cou3 0 adoptions.
 - 12-16 E-0289 p1 (batch Cou3 K1): activation-link compilation retired on q8b MAMO (0 of 15 DET misses involve a link).
 - 12-16 E-0287 p1 (batch Mw2G K2): joint coefficient binding retired (U 2.3 < 3 pp; 24 of 34 DET misses structurally broken).
