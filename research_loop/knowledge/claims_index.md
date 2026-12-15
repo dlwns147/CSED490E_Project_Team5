@@ -378,6 +378,7 @@
 - C-0388 · killed · Part A, G-23/G-24 · Paired executed-accuracy difference (pt) vs the strongest eligible recipe or mixture at the same charged mean tokens, full Qwen3-8B MAMO cell
 - C-0389 · parked · Part A, G-23/G-24 · DET accuracy minus H2(c_DET) per task x model, E-0267 eval IDs seed 1
 - C-0390 · parked · Part A, G-23/G-24 (IR + deterministic lowering past LP/MILP) · NATIVE->FB minus DET->FB (paired) and NATIVE->FB minus stored hull at matched tokens, per OptiBench x model, E-0267 eval IDs seeds 1-3
+- C-0391 · parked · Part A, G-23/G-24 (IR + deterministic lowering past LP/MILP) · final cascade accuracy difference vs strongest affordable alternative at matched cost, q8b, 377 corrected-key OptiBench IDs
 - G-0001 · graveyard · 0/57 in both arms, U −0.81 [−1.54, −0.11]; reduction artifacts used in only 12% of sessions · revive_if: a diagnostic shows a correct-but-slow fraction ≥ 20% of the never-solved set AN…
 - G-0002 · graveyard · 0 hits in 84 eligible replays; the registered DROP screen was met · revive_if: the 98 context-error replays are repaired and still show ≥ 3 hits
 - G-0003 · graveyard · failed the registered 3-net-success gate and the prospective replication · revive_if: a statement/checker-validated hard set exists on which the OWN arm is < 5% and …

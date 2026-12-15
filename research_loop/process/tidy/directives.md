@@ -4,25 +4,31 @@
 > Tidied at every hourly check: overlapping entries merged into one (`merged D-a, D-b — <rule>`), Active <= 3 KB.
 
 ## Active
-- D-115 · 12-15 KST · all · merged D-004, D-027, D-039 — methods paper only, novelty from full reading of the closest work, math model per hypothesis; accuracy AND tokens ("토큰 사용량도 같이 비교하라고") vs measured baselines (+ active params x tokens, GPU / CPU s), same accounting for every arm, never redefine a cost post hoc; per task x model, never a pooled average ("평균을 보이지말고"); read tokens, logits, finish reasons.
-- D-006 · 12-01/05 · all · Codex read-only: never runs code, measures or labels.
-- D-009 · 11-18/05 · all · never edit docs/progress/**, paper/**, proposals, other sessions' preregs; git: dlwns147, named files, no raw results / keys.
-- D-116 · 12-15 KST · PI, exec · merged D-054, D-108(2) — one repair for new runs ("여러번 고치지 말라고 일단").
-- D-117 · 12-15 KST · all · merged D-060, D-064, D-074, D-113, D-114 — weights only at /SSD/huggingface/<org>/<name>; GPUs: gs07 4-7 + shared Slurm ("slurm써도됨"), no cap on own pending nlp_ jobs ("4개 제한 도 풀어"); a GPU only at < 1 GB used; never touch others' containers, files, processes, GPUs or other projects' jobs (qt_*, aqrl_*); every task removes our temp files, caches, logs, remote copies.
-- D-062 · 12-07 KST · PI, exec · executor problems: fix and continue if the design is unchanged (log a deviation); else stop, other lanes run.
-- D-098 · 12-08 KST · PI · no slide work ("슬라이드 작업은 무시하셈").
-- D-105 · 12-13 KST · PI, exec · at most 2 of this project's model calls at once on this login node ("프로세스 제한 걸게 한 2개 정도로").
-- D-110 · 12-14 KST · scout, gate · lead "route hard problems to THINK from the start" dropped ("이건 버리셈").
-- D-111 · 12-14 KST · PI, exec · find which part of THINK's silent-wrong fixes a cheaper pipeline can take over (reasoning text saved and measured).
-- D-112 · 12-14 KST · PI · use Codex wherever the process calls for it, no throttling for its window ("코덱스 걍쓰라고").
-- D-118 · 12-15 KST · PI, scout, gate · "필요하면 기존 아이디어 중에 좀 유망했던거 다시 프로세스 밟아봐"
-  - PI reading: pick earlier promising ideas (held, parked, not adopted) whose blocker new evidence (E-0268: deterministic lowering works on MAMO) may change; each goes through the value gate as a PI candidate with that evidence (PROCESS step 1 "Continuations"), never straight to GPU.
-- D-119 · 12-15 KST · PI, scout · "코덱스를 같이 쓰든가 해 너만 제안하지 말고"
-  - PI reading: idea selection / proposal steps run on both Codex and Claude (independent, blind to each other), never Claude alone; the revisit (D-118) gets a Codex reader on the same packet.
-- D-120 · 12-15 KST · PI, exec · "GPU 가 남으면 5회까지 반복한거 실험해볼래? 어떻게 생각하는지"
-  - PI reading: user-assigned baseline (no value gate), exception to D-116 for this measurement only: extend E-0258 FACT re-solve rounds to 5 (rounds 4-5 on units still visibly failing after the stored round 3), Qwen3-4B / 8B, MAMO + OptiBench, seeds 1-3, on idle GPUs (lowest priority after E-0271 / E-0272). New methods stay one repair.
+- D-121 · 2026-12-15 · all · merged D-115, D-006, D-009, D-117 — methods paper only; novelty from full reading of the closest work; math model per hypothesis; accuracy AND tokens vs measured baselines (+ active params x tokens, GPU / CPU s), same accounting for every arm, never redefine a cost post hoc; per task x model, never a pooled average; read tokens, logits, finish reasons. Codex read-only: never runs code, measures or labels. Never edit docs/progress/**, paper/**, proposals, other sessions' preregs; git: dlwns147, named files, no raw results / keys. Weights only at /SSD/huggingface/<org>/<name>. GPUs: gs07 4-7 + shared Slurm allowed, no cap on own pending nlp_ jobs; a GPU only at < 1 GB used; never touch others' containers, files, processes, GPUs or other projects' jobs (qt_*, aqrl_*); every task removes our temp files, caches, logs, remote copies.
+- D-122 · 2026-12-15 · PI · merged D-098, D-112 — no slide work; use Codex wherever the process calls for it, no throttling for its window.
+- D-123 · 2026-12-15 · PI, exec · merged D-116, D-062, D-111, D-120 — new runs get one repair only. Exception (user-assigned baseline, no value gate, this measurement only): extend E-0258 FACT re-solve rounds to 5 (rounds 4-5 on units still visibly failing after stored round 3), all five tasks (MAMO, OptiBench, BWOR, LogiOR, optc) x Qwen3-4B / 8B and gpt-oss-20b, seeds 1-3 (E-0273 + E-0278); new methods stay one repair. Executor problems: fix and continue if the design is unchanged (log a deviation); else stop, other lanes run. Find which part of THINK's silent-wrong fixes a cheaper pipeline can take over (reasoning text saved and measured).
+- D-124 · 2026-12-15 · PI, scout, gate · merged D-110, D-118, D-119 — lead "route hard problems to THINK from the start" is dropped (not a candidate, not given to scouts). Revisit earlier promising ideas (held, parked, not adopted) whose blocker new evidence (E-0268: deterministic lowering works on MAMO) may change; each goes through the value gate as a PI candidate with that evidence (PROCESS step 1 "Continuations"), never straight to GPU. Idea selection / proposal steps run on both Codex and Claude (independent, blind to each other), never Claude alone; the revisit gets a Codex reader on the same packet.
+- D-125 · 2026-12-15 · PI · "왜 아이디어 진행을 나한테 묻는거임? ... 깃 푸시도 왜물어보는거?" — do not ask the user before starting the next batch / question or before commit+push; decide by PROCESS.md. Push = `python3 research_loop/export.py` + `git add -f research_loop` + commit (dlwns147) + push, never `git add -A` in the team repo.
+- D-105 · 2026-12-13 (corrected 12-15) · PI · "여기는 프로세스 제한 걸게 한 2개 정도로" / "내가 키트 진행을 2개 제한하라했지 태스크를 2개로 제한허라 했냐?" — at most 2 kit runs (research-loop projects) at once on this login node; no limit on the tasks inside one (model calls, executors, reviews, jobs run in parallel up to scripts/slots.py limits).
+- D-127 · 2026-12-15 · PI, exec · "5회 결과 보고 think 까지 토큰이 더 남았으면 6회 7회도 해봐" — after the 5-round results: per task x model cell whose FACT-5 mean in+out tokens are below THINK's, extend FACT re-solve rounds to 6 and 7 (same harness and rule; exception to one repair, this measurement only).
 
 ## Retired
+- D-115 · 12-15 KST · all · merged D-004, D-027, D-039 — methods paper only, novelty from full reading of the closest work, math model per hypothesis; accuracy AND tokens ("토큰 사용량도 같이 비교하라고") vs measured baselines (+ active params x tokens, GPU / CPU s), same accounting for every arm, never redefine a cost post hoc; per task x model, never a pooled average ("평균을 보이지말고"); read tokens, logits, finish reasons. — merged into D-121
+- D-006 · 12-01/05 · all · Codex read-only: never runs code, measures or labels. — merged into D-121
+- D-009 · 11-18/05 · all · never edit docs/progress/**, paper/**, proposals, other sessions' preregs; git: dlwns147, named files, no raw results / keys. — merged into D-121
+- D-116 · 12-15 KST · PI, exec · merged D-054, D-108(2) — one repair for new runs ("여러번 고치지 말라고 일단"). — merged into D-123
+- D-117 · 12-15 KST · all · merged D-060, D-064, D-074, D-113, D-114 — weights only at /SSD/huggingface/<org>/<name>; GPUs: gs07 4-7 + shared Slurm ("slurm써도됨"), no cap on own pending nlp_ jobs ("4개 제한 도 풀어"); a GPU only at < 1 GB used; never touch others' containers, files, processes, GPUs or other projects' jobs (qt_*, aqrl_*); every task removes our temp files, caches, logs, remote copies. — merged into D-121
+- D-062 · 12-07 KST · PI, exec · executor problems: fix and continue if the design is unchanged (log a deviation); else stop, other lanes run. — merged into D-123
+- D-098 · 12-08 KST · PI · no slide work ("슬라이드 작업은 무시하셈"). — merged into D-122
+- D-110 · 12-14 KST · scout, gate · lead "route hard problems to THINK from the start" dropped ("이건 버리셈"). — merged into D-124
+- D-111 · 12-14 KST · PI, exec · find which part of THINK's silent-wrong fixes a cheaper pipeline can take over (reasoning text saved and measured). — merged into D-123
+- D-112 · 12-14 KST · PI · use Codex wherever the process calls for it, no throttling for its window ("코덱스 걍쓰라고"). — merged into D-122
+- D-118 · 12-15 KST · PI, scout, gate · "필요하면 기존 아이디어 중에 좀 유망했던거 다시 프로세스 밟아봐" — merged into D-124
+  - PI reading: pick earlier promising ideas (held, parked, not adopted) whose blocker new evidence (E-0268: deterministic lowering works on MAMO) may change; each goes through the value gate as a PI candidate with that evidence (PROCESS step 1 "Continuations"), never straight to GPU.
+- D-119 · 12-15 KST · PI, scout · "코덱스를 같이 쓰든가 해 너만 제안하지 말고" — merged into D-124
+  - PI reading: idea selection / proposal steps run on both Codex and Claude (independent, blind to each other), never Claude alone; the revisit (D-118) gets a Codex reader on the same packet.
+- D-120 · 12-15 KST · PI, exec · "GPU 가 남으면 5회까지 반복한거 실험해볼래? 어떻게 생각하는지" — merged into D-123
+  - PI reading: user-assigned baseline (no value gate), exception to D-116 for this measurement only: extend E-0258 FACT re-solve rounds to 5 (rounds 4-5 on units still visibly failing after the stored round 3), all five tasks x Qwen3-4B / 8B and gpt-oss-20b, seeds 1-3, on idle GPUs (lowest priority after E-0271 / E-0272). New methods stay one repair.
 
 <!-- moved 12-15 hourly tidy (kit ce923ba); verbatim; merged / done -->
 - D-004 · 11-06/26 · PI, scout, gate · (wording not recorded)
@@ -52,10 +58,6 @@
 - D-104 · 12-13 KST · PI, exec · "재봐 일단" (on E-0264, the frame-only control of E-0258's information effect)
   - PI reading: run E-0264 via the kit steps; one re-solve round only (D-054 holds while decisions D-repairs is open)
 
-- D-105 · 12-13 KST · PI, exec · "여기는 프로세스 제한 걸게 한 2개 정도로"
-  - PI reading: on this login node at most 2 of this project's model calls (claude -p / codex exec) at once
-    (process/kit_site.sh RLOOP_MAX_CALLS_PROJECT=2); running calls finish, new ones wait for a slot
-
 - D-106 · 12-13 KST · PI, all · "263 닫고 D-099 이거도 무시하셈 실험 진행하고"
   - PI reading: E-0263 closed (not run); D-099 ("no more experiments") retired; experiments proceed via the kit steps
 
@@ -84,7 +86,7 @@
 
 - D-114 · 12-14 KST · PI, exec · "4개 제한 도 풀어"
   - PI reading: the limit of 4 own pending nlp_ Slurm jobs (D-046) is lifted; submit as many shards as the work needs (still never touch other projects' jobs).
-  - (12-15) D-004, D-027, D-039 merged into D-115; D-054, D-108(2) into D-116; D-060, D-064, D-074, D-113, D-114 into D-117; D-006, D-009, D-062, D-098, D-105, D-110, D-111, D-112 restated short in Active; D-103, D-104, D-106, D-107, D-108(1,3), D-109 done (assignments completed).
+  - (12-15) D-004, D-027, D-039 merged into D-115; D-054, D-108(2) into D-116; D-060, D-064, D-074, D-113, D-114 into D-117; D-006, D-009, D-062, D-098, D-110, D-111, D-112 restated short in Active; D-103, D-104, D-106, D-107, D-108(1,3), D-109 done (assignments completed).
 
 ### Superseded (consolidation 2026-12-13, kit cc6bce0)
 - D-099 · 12-08 KST · PI, exec · "시간없어서실험은이제더못돌림" — superseded by D-106 (12-13)

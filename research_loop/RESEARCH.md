@@ -1,16 +1,13 @@
 # RESEARCH.md — POSTECH NLP (PI state page; rewritten, not appended; <= 5 KB)
 
-Updated: 2026-12-15 05:1x KST (kit ca72b0d)
+Updated: 2026-12-15 12:2x KST (kit 1e47c3f)
 
 ## Now
-- 12-15 D-111/G-24: batch 261215-0410-IRlw closed, no locked test: K1 retired (records), K2 ended at the review round cap (E-0276 review: cascade estimand, claim scope, solver envelope; C-0390 parked, not refuted). Lead for the next batch: K2 redesigned (cascade outcome estimand, common solver envelope, routing-only claim; dev 8/18 vs 0/18). Key check: 75/202 E-0267 OptiBench IDs are outside the corrected-key keep list and score far lower (E-0273 FACT-3 20-24% vs 37-57%); E-0273 decisions hold on kept IDs; earlier OptiBench absolute levels include them. Next: no experiment active; asked the user whether to start a new batch (leads: K2 redesign on corrected-key OptiBench; keep-list audit of earlier OptiBench verdicts). E-0273 closed (audit pass): multi-repair reference = FACT-5 for q4b (MAMO, OptiBench), FACT-3 for q8b. Reply owed: Korean status.
-- Kit ca72b0d (12-15). gs07 is the working site.
-  Gap: process/site_status.sh checks only storage, so `watch.py --lanes` says "all our lanes busy" even with gs07 GPUs 0-7 free;
-  add a gs07 GPU line (executor, small) before the next GPU experiment.
-- Final state for write-up (per task x model; outcomes.jsonl): E-0258 HOLD (FACT wins Qwen3-4B / 8B MAMO; ~SD elsewhere at 20-40%
-  fewer tokens; DAG++ ~ CHEAP; gpt-oss THINK medium = baseline); information effect FACT-k - FRESH-k positive on Qwen MAMO /
-  OptiBench, ~0 on gpt-oss; E-0259 facts-in-THINK: 1 WIN (q4b OptiBench), costly; E-0260 THINK gains mostly API correctness;
-  E-0261 keep FACT selection; EvoR = closest related work (no direct comparison).
+- 12-15 12:3x E-0278 (FACT rounds 4-5, remaining 11 cells): all 7 jobs done, finalize.done, score.py lock_ok; reference FACT-5 only in q8b optc (+2.86 [+1.30,+4.95]), else FACT-3 -> blind audit_1 (cx) running -> answer findings in report.md, close, report 5 tasks x 3 models with E-0273.
+- E-0281 (D-127: rounds 6-7 in cells with FACT-5 tokens < THINK): prereg locked (baseline brief); exec_1 running (pid 3292414) -> smoke ok -> launch check -> launch E-0273 cells; E-0278 cells after its finalize.done.
+- Batch 261215-1114-okjS closed: K1 PARK check E-0280 -> C-0391 parked (dev NATIVE-first 76.9% vs FACT-5 69.2%, n=26, not resolvable at 377); K2 First test E-0279 p1 -> HOLD (NED-Tree release expired, re-implementation accepted 3/6 < 70%: feasibility finding; n=6 only).
+- Kit 1e47c3f (12-15). gs07 4-7 + Slurm. Reply owed: none (E-0279 status in the next reply).
+- Final state for write-up (per task x model; outcomes.jsonl): E-0258 HOLD (FACT wins Qwen3-4B / 8B MAMO; ~SD elsewhere at 20-40% fewer tokens); E-0273 FACT-5 reference q4b MAMO/OptiBench, FACT-3 q8b.
 - Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
 
 ## Standing
@@ -26,6 +23,8 @@ Updated: 2026-12-15 05:1x KST (kit ca72b0d)
   not approved); Lean missing-fact retrieval (E-0220).
 
 ## Recent
+- 12-15 E-0279 HOLD (feasibility): NED-Tree vs native routes, q8b n=6: N 3/6 @3.9k, T 1/6 @14k, THINK 1/6 @11.5k; T invalid (accept 50%).
+- 12-15 E-0277 corrected-key re-score: no registered decision changed.
 - 12-15 E-0273 done, audit pass (D-120 baseline): FACT-5 - FACT-3 q4b MAMO +4.37, OptiBench +3.80 (-> FACT-5 reference); q8b MAMO +1.58, OptiBench +0.83 (-> FACT-3).
 - 12-15 K2 (native SCIP lowering of nonlinear IR): dev go (E-0274 p1: 8/18 vs fallback 0/18), confirmatory E-0275/E-0276 ended at the review round cap, not run; C-0390 parked.
 - 12-15 E-0269 retired: one-edit repair reaches gold in 2/14 finite-wrong q8b MAMO units; oracle -12.1 pt vs hull.

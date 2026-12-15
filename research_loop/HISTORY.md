@@ -1,13 +1,16 @@
 # rloop — history
 
-Updated 2026-12-15 10:22 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-15 12:30 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 228 · closed 63 (? 1, abandoned 7, diagnostic 1, done 2, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 648.6 · claims 378 · graveyard 74 · open decisions 6
+Experiments 233 · closed 63 (? 1, abandoned 7, diagnostic 1, done 2, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 1 · measured GPU-h 652.5 · claims 379 · graveyard 74 · open decisions 6
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+|  | [None](experiments/None/) | **** |  /  |  |
+|  | [None](experiments/None/) | **** |  /  |  |
+|  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** | hold (des… / hold |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
@@ -89,6 +92,11 @@ Experiments 228 · closed 63 (? 1, abandoned 7, diagnostic 1, done 2, done (FRES
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0281](experiments/E-0281/) | FACT re-solve rounds 6-7 where FACT-5 is still cheaper than THINK (al… | per eligible task x model, accuracy and mean charged in+out… | small (round loop extended in the E-0258 harness; round seed = (100 r + s) x 1000 + crc32(id) % 997, the E-0258 formula as stored; task-specific execution limits as E-0258 (MAMO 60 s CPU, OptiBench as stored); sandbox without RLIMIT_NPROC = registered local variant (gs07 shared-account limit, E-0266 p5), labelled in every row; checkpoint / runtime: the loaded weights are verified against the Hugging Face LFS hashes, while the E-0258 checkpoint is known only by its path and its runtime was not recorded, so rounds 4-5 are a registered local variant of the E-0258 harness (labelled `local_variant` in every new row; rounds 1-3 stay the stored rows).; q8b serving for rounds 4-5: vLLM max-model-len 20480, gpu-memory-utilization 0.85 on RTX 3090 24 GB (E-0258 source: 40960 / 0.92, which does not fit 24 GB with the Qwen3-8B weights), part of the same local variant; any prompt over 20480 tokens is a counted `context_overflow` no-output row, reported per task x seed x round.) | – | ✓ | running | – | – | 4 (1 running) |
+| [E-0280](experiments/E-0280/) |  |  |  | – | – | – | – | – | 1 |
+| [E-0279](experiments/E-0279/) |  |  |  | – | – | – | – | – | 4 |
+| [E-0278](experiments/E-0278/) | FACT re-solve rounds 4-5 on the remaining cells: Qwen3-4B / 8B on BWO… | per task x model, accuracy and mean charged in+out tokens o… | small (round loop extended in the E-0258 harness; round seed = (100 r + s) x 1000 + crc32(id) % 997, the E-0258 formula as stored; task-specific execution limits as E-0258 (MAMO 60 s CPU, OptiBench as stored); sandbox without RLIMIT_NPROC = registered local variant (gs07 shared-account limit, E-0266 p5), labelled in every row; checkpoint / runtime: the loaded weights are verified against the Hugging Face LFS hashes, while the E-0258 checkpoint is known only by its path and its runtime was not recorded, so rounds 4-5 are a registered local variant of the E-0258 harness (labelled `local_variant` in every new row; rounds 1-3 stay the stored rows).; q8b serving for rounds 4-5: vLLM max-model-len 20480, gpu-memory-utilization 0.85 on RTX 3090 24 GB (E-0258 source: 40960 / 0.92, which does not fit 24 GB with the Qwen3-8B weights), part of the same local variant; any prompt over 20480 tokens is a counted `context_overflow` no-output row, reported per task x seed x round.) | – | ✓ | done | kill | ? | 16 |
+| [E-0277](experiments/E-0277/) | OptiBench corrected-key re-score of stored verdicts (fact probe) | the one quantity this run estimates (used to find duplicate… | new | – | – | – | – | – | 0 |
 | [E-0276](experiments/E-0276/) | Native global-solver lowering of the model's nonlinear IR vs DET->FAL… | primary R, per OptiBench x model: on eligible units (DET gi… | small (E-0274 code/native.py, irlower.py, replay.py frozen; IR generation harness of E-0268 on eval IDs; LLM-REF prompt + one worked example; clean-runner re-execution of stored control code). | ✓ | – | – | – | – | 0 |
 | [E-0275](experiments/E-0275/) | Native global-solver lowering of the model's nonlinear IR vs DET->FAL… | primary R, per OptiBench x model: on eligible units (DET gi… | small (E-0274 code/native.py, irlower.py, replay.py frozen; IR generation harness of E-0268 on eval IDs; LLM-REF prompt + one worked example; clean-runner re-execution of stored control code). | ✓ | – | – | – | – | 3 |
 | [E-0274](experiments/E-0274/) |  |  |  | – | – | – | – | – | 1 |
@@ -144,17 +152,13 @@ Experiments 228 · closed 63 (? 1, abandoned 7, diagnostic 1, done 2, done (FRES
 | [E-0163](experiments/E-0163/) | Preregistration — Paired Part P proof baseline suite | (question) Does net repair from one critique and one rewrit… | new | – | ✓ | – | hold | pass | 15 |
 | [E-0162](experiments/E-0162/) | Preregistration — TTRL-style majority-reward RL versus the frozen fro… | (metrics) acc_excess_ub95, acc_excess_lb95, cond_cov_reward… | new | – | ✓ | – | – | – | 0 |
 | [E-0161](experiments/E-0161/) | Preregistration — L1-style length RL versus the frozen frontier (pilo… | (metrics) acc_excess_ub95, acc_excess_lb95, acc_excess | new | – | ✓ | – | – | – | 0 |
-| [E-0159](experiments/E-0159/) | Preregistration — Part A answering frontier | (question) Which measured no-check policies supply reusable… | new | – | ✓ | – | none | ? | 21 |
-| [E-0158](experiments/E-0158/) | Preregistration — Verify the supply of computed case splits | (question) Can one existing benchmark furnish 90 eligible e… | new | – | ✓ | – | none | ? | 8 |
-| [E-0157](experiments/E-0157/) | Preregistration — Joint-lateness gate against the restart-to-voting f… | (metrics) d_chord_ci_high, d_chord_ci_low, d_front_ci_low, … | small | – | ✓ | – | none | fail | 11 |
-| [E-0156](experiments/E-0156/) | Preregistration — Reveal a computed value before program revision | (question) Does revealing the computed value raise accuracy… | new | – | ✓ | – | none | fail | 0 |
-| [E-0155](experiments/E-0155/) | Preregistration — Joint-lateness abstention replay | (metrics) capture_ci_low, adv_frontier_ci_low, capture_ci_h… | small | – | ✓ | – | none | fail | 1 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
 | Claim | Kind | Status | Gate class | Title |
 |---|---|---|---|---|
-| | | | | (97 older ones not shown: knowledge/claims.jsonl) |
+| | | | | (98 older ones not shown: knowledge/claims.jsonl) |
+| C-0391 | solution | parked | strong (Codex) / moderate (Claude), after value split re-gate | Native SCIP lowering before code fallback raises final OptiBench accuracy at matched cost (Qwen3-8B, correcte… |
 | C-0390 | solution | parked | strong (Codex, strawman-rival REJECT answered by First test) / moderate (Claude PARK) | Native global-solver lowering of the model's nonlinear IR (NATIVE->FALLBACK) beats DET->FALLBACK and the stor… |
 | C-0389 | solution | parked | strong (Codex) / moderate (Claude) | Model-written scalar IR + deterministic lowering beats the one-repair frontier (Qwen3-4B/8B MAMO) |
 | C-0387 | hypothesis | hypothesized | not gated | Executable assignment check + one fresh retry for silent wrong OR programs (small models) |
@@ -234,7 +238,6 @@ Experiments 228 · closed 63 (? 1, abandoned 7, diagnostic 1, done 2, done (FRES
 | C-0190 | hypothesis | parked | not gated | Second-reminder restart beats termination-triggered RESTART |
 | C-0185 | hypothesis | hypothesized | not gated | Proof policy contrasts limited by within-problem noise |
 | C-0180 | hypothesis | parked | not gated | Late continuation failures are reader artifacts |
-| C-0179 | hypothesis | parked | not gated | Forced completion recovers correct answers at the cut |
 
 Graveyard entries with a revive condition (check whether it is now met): G-0051 (One benchmark supplies an independently reviewable manifest with at least 90 el…); G-0052 (A run with a meaning-preserving grader finds at least 30 theorems that have bot…); G-0053 (A measured theorem family shows that at least 10% of countermodel survivors fai…); G-0054 (The wording collision-ratio run for C-0318 shows a cross-to-within wrong-collis…); G-0055 (A run on at least 40 eligible premise-set clusters, or a countermodel-filtered …); G-0056 (A different translator or symbol scaffold yields a median of at least 5 effecti…); G-0057 (A source-aligned comparison of premises and goals (not whole-statement implicat…); G-0058 (Blind adjudication of the archived probability sample, or a design-preserving e…); G-0059 (A complete ordered stream of geometry survivors exists, and measuring it shows …); G-0060 (A different translator, theorem family or counterexample presentation shows on …); G-0061 (A new geometry fragment or translator yields a panel on which a real-arithmetic…); G-0062 (the analysis shows the kill row misread the result); G-0063 (Independent calibration on fully logged Project Euler submissions with a direct…); G-0064 (A verified live serving setup and an independent proof pool make the preregiste…); G-0065 (the analysis shows the kill row misread the result); G-0067 (Veto-screened early stopping is shown on or above the plain fixed-k plurality f…); G-0071 (a deterministic serving setup resolves LIVE minus INV-EMPTY above +0.03, or a t…); G-0072 (a translator whose fresh draws after a refutation are faithful at a measurable …); G-0073 (the cheap-branch failure rate drops enough that most hard-task items agree with…); G-0074 (a renderer that states the corrective fact (e.g. the legal overloads from the t…)
 
@@ -250,7 +253,7 @@ Graveyard entries with a revive condition (check whether it is now met): G-0051 
 
 **open** (45): C-0172 Decision value of submission-reminder history; C-0267 Gap G1 (PI, 2026-12-04; context/papers/literature_2026-12-04; C-0268 Gap G2 (PI, 2026-12-04): generate-versus-verify budget split; C-0269 Gap G3 (PI, 2026-12-04): compute-in-code versus compute-in-t; C-0270 Gap G4 (PI, 2026-12-04): stopping and abstention with a cert; C-0290 Baseline suite B0 (PI 2026-12-04: 'are you measuring baselin; C-0293 Baseline suite B0-B (PI 2026-12-05, split from T15 so it run; C-0294 Baseline suite B0-P (PI 2026-12-05, split from T15 so it run; C-0297 Measure the proof baseline frontier; C-0299 Part P formal track PF1 (PI 2026-12-05, extends the teammate; C-0300 Part P formal track PF2 (PI 2026-12-05, extends the teammate; C-0301 Part P formal track GF3 (PI 2026-12-05; context/teammate_for; C-0332 Adjudicated supply for the paired proof panel; C-0333 Gap G5 (PI 2026-12-05, Part A computation; context/pi_gaps_2; C-0334 Gap G6 (PI 2026-12-05, Part P natural-language proofs; conte; C-0335 Gap GF4 (PI 2026-12-05, Part P formal; context/pi_gaps_2026-; C-0336 Adam's first step wastes few-step RL's KL; C-0337 Grammar-constrained decoding shifts formal translation meani; C-0338 Forking tokens decide Lean translation faithfulness; C-0341 Ambiguous gold answers penalize sharpened models; C-0342 Length RL erases long-solution problems from coverage; C-0343 Do statement translation errors compose per hypothesis?; C-0351 Admitted proof gaps in thinking trigger continuation; C-0379 gpt-oss-20b plus veto in the teammate's route; C-0381 Lean statements over the teammate's definitions
 
-**parked** (113): C-0285 Valid three-seed test shrinks calibration set; C-0288 Real cap losses cluster within problems; C-0289 Joint-lateness abstention for parallel attempts; C-0298 Net proof repairs beat extra generation; C-0302 Strength-order selector over Lean-proved translations; C-0303 Paraphrase sampling for faithful formal translation; C-0305 One source-grounded question on disagreeing instances; C-0306 Premise-witness priority after countermodel veto; C-0316 Wrong-meaning mass concentrates on one class; C-0317 Phrasing-breadth vote over proved translations; C-0318 Paraphrasing decorrelates wrong translation meanings; C-0319 Scaffold varies wrong meanings more than wording; C-0320 Wrong translation meanings are diffuse; C-0322 Non-thinking resampling under a countermodel veto; C-0326 Countermodel veto removes the repeated wrong meaning; C-0327 Premise-conditioned witness search for veto; C-0344 Worked-example mismatches guide independent replacements; C-0345 Proof write-out signals productive extra tokens; C-0347 Label-free finish-short RL on accuracy-tokens plane; C-0356 Veto-screened early stopping beats matched fixed budgets; C-0364 Voting after veto beats first survivor; C-0377 Dual agreement separates right from wrong answers; C-0378 One general construction program serves four instances; C-0389 Model-written scalar IR + deterministic lowering beats the one-repair…; C-0390 Native global-solver lowering of the model's nonlinear IR (NATIVE->FA…
+**parked** (114): C-0288 Real cap losses cluster within problems; C-0289 Joint-lateness abstention for parallel attempts; C-0298 Net proof repairs beat extra generation; C-0302 Strength-order selector over Lean-proved translations; C-0303 Paraphrase sampling for faithful formal translation; C-0305 One source-grounded question on disagreeing instances; C-0306 Premise-witness priority after countermodel veto; C-0316 Wrong-meaning mass concentrates on one class; C-0317 Phrasing-breadth vote over proved translations; C-0318 Paraphrasing decorrelates wrong translation meanings; C-0319 Scaffold varies wrong meanings more than wording; C-0320 Wrong translation meanings are diffuse; C-0322 Non-thinking resampling under a countermodel veto; C-0326 Countermodel veto removes the repeated wrong meaning; C-0327 Premise-conditioned witness search for veto; C-0344 Worked-example mismatches guide independent replacements; C-0345 Proof write-out signals productive extra tokens; C-0347 Label-free finish-short RL on accuracy-tokens plane; C-0356 Veto-screened early stopping beats matched fixed budgets; C-0364 Voting after veto beats first survivor; C-0377 Dual agreement separates right from wrong answers; C-0378 One general construction program serves four instances; C-0389 Model-written scalar IR + deterministic lowering beats the one-repair…; C-0390 Native global-solver lowering of the model's nonlinear IR (NATIVE->FA…; C-0391 Native SCIP lowering before code fallback raises final OptiBench accu…
 
 **killed** (10): C-0061 On Euler (170 problems), the held-out value of a gate whose cell sign…; C-0141 Completion-gated 20b-to-120b proof cascade; C-0191 Printed-value fallback for non-submitters; C-0273 Abort by correctness per remaining token; C-0274 Sequential betting calibration for stop rules; C-0314 Countermodel-veto self-training for one-shot translation; C-0321 Boundary-stratified counterexample sampling for geometry; C-0348 Source-guard degeneracy veto for geometry; C-0376 Live interpreter state carries restart progress; C-0388 Optimal-plan disagreement query for one silent-error repair (Qwen3-8B…
 
@@ -258,6 +261,28 @@ Graveyard entries with a revive condition (check whether it is now met): G-0051 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261215-1114-okjS (claude=literature codex=observations | areas: solver API grounding; constrained decoding; code repair; nonlinear; global solver; formulation
+# Batch areas (2026-12-15; user directions G-23, G-24, D-111, D-118, D-119, D-125)
+Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
+solver answers, accuracy vs all input + output tokens per task x model, standard no-check setting (CHARTER 3a, 3e).
+Out of scope: routing hard problems to THINK from the start (D-110); more than one repair for a new method (D-123).
+
+## Area 1 — invented solver API calls that survive repair (frontier: FACT-k fact-checked re-solve; open: why facts about
+## the wrong call do not stop the next invention, and what removes it at fewer tokens)
+## Area 2 — nonlinear OR problems for small models: global-solver ingestion of the model's own formulation vs model-written
+## code (open: no confirmatory cascade test; corrected-key OptiBench only)
+
+- New fact: E-0273 (audited pass, all problems x seeds 1-3): FACT-5 minus FACT-3 q4b MAMO +4.37 [+3.46,+5.34] (+332 tok),
+  q4b OptiBench +3.80 [+2.31,+5.45] (+829 tok); q8b MAMO +1.58, OptiBench +0.83. 4B MAMO round 5: 170 of 241 reached
+  units still fail with an invented API call (round 1: 690 of 1380); e.g. mamo_easy-17 repeats solver.INFINITY after a
+  fact about that symbol. 4B gains ~+2 pt per extra round, not saturated.
+- New fact: E-0274 p1 / E-0275 p1-p2 (dev, unaudited): SCIP native ingestion of the model's IR answers 16/18 nonlinear-term
+  compile failures, 8/18 at gold, vs 0/18 for fallback model code; clean re-execution of 748 stored control programs
+  changed 0 triggers. Confirmatory design ended at the review cap: needs the cascade outcome as estimand, a common solver
+  envelope (fallback code vs SCIP), a routing-only claim (E-0276 review_1).
+- New fact (PI re-score, unaudited): 75 of the 202 project OptiBench IDs are outside the corrected-key keep list and score
+  far lower (FACT-3 20-24% vs 37-57%); any new OptiBench test uses corrected-key IDs (403 in nlp_data/clean_or).
+WARN: no '- Families:' line in scouts/261215-1114-okjS/areas.md: a method batch first lists up to three standard recipe families with their measured rows (PROCESS.md 'Standard families first')) | [1 gaps](scouts/261215-1114-okjS/codex.md) (bridge 1) | [1 gaps](scouts/261215-1114-okjS/claude.md) (bridge 1) | [claude](scouts/261215-1114-okjS/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261215-1114-okjS/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 1; codex: ; split 0 | C-0391 |
 | 261215-0410-IRlw (codex=literature claude=observations | areas: optimization; formulation; compiler; nonlinear; solver; verification; translation
 # Batch areas (2026-12-15; user directions G-23, G-24, D-111, D-118, D-119)
 Scope (user words, verbatim): "그니까 think 는 토큰을 쓰면 단순 오류로 틀리는 거 말고를 고치는데 이거를 어떻게 반영할 수 있냐니까?" (G-24)
@@ -376,7 +401,7 @@ nlp_data/rloop_raw/E-0258/raw):
   the fact block's 4B MAMO gain is on missing-member crashes, not silent errors.) | [1 gaps](scouts/261214-1905-RSWS/codex.md) (bridge 1) | [1 gaps](scouts/261214-1905-RSWS/claude.md) (bridge 1) | [claude](scouts/261214-1905-RSWS/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261214-1905-RSWS/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 2; codex: ; split 0 | 0 |
 | 261206-0006-novelty | – | [0 gaps](scouts/261206-0006-novelty/claude.md) | – | – | 0 |
 
-Last 30 batches: 7 gate verdicts, 0 PASS, 0 candidates the two gates split on, 3 adopted.
+Last 30 batches: 9 gate verdicts, 0 PASS, 0 candidates the two gates split on, 4 adopted.
 
 Adopted claims by gate class: 
 
@@ -384,6 +409,11 @@ Adopted claims by gate class:
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0281](experiments/E-0281/) | FACT re-solve rounds 6-7 where FACT-5 is still cheaper than THINK (all task x m… | – | – | – | 0.21 |
+| [E-0280](experiments/E-0280/) |  | – | – | – | 0.10 |
+| [E-0279](experiments/E-0279/) |  | – | – | – | 0.97 |
+| [E-0278](experiments/E-0278/) | FACT re-solve rounds 4-5 on the remaining cells: Qwen3-4B / 8B on BWOR, LogiOR,… | – | kill | ? | 2.63 |
+| [E-0277](experiments/E-0277/) | OptiBench corrected-key re-score of stored verdicts (fact probe) | – | – | – | 0.00 |
 | [E-0276](experiments/E-0276/) | Native global-solver lowering of the model's nonlinear IR vs DET->FALLBACK and … | – | – | – | 0.00 |
 | [E-0275](experiments/E-0275/) | Native global-solver lowering of the model's nonlinear IR vs DET->FALLBACK and … | – | – | – | 0.00 |
 | [E-0274](experiments/E-0274/) |  | – | – | – | 0.17 |
