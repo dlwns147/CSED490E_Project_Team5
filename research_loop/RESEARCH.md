@@ -1,10 +1,13 @@
 # RESEARCH.md — POSTECH NLP (PI state page; rewritten, not appended; <= 5 KB)
 
-Updated: 2026-12-15 19:2x KST (kit 6a7dc1f)
+Updated: 2026-12-15 23:1x KST (kit a19a7ff)
 
 ## Now
-- 19:4x G-25 (user: what rounds 3-7 still miss and how to fix it): analysis E-0282 p1; batch 261215-1533-40UV closed with 0 adoptions: K1 source-derived domains (E-0284) 0 fixable rows; K2 solver certificates (E-0285) < 15% reach; K3 real-API decoding (E-0283 p2) +0.35 pt vs hull on q4b optc / LogiOR -> all retired. Residual = formulation errors (missing constraints, coefficients) that thinking mode partly fixes. -> batch scouts/261215-1945-Mw2G (formulation; claude=literature, codex=observations): K1 plain-Python semantics + deterministic search vs solver code (claude), K2 joint source binding of coefficients (codex) -> pre-gate attacks queued (codex attack done; claude attack started 22:2x after kit a19a7ff slot fix, ~2 h lost in slot wait) -> answers, gates, apply. Reply owed: K3 result + batch close.
-- Fact-checked re-solving per cell is settled (E-0273/E-0278/E-0281, audited): multi-repair reference FACT-7 q4b OptiBench, FACT-5 q4b MAMO and q8b optc, FACT-3 in the other 12 cells.
+- G-25 (user: what rounds 3-7 still miss and how to fix it). Batch 40UV closed, 0 adoptions (API / typing / certificate repairs retired). Residual = formulation errors. Batch scouts/261215-1945-Mw2G (formulation):
+  - K1 plain-Python semantics + deterministic engine: First test E-0286 p1 (EVAL-1 vs CPSAT-1 vs DET vs hull, 30 dev IDs x BWOR/LogiOR/optc x q4b/q8b; executor pid 1141954 started 23:1x). On end: apply the gate.md go / retire / in-between rule per cell.
+  - K2 joint coefficient binding: value split (codex PARK strong / claude incremental) -> regate_1: both PARK, different facts -> regate_2 running to agree on one; then a CPU-only PARK probe.
+  - Reply owed: batch Mw2G result.
+- FACT reference per cell settled (E-0273/0278/0281, audited): FACT-7 q4b OptiBench; FACT-5 q4b MAMO, q8b optc; FACT-3 other 12.
 - Kit a19a7ff. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
 
 ## Standing
@@ -17,7 +20,7 @@ Updated: 2026-12-15 19:2x KST (kit 6a7dc1f)
 
 ## Queue
 - D-129 (admin): before the next Slurm submission, the experiment's executor routes --output/--error and job files to /local-data on the node and copies back at the end (site_notes); the shared poc/slurm/job.sh path is checked in that call.
-- Ready buffer (kit 07bcaee): empty — no gated First test waiting; fill with prepare-only calls after batch Mw2G's gate.
+- Ready buffer: empty (E-0286 p1 is the only gated First test; it runs now).
 - Older, not active: closing tables for E-0239/0242/0243/0244 (no slides here, D-098); line-level edit repair (E-0241,
   not approved); Lean missing-fact retrieval (E-0220).
 
@@ -32,10 +35,6 @@ Updated: 2026-12-15 19:2x KST (kit 6a7dc1f)
 - 12-15 K2 (native SCIP lowering of nonlinear IR): dev go (E-0274 p1: 8/18 vs fallback 0/18), confirmatory E-0275/E-0276 ended at the review round cap, not run; C-0390 parked.
 - 12-15 E-0269 retired: one-edit repair reaches gold in 2/14 finite-wrong q8b MAMO units; oracle -12.1 pt vs hull.
 - 12-15 E-0267 abandoned (dev only): spec-first no-think <= CHEAP on Qwen MAMO; spec right in 11/26 THINK-fixed units but code does not implement it; API-style errors. E-0266 p4-p9: THINK fixes = correct first formulation early in reasoning.
-- 12-14 E-0266 infeasible at p1 (not audited): executable check + 1 retry on small Qwen: false flags 46-82%, retry recovery 1/18 -> WIN unreachable (bound +0.6 pt q4b MAMO).
-- 12-14 E-0265 infeasible (p1, not audited): stored-row NBS -> THINK replay cannot reach the 3 pt MDE in any cell (goss MAMO: MDE 2.3 but ceiling 1.6). Dev-only: Qwen below FB-1>T frontier, goss +2..+7 pt.
 - 12-13 E-0264 done, audit pass: Qwen3-4B MAMO FACT-1 - FRAME-1 +17.92 pt [Holm +14.10,+21.82] WIN (diagnostic block on missing-member failures; facts' truth not isolated); Qwen3-8B MAMO +6.02 [+0.93,+11.22] HOLD; no OptiBench / cross-model claim (8B OptiBench FACT < FRAME -8.5). C-0385.
-- E-0244 HOLD (audit pass): FB-1 no effect on gemma-3-4b / Phi-4-mini / Llama-3.1-8B (0/15 cells; 13 futile). Claim scope: Qwen3 4B/8B MAMO.
-- E-0242 HOLD (audit pass): no FB-1 effect on granite-4.1-8b / Nemotron-3-Nano-4B; granite fixes API errors from stderr alone.
 - E-0243 PROMOTE (audit pass, fix1 kept verdict): FB-1>T wins 4B / 8B MAMO (8B 81.3% @3.0k vs THINK 78.5% @8.0k).
 - E-0239 PROMOTE (blind audit pass): FB-1 wins MAMO only (+2.30 [+1.64,+3.25]; 4B +2.2, 8B +5.0); futile OptiBench/LogiOR/optc; C-0383.
