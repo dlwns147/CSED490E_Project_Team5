@@ -1,14 +1,12 @@
 # RESEARCH.md — POSTECH NLP (PI state page; rewritten, not appended; <= 5 KB)
 
-Updated: 2026-12-15 23:1x KST (kit a19a7ff)
+Updated: 2026-12-16 00:1x KST (kit a19a7ff)
 
 ## Now
-- G-25 (user: what rounds 3-7 still miss and how to fix it). Batch 40UV closed, 0 adoptions (API / typing / certificate repairs retired). Residual = formulation errors. Batch scouts/261215-1945-Mw2G (formulation):
-  - K1 plain-Python semantics + deterministic engine: First test E-0286 p1 (EVAL-1 vs CPSAT-1 vs DET vs hull, 30 dev IDs x BWOR/LogiOR/optc x q4b/q8b; executor pid 1141954 started 23:1x). On end: apply the gate.md go / retire / in-between rule per cell.
-  - K2 joint coefficient binding: value split (codex PARK strong / claude incremental) -> regate_1: both PARK, different facts -> regate_2 running to agree on one; then a CPU-only PARK probe.
-  - Reply owed: batch Mw2G result.
+- G-25 (user: what rounds 3-7 still miss and how to fix it). Batches 40UV (API / typing / certificates) and Mw2G (formulation: E-0286 plain-Python search in between, E-0287 joint coefficient binding retired, U 2.3 < 3 pp) adopted nothing. Both say the residual is READING the problem (ranges, units, decision links). -> batch scouts/261216-0010-Cou3 (formulation narrowed to reading; started 00:1x, pid 1293888) -> attacks, answers, gates, apply. If it adopts nothing, the formulation component is spent: diagnose and move per PROCESS.
+  - Reply owed: batch Mw2G result (given 00:1x) and Cou3 result.
 - FACT reference per cell settled (E-0273/0278/0281, audited): FACT-7 q4b OptiBench; FACT-5 q4b MAMO, q8b optc; FACT-3 other 12.
-- Kit a19a7ff. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
+- Kit 4fd08ab. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
 
 ## Standing
 - Idea 1 (OR program synthesis, small models): failure causes E-0238 (tool-fixable share of wrong answers 1.7B 0.92 > 4B 0.79 >
@@ -20,11 +18,13 @@ Updated: 2026-12-15 23:1x KST (kit a19a7ff)
 
 ## Queue
 - D-129 (admin): before the next Slurm submission, the experiment's executor routes --output/--error and job files to /local-data on the node and copies back at the end (site_notes); the shared poc/slurm/job.sh path is checked in that call.
-- Ready buffer: empty (E-0286 p1 is the only gated First test; it runs now).
+- Ready buffer: empty (no gated First test waiting; E-0287 PARK check runs).
 - Older, not active: closing tables for E-0239/0242/0243/0244 (no slides here, D-098); line-level edit repair (E-0241,
   not approved); Lean missing-fact retrieval (E-0220).
 
 ## Recent
+- 12-16 E-0287 p1 (batch Mw2G K2): joint coefficient binding retired (U 2.3 < 3 pp; 24 of 34 DET misses structurally broken).
+- 12-15 E-0286 p1 (batch Mw2G K1): plain-Python predicate + search in between (0/6 Go, below hull in 5 cells; executed answers almost all silent wrong).
 - 12-15 batch 40UV (G-25): K1 (E-0284) and K2 (E-0285) retired at step 0; K3 at step 1 (E-0283 p2).
 - 12-15 E-0282 p1: residual after 5 rounds mostly silent wrong (46-100%); NBS accepted 17-51%; THINK solves 8-55% of misses.
 - 12-15 E-0281 done, audit pass: rounds 6-7 promote FACT-7 only in q4b OptiBench (+2.48 [+1.32,+3.80]); 0..+1.6 pt elsewhere.

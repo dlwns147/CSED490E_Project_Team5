@@ -1,13 +1,15 @@
 # rloop — history
 
-Updated 2026-12-15 21:22 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-16 00:09 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 237 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 657.6 · claims 379 · graveyard 74 · open decisions 6
+Experiments 239 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 1 · measured GPU-h 658.3 · claims 379 · graveyard 74 · open decisions 6
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+|  | [None](experiments/None/) | **** |  /  |  |
+|  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
@@ -97,6 +99,8 @@ Experiments 237 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRES
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0287](experiments/E-0287/) |  |  |  | – | – | – | – | – | 3 |
+| [E-0286](experiments/E-0286/) |  |  |  | – | – | – | – | – | 4 (1 running) |
 | [E-0285](experiments/E-0285/) |  |  |  | – | – | – | – | – | 0 |
 | [E-0284](experiments/E-0284/) |  |  |  | – | – | – | – | – | 0 |
 | [E-0283](experiments/E-0283/) |  |  |  | – | – | – | – | – | 19 |
@@ -155,8 +159,6 @@ Experiments 237 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRES
 | [E-0167](experiments/E-0167/) | Preregistration — premise-witness priority versus first countermodel … | (metrics) success_gain_ci_low, success_gain, success_gain_c… | new | – | ✓ | – | none | fail | 14 |
 | [E-0166](experiments/E-0166/) | Preregistration — Paired break certification | (question) Can preserving source dependencies improve offli… | new | – | ✓ | – | none | fail | 1 |
 | [E-0165](experiments/E-0165/) | Preregistration — Paraphrase sampling versus original-wording resampl… | (metrics) faithful_proved_selection_rate, paired_diff_ci_lo… | new | – | ✓ | – | none | fail | 8 |
-| [E-0164](experiments/E-0164/) | Preregistration — Strength-order selector versus proof-filtered plura… | (metrics) faithful_selection_rate, paired_diff_ci_low, pair… | new | – | ✓ | – | none | fail | 9 |
-| [E-0163](experiments/E-0163/) | Preregistration — Paired Part P proof baseline suite | (question) Does net repair from one critique and one rewrit… | new | – | ✓ | – | hold | pass | 15 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
@@ -286,7 +288,7 @@ is on the FORMULATION component.
 - New fact: E-0284 p1: on DET-wrong rows (q4b/q8b MAMO 131, OptiBench 40) making variables integer fixes 0; DET-wrong MAMO rows are transcription, missing constraints, missing objective terms, TSP structure.
 - New fact: E-0282 p1: silent-wrong labels (300 problems): missing constraint 89, coefficient/unit 74, extra constraint 36, integrality 28, misread data 19, objective sense 10; ceiling (no stored arm solves) q4b optc 59%, q4b OptiBench 36%, q8b optc 33%.
 - New fact: E-0281 (audited): fact-checked loop saturates by round 5 in 14 of 15 cells.
-WARN: observations.md copied unordered (the PI did not prepare scouts/261215-1945-Mw2G/observations.md)) | [1 gaps](scouts/261215-1945-Mw2G/codex.md) (bridge 1) | [1 gaps](scouts/261215-1945-Mw2G/claude.md) (bridge 1) | – | – | 0 |
+WARN: observations.md copied unordered (the PI did not prepare scouts/261215-1945-Mw2G/observations.md)) | [1 gaps](scouts/261215-1945-Mw2G/codex.md) (bridge 1) | [1 gaps](scouts/261215-1945-Mw2G/claude.md) (bridge 1) | [claude](scouts/261215-1945-Mw2G/gate_claude.md): 0 / 0 / 0 / 2<br>[codex](scouts/261215-1945-Mw2G/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 1; codex: ; split 0 | 0 |
 | 261215-1533-40UV (codex=literature claude=observations | areas: formulation; code repair; self-verification; solver API grounding; constrained decoding; integer programming; program synthesis
 # Batch areas (2026-12-15; user direction G-25: what rounds 3-7 of fact-checked re-solving still miss, and how to fix it; D-119, D-125)
 Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
@@ -447,7 +449,7 @@ nlp_data/rloop_raw/E-0258/raw):
   the fact block's 4B MAMO gain is on missing-member crashes, not silent errors.) | [1 gaps](scouts/261214-1905-RSWS/codex.md) (bridge 1) | [1 gaps](scouts/261214-1905-RSWS/claude.md) (bridge 1) | [claude](scouts/261214-1905-RSWS/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261214-1905-RSWS/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 2; codex: ; split 0 | 0 |
 | 261206-0006-novelty | – | [0 gaps](scouts/261206-0006-novelty/claude.md) | – | – | 0 |
 
-Last 30 batches: 12 gate verdicts, 0 PASS, 0 candidates the two gates split on, 4 adopted.
+Last 30 batches: 14 gate verdicts, 0 PASS, 0 candidates the two gates split on, 4 adopted.
 
 Adopted claims by gate class: 
 
@@ -455,6 +457,8 @@ Adopted claims by gate class:
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0287](experiments/E-0287/) |  | – | – | – | 0.00 |
+| [E-0286](experiments/E-0286/) |  | – | – | – | 0.70 |
 | [E-0285](experiments/E-0285/) |  | – | – | – | 0.00 |
 | [E-0284](experiments/E-0284/) |  | – | – | – | 0.00 |
 | [E-0283](experiments/E-0283/) |  | – | – | – | 2.60 |
