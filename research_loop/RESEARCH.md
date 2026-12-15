@@ -1,10 +1,10 @@
 # RESEARCH.md — POSTECH NLP (PI state page; rewritten, not appended; <= 5 KB)
 
-Updated: 2026-12-16 00:1x KST (kit a19a7ff)
+Updated: 2026-12-16 02:1x KST (kit a19a7ff)
 
 ## Now
-- G-25 (user: what rounds 3-7 still miss and how to fix it). Batches 40UV (API / typing / certificates) and Mw2G (formulation: E-0286 plain-Python search in between, E-0287 joint coefficient binding retired, U 2.3 < 3 pp) adopted nothing. Both say the residual is READING the problem (ranges, units, decision links). -> batch scouts/261216-0010-Cou3 (formulation narrowed to reading; scouts done 00:17: K1 compile activation links (codex), K2 class-conditioned formulation hints vs THINK (claude) -> attacks done 00:22 (K1: DET+repair omitted, measured link ceiling 2.3 pt q4b; K2: THINK/CHEAP mixture omitted) -> answers 00:35 (K1 + DET-repair comparator, K2 + THINK/CHEAP mixtures in hull, keyword class routing) -> gates 00:59: K1 retired (E-0289 p1: net k 0/131, no DET miss involves a link); K2 First test E-0288 p1 (released OptiMind hints vs DET, THINK, hull; q4b/q8b MAMO 131 + OptiBench 40 dev) running. If it adopts nothing, the formulation component is spent: diagnose and move per PROCESS.
-  - Reply owed: batch Mw2G result (given 00:1x) and Cou3 result.
+- G-25 spent (02:1x): 3 batches, 7 cheap add-ons all retired / in between (E-0283..E-0289; last: E-0288 released class hints = generic checklist, E-0289 activation links 0/15 misses). Residual = heterogeneous reading / structure errors; only THINK fixes many. Decision row D-g25-spent (open; PI default: close G-25 with this result, move on). Reply owed: this result.
+- Moved component (spent-search rule): D4 API-exposure evidence on stored rows -> batch scouts/261216-0212-PypB (pid 1617569, started 02:1x) -> attacks, answers, gates, apply.
 - FACT reference per cell settled (E-0273/0278/0281, audited): FACT-7 q4b OptiBench; FACT-5 q4b MAMO, q8b optc; FACT-3 other 12.
 - Kit b15474d. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
 
@@ -22,6 +22,7 @@ Updated: 2026-12-16 00:1x KST (kit a19a7ff)
   not approved); Lean missing-fact retrieval (E-0220).
 
 ## Recent
+- 12-16 E-0288 p1 (batch Cou3 K2): released class hints in between (= same-length generic checklist); batch Cou3 0 adoptions.
 - 12-16 E-0289 p1 (batch Cou3 K1): activation-link compilation retired on q8b MAMO (0 of 15 DET misses involve a link).
 - 12-16 E-0287 p1 (batch Mw2G K2): joint coefficient binding retired (U 2.3 < 3 pp; 24 of 34 DET misses structurally broken).
 - 12-15 E-0286 p1 (batch Mw2G K1): plain-Python predicate + search in between (0/6 Go, below hull in 5 cells; executed answers almost all silent wrong).

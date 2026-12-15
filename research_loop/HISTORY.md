@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-16 01:20 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-16 02:10 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 241 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 4 · measured GPU-h 658.3 · claims 379 · graveyard 74 · open decisions 6
+Experiments 241 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 658.3 · claims 379 · graveyard 74 · open decisions 7
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+|  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
@@ -101,7 +102,7 @@ Experiments 241 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRES
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
 | [E-0289](experiments/E-0289/) |  |  |  | – | – | – | – | – | 1 |
-| [E-0288](experiments/E-0288/) |  |  |  | – | – | – | – | – | 4 (4 running) |
+| [E-0288](experiments/E-0288/) |  |  |  | – | – | – | – | – | 5 |
 | [E-0287](experiments/E-0287/) |  |  |  | – | – | – | – | – | 3 |
 | [E-0286](experiments/E-0286/) |  |  |  | – | – | – | – | – | 4 |
 | [E-0285](experiments/E-0285/) |  |  |  | – | – | – | – | – | 0 |
