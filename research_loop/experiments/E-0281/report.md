@@ -1,4 +1,4 @@
-status: ready        # running | smoke_pending | ready | done | failed | infeasible | blocked
+status: running        # full jobs 1789088-1789098 (launch_5 ok)
 
 # Report E-0281
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
@@ -10,6 +10,7 @@ status: ready        # running | smoke_pending | ready | done | failed | infeasi
 - [x] fix round 1 (launch_1 issues 2-5; issue 1 rejected by PI, issue 6 = prereg Revision 1): CPU smoke re-run, 17 decision fixtures (finalize + score.py asserted), parent FACT-3 / missing-parent fixtures, complete smoke cohort (n_missing 0), THINK provenance 15/15 matched, carried-forward reference rows; code hash 35ef2bbfaefe97ebb3bbc0e48e4379ebb4652110e8c9c626476a96ef13d94c28
 - [x] fix round 2 (launch_2 issues 1-3): selected ids recorded before generation (sel281.py; smoke selected.json, full selected_full.json written by launch.sh) and validated in cohort281 / analyze281; incomplete cell = invalid, no per_unit rows, smoke.sh stops before score.py; think_provenance.json with historical config evidence + "stored local variant"; CPU smoke re-run, code hash 18759d3fcb4fe039e83e94a5c0243a5c083c94587c1eb9cd1a7391c69c36f5ae (results/smoke/smoke.md)
 - [x] fix round 3 (prereg Revision 2): goss THINK = E-0258 raw_tmed (medium, seed 1); eligibility, think_provenance, CPU smoke re-run; all 15 cells still eligible; code hash 3ad577192b3ca916c53930999063dcf726ea49bf915a25a99f5d304c65907d80 (results/smoke/smoke.md)
+- [x] fix round 4 (launch_3 issues 1-3): selection written before submit (smoke.sh submit, launch.sh); validate requires every cell x seed key and checks empty selections; manifest traced to raw_tmed; CPU smoke re-run, code hash 2977308cb980ef132721434a1920353b34387c40d7ff2f27902e0ed2991cca05
 - [ ] full run launched (run ids in jobs.jsonl)
 - [ ] done (results/per_unit.jsonl complete; `python scripts/score.py` output saved as verdict.json)
 
@@ -20,6 +21,8 @@ reproduction status; for settings that cannot be compared, the difference and th
 ## Eligibility (written before generation; results/eligibility.md)
 All 15 cells have FACT-5 mean in+out tokens below THINK's and all parents are final (E-0273, E-0278 finalize.done exist): q4b mamo 2547 vs 8109, optibench 3299 vs 8104, bwor 6257 vs 11987, logior 10211 vs 12176, optc 12056 vs 13384; q8b mamo 1725 vs 7950, optibench 2158 vs 8068, bwor 4607 vs 12067, logior 6963 vs 11907, optc 8531 vs 13007; goss (THINK = E-0258 raw_tmed, medium, seed 1 serving every seed column; per-cell mean = mean over problems of the seed-1 in+out tokens) mamo 1036 vs 2306, optibench 1348 vs 2372, bwor 1724 vs 4534, logior 2349 vs 4783, optc 2794 vs 5223 (length-cut rows 3 / 1 / 2 / 6 / 6). Units still visible after round 5 (seeds 1-3 summed, they get rounds 6-7): q4b 187 / 143 / 66 / 137 / 171, q8b 46 / 86 / 47 / 97 / 119, goss 1 / 22 / 0 / 5 / 4 (goss bwor has none: no job, FACT-7 = FACT-5 there). q4b optc is the closest to THINK (12056 vs 13384): rounds 6-7 add tokens, the cell's FACT-7 tokens may pass THINK's, which the rule checks.
 
+- [x] fix round 4 (launch_3 issues 1-3): selection written before submit (smoke.sh submit, launch.sh), validate requires every cell x seed key and checks empty selections, manifest traced to raw_tmed; CPU smoke re-run, code hash 2977308cb980ef132721434a1920353b34387c40d7ff2f27902e0ed2991cca05
+
 ## Calls
 <!-- one line per executor call: date · what it did · files changed -->
 - 2026-12-15 · exec_1: copied E-0278 code to E-0281, wrote gen281 (rounds 6-7 from stored round-5 state), analyze281 (FACT-1..7 + THINK, FACT-7 vs FACT-5 rule with the THINK-token condition), elig281 / plan281 (eligibility first; launch.sh refuses E-0278-parent cells before E-0278 finalize.done), smoke on Slurm RTX3090 (q4b smoke 1 failed on node n21 docker start, rerun q4b-r2 with n21 excluded) + CPU checks, status ready · files changed: only experiments/E-0281/ (code/, results/, jobs.jsonl, report.md); rows outside the project: nlp_data/rloop_raw/E-0281/smoke_raw (kept for the audit)
@@ -27,6 +30,7 @@ All 15 cells have FACT-5 mean in+out tokens below THINK's and all parents are fi
 - 2026-12-15 · exec_2 (fix round 1): analyze281.py (hard error on missing / invalid parent decision, resolved before any output; --cohort; score.py scope label), smoke_cpu.py (17 fixtures, parent files, score.py asserted, float-boundary case), smoke.sh, new cohort281.py and think281.py; re-ran `smoke.sh finish` (CPU only; generation code unchanged, no Slurm); updated results/smoke/{smoke.md,manifest.md,cohort.json,think_provenance.json,...} and this report · files changed: only experiments/E-0281/
 - 2026-12-15 · exec_3 (fix round 2): new code/sel281.py; changed cohort281.py, analyze281.py (--selected, invalid incomplete cells, no rows for them), smoke.sh, smoke_cpu.py (completeness fixtures), finalize.sh, launch.sh, think281.py; re-ran `smoke.sh finish` (CPU only, nothing launched); updated results/smoke/*, this report · files changed: only experiments/E-0281/
 
+- 2026-12-15 · exec_5 (fix round 4, launch_3): sel281.py (validate requires every cell x seed key and compares empty selections; record --retro, provenance), analyze281.py (passes cells / seeds to validate), smoke.sh (submit records selection before sbatch; finish refuses without it), smoke_cpu.py (4 new fixtures), results/smoke/selected.json relabelled retrospective; re-ran `smoke.sh finish` (CPU only, nothing launched); updated manifest.md, smoke.md, this report · files changed: only experiments/E-0281/
 - 2026-12-15 · exec_4 (fix round 3, prereg Revision 2): switched goss THINK to raw_tmed in analyze281.py and think281.py; re-ran elig281 and `smoke.sh finish` (CPU only, nothing launched); updated results/eligibility.*, results/smoke/*, this report · files changed: only experiments/E-0281/
 
 ## Breakdown and outputs
@@ -51,9 +55,13 @@ No full run yet (status ready). Smoke only (2 units per cell, seed 1; not result
 <!-- deleted (paths, size); left on purpose (path, why) -->
 
 ## Cleanup
+- fix round 4: deleted code/__pycache__ and code/e0228/__pycache__ and results/smoke/fixtures/_complete (by smoke_cpu.py); nothing launched, no background processes.
 - fix round 3: deleted code/__pycache__ and code/e0228/__pycache__; nothing launched, no background processes.
 - fix round 2: deleted code/__pycache__ and code/e0228/__pycache__ and the temporary damaged-row copies (results/smoke/fixtures/_complete, removed by smoke_cpu.py). Nothing launched, no background processes.
 - fix round 1: deleted code/__pycache__ again; old fixture dirs are regenerated by smoke_cpu.py. Left: results/smoke/cohort.json, think_provenance.json (evidence).
 - deleted: code/__pycache__ and code/e0228/__pycache__; E-0278-only helper scripts not used here (smoke_fix8*, smoke_overflow, fix8_cpu_jobs.sh, count_units.py, fullerr273.py, runids.txt) were not carried over.
 - no remote copies, no background processes (the lane removes its HF / vLLM caches).
 - left on purpose: results/smoke (evidence, incl. fixtures), results/logs (smoke job logs), results/eligibility.{json,md}, results/eval_ids.json, results/ref_source_hashes.json, jobs.jsonl, nlp_data/rloop_raw/E-0281/smoke_raw (smoke rows for the audit).
+
+## Fix round 4 status
+Code hash (inside experiments/E-0281, find code -type f | sort | xargs sha256sum | sha256sum): 2977308cb980ef132721434a1920353b34387c40d7ff2f27902e0ed2991cca05. Smoke on this code: results/smoke/smoke.md (reused GPU smoke = retrospectively checked). Nothing launched.

@@ -36,6 +36,9 @@ The project has three parts:
   - Silent wrong answers (G-23, user 12-14): after FACT, the residual is programs that run and print a wrong answer
     (mostly formulation errors; NBS covers only 13-81% of them, E-0265 p1). Find methods that fix them, from related
     research, through the kit process; two-sample agreement already failed here (E-0232 KILL, E-0243 AGREE, E-0214).
+  - Persistent failures (G-25, user 12-15): units still wrong after FACT rounds 3-7 (E-0273 / E-0278 / E-0281). Analyse
+    what they are (invented API calls that survive the fact, runtime errors, silent wrong formulations; per task x model)
+    and find methods that fix them, through the kit process (analysis -> batch -> gate).
 
 ### 1.3 How work is chosen
 - New work extends the project's earlier positive results first (G-4).

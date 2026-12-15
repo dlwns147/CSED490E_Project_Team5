@@ -1,8 +1,8 @@
 # rloop — history
 
-Updated 2026-12-15 14:22 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-15 15:22 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 233 · closed 64 (? 1, abandoned 7, diagnostic 1, done 3, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 652.6 · claims 379 · graveyard 74 · open decisions 6
+Experiments 234 · closed 64 (? 1, abandoned 7, diagnostic 1, done 3, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 3 · measured GPU-h 654.4 · claims 379 · graveyard 74 · open decisions 6
 
 ## Decisions (newest first)
 
@@ -93,7 +93,8 @@ Experiments 233 · closed 64 (? 1, abandoned 7, diagnostic 1, done 3, done (FRES
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
-| [E-0281](experiments/E-0281/) | FACT re-solve rounds 6-7 where FACT-5 is still cheaper than THINK (al… | per eligible task x model, accuracy and mean charged in+out… | small (round loop extended in the E-0258 harness; round seed = (100 r + s) x 1000 + crc32(id) % 997, the E-0258 formula as stored; task-specific execution limits as E-0258 (MAMO 60 s CPU, OptiBench as stored); sandbox without RLIMIT_NPROC = registered local variant (gs07 shared-account limit, E-0266 p5), labelled in every row; checkpoint / runtime: the loaded weights are verified against the Hugging Face LFS hashes, while the E-0258 checkpoint is known only by its path and its runtime was not recorded, so rounds 4-5 are a registered local variant of the E-0258 harness (labelled `local_variant` in every new row; rounds 1-3 stay the stored rows).; q8b serving for rounds 4-5: vLLM max-model-len 20480, gpu-memory-utilization 0.85 on RTX 3090 24 GB (E-0258 source: 40960 / 0.92, which does not fit 24 GB with the Qwen3-8B weights), part of the same local variant; any prompt over 20480 tokens is a counted `context_overflow` no-output row, reported per task x seed x round.) | – | ✓ | ready | – | – | 4 |
+| [E-0282](experiments/E-0282/) |  |  |  | – | – | – | – | – | 0 |
+| [E-0281](experiments/E-0281/) | FACT re-solve rounds 6-7 where FACT-5 is still cheaper than THINK (al… | per eligible task x model, accuracy and mean charged in+out… | small (round loop extended in the E-0258 harness; round seed = (100 r + s) x 1000 + crc32(id) % 997, the E-0258 formula as stored; task-specific execution limits as E-0258 (MAMO 60 s CPU, OptiBench as stored); sandbox without RLIMIT_NPROC = registered local variant (gs07 shared-account limit, E-0266 p5), labelled in every row; checkpoint / runtime: the loaded weights are verified against the Hugging Face LFS hashes, while the E-0258 checkpoint is known only by its path and its runtime was not recorded, so rounds 4-5 are a registered local variant of the E-0258 harness (labelled `local_variant` in every new row; rounds 1-3 stay the stored rows).; q8b serving for rounds 4-5: vLLM max-model-len 20480, gpu-memory-utilization 0.85 on RTX 3090 24 GB (E-0258 source: 40960 / 0.92, which does not fit 24 GB with the Qwen3-8B weights), part of the same local variant; any prompt over 20480 tokens is a counted `context_overflow` no-output row, reported per task x seed x round.) | – | ✓ | running | – | – | 17 (3 running) |
 | [E-0280](experiments/E-0280/) |  |  |  | – | – | – | – | – | 1 |
 | [E-0279](experiments/E-0279/) |  |  |  | – | – | – | – | – | 4 |
 | [E-0277](experiments/E-0277/) | OptiBench corrected-key re-score of stored verdicts (fact probe) | the one quantity this run estimates (used to find duplicate… | new | – | – | – | – | – | 0 |
@@ -152,7 +153,6 @@ Experiments 233 · closed 64 (? 1, abandoned 7, diagnostic 1, done 3, done (FRES
 | [E-0163](experiments/E-0163/) | Preregistration — Paired Part P proof baseline suite | (question) Does net repair from one critique and one rewrit… | new | – | ✓ | – | hold | pass | 15 |
 | [E-0162](experiments/E-0162/) | Preregistration — TTRL-style majority-reward RL versus the frozen fro… | (metrics) acc_excess_ub95, acc_excess_lb95, cond_cov_reward… | new | – | ✓ | – | – | – | 0 |
 | [E-0161](experiments/E-0161/) | Preregistration — L1-style length RL versus the frozen frontier (pilo… | (metrics) acc_excess_ub95, acc_excess_lb95, acc_excess | new | – | ✓ | – | – | – | 0 |
-| [E-0159](experiments/E-0159/) | Preregistration — Part A answering frontier | (question) Which measured no-check policies supply reusable… | new | – | ✓ | – | none | ? | 21 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
@@ -410,7 +410,8 @@ Adopted claims by gate class:
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
-| [E-0281](experiments/E-0281/) | FACT re-solve rounds 6-7 where FACT-5 is still cheaper than THINK (all task x m… | – | – | – | 0.34 |
+| [E-0282](experiments/E-0282/) |  | – | – | – | 0.00 |
+| [E-0281](experiments/E-0281/) | FACT re-solve rounds 6-7 where FACT-5 is still cheaper than THINK (all task x m… | – | – | – | 2.12 |
 | [E-0280](experiments/E-0280/) |  | – | – | – | 0.10 |
 | [E-0279](experiments/E-0279/) |  | – | – | – | 0.97 |
 | [E-0278](experiments/E-0278/) | FACT re-solve rounds 4-5 on the remaining cells: Qwen3-4B / 8B on BWOR, LogiOR,… | done | kill | pass (promote) | 2.63 |
