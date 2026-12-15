@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-15 19:22 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-15 19:44 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 237 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 1 · measured GPU-h 656.4 · claims 379 · graveyard 74 · open decisions 6
+Experiments 237 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 657.6 · claims 379 · graveyard 74 · open decisions 6
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+|  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 | 2026-12-15T15:55 | [E-0281](experiments/E-0281/) | **done** | per cell:… / promote (… | Rounds 6-7 add 0..+1.6 pt except q4b OptiBench +2.48 [+1.32,+3.80] (15/606 problem-seeds). Caveat: smoke-to-full generation source identity unverified; 3 fewer… |
@@ -98,7 +99,7 @@ Experiments 237 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRES
 |---|---|---|---|---|---|---|---|---|---|
 | [E-0285](experiments/E-0285/) |  |  |  | – | – | – | – | – | 0 |
 | [E-0284](experiments/E-0284/) |  |  |  | – | – | – | – | – | 0 |
-| [E-0283](experiments/E-0283/) |  |  |  | – | – | – | – | – | 18 (1 running) |
+| [E-0283](experiments/E-0283/) |  |  |  | – | – | – | – | – | 19 |
 | [E-0282](experiments/E-0282/) |  |  |  | – | – | – | – | – | 0 |
 | [E-0280](experiments/E-0280/) |  |  |  | – | – | – | – | – | 1 |
 | [E-0279](experiments/E-0279/) |  |  |  | – | – | – | – | – | 4 |
@@ -435,7 +436,7 @@ Adopted claims by gate class:
 |---|---|---|---|---|---|
 | [E-0285](experiments/E-0285/) |  | – | – | – | 0.00 |
 | [E-0284](experiments/E-0284/) |  | – | – | – | 0.00 |
-| [E-0283](experiments/E-0283/) |  | – | – | – | 1.41 |
+| [E-0283](experiments/E-0283/) |  | – | – | – | 2.60 |
 | [E-0282](experiments/E-0282/) |  | – | – | – | 0.00 |
 | [E-0281](experiments/E-0281/) | FACT re-solve rounds 6-7 where FACT-5 is still cheaper than THINK (all task x m… | done | kill | pass (promote) | 2.73 |
 | [E-0280](experiments/E-0280/) |  | – | – | – | 0.10 |

@@ -3,7 +3,7 @@
 Updated: 2026-12-15 19:2x KST (kit 6a7dc1f)
 
 ## Now
-- 19:2x G-25 (user: what rounds 3-7 still miss and how to fix it): E-0282 p1 analysis -> batch scouts/261215-1533-40UV: K1 source-derived domains RETIRED (E-0284 p1, 0 fixable rows); K2 solver certificate for NBS RETIRED (E-0285 p1, first-attempt NBS < 15%, E-0262 gains <= 0); K3 whitelist decoding: E-0283 p1 rule met only at q4b optc 6.25% -> p2 GPU First test: logior-r3 done (rc 0), optc-r3 (Slurm 1792179) running, eta ~22:55 -> on end: bash experiments/E-0283/code/p2/finish_p2.sh, then the gates' rule (go only if WL+FACT-1 >= hull + 2 and WL - VR >= 1.5; VR ties -> VR; else retire). Reply owed: K3 result.
+- 19:4x G-25 (user: what rounds 3-7 still miss and how to fix it): analysis E-0282 p1; batch 261215-1533-40UV closed with 0 adoptions: K1 source-derived domains (E-0284) 0 fixable rows; K2 solver certificates (E-0285) < 15% reach; K3 real-API decoding (E-0283 p2) +0.35 pt vs hull on q4b optc / LogiOR -> all retired. Residual = formulation errors (missing constraints, coefficients) that thinking mode partly fixes. -> batch scouts/261215-1945-Mw2G (formulation component; claude=literature? see roles.txt) running -> attacks, gates, apply. Reply owed: K3 result + batch close.
 - Fact-checked re-solving per cell is settled (E-0273/E-0278/E-0281, audited): multi-repair reference FACT-7 q4b OptiBench, FACT-5 q4b MAMO and q8b optc, FACT-3 in the other 12 cells.
 - Kit 6a7dc1f. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
 

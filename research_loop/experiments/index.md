@@ -234,6 +234,6 @@
 - E-0280 · - ·  · ESTIMAND MISSING
 - E-0281 · done · FACT re-solve rounds 6-7 where FACT-5 is still cheaper than THINK (all task x model cells of E-0273… · per eligible task x model, accuracy and mean charged in+out tokens of FACT-6 and FACT-7 (all problems, seeds 1-3; units…
 - E-0282 · - ·  · ESTIMAND MISSING
-- E-0283 · running ·  · ESTIMAND MISSING
+- E-0283 · - ·  · ESTIMAND MISSING
 - E-0284 · - ·  · ESTIMAND MISSING
 - E-0285 · - ·  · ESTIMAND MISSING
