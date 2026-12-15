@@ -3,10 +3,10 @@
 Updated: 2026-12-16 00:1x KST (kit a19a7ff)
 
 ## Now
-- G-25 (user: what rounds 3-7 still miss and how to fix it). Batches 40UV (API / typing / certificates) and Mw2G (formulation: E-0286 plain-Python search in between, E-0287 joint coefficient binding retired, U 2.3 < 3 pp) adopted nothing. Both say the residual is READING the problem (ranges, units, decision links). -> batch scouts/261216-0010-Cou3 (formulation narrowed to reading; started 00:1x, pid 1293888) -> attacks, answers, gates, apply. If it adopts nothing, the formulation component is spent: diagnose and move per PROCESS.
+- G-25 (user: what rounds 3-7 still miss and how to fix it). Batches 40UV (API / typing / certificates) and Mw2G (formulation: E-0286 plain-Python search in between, E-0287 joint coefficient binding retired, U 2.3 < 3 pp) adopted nothing. Both say the residual is READING the problem (ranges, units, decision links). -> batch scouts/261216-0010-Cou3 (formulation narrowed to reading; scouts done 00:17: K1 compile activation links (codex), K2 class-conditioned formulation hints vs THINK (claude) -> attacks done 00:22 (K1: DET+repair omitted, measured link ceiling 2.3 pt q4b; K2: THINK/CHEAP mixture omitted) -> answers 00:35 (K1 + DET-repair comparator, K2 + THINK/CHEAP mixtures in hull, keyword class routing) -> gates 00:59: K1 retired (E-0289 p1: net k 0/131, no DET miss involves a link); K2 First test E-0288 p1 (released OptiMind hints vs DET, THINK, hull; q4b/q8b MAMO 131 + OptiBench 40 dev) running. If it adopts nothing, the formulation component is spent: diagnose and move per PROCESS.
   - Reply owed: batch Mw2G result (given 00:1x) and Cou3 result.
 - FACT reference per cell settled (E-0273/0278/0281, audited): FACT-7 q4b OptiBench; FACT-5 q4b MAMO, q8b optc; FACT-3 other 12.
-- Kit 4fd08ab. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
+- Kit b15474d. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
 
 ## Standing
 - Idea 1 (OR program synthesis, small models): failure causes E-0238 (tool-fixable share of wrong answers 1.7B 0.92 > 4B 0.79 >
@@ -17,12 +17,12 @@ Updated: 2026-12-16 00:1x KST (kit a19a7ff)
 - B (RL): killed / infeasible on current panels (E-0147, E-0193).
 
 ## Queue
-- D-129 (admin): before the next Slurm submission, the experiment's executor routes --output/--error and job files to /local-data on the node and copies back at the end (site_notes); the shared poc/slurm/job.sh path is checked in that call.
 - Ready buffer: empty (no gated First test waiting; E-0287 PARK check runs).
 - Older, not active: closing tables for E-0239/0242/0243/0244 (no slides here, D-098); line-level edit repair (E-0241,
   not approved); Lean missing-fact retrieval (E-0220).
 
 ## Recent
+- 12-16 E-0289 p1 (batch Cou3 K1): activation-link compilation retired on q8b MAMO (0 of 15 DET misses involve a link).
 - 12-16 E-0287 p1 (batch Mw2G K2): joint coefficient binding retired (U 2.3 < 3 pp; 24 of 34 DET misses structurally broken).
 - 12-15 E-0286 p1 (batch Mw2G K1): plain-Python predicate + search in between (0/6 Go, below hull in 5 cells; executed answers almost all silent wrong).
 - 12-15 batch 40UV (G-25): K1 (E-0284) and K2 (E-0285) retired at step 0; K3 at step 1 (E-0283 p2).
