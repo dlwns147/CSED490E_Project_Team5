@@ -37,3 +37,8 @@ models/
 
 # ML main-conference paper extension: private working folder, never pushed to this public repo (user 2026-11-12)
 paper/
+
+assignments/
+
+# research loop working folder (2.8 GB, live state); only the scrubbed export research_loop/ is tracked (user 2026-12-15)
+host/rloop/
