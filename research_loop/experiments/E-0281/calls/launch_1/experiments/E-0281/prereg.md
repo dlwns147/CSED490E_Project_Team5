@@ -11,7 +11,7 @@
 - Strongest comparator: the cell reference of E-0273 / E-0278 (FACT-5 or FACT-3) and THINK (stored); descriptive baseline extension (no hull contest).
 - Published reference numbers: none (project arm).
 - Gate lines: none (user-assigned baseline)
-- Suite: CHARTER 3b Part A; all five tasks x Qwen3-4B, Qwen3-8B, gpt-oss-20b. Eligible cell: FACT-5 mean in+out tokens (E-0273 / E-0278 analyzer) below THINK mean in+out tokens of the same cell (stored THINK rows: E-0239 freet for Qwen, E-0258 freet for gpt-oss; seeds as stored); the eligibility table is written before generation. Same harness, seed rule, limits and local variant as E-0273 / E-0278.
+- Suite: CHARTER 3b Part A, with the no-check exception for answer-time execution feedback (FACT rounds run the program and feed back its errors; user-assigned baseline extension D-120 / D-127, as E-0273 / E-0278), so the verdict is not evidence for the no-check setting; all five tasks x Qwen3-4B, Qwen3-8B, gpt-oss-20b. Eligible cell: FACT-5 mean in+out tokens (E-0273 / E-0278 analyzer) below THINK mean in+out tokens of the same cell (stored THINK rows: E-0239 freet for Qwen, E-0258 raw_tmed for gpt-oss (reasoning effort medium, seed 1: E-0258 Deviation 2 made it the gpt-oss THINK baseline, replacing the high-effort rows); seeds as stored); the eligibility table is written before generation. Same harness, seed rule, limits and local variant as E-0273 / E-0278.
 - Estimand: per eligible task x model, accuracy and mean charged in+out tokens of FACT-6 and FACT-7 (all problems, seeds 1-3; units not visibly failing after round 5 carry their outcome); marginal gains of rounds 6 and 7; FACT-7 minus FACT-5 and FACT-7 minus the cell reference of E-0273 / E-0278; THINK accuracy / tokens shown alongside.
 - Hypothesis: Qwen3-4B keeps gaining ~+2 pt per round (E-0273: rounds 4 and 5 each ~+2), Qwen3-8B and gpt-oss-20b gain < 1 pt per round.
 - Rival mechanism: the residual failures after round 5 are persistent invented API calls (4B MAMO: 170 of 241), so rounds 6-7 add < 1 pt everywhere.
@@ -37,6 +37,8 @@
 - Verdict of record: the analyzer (E-0273 analyze273.py extended to rounds 6-7) writing results/verdict_record.json: per eligible cell, FACT-7 minus FACT-5 >= +2 pt (ties at +2 count) with problem-clustered 95% lower bound > 0 -> FACT-7 reference, else the earlier reference.
 - Reviewed: none (baseline brief)
 - Fix-checked: none
+- Revision 1 (12-15 13:1x, after launch_1, before any full run): Suite line declares the execution-feedback exception (launch_1 issue 6). Nothing else changed.
+- Revision 2 (12-15 14:1x, after launch_2, before any full run): gpt-oss THINK comparator = E-0258 raw_tmed (its registered baseline, Deviation 2), not the high-effort raw rows; eligibility and token limits recomputed from it.
 
 ```predictions
 - {role: win, metric: accuracy, group: FACT-7, vs: FACT-5, direction: above, threshold: 0.02}

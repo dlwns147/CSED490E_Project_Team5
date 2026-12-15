@@ -3,7 +3,7 @@
 Updated: 2026-12-15 12:2x KST (kit 1e47c3f)
 
 ## Now
-- E-0281 (D-127 rounds 6-7): all 15 cells eligible (FACT-5 tokens < THINK); smoke ok (code ecdf851d); launch_1 false (issues 2-6; 1 rejected) -> prereg Rev 1 re-locked, exec_2 fix round running -> recheck (cxlr) -> ok: bash experiments/E-0281/code/launch.sh (11 Slurm jobs) -> finalize, audit, report FACT-5/6/7 + THINK per cell.
+- E-0281 (D-127 rounds 6-7): all 15 cells eligible (FACT-5 tokens < THINK); smoke ok (code ecdf851d); launch_1 false (issues 2-6; 1 rejected) -> prereg Rev 1 re-locked, exec_2 fixed 2-5 (code 35ef2bba) -> launch_2 false (3 smoke-rigor issues) -> exec_3 fixed; prereg Rev 2 (goss THINK = E-0258 raw_tmed) -> exec_4 done (code 3ad57719; goss still eligible) -> launch_3 false (3 smoke-bookkeeping issues) -> exec_5 running -> recheck_3 (cxlr) -> ok: bash experiments/E-0281/code/launch.sh (11 Slurm jobs) -> finalize, audit, report FACT-5/6/7 + THINK per cell.
 - Batch 261215-1114-okjS closed: K1 PARK check E-0280 -> C-0391 parked (dev NATIVE-first 76.9% vs FACT-5 69.2%, n=26, not resolvable at 377); K2 First test E-0279 p1 -> HOLD (NED-Tree release expired, re-implementation accepted 3/6 < 70%: feasibility finding; n=6 only).
 - Kit 1e47c3f (12-15). gs07 4-7 + Slurm. Reply owed: none (E-0279 status in the next reply).
 - Final state for write-up (per task x model; outcomes.jsonl): E-0258 HOLD (FACT wins Qwen3-4B / 8B MAMO; ~SD elsewhere at 20-40% fewer tokens); E-0273 FACT-5 reference q4b MAMO/OptiBench, FACT-3 q8b.
