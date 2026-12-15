@@ -1,13 +1,14 @@
 # rloop — history
 
-Updated 2026-12-15 15:22 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-15 15:53 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 234 · closed 64 (? 1, abandoned 7, diagnostic 1, done 3, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 3 · measured GPU-h 654.4 · claims 379 · graveyard 74 · open decisions 6
+Experiments 234 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 655.0 · claims 379 · graveyard 74 · open decisions 6
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+| 2026-12-15T15:55 | [E-0281](experiments/E-0281/) | **done** | per cell:… / promote (… | Rounds 6-7 add 0..+1.6 pt except q4b OptiBench +2.48 [+1.32,+3.80] (15/606 problem-seeds). Caveat: smoke-to-full generation source identity unverified; 3 fewer… |
 | 2026-12-15T12:40 | [E-0278](experiments/E-0278/) | **done** | per cell:… / same | Rounds 4-5 add <= +1.45 pt in q4b/q8b bwor, logior, optc and goss all tasks; only q8b optc +2.86 [+1.30,+4.95]. Qwen accuracy on bwor/logior/optc stays 7-17% w… |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
@@ -94,7 +95,6 @@ Experiments 234 · closed 64 (? 1, abandoned 7, diagnostic 1, done 3, done (FRES
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
 | [E-0282](experiments/E-0282/) |  |  |  | – | – | – | – | – | 0 |
-| [E-0281](experiments/E-0281/) | FACT re-solve rounds 6-7 where FACT-5 is still cheaper than THINK (al… | per eligible task x model, accuracy and mean charged in+out… | small (round loop extended in the E-0258 harness; round seed = (100 r + s) x 1000 + crc32(id) % 997, the E-0258 formula as stored; task-specific execution limits as E-0258 (MAMO 60 s CPU, OptiBench as stored); sandbox without RLIMIT_NPROC = registered local variant (gs07 shared-account limit, E-0266 p5), labelled in every row; checkpoint / runtime: the loaded weights are verified against the Hugging Face LFS hashes, while the E-0258 checkpoint is known only by its path and its runtime was not recorded, so rounds 4-5 are a registered local variant of the E-0258 harness (labelled `local_variant` in every new row; rounds 1-3 stay the stored rows).; q8b serving for rounds 4-5: vLLM max-model-len 20480, gpu-memory-utilization 0.85 on RTX 3090 24 GB (E-0258 source: 40960 / 0.92, which does not fit 24 GB with the Qwen3-8B weights), part of the same local variant; any prompt over 20480 tokens is a counted `context_overflow` no-output row, reported per task x seed x round.) | – | ✓ | running | – | – | 17 (3 running) |
 | [E-0280](experiments/E-0280/) |  |  |  | – | – | – | – | – | 1 |
 | [E-0279](experiments/E-0279/) |  |  |  | – | – | – | – | – | 4 |
 | [E-0277](experiments/E-0277/) | OptiBench corrected-key re-score of stored verdicts (fact probe) | the one quantity this run estimates (used to find duplicate… | new | – | – | – | – | – | 0 |
@@ -153,6 +153,7 @@ Experiments 234 · closed 64 (? 1, abandoned 7, diagnostic 1, done 3, done (FRES
 | [E-0163](experiments/E-0163/) | Preregistration — Paired Part P proof baseline suite | (question) Does net repair from one critique and one rewrit… | new | – | ✓ | – | hold | pass | 15 |
 | [E-0162](experiments/E-0162/) | Preregistration — TTRL-style majority-reward RL versus the frozen fro… | (metrics) acc_excess_ub95, acc_excess_lb95, cond_cov_reward… | new | – | ✓ | – | – | – | 0 |
 | [E-0161](experiments/E-0161/) | Preregistration — L1-style length RL versus the frozen frontier (pilo… | (metrics) acc_excess_ub95, acc_excess_lb95, acc_excess | new | – | ✓ | – | – | – | 0 |
+| [E-0159](experiments/E-0159/) | Preregistration — Part A answering frontier | (question) Which measured no-check policies supply reusable… | new | – | ✓ | – | none | ? | 21 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
@@ -262,6 +263,26 @@ Graveyard entries with a revive condition (check whether it is now met): G-0051 
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261215-1533-40UV (codex=literature claude=observations | areas: formulation; code repair; self-verification; solver API grounding; constrained decoding; integer programming; program synthesis
+# Batch areas (2026-12-15; user direction G-25: what rounds 3-7 of fact-checked re-solving still miss, and how to fix it; D-119, D-125)
+Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
+solver answers, accuracy vs all input + output tokens per task x model (MAMO, OptiBench, BWOR, LogiOR, optc), standard
+no-check setting (CHARTER 3a, 3e). Out of scope: routing hard problems to THINK from the start (D-110); more than one
+repair for a new method (D-123); two-sample agreement (E-0232 KILL); stored-row NBS -> THINK replay (E-0265 infeasible);
+generic executable check + 1 retry (E-0266 infeasible: 46-82% false flags).
+
+## Area 1 — silent wrong answers left after the fact-checked loop (46-100% of the residual per cell; formulation errors:
+## missing constraint, wrong coefficient/unit, integrality; and No-Best-Solution status lines accepted as answers)
+## Area 2 — invented solver API symbols that recur after the model is told they are wrong (about half of invention rounds
+## on MAMO/OptiBench), and library switching between rounds on the hard tasks
+## Area 3 — what thinking mode's programs do that the loop's programs do not (integer variables, enumeration without a
+## solver, other libraries), obtainable without paying thinking tokens on every problem
+
+- Families: (1) direct solver code + fact-checked re-solve rounds (CHEAP, FACT-1..7; E-0258, E-0273, E-0278, E-0281 rows); (2) code + execution-feedback repair then THINK (FB-1>T; E-0239/E-0243); (3) thinking mode (THINK; E-0239 Qwen, E-0258 raw_tmed gpt-oss).
+- New fact: E-0278 (audited pass): rounds 4-5 add >= 2 pt only in q4b MAMO/OptiBench (E-0273) and q8b optc (+2.86 [+1.30,+4.95]); 0-1.5 pt elsewhere. E-0281 (unaudited): rounds 6-7 add +0..+2.5 pt (q4b OptiBench +2.48).
+- New fact: E-0282 p1 (unaudited): residual after round 5 is mostly silent wrong (q4b 46-74%, q8b 59-90%, gpt-oss 90-100%); 17-51% of those are the program's No-Best-Solution line accepted as an answer; half of MAMO/OptiBench invention rounds repeat a flagged symbol (Solver.INFINITY); THINK solves 8-55% of the misses with IntVar, enumeration or other libraries; ceiling 33-59% on q4b/q8b optc and q4b OptiBench.
+- New fact: THINK vs FACT-5 per cell (stored rows): THINK more accurate by 10-20 pt on Qwen BWOR/LogiOR/optc and q8b OptiBench, by 4-12 pt on gpt-oss OptiBench/BWOR/optc, at 1.4-3.7x (Qwen) / ~2x (gpt-oss) the tokens; FACT-5 ahead on MAMO (all models) and gpt-oss LogiOR.
+WARN: observations.md copied unordered (the PI did not prepare scouts/261215-1533-40UV/observations.md)) | [1 gaps](scouts/261215-1533-40UV/codex.md) (bridge 1) | [2 gaps](scouts/261215-1533-40UV/claude.md) (bridge 2) | – | – | 0 |
 | 261215-1114-okjS (claude=literature codex=observations | areas: solver API grounding; constrained decoding; code repair; nonlinear; global solver; formulation
 # Batch areas (2026-12-15; user directions G-23, G-24, D-111, D-118, D-119, D-125)
 Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
@@ -411,7 +432,7 @@ Adopted claims by gate class:
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
 | [E-0282](experiments/E-0282/) |  | – | – | – | 0.00 |
-| [E-0281](experiments/E-0281/) | FACT re-solve rounds 6-7 where FACT-5 is still cheaper than THINK (all task x m… | – | – | – | 2.12 |
+| [E-0281](experiments/E-0281/) | FACT re-solve rounds 6-7 where FACT-5 is still cheaper than THINK (all task x m… | done | kill | pass (promote) | 2.73 |
 | [E-0280](experiments/E-0280/) |  | – | – | – | 0.10 |
 | [E-0279](experiments/E-0279/) |  | – | – | – | 0.97 |
 | [E-0278](experiments/E-0278/) | FACT re-solve rounds 4-5 on the remaining cells: Qwen3-4B / 8B on BWOR, LogiOR,… | done | kill | pass (promote) | 2.63 |

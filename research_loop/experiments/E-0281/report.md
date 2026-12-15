@@ -1,4 +1,4 @@
-status: running        # full jobs 1789088-1789098 (launch_5 ok)
+status: done (verdict of record results/verdict_record.json; audit_2 pass)
 
 # Report E-0281
 <!-- Created at the start of the executor call and updated at every milestone; the PI reads only this page. -->
@@ -65,3 +65,10 @@ No full run yet (status ready). Smoke only (2 units per cell, seed 1; not result
 
 ## Fix round 4 status
 Code hash (inside experiments/E-0281, find code -type f | sort | xargs sha256sum | sha256sum): 2977308cb980ef132721434a1920353b34387c40d7ff2f27902e0ed2991cca05. Smoke on this code: results/smoke/smoke.md (reused GPU smoke = retrospectively checked). Nothing launched.
+
+## Close (PI, 12-15 15:5x)
+- Breakdown and outputs: FACT-7 - FACT-5 per cell (pt): q4b mamo +1.58 [+1.02,+2.18] (FACT-5 kept), optibench +2.48 [+1.32,+3.80] -> FACT-7, bwor 0, logior +0.72, optc +1.30 (FACT-7 tokens 14,821 > THINK 13,384); q8b mamo +0.30, optibench +0.17, bwor 0, logior +0.72, optc +1.56 (FACT-5 kept); goss 0..+0.50. Rounds 6-7 rows: see results/tables.md per round and failure type.
+- Against published work: none registered (audit_1/2).
+- Audit 1 finding (coverage FAIL): rerun of the audit with the unit rows as .gz (over the 20 MB packet limit) -> audit_2 coverage PASS.
+- Audit 1/2 finding (smoke-to-full generation source identity unverified): caveat — executors' change lists show only CPU-side files changed after the GPU smoke; audit_2: a difference altering 3 of the 15 q4b OptiBench recoveries would move +2.48 to +1.98 (FACT-5 kept). Not resolvable from retained files.
+- Deviation: two full jobs (q4b mamo, optibench) failed on node n13 before code ran; retried as -r2 (supersedes); finalize on results/jobs_view.jsonl.

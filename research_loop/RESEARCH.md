@@ -3,8 +3,7 @@
 Updated: 2026-12-15 12:2x KST (kit 1e47c3f)
 
 ## Now
-- 15:1x G-25 (user: analyse what rounds 3-7 still miss and propose fixes, run the process): fact probe E-0282 p1 running (pid 3847142; stored rows E-0273/E-0278, +E-0281 when done; per cell trajectories, invented symbols, error classes, silent-wrong formulation types, THINK-solved overlap, ceiling) -> observations.md -> one scout batch (codex + claude, D-119) with areas: persistent API invention, silent wrong formulation after FACT, units THINK solves and FACT misses; count of ready first tests = 0 vs research lanes. Reply owed: result + batch status.
-- 15:2x E-0281 (D-127 rounds 6-7): 8 of 11 jobs done; q4b mamo / optibench failed on node n13 (docker GPU CDI error before code) -> retries 1789321/1789322 (-r2, supersedes, n13 excluded); q4b optc running. On all ends: finalize with a jobs view mapping the -r2 runs onto the superseded ids (PROCESS step 6 retry rule; E0281_JOBS env), score.py, blind audit, close, report FACT-5/6/7 + THINK per cell.
+- 15:3x G-25 (user: analyse what rounds 3-7 still miss, propose fixes, run the process): E-0282 p1 probed (residual mostly silent wrong; NBS lines accepted 17-51%; half of MAMO/OptiBench inventions repeat a flagged symbol; THINK solves 8-55% of misses) -> observations.md -> scout batch scouts/261215-1533-40UV (codex=literature, claude=observations): 3 candidates (K1 source-derived variable domains, K2 solver-certificate repair for No-Best-Solution, K3 whitelist decoding of real API members) -> attacks answered (all repaired, none dropped) -> both value gates running (gate_codex.md, gate_claude.md) -> apply, both gates (D-119), apply. Count of ready first tests: 0. Reply owed: batch result.
 - Batch 261215-1114-okjS closed: K1 PARK check E-0280 -> C-0391 parked (dev NATIVE-first 76.9% vs FACT-5 69.2%, n=26, not resolvable at 377); K2 First test E-0279 p1 -> HOLD (NED-Tree release expired, re-implementation accepted 3/6 < 70%: feasibility finding; n=6 only).
 - Kit 1e47c3f (12-15). gs07 4-7 + Slurm. Reply owed: none (E-0279 status in the next reply).
 - Final state for write-up (per task x model; outcomes.jsonl): E-0258 HOLD (FACT wins Qwen3-4B / 8B MAMO; ~SD elsewhere at 20-40% fewer tokens); E-0273 FACT-5 reference q4b MAMO/OptiBench, FACT-3 q8b.
@@ -23,6 +22,7 @@ Updated: 2026-12-15 12:2x KST (kit 1e47c3f)
   not approved); Lean missing-fact retrieval (E-0220).
 
 ## Recent
+- 12-15 E-0281 done, audit pass: rounds 6-7 promote FACT-7 only in q4b OptiBench (+2.48 [+1.32,+3.80]); 0..+1.6 pt elsewhere.
 - 12-15 E-0278 done, audit pass: FACT-5 - FACT-3 >= 2 pt only q8b optc (+2.86 [+1.30,+4.95]); FACT-3 elsewhere (q4b/q8b bwor, logior, optc +0.8..+1.5; goss 0..+0.5).
 - 12-15 E-0279 HOLD (feasibility): NED-Tree vs native routes, q8b n=6: N 3/6 @3.9k, T 1/6 @14k, THINK 1/6 @11.5k; T invalid (accept 50%).
 - 12-15 E-0277 corrected-key re-score: no registered decision changed.
