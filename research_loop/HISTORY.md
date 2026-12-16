@@ -1,13 +1,17 @@
 # rloop — history
 
-Updated 2026-12-16 08:22 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
+Updated 2026-12-16 14:28 by `scripts/history.py` from the records (no model call). Current state: [RESEARCH.md](RESEARCH.md). Engine-era history (before session mode): [archive/engine/HISTORY.md](archive/engine/HISTORY.md).
 
-Experiments 244 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 661.9 · claims 379 · graveyard 74 · open decisions 7
+Experiments 248 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRESH-k control added) 1, done (descriptive) 7, done (gate pass) 1, done (partial: q4b bwor/logior/optc seed 3 parked) 1, drop 5, hold 23, infeasible 2, kill 7, promote 3, retired (q8b) / in between (q4b) 1, stopped (implementation decision: keep FACT) 1) · running jobs 0 · measured GPU-h 662.1 · claims 380 · graveyard 74 · open decisions 8
 
 ## Decisions (newest first)
 
 | Date | Experiment | Outcome | Computed / auditor | Note |
 |---|---|---|---|---|
+|  | [None](experiments/None/) | **** |  /  |  |
+|  | [None](experiments/None/) | **** |  /  |  |
+|  | [None](experiments/None/) | **** |  /  |  |
+|  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
 |  | [None](experiments/None/) | **** |  /  |  |
@@ -103,6 +107,10 @@ Experiments 244 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRES
 
 | ID | Title | Estimand | Code | Review | Lock | Report | Verdict (computed) | Audit | Jobs |
 |---|---|---|---|---|---|---|---|---|---|
+| [E-0296](experiments/E-0296/) |  |  |  | – | – | – | – | – | 2 |
+| [E-0295](experiments/E-0295/) |  |  |  | – | – | – | – | – | 2 |
+| [E-0294](experiments/E-0294/) |  |  |  | – | – | – | – | – | 6 |
+| [E-0293](experiments/E-0293/) |  |  |  | – | – | – | – | – | 11 |
 | [E-0292](experiments/E-0292/) |  |  |  | – | – | – | – | – | 7 |
 | [E-0291](experiments/E-0291/) |  |  |  | – | – | – | – | – | 8 |
 | [E-0290](experiments/E-0290/) |  |  |  | – | – | – | – | – | 3 |
@@ -159,10 +167,6 @@ Experiments 244 · closed 65 (? 1, abandoned 7, diagnostic 1, done 4, done (FRES
 | [E-0177](experiments/E-0177/) | Preregistration — Do wrong translation meanings concentrate on one cl… | (metrics) Y_ci_low_keys_asis, Y_ci_low_keys_merged, Y_ci_hi… | small | – | ✓ | – | hold | ? | 18 |
 | [E-0176](experiments/E-0176/) | Preregistration — Do wrong translation meanings concentrate on one cl… | (metrics) Y_ci_low_keys_asis, Y_ci_low_keys_merged, Y_ci_hi… | small | – | ✓ | – | none | fail | 0 |
 | [E-0175](experiments/E-0175/) | Preregistration — Symbol-scaffold versus wording decorrelation (C-031… | (metrics) D_scaffold_minus_wording_ci_low, D_scaffold_minus… | small | – | ✓ | – | none | fail | 0 |
-| [E-0174](experiments/E-0174/) | Preregistration — Wrong-meaning collision across English wordings (C-… | (metrics) cross_to_within_collision_ratio_ci_high, cross_to… | small | – | ✓ | – | none | fail | 2 |
-| [E-0173](experiments/E-0173/) | Preregistration — Meaning-class mass profile and phrasing-breadth vot… | (metrics) faithful_proved_selection_rate, paired_diff_ci_lo… | small | – | ✓ | – | none | fail | 0 |
-| [E-0172](experiments/E-0172/) | Preregistration — countermodel repair versus fresh draw after the fir… | (metrics) end_to_end_gain, end_to_end_gain_ci_low, frontier… | new | – | ✓ | – | none | ? | 32 |
-| [E-0170](experiments/E-0170/) | Preregistration — premise-witness priority diagnostic on unseen theor… | (metrics) rescue_share_upper95, frontier_gain_ci_low, front… | small | – | ✓ | – | none | pass | 10 |
 
 ## Idea board: earlier ideas not tested yet (taking one up = a candidate for the value gate)
 
@@ -268,10 +272,72 @@ Graveyard entries with a revive condition (check whether it is now met): G-0051 
 
 **killed** (10): C-0061 On Euler (170 problems), the held-out value of a gate whose cell sign…; C-0141 Completion-gated 20b-to-120b proof cascade; C-0191 Printed-value fallback for non-submitters; C-0273 Abort by correctness per remaining token; C-0274 Sequential betting calibration for stop rules; C-0314 Countermodel-veto self-training for one-shot translation; C-0321 Boundary-stratified counterexample sampling for geometry; C-0348 Source-guard degeneracy veto for geometry; C-0376 Live interpreter state carries restart progress; C-0388 Optimal-plan disagreement query for one silent-error repair (Qwen3-8B…
 
+**retired** (1): C-0392 Binding-and-dependents regeneration as the one repair on gpt-oss-20b …
+
 ## Scout batches and the value gate
 
 | Batch (seats) | Codex | Claude | Gate (PASS / MERGE / PARK / REJECT) | Classes | Adopted |
 |---|---|---|---|---|---|
+| 261216-1319-RSPo (claude=literature codex=observations | areas: silent errors; problem reading; infeasibility; resampling; optimization modeling; test-time compute
+# Batch areas (2026-12-16 13:2x; G-25 after batch svul: C-0392 retired by its PARK census, E-0294 IIS retired at step 0)
+Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
+solver answers, accuracy vs all input + output tokens per task x model (MAMO, OptiBench corrected 127, BWOR, LogiOR, optc),
+standard no-check setting. User directions: G-25 (fix units still wrong after FACT rounds 3-7) and D-128 (which part of
+THINK's silent-wrong fixes a cheaper pipeline can take over, reasoning text saved and measured). One repair for a new
+method; no routing to THINK from the start; no gold, THINK output or reviewer information at answer time.
+Retired / tested families (need something new): two-sample agreement (E-0232), executable check + 1 retry (E-0266), stored
+NBS -> THINK replay (E-0265), spec-first (E-0267), one-edit repair (E-0269), source-derived integer domains (E-0284),
+first-attempt certificate trigger (E-0285), whitelist decoding (E-0283), plain-Python search (E-0286), joint coefficient
+
+## Area 1 — Qwen3-8B BWOR (FACT-3 incumbent, 82 problems): the silent wrong numbers thinking mode alone fixes (7.3 pt of
+## all units): what THINK's program does differently, and a no-check one-repair policy that pays for its trigger on the full cell
+## Area 2 — accepted "no best solution" on optc after the retry rounds (Qwen3-8B FACT-5): a cheap one-repair takeover
+## measurable at 128 problems (status-only re-solve vs FRESH vs status-triggered THINK), or why none is
+
+- Families: CHEAP; FACT-1..7 (reference: FACT-3 q8b BWOR, FACT-5 q8b optc); FRESH; FB-1>T; THINK; DET-first+FACT-1 (below the FACT envelope on both cells, E-0293).
+- New fact: E-0295 p1 (goss optc census): the strict-residual units are not misread source numbers (0 of 15 with a confirmed binding error); a number-uncertainty trigger fires on 79% of right programs; optimistic gain of binding-and-dependents regeneration +4.7 [+1.6, +7.8] <= +2 lower bound.
+- New fact: E-0294 p1: terminal NBS on optc is solver-infeasible with feasible gold in 85% (q8b) / 89% (goss); IIS verified in 71% / 75%; perfect-repair ceiling after the q8b reference round +15.3 pt (12/75 dev problem-seeds), +3.8 at first attempt (3/75); stored THINK solves 3/12 of those q8b cases; A3-A2 half-width 1.5-2.7 pt at 128 problems.
+- New fact: Codex Result reading of E-0294: lead = one status-only re-solve vs FRESH on identical infeasible-NBS starts, vs status-triggered THINK at matched full-cell cost.
+- New fact: E-0293 p2 q8b BWOR strict residual: silent 7.3 pt [2.4, ..], accepted NBS 2.4 pt; THINK 5.9x FACT tokens on those units.) | [1 gaps](scouts/261216-1319-RSPo/codex.md) (bridge 1) | [1 gaps](scouts/261216-1319-RSPo/claude.md) (bridge 1) | [claude](scouts/261216-1319-RSPo/gate_claude.md): 0 / 1 / 0 / 1<br>[codex](scouts/261216-1319-RSPo/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 2; codex: ; split 0 | 0 |
+| 261216-1123-svul (codex=literature claude=observations | areas: silent errors; reformulation; infeasibility; self-correction; optimization modeling; program repair
+# Batch areas (2026-12-16 11:2x; G-25 narrowed by E-0293 p1/p2 to 3 cells where the FACT reference, not DET, is the incumbent)
+Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
+solver answers, accuracy vs all input + output tokens per task x model (MAMO, OptiBench corrected 127, BWOR, LogiOR, optc),
+standard no-check setting. User directions: G-25 (fix units still wrong after FACT rounds 3-7) and D-128 (which part of
+THINK's silent-wrong fixes a cheaper pipeline can take over, reasoning text saved and measured). One repair for a new
+method; no routing to THINK from the start; no gold, THINK output or reviewer information at answer time.
+Retired / tested families (need something new): two-sample agreement (E-0232), executable check + 1 retry (E-0266), stored
+NBS -> THINK replay (E-0265), spec-first (E-0267), one-edit repair (E-0269), source-derived integer domains (E-0284),
+first-attempt certificate trigger (E-0285), whitelist decoding (E-0283), plain-Python search (E-0286), joint coefficient
+
+## Area 1 — silent wrong numbers that thinking mode fixes and nothing cheap does, on Qwen3-8B BWOR (FACT-3) and gpt-oss-20b
+## optc (FACT-3): a no-check, one-repair policy (trigger from the generation itself, one reformulation, fixed replacement rule)
+## Area 2 — accepted "no best solution" (NBS) answers on Qwen3-8B optc (FACT-5) that thinking mode solves
+
+- Families: CHEAP; FACT-1..7 (reference: FACT-3 q8b BWOR and goss optc, FACT-5 q8b optc); FRESH; FB-1>T; THINK; DET / DET-first+FACT-1 (E-0293: below the FACT envelope on all three cells: q8b BWOR -8.2 [-18.0,-0.5], q8b optc -8.5 [-19.5,-0.8], goss optc -18.0 [-28.9,-8.6]; no solver answer on 40% / 67% / 49% of units).
+- New fact: E-0293 p1 (11 newly measured cells): DET-first+FACT-1 is the incumbent only on Qwen MAMO; everywhere else the FACT reference stays (4 cells) or is unresolved; DET compile failures dominate BWOR / LogiOR / optc.
+- New fact: E-0293 p2 (stored rows; strict residual = wrong under FACT reference and DET-first, THINK right, no other stored cheap arm right): q8b BWOR silent wrong number 7.3 pt [2.4, ..] of all units, THINK 5.9x FACT tokens on them; goss optc silent 7.8 pt [3.9, ..], 2.6x (1.9x on all units); q8b optc accepted NBS 4.7 pt [1.6, ..] (goss optc accepted NBS 3.9 [0.8, ..]); 3-15 units per cell; THINK reasoning tokens not separable in stored rows.
+- New fact: Codex Result reading of E-0293 p2: strict membership is retrospective; a policy must pay for its trigger on every unit and count damage; proposes one frozen no-check one-repair policy per silent cell (generation-trace trigger -> one independent reformulation -> fixed replacement rule), evaluated on the full cell vs the matched-token frontier.) | [1 gaps](scouts/261216-1123-svul/codex.md) (bridge 1) | [1 gaps](scouts/261216-1123-svul/claude.md) (bridge 1) | [claude](scouts/261216-1123-svul/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261216-1123-svul/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 1, incremental 1; codex: ; split 0 | C-0392 |
+| 261216-0824-7eKY (claude=literature codex=observations | areas: constrained decoding; answer selection; program repair; consistency checking; optimization modeling; verification
+# Batch areas (2026-12-16 08:3x; G-25 continues after batch B2fV closed with 0 adoptions; new facts E-0292 p2, E-0290 p2)
+Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
+solver answers, accuracy vs all input + output tokens per task x model (MAMO, OptiBench corrected 127, BWOR, LogiOR, optc),
+standard no-check setting. User directions: G-25 (fix units still wrong after FACT rounds 3-7) and D-128 (which part of
+THINK's silent-wrong fixes a cheaper pipeline can take over, reasoning text saved and measured). One repair for a new
+method; no routing to THINK from the start; no gold, THINK output or reviewer information at answer time.
+Retired / tested families (need something new): two-sample agreement (E-0232), executable check + 1 retry (E-0266), stored
+NBS -> THINK replay (E-0265), spec-first (E-0267), one-edit repair (E-0269), source-derived integer domains (E-0284),
+first-attempt certificate trigger (E-0285), whitelist decoding (E-0283), plain-Python search (E-0286), joint coefficient
+
+## Area 1 — decode-time suppression and selection: what a cheap non-thinking pass can be stopped from writing (invalid
+## members, repeated wrong formulation elements) or chosen among (stored cheap outputs) on the units still wrong after FACT
+## Area 2 — answer-time consistency checks between the problem text and a program that runs and gives a number (silent
+## wrong), with one repair, on the cells where THINK rescues most (goss BWOR / optc, q8b hard cells)
+
+- Families: CHEAP; FACT-1..7 (reference round per cell: FACT-7 q4b OptiBench, FACT-5 q4b MAMO / q8b optc, FACT-3 others); FRESH; FB-1>T; THINK; DET; NATIVE-first.
+- New fact: E-0292 p2: a thinking-mode activation write on q8b MAMO dev (131) lifts first-call accuracy 0.504 vs 0.427 (n.s.) and self-check text 48% vs 0%, but after one FACT-1 repair it is 0.664 @ 2.2k tokens vs CHEAP+FACT-1 0.718 @ 1.3k and DET 0.885 @ 2.2k (-21.7 [-31.6,-12.1] vs envelope); budgeted THINK caps 1k/2k/4k: 0.718/0.695/0.802 at 3.6k/5.5k/9.5k, all under DET. Thinking-like text does not add to repair.
+- New fact: E-0290 p2 (q4b MAMO, 566 units): named FACT-1 + decode-time ban of the invalid member +3.2 pt [+0.4,+6.4] at equal tokens; the invalid name recurs in 5.7% of programs that never saw it (17.8% when shown); no-repeat instruction does not lower it; placeholder display = FACT-1 (+0.2).
+- New fact: E-0291 p1 (stored rows, 15 cells): among units wrong at the reference round, THINK solves 3.6-26 pt of all units; another stored cheap arm is right on 0.6-7.4 pt (oracle, no selector); persistent failures split invented API / other runtime / wrong NBS / silent number (q8b optc 49/70/100/99 of 318; goss BWOR 0/0/31/92 of 123).) | [1 gaps](scouts/261216-0824-7eKY/codex.md) (bridge 1) | [0 gaps](scouts/261216-0824-7eKY/claude.md) | – | – | 0 |
 | 261216-0408-B2fV (codex=literature claude=observations | areas: self-correction; program repair; formulation error detection; optimization modeling; test-time compute; verification
 # Batch areas (2026-12-16 04:1x; G-25 reopened by a new measurement: E-0291 p1 + two Result readings, decisions D-g25-reading)
 Goal: idea 1 (process/frontier.md): small general models Qwen3-4B / 8B, gpt-oss-20b, training-free, OR word problems to
@@ -519,7 +585,7 @@ nlp_data/rloop_raw/E-0258/raw):
   the fact block's 4B MAMO gain is on missing-member crashes, not silent errors.) | [1 gaps](scouts/261214-1905-RSWS/codex.md) (bridge 1) | [1 gaps](scouts/261214-1905-RSWS/claude.md) (bridge 1) | [claude](scouts/261214-1905-RSWS/gate_claude.md): 0 / 0 / 1 / 1<br>[codex](scouts/261214-1905-RSWS/gate_codex.md): 0 / 0 / 0 / 0 | claude: moderate 2; codex: ; split 0 | 0 |
 | 261206-0006-novelty | – | [0 gaps](scouts/261206-0006-novelty/claude.md) | – | – | 0 |
 
-Last 30 batches: 19 gate verdicts, 0 PASS, 0 candidates the two gates split on, 4 adopted.
+Last 30 batches: 23 gate verdicts, 0 PASS, 0 candidates the two gates split on, 5 adopted.
 
 Adopted claims by gate class: 
 
@@ -527,6 +593,10 @@ Adopted claims by gate class:
 
 | ID | Title | Outcome | Verdict | Audit | GPU-h |
 |---|---|---|---|---|---|
+| [E-0296](experiments/E-0296/) |  | – | – | – | 0.13 |
+| [E-0295](experiments/E-0295/) |  | – | – | – | 0.00 |
+| [E-0294](experiments/E-0294/) |  | – | – | – | 0.00 |
+| [E-0293](experiments/E-0293/) |  | – | – | – | 0.00 |
 | [E-0292](experiments/E-0292/) |  | – | – | – | 3.09 |
 | [E-0291](experiments/E-0291/) |  | – | – | – | 0.00 |
 | [E-0290](experiments/E-0290/) |  | – | – | – | 0.53 |

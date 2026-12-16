@@ -7,14 +7,17 @@ Updated: 2026-12-16 02:1x KST (kit a19a7ff)
   D-g25-det -> E-0293 p1: DET-first+FACT-1 is the incumbent only on Qwen MAMO; FACT stays or unresolved elsewhere (DET
   compile failures on BWOR / LogiOR / optc). p2 (stored rows) + both readings: cheap opportunity left in 3 cells:
   silent wrong numbers q8b BWOR (7.3 pt) and goss optc (7.8 pt); accepted NBS q8b optc (4.7 pt); 3-15 units each.
-- Batch svul started 11:23 (scouts/261216-1123-svul): areas = those 3 cells; leads L1 no-check trigger + one reformulation
-  (Codex p2 reading), L2 NBS-triggered repair. Done 11:29: K1 IIS facts for accepted NBS (q8b optc), K2 regenerate all uses of an
-  uncertain binding (goss optc) -> attacks, answers (both kept), gates 12:06: K1 -> First test E-0294
-  p1 (step 0 CPU: INFEASIBLE share, IIS, ceiling vs status-conditioned envelope; 12:3x); K2 regate 12:29 both PARK moderate -> ADOPTED C-0392,
-  PARK check E-0295 p1 (CPU census of goss optc CHEAP starts, ceiling vs envelope; 12:4x). When each ends: reading, rule.
-- E-0293 open (p1, p2 probed; Slurm --time deviation in p2 noted); closes with the batch's First tests or at batch end.
+- Batch svul closed 13:2x: C-0392 (binding+dependents regeneration, goss optc) retired by its PARK census E-0295
+  (+1.57 lower bound <= +2); E-0294 IIS facts for accepted NBS retired at step 0 on q8b / goss optc (scale verdict:
+  q8b ceiling +15.3 after FACT-5, IIS 71%, half-width 1.5-2.7 at 128 problems). Readings agree. E-0293/0294/0295 closed.
+- Batch RSPo closed 14:3x: E-0296 (solver-status cue for accepted NBS) q8b retired at step 0 (scale), goss in between
+  (9 starts, no status effect); a single blind re-solve on NBS adds +3-4 pt over FACT-3 on goss optc dev (on the envelope).
+- D-g25-scale OPEN (user): hard-task cells (82-128 problems) cannot resolve one-repair gains of 2-3 pt; options (a) close
+  G-25 add-ons there, (b) larger panel, (c) NBS re-solve as a pipeline fix, (d) >= 5 pt margin. No new G-25 batch until
+  decided. Lanes idle (no ready first test; no filler).
+- Reply owed: G-25 status + D-g25-scale question (14:3x).
 - FACT reference per cell: FACT-7 q4b OptiBench; FACT-5 q4b MAMO, q8b optc; FACT-3 other 12.
-- Reply owed: none. Kit c7be23f (wake by Monitor). gs07 4-7 + Slurm (all free). Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
+- Kit c7be23f (wake by Monitor). gs07 4-7 + Slurm (all free). Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
 
 ## Standing
 - Idea 1 (OR program synthesis, small models): failure causes E-0238 (tool-fixable share of wrong answers 1.7B 0.92 > 4B 0.79 >
