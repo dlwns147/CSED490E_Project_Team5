@@ -3,17 +3,18 @@
 Updated: 2026-12-16 02:1x KST (kit a19a7ff)
 
 ## Now
-- G-25 (fix units still wrong after FACT 3-7): batch B2fV closed 08:2x, 0 adoptions. E-0292 p2 retired the dense thinking-mode
-  activation write on q8b MAMO dev (0.664 @ 2.2k vs DET 0.885 @ 2.2k, -21.7 [-31.6,-12.1]); Codex reading agrees on dense,
-  wanted a Jacobian contrast -> D-e0292-jac: no p3 (needs +25 pt over dense; paper J-dense -1.4).
-- Batch 7eKY closed 08:5x, 0 adoptions (claude EMPTY; codex K1 call-spelling aggregation dropped by its author against DET).
-  Spent search -> D-g25-det: every add-on dies against DET, which is unmeasured on BWOR / LogiOR / optc and goss.
-- E-0293 p1 (09:0x, <= 6 GPU-h, gs07 4-7 + Slurm): DET and DET-first+FACT-1 on the 11 unmeasured cells, paired with
-  E-0291 units; per cell the incumbent (envelope gap) and the residual THINK-only rescues. When it ends: Codex Result
-  reading, then the next G-25 search only in cells with residual >= 3 pt.
-- FACT reference per cell settled: FACT-7 q4b OptiBench; FACT-5 q4b MAMO, q8b optc; FACT-3 other 12.
-- Reply owed: none (E-0292 result reported 08:2x). Kit bb03733. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels,
-  D-contrib, D-cap, D-team12.
+- G-25 (units still wrong after FACT 3-7). Chain today: B2fV (E-0292 thinking-mode write retired) and 7eKY closed, 0 adoptions;
+  D-g25-det -> E-0293 p1: DET-first+FACT-1 is the incumbent only on Qwen MAMO; FACT stays or unresolved elsewhere (DET
+  compile failures on BWOR / LogiOR / optc). p2 (stored rows) + both readings: cheap opportunity left in 3 cells:
+  silent wrong numbers q8b BWOR (7.3 pt) and goss optc (7.8 pt); accepted NBS q8b optc (4.7 pt); 3-15 units each.
+- Batch svul started 11:23 (scouts/261216-1123-svul): areas = those 3 cells; leads L1 no-check trigger + one reformulation
+  (Codex p2 reading), L2 NBS-triggered repair. Done 11:29: K1 IIS facts for accepted NBS (q8b optc), K2 regenerate all uses of an
+  uncertain binding (goss optc) -> attacks, answers (both kept), gates 12:06: K1 -> First test E-0294
+  p1 (step 0 CPU: INFEASIBLE share, IIS, ceiling vs status-conditioned envelope; 12:3x); K2 regate 12:29 both PARK moderate -> ADOPTED C-0392,
+  PARK check E-0295 p1 (CPU census of goss optc CHEAP starts, ceiling vs envelope; 12:4x). When each ends: reading, rule.
+- E-0293 open (p1, p2 probed; Slurm --time deviation in p2 noted); closes with the batch's First tests or at batch end.
+- FACT reference per cell: FACT-7 q4b OptiBench; FACT-5 q4b MAMO, q8b optc; FACT-3 other 12.
+- Reply owed: none. Kit c7be23f (wake by Monitor). gs07 4-7 + Slurm (all free). Open decisions: D-disk, D-labels, D-contrib, D-cap, D-team12.
 
 ## Standing
 - Idea 1 (OR program synthesis, small models): failure causes E-0238 (tool-fixable share of wrong answers 1.7B 0.92 > 4B 0.79 >
@@ -24,11 +25,13 @@ Updated: 2026-12-16 02:1x KST (kit a19a7ff)
 - B (RL): killed / infeasible on current panels (E-0147, E-0193).
 
 ## Queue
-- Ready buffer: empty (batch 7eKY scouting).
+- Ready buffer: empty (batch svul scouting).
 - Older, not active: closing tables for E-0239/0242/0243/0244 (no slides here, D-098); line-level edit repair (E-0241,
   not approved); Lean missing-fact retrieval (E-0220).
 
 ## Recent
+- 12-16 E-0293 p1/p2: DET measured on 11 new cells (incumbent only on Qwen MAMO); G-25 narrowed to 3 cells.
+- 12-16 batch 7eKY: 0 adoptions (K1 dropped against DET).
 - 12-16 E-0292 p2 (batch B2fV K1): early thinking-mode activation write retired on q8b MAMO dev; batch B2fV 0 adoptions.
 - 12-16 E-0290 (batch PypB K2): name-free fact display retired on q4b MAMO; batch PypB 0 adoptions.
 - 12-16 E-0288 p1 (batch Cou3 K2): released class hints in between (= same-length generic checklist); batch Cou3 0 adoptions.
@@ -46,5 +49,3 @@ Updated: 2026-12-16 02:1x KST (kit a19a7ff)
 - 12-15 E-0269 retired: one-edit repair reaches gold in 2/14 finite-wrong q8b MAMO units; oracle -12.1 pt vs hull.
 - 12-15 E-0267 abandoned (dev only): spec-first no-think <= CHEAP on Qwen MAMO; spec right in 11/26 THINK-fixed units but code does not implement it; API-style errors. E-0266 p4-p9: THINK fixes = correct first formulation early in reasoning.
 - 12-13 E-0264 done, audit pass: Qwen3-4B MAMO FACT-1 - FRAME-1 +17.92 pt [Holm +14.10,+21.82] WIN (diagnostic block on missing-member failures; facts' truth not isolated); Qwen3-8B MAMO +6.02 [+0.93,+11.22] HOLD; no OptiBench / cross-model claim (8B OptiBench FACT < FRAME -8.5). C-0385.
-- E-0243 PROMOTE (audit pass, fix1 kept verdict): FB-1>T wins 4B / 8B MAMO (8B 81.3% @3.0k vs THINK 78.5% @8.0k).
-- E-0239 PROMOTE (blind audit pass): FB-1 wins MAMO only (+2.30 [+1.64,+3.25]; 4B +2.2, 8B +5.0); futile OptiBench/LogiOR/optc; C-0383.
