@@ -6,10 +6,11 @@ Updated: 2026-12-16 02:1x KST (kit a19a7ff)
 - G-25 (fix units still wrong after FACT 3-7): batch B2fV closed 08:2x, 0 adoptions. E-0292 p2 retired the dense thinking-mode
   activation write on q8b MAMO dev (0.664 @ 2.2k vs DET 0.885 @ 2.2k, -21.7 [-31.6,-12.1]); Codex reading agrees on dense,
   wanted a Jacobian contrast -> D-e0292-jac: no p3 (needs +25 pt over dense; paper J-dense -1.4).
-- Next batch 7eKY started 08:24 (scouts/261216-0824-7eKY; first tests ready 0 vs 2 lanes): areas decode-time suppression /
-  selection among cheap outputs, answer-time consistency checks on silent wrong; leads L1 goss BWOR coefficient-consistency
-  repair, L2 receiver-specific ban (named+ban +3.2 q4b MAMO), L3 selector over paid cheap outputs. When batch.done: attacks,
-  answers, gates, then First tests.
+- Batch 7eKY closed 08:5x, 0 adoptions (claude EMPTY; codex K1 call-spelling aggregation dropped by its author against DET).
+  Spent search -> D-g25-det: every add-on dies against DET, which is unmeasured on BWOR / LogiOR / optc and goss.
+- E-0293 p1 (09:0x, <= 6 GPU-h, gs07 4-7 + Slurm): DET and DET-first+FACT-1 on the 11 unmeasured cells, paired with
+  E-0291 units; per cell the incumbent (envelope gap) and the residual THINK-only rescues. When it ends: Codex Result
+  reading, then the next G-25 search only in cells with residual >= 3 pt.
 - FACT reference per cell settled: FACT-7 q4b OptiBench; FACT-5 q4b MAMO, q8b optc; FACT-3 other 12.
 - Reply owed: none (E-0292 result reported 08:2x). Kit bb03733. gs07 4-7 + Slurm. Open decisions: D-disk, D-labels,
   D-contrib, D-cap, D-team12.
